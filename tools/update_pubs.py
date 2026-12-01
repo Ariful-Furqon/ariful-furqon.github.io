@@ -171,7 +171,8 @@ def ignored_titles():
 
 # --------------------------------------------------------------------------- publications
 
-PUB_LI = re.compile(r'<li><a href="[^"]*"[^>]*>(.*?)</a>\..*?<span class="year">(\d{4})</span>\.</li>')
+# The year is not repeated in each entry; it is the heading of the entry's group.
+PUB_LI = re.compile(r'<li><a href="[^"]*"[^>]*>(.*?)</a>\..*?</li>')
 PUB_GROUP = re.compile(r'          <div class="pub-group">\n            <h3 class="pub-year">(\d{4})</h3>\n')
 
 
@@ -187,9 +188,9 @@ def link_for(pub):
 
 
 def pub_li(pub):
-    venue = ' <span class="venue">%s</span>,' % esc(pub["venue"]) if pub["venue"] else ""
-    return ('              <li><a href="%s" target="_blank" rel="noreferrer">%s</a>.%s <span class="year">%d</span>.</li>\n'
-            % (esc(link_for(pub)), esc(pub["title"]), venue, pub["year"]))
+    venue = ' <span class="venue">%s</span>.' % esc(pub["venue"]) if pub["venue"] else ""
+    return ('              <li><a href="%s" target="_blank" rel="noreferrer">%s</a>.%s</li>\n'
+            % (esc(link_for(pub)), esc(pub["title"]), venue))
 
 
 def jsonld_item(pub):
