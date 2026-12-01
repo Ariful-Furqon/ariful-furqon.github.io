@@ -26,6 +26,7 @@ straight to main and opens a PR for new publications and IP records.
 
 import argparse
 import difflib
+import hashlib
 import html
 import io
 import json
@@ -245,17 +246,53 @@ def ip_region(page):
 
 
 def ip_title(inner):
-    return re.sub(r'\.?\s*<span class="kind">.*$', "", inner)
+    """The Indonesian title inside one IP entry (the first translatable span)."""
+    m = re.search(r'<span data-i18n="[^"]+">(.*?)</span>', inner)
+    return (m.group(1) if m else inner).rstrip(".")
 
 
-def insert_ip(page, ip):
+def ip_key(title):
+    """i18n key for an IP title; derived from the title so inserts never shift other keys."""
+    return "ip_" + hashlib.sha1(norm(title).encode("utf-8")).hexdigest()[:8]
+
+
+# Kinds SINTA reports, as i18n key and the text in each language.
+KINDS = {
+    "Hak Cipta Nasional": ("kind_copyright", {"en": "Registered Copyright (Indonesia)", "ja": "著作権登録（インドネシア）"}),
+    "Paten": ("kind_patent", {"en": "Patent", "ja": "特許"}),
+    "Paten Sederhana": ("kind_simple_patent", {"en": "Simple Patent", "ja": "簡易特許"}),
+}
+
+
+def add_i18n(cfg, key, texts, after_prefix):
+    """Add one key to every language dict, next to the existing keys of its kind."""
+    for lang, c in cfg["languages"].items():
+        if key in c["dict"]:
+            continue
+        items = list(c["dict"].items())
+        at = next((i for i, (k, _) in enumerate(items) if k.startswith(after_prefix)), len(items))
+        items.insert(at, (key, texts.get(lang, texts["id"])))
+        c["dict"] = dict(items)
+
+
+def insert_ip(page, cfg, ip):
+    """Insert one IP record at the top of its year and give it i18n entries.
+
+    SINTA only has the Indonesian title, so the English and Japanese pages show
+    it untranslated until someone edits i18n.json (the PR says so).
+    """
     start, end = ip_region(page)
     items = list(IP_LI.finditer(page, start, end))
     after = next((m for m in items if int(m.group(2)) <= ip["year"]), None)
     at = page.rindex("\n", 0, after.start()) + 1 if after else end
-    title = ip["title"].rstrip(".")
-    li = ('          <li><span class="item-title">%s. <span class="kind">%s</span></span>'
-          '<span class="year">%d</span></li>\n' % (esc(title), esc(ip["kind"]), ip["year"]))
+    title = ip["title"].rstrip(".") + "."
+    key = ip_key(title)
+    kind_key, kind_texts = KINDS.get(ip["kind"], ("kind_" + re.sub(r"\W+", "_", ip["kind"].lower()).strip("_"), {}))
+    add_i18n(cfg, kind_key, dict(kind_texts, id=ip["kind"]), "ip_")
+    add_i18n(cfg, key, {"id": title}, "ip_")
+    li = ('          <li><span class="item-title"><span data-i18n="%s">%s</span> '
+          '<span class="kind" data-i18n="%s">%s</span></span><span class="year">%d</span></li>\n'
+          % (key, esc(title), kind_key, esc(ip["kind"]), ip["year"]))
     return page[:at] + li + page[at:]
 
 
@@ -309,9 +346,14 @@ def main():
                           % (pub["src"], pub["title"], pub["venue"] or "(no venue)", pub["year"], link_for(pub)))
 
         known = {norm(ip_title(m.group(1))) for m in IP_LI.finditer(page, *ip_region(page))} | ignored
-        for ip in sorted(collect((("SINTA", from_sinta),), known), key=lambda i: i["year"]):
-            page = insert_ip(page, ip)
-            report.append("- New IP record (%s): **%s**. %s, %d." % (ip["src"], ip["title"], ip["kind"], ip["year"]))
+        new_ips = sorted(collect((("SINTA", from_sinta),), known), key=lambda i: i["year"])
+        if new_ips:
+            cfg = json.loads(i18n)
+            for ip in new_ips:
+                page = insert_ip(page, cfg, ip)
+                report.append("- New IP record (%s): **%s**. %s, %d. Translate `%s` in i18n.json (en, ja)."
+                              % (ip["src"], ip["title"], ip["kind"], ip["year"], ip_key(ip["title"].rstrip(".") + ".")))
+            i18n = json.dumps(cfg, ensure_ascii=False, indent=2) + "\n"
 
         page, i18n = set_counts(page, i18n)
 
