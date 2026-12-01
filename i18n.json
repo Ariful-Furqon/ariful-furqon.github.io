@@ -28,10 +28,6 @@
         "list_description": "Daftar publikasi ilmiah Muhammad Ariful Furqon pada bidang knowledge graph, machine learning, deep learning, dan NLP."
       },
       "dict": {
-        "stat_pubs": "Publikasi",
-        "stat_citations": "Sitasi",
-        "stat_h": "h-index",
-        "stat_ip": "HKI",
         "role_unej": "Asisten Ahli, Program Studi Informatika, ",
         "org_unej": "Universitas Jember",
         "role_jaist": "Mahasiswa Doktoral (PhD), ",
@@ -102,10 +98,6 @@
         "list_description": "List of scholarly publications by Muhammad Ariful Furqon on knowledge graphs, machine learning, deep learning, and NLP."
       },
       "dict": {
-        "stat_pubs": "Publications",
-        "stat_citations": "Citations",
-        "stat_h": "h-index",
-        "stat_ip": "IP Rights",
         "role_unej": "Assistant Professor, Department of Informatics, ",
         "org_unej": "University of Jember",
         "role_jaist": "PhD Candidate, ",
@@ -176,10 +168,6 @@
         "list_description": "知識グラフ、機械学習、深層学習、自然言語処理に関する Muhammad Ariful Furqon の学術論文一覧。"
       },
       "dict": {
-        "stat_pubs": "論文",
-        "stat_citations": "被引用数",
-        "stat_h": "h指数",
-        "stat_ip": "知的財産",
         "role_unej": "助教、情報学科、",
         "org_unej": "ジェンベル大学",
         "role_jaist": "博士課程在学中、",

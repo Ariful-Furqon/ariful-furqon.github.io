@@ -171,30 +171,6 @@ header h1 {
 .links a:hover { background: rgba(255, 255, 255, .3); color: #fff; }
 .links span.sep { display: none; }
 
-/* Headline numbers in the hero. dt comes first in the markup (label, then
-   value) but the value is shown on top. */
-.stats {
-  display: flex; flex-wrap: wrap; gap: 10px;
-  margin: 22px 0 0;
-}
-.stats > div {
-  display: flex; flex-direction: column-reverse;
-  min-width: 96px; padding: 10px 16px;
-  background: rgba(255, 255, 255, .1);
-  border: 1px solid rgba(255, 255, 255, .16);
-  border-radius: 12px;
-}
-.stats dd {
-  margin: 0; color: #fff; line-height: 1.1;
-  font-family: "Source Serif 4", Georgia, serif;
-  font-size: 1.6rem; font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-.stats dt {
-  color: rgba(255, 255, 255, .78);
-  font-size: .78rem; font-weight: 500; letter-spacing: .02em;
-  margin-top: 3px;
-}
 .cv-print {
   font: inherit; font-size: .8rem;
   display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
@@ -421,9 +397,6 @@ footer a { color: var(--muted); }
   .pub-list li::before, .grant-list li::before { left: 2px; }
   .grant-list li { gap: 10px; }
   .course-grid { grid-template-columns: 1fr; }
-  .stats { justify-content: center; gap: 8px; }
-  .stats > div { min-width: 0; flex: 1 1 calc(50% - 8px); padding: 8px 12px; }
-  .stats dd { font-size: 1.35rem; }
 }
 
 /* ---------------------------------------------------------------------------
@@ -507,15 +480,6 @@ footer a { color: var(--muted); }
   .pub-group { display: block; border: none; padding-top: 0; margin-top: 6px; }
   .pub-group + .pub-group { margin-top: 6px; }
   .pub-year { font-size: 10.5pt; color: #111; padding: 0 0 2px; break-after: avoid; page-break-after: avoid; }
-
-  /* Hero numbers: one plain line on paper. */
-  .stats { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 4px 0 0; font-size: 10pt; }
-  .stats > div {
-    flex-direction: row-reverse; justify-content: flex-end; gap: 4px;
-    padding: 0; border: none; background: none; min-width: 0;
-  }
-  .stats dd, .stats dt { color: #111; font: inherit; margin: 0; }
-  .stats dd { font-weight: 700; }
 
   .tag-list { display: block; }
   .tag-list li { display: inline; padding: 0; border: none; background: none; color: #111; font-weight: 400; font-size: inherit; }

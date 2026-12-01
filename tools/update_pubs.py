@@ -8,9 +8,9 @@ Sources:
     Needs SERPAPI_KEY in the environment; without it the metrics are left alone.
 
 New publications go to the top of their year group (a new group is made for a
-new year); the JSON-LD ItemList, the "show all N publications" counts and the
-hero numbers follow. New IP records go to the top of their year in the
-Kekayaan Intelektual list. Titles that are near-duplicates of what is already
+new year); the JSON-LD ItemList and the "show all N publications" counts
+follow. New IP records go to the top of their year in the Kekayaan Intelektual
+list. Titles that are near-duplicates of what is already
 on the page are skipped, and so is any title listed in tools/pubs-ignore.txt
 (one title per line, # for comments). Use that file for false positives you
 rejected in a PR, or they come back.
@@ -260,18 +260,12 @@ def insert_ip(page, ip):
 
 # --------------------------------------------------------------------------- counts
 
-def set_stat(page, name, value):
-    return re.sub(r'(<dd id="stat-%s">)\d+(</dd>)' % name, r"\g<1>%d\g<2>" % value, page)
-
-
 def set_counts(page, i18n):
     total = len(PUB_LI.findall(page, *pub_region(page)))
     page = re.sub(r"semua \d+ publikasi", "semua %d publikasi" % total, page)
     i18n = re.sub(r"semua \d+ publikasi", "semua %d publikasi" % total, i18n)
     i18n = re.sub(r"all \d+ publications", "all %d publications" % total, i18n)
     i18n = re.sub(r"全\d+件の論文", "全%d件の論文" % total, i18n)
-    page = set_stat(page, "pubs", total)
-    page = set_stat(page, "ip", len(IP_LI.findall(page, *ip_region(page))))
     return page, i18n
 
 
@@ -331,7 +325,6 @@ def main():
             if old != fresh:
                 page = page.replace(old, fresh)
                 report.append("- Google Scholar: `%s` → `%s`" % (old[:-6], fresh[:-6]))
-            page = set_stat(set_stat(page, "citations", cites), "h", h)
         except Exception as exc:
             print("warning: Google Scholar metrics failed: %s" % exc, file=sys.stderr)
     else:
