@@ -1,23 +1,26 @@
 #!/usr/bin/env python3
-"""Pull new publications and Google Scholar metrics into index.html.
+"""Pull new publications, IP records and Google Scholar metrics into index.html.
 
 Sources:
   * ORCID public API (primary) and Semantic Scholar (fallback) for publications.
+  * SINTA (Kemdiktisaintek) author profile, IPRs tab, for intellectual property.
   * SerpAPI's google_scholar_author engine for h-index, i10-index and citations.
     Needs SERPAPI_KEY in the environment; without it the metrics are left alone.
 
-New publications are inserted at the top of their year in the list, and the
-JSON-LD ItemList and the "show all N publications" counts follow. Titles that
-are near-duplicates of what is already on the page are skipped, and so is any
-title listed in tools/pubs-ignore.txt (one title per line, # for comments).
-Use that file for false positives you rejected in a PR, or they come back.
+New publications go to the top of their year group (a new group is made for a
+new year); the JSON-LD ItemList, the "show all N publications" counts and the
+hero numbers follow. New IP records go to the top of their year in the
+Kekayaan Intelektual list. Titles that are near-duplicates of what is already
+on the page are skipped, and so is any title listed in tools/pubs-ignore.txt
+(one title per line, # for comments). Use that file for false positives you
+rejected in a PR, or they come back.
 
 Run tools/build.py afterwards. The weekly workflow pushes metric changes
-straight to main and opens a PR for new publications.
+straight to main and opens a PR for new publications and IP records.
 
-    python tools/update_pubs.py                 # publications and metrics
+    python tools/update_pubs.py                 # everything
     python tools/update_pubs.py --only metrics  # Google Scholar numbers only
-    python tools/update_pubs.py --only pubs     # publication list only
+    python tools/update_pubs.py --only pubs     # publications and IP records only
     python tools/update_pubs.py --dry-run       # only report
 """
 
@@ -38,7 +41,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ORCID = "0000-0002-1031-3567"
 S2_AUTHOR = "121460337"
 SCHOLAR_ID = "IkUbP6sAAAAJ"
-SIMILAR = 0.85  # titles at least this similar count as the same paper
+SINTA_IPRS = "https://sinta.kemdiktisaintek.go.id/authors/profile/6757022/?page=%d&view=iprs"
+SINTA_PAGES = 4  # SINTA shows 10 per page in a shifting order; read a few and merge
+# SINTA answers 403 to clients that do not look like a browser.
+BROWSER_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+              "(KHTML, like Gecko) Chrome/140.0 Safari/537.36")
+SIMILAR = 0.85  # titles at least this similar count as the same item
 
 
 def read(path):
@@ -51,17 +59,21 @@ def write(path, text):
         fh.write(text)
 
 
-def get_json(url, headers=None, tries=4):
+def fetch(url, headers=None, tries=4):
     req = urllib.request.Request(url, headers=dict({"User-Agent": "profile-site-updater"}, **(headers or {})))
     for attempt in range(tries):
         try:
             with urllib.request.urlopen(req, timeout=60) as resp:
-                return json.loads(resp.read().decode("utf-8"))
+                return resp.read().decode("utf-8", errors="replace")
         except urllib.error.HTTPError as exc:
             # Semantic Scholar rate-limits unauthenticated clients; back off and retry.
             if exc.code not in (429, 500, 502, 503) or attempt == tries - 1:
                 raise
             time.sleep(10 * 2 ** attempt)
+
+
+def get_json(url, headers=None):
+    return json.loads(fetch(url, headers))
 
 
 def norm(title):
@@ -106,6 +118,27 @@ def from_semantic_scholar():
     return out
 
 
+SINTA_ITEM = re.compile(
+    r'<div class="ar-title">\s*<a[^>]*>(.*?)</a>.*?'
+    r'<a class="ar-year"[^>]*>(?:<i[^>]*></i>)?\s*(\d{4})\s*</a>.*?'
+    r'<a class="ar-quartile"[^>]*>(?:<i[^>]*></i>)?\s*([^<]*?)\s*</a>', re.S)
+
+
+def from_sinta():
+    seen = {}
+    for page in range(1, SINTA_PAGES + 1):
+        text = fetch(SINTA_IPRS % page, {"User-Agent": BROWSER_UA, "Accept": "text/html"})
+        for title, year, kind in SINTA_ITEM.findall(text):
+            title, kind = clean(title), clean(kind)
+            if title and norm(title) not in seen:
+                # The page lists copyrights as plain "Hak Cipta"; this site says "Hak Cipta Nasional".
+                kind = "Hak Cipta Nasional" if kind == "Hak Cipta" else kind
+                seen[norm(title)] = {"title": title, "year": int(year), "kind": kind, "src": "SINTA"}
+    if not seen:
+        raise RuntimeError("no IP records found; the SINTA page layout may have changed")
+    return list(seen.values())
+
+
 def scholar_metrics(key):
     url = "https://serpapi.com/search.json?" + urllib.parse.urlencode(
         {"engine": "google_scholar_author", "author_id": SCHOLAR_ID, "hl": "en", "num": 1, "api_key": key})
@@ -136,10 +169,15 @@ def ignored_titles():
         return {norm(l) for l in fh if l.strip() and not l.lstrip().startswith("#")}
 
 
-# --------------------------------------------------------------------------- editing
+# --------------------------------------------------------------------------- publications
 
-LI = re.compile(r'          <li><a href="[^"]*"[^>]*>(.*?)</a>\..*?<span class="year">(\d{4})</span>\.</li>\n')
-LIST_OPEN = '<ol class="pub-list collapsed" id="pub-list">\n'
+PUB_LI = re.compile(r'<li><a href="[^"]*"[^>]*>(.*?)</a>\..*?<span class="year">(\d{4})</span>\.</li>')
+PUB_GROUP = re.compile(r'          <div class="pub-group">\n            <h3 class="pub-year">(\d{4})</h3>\n')
+
+
+def pub_region(page):
+    start = page.index('id="pub-list"')
+    return start, page.index('id="pub-toggle"', start)
 
 
 def link_for(pub):
@@ -148,9 +186,9 @@ def link_for(pub):
     return "https://scholar.google.com/scholar?q=" + urllib.parse.quote(pub["title"], safe="")
 
 
-def li_html(pub):
+def pub_li(pub):
     venue = ' <span class="venue">%s</span>,' % esc(pub["venue"]) if pub["venue"] else ""
-    return ('          <li><a href="%s" target="_blank" rel="noreferrer">%s</a>.%s <span class="year">%d</span>.</li>\n'
+    return ('              <li><a href="%s" target="_blank" rel="noreferrer">%s</a>.%s <span class="year">%d</span>.</li>\n'
             % (esc(link_for(pub)), esc(pub["title"]), venue, pub["year"]))
 
 
@@ -164,13 +202,22 @@ def jsonld_item(pub):
 
 
 def insert_pub(page, pub):
-    """Insert one publication at the top of its year, in the list and the JSON-LD."""
-    start = page.index(LIST_OPEN) + len(LIST_OPEN)
-    end = page.index("        </ol>", start)
-    items = list(LI.finditer(page, start, end))
-    index = next((i for i, m in enumerate(items) if int(m.group(2)) <= pub["year"]), len(items))
-    at = items[index].start() if index < len(items) else end
-    page = page[:at] + li_html(pub) + page[at:]
+    """Insert one publication at the top of its year group, in the list and the JSON-LD."""
+    start, end = pub_region(page)
+    head = '<h3 class="pub-year">%d</h3>\n            <ol class="pub-list">\n' % pub["year"]
+    at = page.find(head, start, end)
+    if at != -1:
+        at += len(head)
+        block = pub_li(pub)
+    else:
+        # No group for this year yet: open one before the first older year.
+        older = [m for m in PUB_GROUP.finditer(page, start, end) if int(m.group(1)) < pub["year"]]
+        at = older[0].start() if older else page.rindex("        </div>\n", start, end)
+        block = ('          <div class="pub-group">\n            <h3 class="pub-year">%d</h3>\n'
+                 '            <ol class="pub-list">\n%s            </ol>\n          </div>\n'
+                 % (pub["year"], pub_li(pub)))
+    index = len(PUB_LI.findall(page, start, at))
+    page = page[:at] + block + page[at:]
 
     # JSON-LD: keep the ItemList in the same order as the visible list. Only the
     # array itself is re-serialised so the rest of the hand-formatted block stays put.
@@ -186,11 +233,45 @@ def insert_pub(page, pub):
     return re.sub(r'"numberOfItems": \d+', '"numberOfItems": %d' % len(elements), page, count=1)
 
 
-def set_counts(page, i18n, total):
+# --------------------------------------------------------------------------- IP records
+
+IP_LI = re.compile(r'<li><span class="item-title">(.*?)</span><span class="year">(\d{4})</span></li>')
+
+
+def ip_region(page):
+    start = page.index('<ol class="grant-list">', page.index('<section id="patents"'))
+    return start, page.index("        </ol>", start)
+
+
+def ip_title(inner):
+    return re.sub(r'\.?\s*<span class="kind">.*$', "", inner)
+
+
+def insert_ip(page, ip):
+    start, end = ip_region(page)
+    items = list(IP_LI.finditer(page, start, end))
+    after = next((m for m in items if int(m.group(2)) <= ip["year"]), None)
+    at = page.rindex("\n", 0, after.start()) + 1 if after else end
+    title = ip["title"].rstrip(".")
+    li = ('          <li><span class="item-title">%s. <span class="kind">%s</span></span>'
+          '<span class="year">%d</span></li>\n' % (esc(title), esc(ip["kind"]), ip["year"]))
+    return page[:at] + li + page[at:]
+
+
+# --------------------------------------------------------------------------- counts
+
+def set_stat(page, name, value):
+    return re.sub(r'(<dd id="stat-%s">)\d+(</dd>)' % name, r"\g<1>%d\g<2>" % value, page)
+
+
+def set_counts(page, i18n):
+    total = len(PUB_LI.findall(page, *pub_region(page)))
     page = re.sub(r"semua \d+ publikasi", "semua %d publikasi" % total, page)
     i18n = re.sub(r"semua \d+ publikasi", "semua %d publikasi" % total, i18n)
     i18n = re.sub(r"all \d+ publications", "all %d publications" % total, i18n)
     i18n = re.sub(r"全\d+件の論文", "全%d件の論文" % total, i18n)
+    page = set_stat(page, "pubs", total)
+    page = set_stat(page, "ip", len(IP_LI.findall(page, *ip_region(page))))
     return page, i18n
 
 
@@ -201,37 +282,43 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dry-run", action="store_true", help="report only, change nothing")
     ap.add_argument("--only", choices=("pubs", "metrics"),
-                    help="update only the publication list or only the Google Scholar metrics")
+                    help="update only publications + IP records, or only the Google Scholar metrics")
     args = ap.parse_args()
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8")
 
     page, i18n = read("index.html"), read("i18n.json")
-    start = page.index(LIST_OPEN)
-    known = {norm(m.group(1)) for m in LI.finditer(page, start, page.index("        </ol>", start))}
-    known |= ignored_titles()
+    ignored = ignored_titles()
     report = []
 
-    new = []
-    sources = () if args.only == "metrics" else (("ORCID", from_orcid), ("Semantic Scholar", from_semantic_scholar))
-    for name, fetch in sources:
-        try:
-            pubs = fetch()
-        except Exception as exc:  # one source failing must not block the other
-            print("warning: %s failed: %s" % (name, exc), file=sys.stderr)
-            continue
-        for pub in pubs:
-            if not is_known(pub["title"], known):
-                known.add(norm(pub["title"]))
-                new.append(pub)
+    def collect(sources, known):
+        found = []
+        for name, source in sources:
+            try:
+                items = source()
+            except Exception as exc:  # one source failing must not block the others
+                print("warning: %s failed: %s" % (name, exc), file=sys.stderr)
+                continue
+            for item in items:
+                if not is_known(item["title"], known):
+                    known.add(norm(item["title"]))
+                    found.append(item)
+        return found
 
-    for pub in sorted(new, key=lambda p: p["year"]):
-        page = insert_pub(page, pub)
-        report.append("- New publication (%s): **%s**. %s, %d. %s"
-                      % (pub["src"], pub["title"], pub["venue"] or "(no venue)", pub["year"], link_for(pub)))
+    if args.only != "metrics":
+        known = {norm(m.group(1)) for m in PUB_LI.finditer(page, *pub_region(page))} | ignored
+        new = collect((("ORCID", from_orcid), ("Semantic Scholar", from_semantic_scholar)), known)
+        for pub in sorted(new, key=lambda p: p["year"]):
+            page = insert_pub(page, pub)
+            report.append("- New publication (%s): **%s**. %s, %d. %s"
+                          % (pub["src"], pub["title"], pub["venue"] or "(no venue)", pub["year"], link_for(pub)))
 
-    total = len(LI.findall(page))
-    page, i18n = set_counts(page, i18n, total)
+        known = {norm(ip_title(m.group(1))) for m in IP_LI.finditer(page, *ip_region(page))} | ignored
+        for ip in sorted(collect((("SINTA", from_sinta),), known), key=lambda i: i["year"]):
+            page = insert_ip(page, ip)
+            report.append("- New IP record (%s): **%s**. %s, %d." % (ip["src"], ip["title"], ip["kind"], ip["year"]))
+
+        page, i18n = set_counts(page, i18n)
 
     key = os.environ.get("SERPAPI_KEY")
     if args.only == "pubs":
@@ -244,6 +331,7 @@ def main():
             if old != fresh:
                 page = page.replace(old, fresh)
                 report.append("- Google Scholar: `%s` → `%s`" % (old[:-6], fresh[:-6]))
+            page = set_stat(set_stat(page, "citations", cites), "h", h)
         except Exception as exc:
             print("warning: Google Scholar metrics failed: %s" % exc, file=sys.stderr)
     else:

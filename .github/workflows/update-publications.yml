@@ -2,8 +2,9 @@ name: Update publications
 
 # Every Monday 07:00 WIB:
 #   1. Google Scholar metrics (SerpAPI) -> committed straight to main, live right away.
-#   2. New publications (ORCID, Semantic Scholar) -> a pull request to review first,
-#      because titles from these sources are sometimes misspelled or duplicated.
+#   2. New publications (ORCID, Semantic Scholar) and IP records (SINTA) -> a pull
+#      request to review first, because titles from these sources are sometimes
+#      misspelled or duplicated.
 # Can also be started by hand from the Actions tab.
 #
 # Needs: repository secret SERPAPI_KEY. For step 2, Settings > Actions > General >
@@ -49,7 +50,7 @@ jobs:
           git push origin HEAD:main
 
       # ---- 2. Publications: open a PR --------------------------------------
-      - name: Fetch new publications
+      - name: Fetch new publications and IP records
         id: pubs
         run: python tools/update_pubs.py --only pubs
 
@@ -63,12 +64,12 @@ jobs:
         with:
           branch: auto/new-publications
           delete-branch: true
-          commit-message: Add new publications
-          title: Add new publications
+          commit-message: Add new publications and IP records
+          title: Add new publications and IP records
           body: |
             Found by the weekly updater:
 
             ${{ steps.pubs.outputs.report }}
 
-            Check titles and venues before merging. To reject a publication for good,
+            Check titles and venues before merging. To reject an entry for good,
             add its title to `tools/pubs-ignore.txt` and close this PR.
