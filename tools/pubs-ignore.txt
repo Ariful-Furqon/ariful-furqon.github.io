@@ -1,0 +1,4 @@
+# Titles the weekly updater (tools/update_pubs.py) must never add.
+# One title per line; case and punctuation are ignored. Use this for duplicates
+# that the sources spell differently from the page, or anything you rejected in a PR.
+Improving Software Defect Prediction With a Combination of Feature Selection Based On Ant Colony Optimization and Ensemble Technique
