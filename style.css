@@ -32,8 +32,7 @@
   --on-accent: #0e141a;
   color-scheme: dark;
 }
-:root[data-theme="dark"] section h2,
-:root[data-theme="dark"] .teaching-table th { color: var(--ink); }
+:root[data-theme="dark"] section h2 { color: var(--ink); }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
@@ -171,6 +170,31 @@ header h1 {
 .links a { color: #fff; border: none; background: rgba(255, 255, 255, .16); padding: 6px 14px; border-radius: 999px; margin: 2px 6px 2px 0; display: inline-block; }
 .links a:hover { background: rgba(255, 255, 255, .3); color: #fff; }
 .links span.sep { display: none; }
+
+/* Headline numbers in the hero. dt comes first in the markup (label, then
+   value) but the value is shown on top. */
+.stats {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  margin: 22px 0 0;
+}
+.stats > div {
+  display: flex; flex-direction: column-reverse;
+  min-width: 96px; padding: 10px 16px;
+  background: rgba(255, 255, 255, .1);
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 12px;
+}
+.stats dd {
+  margin: 0; color: #fff; line-height: 1.1;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 1.6rem; font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.stats dt {
+  color: rgba(255, 255, 255, .78);
+  font-size: .78rem; font-weight: 500; letter-spacing: .02em;
+  margin-top: 3px;
+}
 .cv-print {
   font: inherit; font-size: .8rem;
   display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
@@ -204,11 +228,35 @@ li { margin-bottom: 9px; }
 li:last-child { margin-bottom: 0; }
 .meta { color: var(--muted); font-size: .9rem; margin-top: 12px; }
 
-.pub-list, .grant-list { counter-reset: item; }
+/* Research interests as tags */
+.tag-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag-list li {
+  margin: 0; padding: 5px 14px;
+  background: var(--accent-soft); color: var(--link);
+  border: 1px solid transparent; border-radius: 999px;
+  font-size: .92rem; font-weight: 500;
+}
+
+/* Publications: one block per year, year in a left column on wide screens.
+   The counter runs across all years so every paper keeps a single number. */
+.pub-groups { counter-reset: item; }
+.pub-group {
+  display: grid; grid-template-columns: 64px 1fr; gap: 0 12px;
+  padding-top: 14px; border-top: 1px solid var(--line);
+}
+.pub-group:first-child { border-top: none; padding-top: 0; }
+.pub-group + .pub-group { margin-top: 14px; }
+.pub-year {
+  margin: 0; padding-top: 7px;
+  font-size: 1.05rem; color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.grant-list { counter-reset: item; }
 .pub-list li, .grant-list li {
   counter-increment: item;
   position: relative;
-  padding: 11px 14px 11px 40px;
+  padding: 7px 12px 7px 38px;
+  margin-bottom: 2px;
   border-radius: 10px;
   transition: background .15s ease;
 }
@@ -216,32 +264,57 @@ li:last-child { margin-bottom: 0; }
 .pub-list li::before, .grant-list li::before {
   content: counter(item);
   position: absolute;
-  left: 0; top: 11px;
-  width: 26px; height: 26px;
+  left: 4px; top: 9px;
+  width: 24px; height: 24px;
   display: flex; align-items: center; justify-content: center;
   border-radius: 50%;
   background: var(--accent-soft);
   color: var(--accent);
-  font-size: .74rem; font-weight: 700;
+  font-size: .7rem; font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 .pub-list .venue { color: var(--muted); font-style: italic; }
-.pub-list .year, .grant-list .year { color: var(--muted); font-variant-numeric: tabular-nums; }
+.pub-list .year { color: var(--muted); font-variant-numeric: tabular-nums; }
 .pub-list li > a:first-child {
   font-weight: 600; color: var(--ink); border-bottom: 1px solid transparent;
 }
 .pub-list li > a:first-child:hover { color: var(--link); border-color: var(--link); }
 .pub-list li > a:first-child::after { content: " ↗"; font-weight: 400; color: var(--muted); }
 
-.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
-.teaching-table { width: 100%; border-collapse: collapse; font-size: .95rem; }
-.teaching-table th, .teaching-table td { text-align: left; padding: 10px 16px; border-bottom: 1px solid var(--line); }
-.teaching-table th { background: var(--accent-soft); color: var(--ink); font-weight: 600; font-family: inherit; }
-.teaching-table tbody tr:last-child td { border-bottom: none; }
-.teaching-table tbody tr:hover { background: var(--accent-soft); }
-.teaching-table .col-no { width: 48px; color: var(--muted); font-variant-numeric: tabular-nums; }
+/* Grants and IP: title on the left, year as a badge on the right. */
+.grant-list li { display: flex; align-items: flex-start; gap: 16px; }
+.grant-list .item-title { flex: 1; min-width: 0; }
+.grant-list .kind { color: var(--muted); font-size: .9rem; white-space: nowrap; }
+.grant-list .year {
+  flex-shrink: 0; margin-top: 2px;
+  padding: 1px 10px; border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--muted); font-size: .8rem; font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
 
-.pub-list.collapsed li:nth-child(n+9) { display: none; }
+/* Teaching: compact two-column grid instead of a numbered table. */
+.course-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+  counter-reset: course;
+}
+.course-grid li {
+  counter-increment: course;
+  display: flex; align-items: center; gap: 10px;
+  margin: 0; padding: 9px 14px;
+  border: 1px solid var(--line); border-radius: 10px;
+  font-size: .95rem;
+  transition: border-color .15s ease, background .15s ease;
+}
+.course-grid li::before {
+  content: counter(course, decimal-leading-zero);
+  color: var(--accent); font-size: .76rem; font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.course-grid li:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+/* Collapsed list: script.js marks everything past the first few papers. */
+.pub-groups.collapsed .is-extra { display: none; }
 .list-toggle {
   display: inline-flex; align-items: center; gap: 6px;
   background: var(--accent-soft);
@@ -342,7 +415,15 @@ footer a { color: var(--muted); }
   .links { display: flex; flex-wrap: wrap; justify-content: center; }
   .plain-list li { flex-direction: column; gap: 2px; }
   .plain-list .yr { min-width: auto; }
+  .pub-group { grid-template-columns: 1fr; }
+  .pub-year { padding: 0 0 4px; }
   .pub-list li, .grant-list li { padding-left: 34px; }
+  .pub-list li::before, .grant-list li::before { left: 2px; }
+  .grant-list li { gap: 10px; }
+  .course-grid { grid-template-columns: 1fr; }
+  .stats { justify-content: center; gap: 8px; }
+  .stats > div { min-width: 0; flex: 1 1 calc(50% - 8px); padding: 8px 12px; }
+  .stats dd { font-size: 1.35rem; }
 }
 
 /* ---------------------------------------------------------------------------
@@ -418,19 +499,33 @@ footer a { color: var(--muted); }
     width: 22px; height: auto; top: 2px;
     display: block; text-align: right;
   }
-  .pub-list li:hover, .grant-list li:hover, .teaching-table tbody tr:hover { background: none; }
+  .pub-list li:hover, .grant-list li:hover, .course-grid li:hover { background: none; }
   .pub-list li > a:first-child::after { content: none; }
 
   /* The publication list is collapsed on screen; a CV needs all of it. */
-  .pub-list.collapsed li:nth-child(n+9) { display: list-item; }
+  .pub-groups.collapsed .is-extra { display: revert; }
+  .pub-group { display: block; border: none; padding-top: 0; margin-top: 6px; }
+  .pub-group + .pub-group { margin-top: 6px; }
+  .pub-year { font-size: 10.5pt; color: #111; padding: 0 0 2px; break-after: avoid; page-break-after: avoid; }
+
+  /* Hero numbers: one plain line on paper. */
+  .stats { display: block; margin: 4px 0 0; font-size: 10pt; }
+  .stats > div { display: inline; padding: 0; border: none; background: none; min-width: 0; }
+  .stats > div + div::before { content: " · "; color: #444; }
+  .stats dd, .stats dt { display: inline; color: #111; font: inherit; margin: 0; }
+  .stats dd { font-weight: 700; margin-right: 4px; }
+
+  .tag-list { display: block; }
+  .tag-list li { display: inline; padding: 0; background: none; color: #111; font-weight: 400; font-size: inherit; }
+  .tag-list li + li::before { content: ", "; }
+
+  .grant-list .year { border: none; padding: 0; font-size: inherit; font-weight: 400; color: #444; }
+
+  .course-grid { display: block; columns: 2; column-gap: 24px; }
+  .course-grid li { border: none; padding: 1px 0; font-size: 10pt; break-inside: avoid; }
 
   .plain-list li { padding: 2px 0; break-inside: avoid; page-break-inside: avoid; }
   .plain-list .yr { color: #111; min-width: 130px; }
-
-  .table-wrap { border: none; border-radius: 0; overflow: visible; }
-  .teaching-table { font-size: 10pt; }
-  .teaching-table th { background: none; border-bottom: .75pt solid #111; }
-  .teaching-table th, .teaching-table td { padding: 3px 10px 3px 0; }
 
   /* Profile links: keep the destination readable, drop the card styling. */
   .profile-links-grid {
