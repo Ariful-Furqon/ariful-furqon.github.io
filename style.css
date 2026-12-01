@@ -70,8 +70,6 @@ h1, h2, h3 {
   color: var(--ink);
 }
 p { margin: 0 0 14px; }
-/* Prose stays at a readable line length even on wide screens. */
-section > p { max-width: 75ch; }
 p:last-child { margin-bottom: 0; }
 
 /* Sticky top navbar */
