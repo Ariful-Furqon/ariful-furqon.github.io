@@ -496,7 +496,7 @@ footer a { color: var(--muted); }
   .pub-list li::before, .grant-list li::before {
     content: counter(item) ".";
     background: none; color: #111; font-weight: 600;
-    width: 22px; height: auto; top: 2px;
+    left: 0; width: 20px; height: auto; top: 2px;
     display: block; text-align: right;
   }
   .pub-list li:hover, .grant-list li:hover, .course-grid li:hover { background: none; }
@@ -509,15 +509,17 @@ footer a { color: var(--muted); }
   .pub-year { font-size: 10.5pt; color: #111; padding: 0 0 2px; break-after: avoid; page-break-after: avoid; }
 
   /* Hero numbers: one plain line on paper. */
-  .stats { display: block; margin: 4px 0 0; font-size: 10pt; }
-  .stats > div { display: inline; padding: 0; border: none; background: none; min-width: 0; }
-  .stats > div + div::before { content: " · "; color: #444; }
-  .stats dd, .stats dt { display: inline; color: #111; font: inherit; margin: 0; }
-  .stats dd { font-weight: 700; margin-right: 4px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 4px 0 0; font-size: 10pt; }
+  .stats > div {
+    flex-direction: row-reverse; justify-content: flex-end; gap: 4px;
+    padding: 0; border: none; background: none; min-width: 0;
+  }
+  .stats dd, .stats dt { color: #111; font: inherit; margin: 0; }
+  .stats dd { font-weight: 700; }
 
   .tag-list { display: block; }
-  .tag-list li { display: inline; padding: 0; background: none; color: #111; font-weight: 400; font-size: inherit; }
-  .tag-list li + li::before { content: ", "; }
+  .tag-list li { display: inline; padding: 0; border: none; background: none; color: #111; font-weight: 400; font-size: inherit; }
+  .tag-list li:not(:last-child)::after { content: ","; }
 
   .grant-list .year { border: none; padding: 0; font-size: inherit; font-weight: 400; color: #444; }
 
