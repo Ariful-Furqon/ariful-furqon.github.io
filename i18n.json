@@ -86,6 +86,10 @@
         "course_10": "Metodologi Penelitian dan Proposal 2",
         "h_contact": "Kontak",
         "contact_text": "Terbuka untuk kolaborasi riset dan bimbingan mahasiswa seputar Knowledge Graph, Machine Learning & NLP.",
+        "link_scholar": "Sitasi & metrik",
+        "link_researchgate": "Jejaring riset",
+        "link_linkedin": "Profil profesional",
+        "link_youtube": "Kanal video",
         "cv_print": "CV",
         "skip_link": "Lewati ke konten utama"
       }
@@ -174,6 +178,10 @@
         "course_10": "Research Methodology and Proposal 2",
         "h_contact": "Contact",
         "contact_text": "Open to research collaboration and student supervision around Knowledge Graphs, Machine Learning & NLP.",
+        "link_scholar": "Citations & metrics",
+        "link_researchgate": "Research network",
+        "link_linkedin": "Professional profile",
+        "link_youtube": "Video channel",
         "cv_print": "CV",
         "skip_link": "Skip to main content"
       }
@@ -262,6 +270,10 @@
         "course_10": "研究方法論と提案 2",
         "h_contact": "連絡先",
         "contact_text": "知識グラフ、機械学習、自然言語処理に関する共同研究や学生指導を歓迎します。",
+        "link_scholar": "被引用数・指標",
+        "link_researchgate": "研究者ネットワーク",
+        "link_linkedin": "職歴プロフィール",
+        "link_youtube": "動画チャンネル",
         "cv_print": "CV",
         "skip_link": "本文へスキップ"
       }

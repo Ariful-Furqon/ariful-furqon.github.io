@@ -208,10 +208,11 @@ li:last-child { margin-bottom: 0; }
 
 /* Research interests as tags */
 .tag-list { display: flex; flex-wrap: wrap; gap: 8px; }
+/* Neutral on purpose: link colour is kept for things that can be clicked. */
 .tag-list li {
-  margin: 0; padding: 5px 14px;
-  background: var(--accent-soft); color: var(--link);
-  border: 1px solid transparent; border-radius: 999px;
+  margin: 0; padding: 4px 14px;
+  background: none; color: var(--ink);
+  border: 1px solid var(--line); border-radius: 999px;
   font-size: .92rem; font-weight: 500;
 }
 
