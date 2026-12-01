@@ -6,6 +6,19 @@ document.getElementById('year').textContent = new Date().getFullYear();
 const pubList = document.getElementById('pub-list');
 const pubToggle = document.getElementById('pub-toggle');
 
+// The list is grouped by year. When collapsed, only the first few papers show,
+// and a year whose papers are all hidden disappears with them. Without JS
+// nothing is marked, so the full list stays visible.
+const PUBS_SHOWN = 8;
+if (pubList) {
+  pubList.querySelectorAll('.pub-list li').forEach((li, i) => {
+    if (i >= PUBS_SHOWN) li.classList.add('is-extra');
+  });
+  pubList.querySelectorAll('.pub-group').forEach((group) => {
+    if (!group.querySelector('li:not(.is-extra)')) group.classList.add('is-extra');
+  });
+}
+
 if (pubList && pubToggle) {
   pubToggle.addEventListener('click', () => {
     const collapsed = pubList.classList.toggle('collapsed');
