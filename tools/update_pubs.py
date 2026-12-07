@@ -47,6 +47,11 @@ SINTA_PAGES = 4  # SINTA shows 10 per page in a shifting order; read a few and m
 # SINTA answers 403 to clients that do not look like a browser.
 BROWSER_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
               "(KHTML, like Gecko) Chrome/140.0 Safari/537.36")
+# Appended to a source's failure warning, saying what to do about it.
+SOURCE_HINTS = {
+    "SINTA": " (SINTA refuses GitHub's servers; check IP records by running"
+             " `python tools/update_pubs.py --only pubs` on your own computer)",
+}
 SIMILAR = 0.85  # titles at least this similar count as the same item
 
 
@@ -322,6 +327,11 @@ def main():
     page, i18n = read("index.html"), read("i18n.json")
     ignored = ignored_titles()
     report = []
+    warnings = []  # shown in the run summary and the PR, not only in the log
+
+    def warn(msg):
+        print("warning: " + msg, file=sys.stderr)
+        warnings.append(msg)
 
     def collect(sources, known):
         found = []
@@ -329,7 +339,7 @@ def main():
             try:
                 items = source()
             except Exception as exc:  # one source failing must not block the others
-                print("warning: %s failed: %s" % (name, exc), file=sys.stderr)
+                warn("%s failed: %s" % (name, exc) + SOURCE_HINTS.get(name, ""))
                 continue
             for item in items:
                 if not is_known(item["title"], known):
@@ -369,7 +379,7 @@ def main():
                 page = page.replace(old, fresh)
                 report.append("- Google Scholar: `%s` → `%s`" % (old[:-6], fresh[:-6]))
         except Exception as exc:
-            print("warning: Google Scholar metrics failed: %s" % exc, file=sys.stderr)
+            warn("Google Scholar metrics failed: %s" % exc)
     else:
         print("note: SERPAPI_KEY not set, Google Scholar metrics left as they are", file=sys.stderr)
 
@@ -382,6 +392,14 @@ def main():
         with io.open(out, "a", encoding="utf-8") as fh:
             fh.write("changed=%s\n" % ("true" if report else "false"))
             fh.write("report<<EOF\n%s\nEOF\n" % "\n".join(report))
+            fh.write("warnings<<EOF\n%s\nEOF\n" % "\n".join("- Warning: " + w for w in warnings))
+    if os.environ.get("GITHUB_ACTIONS"):
+        for w in warnings:
+            print("::warning title=Publication updater::%s" % w)
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary and warnings:
+        with io.open(summary, "a", encoding="utf-8") as fh:
+            fh.write("### Publication updater warnings\n\n%s\n\n" % "\n".join("- " + w for w in warnings))
 
 
 if __name__ == "__main__":

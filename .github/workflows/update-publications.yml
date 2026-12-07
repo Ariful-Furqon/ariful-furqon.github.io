@@ -71,5 +71,7 @@ jobs:
 
             ${{ steps.pubs.outputs.report }}
 
+            ${{ steps.pubs.outputs.warnings }}
+
             Check titles and venues before merging. To reject an entry for good,
             add its title to `tools/pubs-ignore.txt` and close this PR.
