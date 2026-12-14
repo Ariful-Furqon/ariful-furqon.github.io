@@ -1,6 +1,6 @@
 name: Update publications
 
-# Every Monday 07:00 WIB:
+# Every Monday 05:23 WIB (Sunday 22:23 UTC; off the hour, when GitHub is less busy):
 #   1. Google Scholar metrics (SerpAPI) -> committed straight to main, live right away.
 #   2. New publications (ORCID, Semantic Scholar) and IP records (SINTA) -> a pull
 #      request to review first, because titles from these sources are sometimes
@@ -12,7 +12,7 @@ name: Update publications
 
 on:
   schedule:
-    - cron: '0 0 * * 1'
+    - cron: '23 22 * * 0'
   workflow_dispatch:
 
 permissions:
