@@ -1,7 +1,8 @@
 name: Update publications
 
 # Every Monday 05:23 WIB (Sunday 22:23 UTC; off the hour, when GitHub is less busy):
-#   1. Google Scholar metrics (SerpAPI) -> committed straight to main, live right away.
+#   1. Google Scholar metrics (SerpAPI), and per-paper citation counts and open-access
+#      PDF links (OpenAlex, tools/update_cites.py) -> committed straight to main.
 #   2. New publications (ORCID, Semantic Scholar) and IP records (SINTA), plus their
 #      BibTeX for the "Cite" buttons (tools/update_bib.py) -> a pull
 #      request to review first, because titles from these sources are sometimes
@@ -42,14 +43,18 @@ jobs:
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
         run: python tools/update_pubs.py --only metrics
 
+      - name: Fetch citation counts and PDF links (OpenAlex)
+        id: cites
+        run: python tools/update_cites.py
+
       - name: Commit metrics to main
-        if: steps.metrics.outputs.changed == 'true'
+        if: steps.metrics.outputs.changed == 'true' || steps.cites.outputs.changed == 'true'
         run: |
-          python tools/build.py --stamp-date
+          if [ "${{ steps.metrics.outputs.changed }}" = "true" ]; then python tools/build.py --stamp-date; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Update Google Scholar metrics"
+          git commit -m "Update citation metrics"
           git push origin HEAD:main
 
       # ---- 2. Publications: open a PR --------------------------------------
@@ -61,6 +66,7 @@ jobs:
         if: steps.pubs.outputs.changed == 'true'
         run: |
           python tools/update_bib.py
+          python tools/update_cites.py
           python tools/build.py --stamp-date
 
       - name: Open or update the pull request

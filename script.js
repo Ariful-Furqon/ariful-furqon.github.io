@@ -133,6 +133,45 @@ if (pubSelected && pubItems.length) {
   if (target.children.length) pubSelected.hidden = false;
 }
 
+// Citation count and open-access PDF for each paper, from /pubmeta.json (made
+// weekly by tools/update_cites.py from OpenAlex). Added to the full list and to
+// the selected copies; a paper without data simply gets neither.
+const tplText = (id) => (document.getElementById(id) || {}).textContent || '';
+if (pubItems.length && document.getElementById('cites-tpl')) {
+  fetch('/pubmeta.json').then((r) => (r.ok ? r.json() : {})).then((meta) => {
+    const citesLabel = tplText('cites-tpl');
+    const citesTitle = tplText('cites-title-tpl');
+    const pdfLabel = tplText('pdf-btn-tpl');
+    const pdfTitle = tplText('pdf-title-tpl');
+    document.querySelectorAll('#pub-list .pub-list li, #pub-selected li').forEach((li) => {
+      const info = meta[li.querySelector('a').getAttribute('href')];
+      if (!info) return;
+      const before = li.querySelector('.cite-btn'); // badges go before "Cite"
+      const add = (el) => {
+        li.insertBefore(el, before);
+        li.insertBefore(document.createTextNode(' '), el);
+      };
+      if (info.cites > 0) {
+        const badge = document.createElement('span');
+        badge.className = 'cites';
+        badge.title = citesTitle;
+        badge.textContent = citesLabel.replace('{n}', info.cites);
+        add(badge);
+      }
+      if (info.pdf) {
+        const pdf = document.createElement('a');
+        pdf.className = 'pdf-btn';
+        pdf.href = info.pdf;
+        pdf.target = '_blank';
+        pdf.rel = 'noreferrer';
+        pdf.title = pdfTitle;
+        pdf.textContent = pdfLabel;
+        add(pdf);
+      }
+    });
+  }).catch(() => {});
+}
+
 const pubTools = document.getElementById('pub-tools');
 if (pubTools && pubItems.length) {
   const search = document.getElementById('pub-search');

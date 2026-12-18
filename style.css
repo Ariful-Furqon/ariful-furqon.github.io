@@ -396,6 +396,26 @@ li:last-child { margin-bottom: 0; }
 .chip-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .cite-actions .chip-primary:hover { color: var(--on-accent); }
 
+/* Citation badge and PDF button, added by script.js from pubmeta.json. */
+.cites {
+  display: inline-block; padding: 0 8px;
+  font-size: .74rem; font-weight: 600; line-height: 1.6;
+  color: var(--muted); background: var(--accent-soft);
+  border-radius: 999px; vertical-align: 1px;
+  font-variant-numeric: tabular-nums; cursor: help;
+}
+.pub-list li > a.pdf-btn, .pub-selected-list li > a.pdf-btn {
+  display: inline-block; padding: 0 8px;
+  font-size: .74rem; font-weight: 600; line-height: 1.6;
+  color: var(--link); border: 1px solid var(--line); border-radius: 999px;
+  vertical-align: 1px; text-decoration: none;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+.pub-list li > a.pdf-btn:hover, .pub-selected-list li > a.pdf-btn:hover,
+.pub-list li > a.pdf-btn:focus-visible, .pub-selected-list li > a.pdf-btn:focus-visible {
+  background: var(--accent); border-color: var(--accent); color: var(--on-accent);
+}
+
 /* Filtering: each paper keeps its own number, every match shows even past the
    collapse point, and anything that does not match is hidden. */
 .pub-list li[data-n]::before { content: attr(data-n); }
@@ -544,7 +564,7 @@ footer a { color: var(--muted); }
 
   /* Interactive chrome has no meaning on paper. */
   .skip-link, .site-nav, .theme-toggle, .lang-toggle, .list-toggle,
-  .pub-selected, .pub-tools, .cite-btn, .cite-dialog, .cite-all,
+  .pub-selected, .pub-tools, .cite-btn, .cite-dialog, .cite-all, .cites, .pdf-btn,
   .profile-link-card .badge, header::after { display: none !important; }
 
   /* Flatten the hero into a plain CV masthead. */

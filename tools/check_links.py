@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Check every external link on the page and report the broken ones.
 
-Each link in index.html (publications, grants, profile links, ...) is opened the
-way a browser would, following redirects. A link counts as
+Each link in index.html (publications, grants, profile links, ...) and each PDF
+button in pubmeta.json is opened the way a browser would, following redirects. A link counts as
 
   * ok        - it answered 2xx/3xx;
   * unchecked - the site refused an automated visitor (401/403/429, Cloudflare
@@ -60,6 +60,17 @@ def page_links():
         seen.add(url)
         label = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", html.unescape(m.group(3)))).strip()
         out.append((url, label or url, section))
+    # The open-access PDF buttons (pubmeta.json, from tools/update_cites.py).
+    try:
+        meta = __import__("json").loads(U.read("pubmeta.json"))
+    except (IOError, OSError, ValueError):
+        meta = {}
+    titles = {u: l for u, l, _ in out}
+    for link, info in meta.items():
+        pdf = info.get("pdf")
+        if pdf and pdf not in seen:
+            seen.add(pdf)
+            out.append((pdf, "PDF: " + titles.get(link, link), "pdf"))
     return out
 
 
