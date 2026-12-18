@@ -1264,11 +1264,10 @@
         <a class="nav-logo" href="/en/" aria-label="Muhammad Ariful Furqon">MAF</a>
         <ul class="nav-links">
           <li><a href="#about" data-i18n="h_about">About</a></li>
-          <li><a href="#news" data-i18n="nav_news">News</a></li>
           <li><a href="#education" data-i18n="h_education">Education</a></li>
           <li><a href="#positions" data-i18n="h_positions">Positions</a></li>
           <li><a href="#publications" data-i18n="h_publications">Publications</a></li>
-          <li><a href="#grants" data-i18n="nav_grants">Research Grants</a></li>
+          <li><a href="#grants" data-i18n="h_grants">Research Grants</a></li>
           <li><a href="#patents" data-i18n="h_patents">Intellectual Property</a></li>
           <li><a href="#teaching" data-i18n="h_teaching">Teaching</a></li>
           <li><a href="#contact" data-i18n="h_contact">Contact</a></li>
@@ -1307,7 +1306,12 @@
         <p data-i18n="about_text">I am an assistant professor in the Department of Informatics, Faculty of Computer Science, University of Jember, holding the academic rank of Assistant Professor. My research focuses on the construction and application of knowledge graphs, deep learning, and NLP, mostly applied to plant pest/disease diagnosis and agricultural yield forecasting. I am currently pursuing my PhD at the Japan Advanced Institute of Science and Technology (JAIST), Japan.</p>
       </section>
 
-      <section id="news" aria-labelledby="news-heading">
+      <!-- News: switched off for now (hidden), content kept for later. To show it, remove
+           `hidden` below and put the menu link back after "Tentang":
+             <li><a href="#news" data-i18n="nav_news">News</a></li>
+           and, so the Indonesian menu stays on one line, label the grants link
+           data-i18n="nav_grants" ("Hibah") instead of "h_grants". -->
+      <section id="news" aria-labelledby="news-heading" hidden>
         <h2 id="news-heading" data-i18n="h_news">News</h2>
         <!-- Newest first. Each item needs its text in i18n.json (id/en/ja); dates without a
              known month are plain years and need no translation. -->

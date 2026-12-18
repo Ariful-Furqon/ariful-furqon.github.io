@@ -1264,11 +1264,10 @@
         <a class="nav-logo" href="/ja/" aria-label="Muhammad Ariful Furqon">MAF</a>
         <ul class="nav-links">
           <li><a href="#about" data-i18n="h_about">自己紹介</a></li>
-          <li><a href="#news" data-i18n="nav_news">最新情報</a></li>
           <li><a href="#education" data-i18n="h_education">学歴</a></li>
           <li><a href="#positions" data-i18n="h_positions">職歴</a></li>
           <li><a href="#publications" data-i18n="h_publications">論文業績</a></li>
-          <li><a href="#grants" data-i18n="nav_grants">研究助成</a></li>
+          <li><a href="#grants" data-i18n="h_grants">研究助成</a></li>
           <li><a href="#patents" data-i18n="h_patents">知的財産</a></li>
           <li><a href="#teaching" data-i18n="h_teaching">担当科目</a></li>
           <li><a href="#contact" data-i18n="h_contact">連絡先</a></li>
@@ -1307,7 +1306,12 @@
         <p data-i18n="about_text">私はジェンベル大学計算機科学部情報学科の常勤講師で、職位は助教です。研究分野は知識グラフの構築と応用、深層学習、自然言語処理で、主に植物の病害虫診断や農業収量予測に応用しています。現在、北陸先端科学技術大学院大学(JAIST)で博士課程に在学中です。</p>
       </section>
 
-      <section id="news" aria-labelledby="news-heading">
+      <!-- News: switched off for now (hidden), content kept for later. To show it, remove
+           `hidden` below and put the menu link back after "Tentang":
+             <li><a href="#news" data-i18n="nav_news">最新情報</a></li>
+           and, so the Indonesian menu stays on one line, label the grants link
+           data-i18n="nav_grants" ("Hibah") instead of "h_grants". -->
+      <section id="news" aria-labelledby="news-heading" hidden>
         <h2 id="news-heading" data-i18n="h_news">最新情報</h2>
         <!-- Newest first. Each item needs its text in i18n.json (id/en/ja); dates without a
              known month are plain years and need no translation. -->
