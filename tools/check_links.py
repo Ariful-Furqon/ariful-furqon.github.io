@@ -63,21 +63,27 @@ def page_links():
     return out
 
 
-def probe(url, timeout=TIMEOUT):
+def probe(url, timeout=TIMEOUT, verify=True):
     """(status, detail): status is an HTTP code, or 0 when there was no answer."""
     req = urllib.request.Request(url, headers={
         "User-Agent": U.BROWSER_UA,
         "Accept": "text/html,application/xhtml+xml,*/*;q=0.8",
         "Accept-Language": "en,id;q=0.8",
     })
+    context = None if verify else ssl._create_unverified_context()
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
+        with urllib.request.urlopen(req, timeout=timeout, context=context) as resp:
             resp.read(2048)
             return resp.status, resp.geturl()
     except urllib.error.HTTPError as exc:
         return exc.code, exc.reason or ""
     except (urllib.error.URLError, socket.timeout, TimeoutError, ssl.SSLError, ConnectionError, OSError) as exc:
         reason = getattr(exc, "reason", exc)
+        if verify and isinstance(reason, ssl.SSLCertVerificationError):
+            # Many journal servers send an incomplete certificate chain. Browsers
+            # repair that on their own and Python does not, so only ask whether the
+            # page is there. Nothing is sent and the response is thrown away.
+            return probe(url, timeout, verify=False)
         if isinstance(reason, socket.gaierror):
             return 0, "unknown host"
         if isinstance(reason, (socket.timeout, TimeoutError)) or "timed out" in str(reason):
