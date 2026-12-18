@@ -416,6 +416,18 @@ li:last-child { margin-bottom: 0; }
   background: var(--accent); border-color: var(--accent); color: var(--on-accent);
 }
 
+/* Indexing badges (pubindex.json) and the second filter row. */
+.idx-badge {
+  display: inline-block; padding: 0 7px;
+  font-size: .72rem; font-weight: 700; line-height: 1.6; letter-spacing: .02em;
+  border-radius: 6px; vertical-align: 1px; white-space: nowrap;
+}
+.idx-scopus { color: #b8460b; background: #fdeee4; }
+.idx-sinta { color: #1d5fa8; background: #e5effb; }
+:root[data-theme="dark"] .idx-scopus { color: #ffb184; background: #3a2418; }
+:root[data-theme="dark"] .idx-sinta { color: #9cc7ff; background: #17283d; }
+.idx-filters { margin-top: 6px; }
+
 /* Filtering: each paper keeps its own number, every match shows even past the
    collapse point, and anything that does not match is hidden. */
 .pub-list li[data-n]::before { content: attr(data-n); }

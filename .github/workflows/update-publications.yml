@@ -67,6 +67,7 @@ jobs:
         run: |
           python tools/update_bib.py
           python tools/update_cites.py
+          python tools/update_index.py
           python tools/build.py --stamp-date
 
       - name: Open or update the pull request

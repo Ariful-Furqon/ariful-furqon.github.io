@@ -172,15 +172,45 @@ if (pubItems.length && document.getElementById('cites-tpl')) {
   }).catch(() => {});
 }
 
+// Indexing labels ("Scopus Q2", "SINTA 3") per venue, from /pubindex.json
+// (tools/update_index.py, values checked by hand). Each paper gets badges right
+// after its venue, and data-idx for the Scopus/SINTA filter.
+if (pubItems.length) {
+  fetch('/pubindex.json').then((r) => (r.ok ? r.json() : {})).then((index) => {
+    document.querySelectorAll('#pub-list .pub-list li, #pub-selected li').forEach((li) => {
+      const venue = li.querySelector('.venue');
+      const info = venue && index[venue.textContent];
+      if (!info) return;
+      const labels = [];
+      if (info.scopus) labels.push(['scopus', info.scopus === 'Scopus' ? 'Scopus' : 'Scopus ' + info.scopus]);
+      if (info.sinta) labels.push(['sinta', 'SINTA ' + info.sinta]);
+      if (!labels.length) return;
+      li.dataset.idx = labels.map(([k]) => k).join(' ');
+      let at = venue.nextSibling; // the "." after the venue
+      labels.forEach(([k, text]) => {
+        const badge = document.createElement('span');
+        badge.className = 'idx-badge idx-' + k;
+        badge.textContent = text;
+        at.after(document.createTextNode(' '), badge);
+        at = badge;
+      });
+    });
+    document.dispatchEvent(new Event('pubindex-ready'));
+  }).catch(() => {});
+}
+
 const pubTools = document.getElementById('pub-tools');
 if (pubTools && pubItems.length) {
   const search = document.getElementById('pub-search');
   const count = document.getElementById('pub-count');
   const countTpl = document.getElementById('pub-count-tpl').textContent;
   const noneText = document.getElementById('pub-none-tpl').textContent;
-  const chips = [...pubTools.querySelectorAll('.chip')];
+  const chips = [...document.querySelectorAll('#kind-filters .chip')];
+  const idxBox = document.getElementById('idx-filters');
+  const idxChips = idxBox ? [...idxBox.querySelectorAll('.chip')] : [];
   const groups = [...pubList.querySelectorAll('.pub-group')];
   let kind = 'all';
+  let idx = 'all';
 
   search.placeholder = pubTools.querySelector('label').textContent;
   chips.forEach((chip) => {
@@ -192,10 +222,11 @@ if (pubTools && pubItems.length) {
 
   const apply = () => {
     const words = pubNorm(search.value).split(/\s+/).filter(Boolean);
-    const active = words.length > 0 || kind !== 'all';
+    const active = words.length > 0 || kind !== 'all' || idx !== 'all';
     let shown = 0;
     pubItems.forEach((li) => {
       const match = (kind === 'all' || li.dataset.kind === kind)
+        && (idx === 'all' || (li.dataset.idx || '').split(' ').includes(idx))
         && words.every((w) => li.dataset.text.includes(w));
       li.classList.toggle('is-out', !match);
       if (match) shown += 1;
@@ -218,6 +249,23 @@ if (pubTools && pubItems.length) {
     chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
     apply();
   }));
+  idxChips.forEach((chip) => chip.addEventListener('click', () => {
+    idx = chip.dataset.idx;
+    idxChips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+    apply();
+  }));
+  // The indexing labels arrive later (pubindex.json); count them then.
+  document.addEventListener('pubindex-ready', () => {
+    let any = false;
+    idxChips.forEach((chip) => {
+      if (chip.dataset.idx === 'all') return;
+      const n = pubItems.filter((li) => (li.dataset.idx || '').split(' ').includes(chip.dataset.idx)).length;
+      chip.querySelector('.chip-n').textContent = n;
+      chip.hidden = !n;
+      any = any || n > 0;
+    });
+    if (idxBox) idxBox.hidden = !any;
+  });
   pubTools.hidden = false;
 }
 

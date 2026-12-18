@@ -44,7 +44,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:wght@500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/style.css?v=39" />
+    <link rel="stylesheet" href="/style.css?v=40" />
     <script>
       (function () {
         var t = null;
@@ -1365,7 +1365,7 @@
         <div class="pub-tools" id="pub-tools" hidden>
           <label class="visually-hidden" for="pub-search" data-i18n="pub_search_label">Search titles or venues…</label>
           <input type="search" id="pub-search" class="pub-search" autocomplete="off" spellcheck="false" />
-          <div class="pub-filters" role="group" aria-labelledby="pub-filter-label">
+          <div class="pub-filters" id="kind-filters" role="group" aria-labelledby="pub-filter-label">
             <span class="visually-hidden" id="pub-filter-label" data-i18n="pub_filter_label">Publication type</span>
             <button type="button" class="chip" data-kind="all" aria-pressed="true"><span data-i18n="pub_f_all">All</span> <span class="chip-n"></span></button>
             <button type="button" class="chip" data-kind="journal" aria-pressed="false"><span data-i18n="pub_f_journal">Journal</span> <span class="chip-n"></span></button>
@@ -1373,6 +1373,13 @@
             <button type="button" class="chip" data-kind="service" aria-pressed="false"><span data-i18n="pub_f_service">Community Service</span> <span class="chip-n"></span></button>
             <button type="button" class="chip" data-kind="preprint" aria-pressed="false"><span data-i18n="pub_f_preprint">Preprint</span> <span class="chip-n"></span></button>
             <button type="button" class="chip" data-kind="thesis" aria-pressed="false"><span data-i18n="pub_f_thesis">Theses</span> <span class="chip-n"></span></button>
+          </div>
+          <!-- Shown once pubindex.json (tools/update_index.py) has any labels. -->
+          <div class="pub-filters idx-filters" id="idx-filters" role="group" aria-labelledby="idx-filter-label" hidden>
+            <span class="visually-hidden" id="idx-filter-label" data-i18n="idx_filter_label">Indexing</span>
+            <button type="button" class="chip" data-idx="all" aria-pressed="true"><span data-i18n="idx_all">Any indexing</span></button>
+            <button type="button" class="chip" data-idx="scopus" aria-pressed="false">Scopus <span class="chip-n"></span></button>
+            <button type="button" class="chip" data-idx="sinta" aria-pressed="false">SINTA <span class="chip-n"></span></button>
           </div>
           <p class="pub-count" id="pub-count" aria-live="polite"></p>
           <span hidden id="pub-count-tpl" data-i18n="pub_count_tpl">Showing {n} of {total} publications</span>
@@ -1616,6 +1623,6 @@
       <div>© <span id="year"></span> Muhammad Ariful Furqon — Universitas Jember · JAIST</div>
       <div class="print-url">https://ariful-furqon.github.io/en/</div>
     </footer>
-    <script src="/script.js?v=25"></script>
+    <script src="/script.js?v=26"></script>
   </body>
 </html>
