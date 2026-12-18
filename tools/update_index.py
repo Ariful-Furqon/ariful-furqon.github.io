@@ -11,6 +11,8 @@ is written on the page, so every paper in the same journal shares its labels:
   scopus  "Q1".."Q4", or "Scopus" for an indexed source without a quartile
           (many conference proceedings), or null
   sinta   1..6, or null
+  scopus_until  only for a source Scopus discontinued: the last year it covered.
+          Papers from later years get no Scopus badge.
 
 What the script does:
   * adds every venue on the page that is not in the file yet, with its ISSNs
@@ -101,7 +103,9 @@ def sinta_rank(venue, issns):
 
 
 def read_sjr(path):
-    """{ISSN without hyphen: (quartile or None)} from SCImago's CSV (semicolon-separated)."""
+    """{ISSN without hyphen: (quartile or None, last covered year or None)} from
+    SCImago's CSV (semicolon-separated). The year is set only for a source that
+    Scopus discontinued: papers after it are not indexed."""
     with io.open(path, encoding="utf-8-sig") as fh:
         rows = list(csv.DictReader(fh, delimiter=";"))
     if not rows or "Issn" not in rows[0]:
@@ -109,9 +113,13 @@ def read_sjr(path):
     out = {}
     for row in rows:
         q = (row.get("SJR Best Quartile") or "").strip()
+        until = None
+        if "(discontinued)" in (row.get("Title") or ""):
+            years = re.findall(r"\d{4}", row.get("Coverage") or "")
+            until = int(max(years)) if years else None
         for issn in (row.get("Issn") or "").replace(" ", "").split(","):
             if issn:
-                out[issn.upper()] = q if q in ("Q1", "Q2", "Q3", "Q4") else None
+                out[issn.upper()] = (q if q in ("Q1", "Q2", "Q3", "Q4") else None, until)
     return out
 
 
@@ -146,10 +154,15 @@ def main():
             for issn in entry["issn"]:
                 key = issn.replace("-", "").upper()
                 if key in sjr:
-                    label = sjr[key] or "Scopus"
-                    if entry["scopus"] != label:
+                    quartile, until = sjr[key]
+                    label = quartile or "Scopus"
+                    if entry["scopus"] != label or entry.get("scopus_until") != until:
                         entry["scopus"] = label
                         filled += 1
+                    if until:
+                        entry["scopus_until"] = until
+                    else:
+                        entry.pop("scopus_until", None)
                     break
 
     ranked = 0

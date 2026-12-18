@@ -70,7 +70,7 @@
    "2267-1242",
    "2555-0403"
   ],
-  "scopus": null,
+  "scopus": "Scopus",
   "sinta": null
  },
  "INFORMAL: Informatics Journal": {
@@ -114,8 +114,9 @@
    "2502-4752",
    "2502-4760"
   ],
-  "scopus": null,
-  "sinta": 1
+  "scopus": "Scopus",
+  "sinta": 1,
+  "scopus_until": 2025
  },
  "International Applied Business and Engineering Conference": {
   "issn": [],
@@ -137,7 +138,7 @@
    "2231-5381",
    "2349-0918"
   ],
-  "scopus": null,
+  "scopus": "Q4",
   "sinta": null
  },
  "International Journal of Scientific Research in Computer Science, Engineering and Information Technology": {
@@ -157,7 +158,7 @@
    "2549-9610",
    "2549-9904"
   ],
-  "scopus": null,
+  "scopus": "Q2",
   "sinta": 1
  },
  "Journal of Animation and Games Studies": {

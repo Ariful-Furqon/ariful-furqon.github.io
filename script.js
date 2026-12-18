@@ -182,7 +182,12 @@ if (pubItems.length) {
       const info = venue && index[venue.textContent];
       if (!info) return;
       const labels = [];
-      if (info.scopus) labels.push(['scopus', info.scopus === 'Scopus' ? 'Scopus' : 'Scopus ' + info.scopus]);
+      // A journal Scopus dropped only counts for papers up to its last covered year.
+      const yearEl = li.closest('.pub-group') ? li.closest('.pub-group').querySelector('.pub-year')
+        : li.querySelector('.pub-sel-year');
+      const year = yearEl ? parseInt(yearEl.textContent, 10) : 0;
+      const inScopus = info.scopus && !(info.scopus_until && year > info.scopus_until);
+      if (inScopus) labels.push(['scopus', info.scopus === 'Scopus' ? 'Scopus' : 'Scopus ' + info.scopus]);
       if (info.sinta) labels.push(['sinta', 'SINTA ' + info.sinta]);
       if (!labels.length) return;
       li.dataset.idx = labels.map(([k]) => k).join(' ');
