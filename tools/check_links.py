@@ -96,9 +96,10 @@ def classify(status, detail):
         return "ok"
     if status in UNCHECKED:
         return "unchecked"
-    if status == 0 and detail == "timed out":
-        # Often a server that ignores visitors from abroad (GitHub runs in the US)
-        # rather than one that is gone: reported, but not enough to open an issue.
+    if status == 0 and (detail == "timed out" or "network is unreachable" in detail.lower()):
+        # A server that ignores visitors from abroad (GitHub runs in the US), or a
+        # route the checking machine lacks (GitHub's runners have no IPv6), rather
+        # than a page that is gone: reported, but not enough to open an issue.
         return "unreachable"
     return "broken"
 
