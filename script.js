@@ -35,6 +35,95 @@ if (pubList && pubToggle) {
   });
 }
 
+// Publication search and type filter. The type is read from the venue, so new
+// entries added by tools/update_pubs.py are sorted without any extra markup;
+// anything that matches none of these patterns counts as a journal article.
+const pubKinds = [
+  ['preprint', /preprint|arxiv|ssrn|zenodo/i],
+  ['thesis', /skripsi|tesis|thesis|disertasi|dissertation/i],
+  ['service', /pengabdian|abdi|papuma|community serv|untuk masyarakat|jiter-pm/i],
+  ['conf', /conference|konferensi|proceeding|prosiding|seminar|symposium|tronshow|workshop/i],
+];
+const pubKindOf = (venue) => (pubKinds.find(([, re]) => re.test(venue)) || ['journal'])[0];
+// Case and accents are ignored, so "aplikasi" also finds "Aplikasi".
+const pubNorm = (text) => text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+const pubItems = pubList ? [...pubList.querySelectorAll('.pub-list li')] : [];
+pubItems.forEach((li, i) => {
+  const venue = li.querySelector('.venue');
+  li.dataset.n = String(i + 1); // keeps each paper's number while others are filtered out
+  li.dataset.kind = pubKindOf(venue ? venue.textContent : '');
+  li.dataset.text = pubNorm(li.textContent);
+});
+
+// Selected publications: copies of the entries whose links are listed in
+// data-selected, in that order, each with its year.
+const pubSelected = document.getElementById('pub-selected');
+if (pubSelected && pubItems.length) {
+  const target = pubSelected.querySelector('ol');
+  pubSelected.dataset.selected.split(/\s+/).filter(Boolean).forEach((url) => {
+    const li = pubItems.find((item) => item.querySelector('a').getAttribute('href') === url);
+    if (!li) return;
+    const copy = li.cloneNode(true);
+    copy.className = '';
+    ['n', 'kind', 'text'].forEach((key) => delete copy.dataset[key]);
+    const year = li.closest('.pub-group').querySelector('.pub-year').textContent;
+    copy.insertAdjacentHTML('beforeend', ' <span class="pub-sel-year"></span>');
+    copy.lastElementChild.textContent = year;
+    target.appendChild(copy);
+  });
+  if (target.children.length) pubSelected.hidden = false;
+}
+
+const pubTools = document.getElementById('pub-tools');
+if (pubTools && pubItems.length) {
+  const search = document.getElementById('pub-search');
+  const count = document.getElementById('pub-count');
+  const countTpl = document.getElementById('pub-count-tpl').textContent;
+  const noneText = document.getElementById('pub-none-tpl').textContent;
+  const chips = [...pubTools.querySelectorAll('.chip')];
+  const groups = [...pubList.querySelectorAll('.pub-group')];
+  let kind = 'all';
+
+  search.placeholder = pubTools.querySelector('label').textContent;
+  chips.forEach((chip) => {
+    const k = chip.dataset.kind;
+    const n = k === 'all' ? pubItems.length : pubItems.filter((li) => li.dataset.kind === k).length;
+    chip.querySelector('.chip-n').textContent = n;
+    if (!n) chip.hidden = true; // no empty categories
+  });
+
+  const apply = () => {
+    const words = pubNorm(search.value).split(/\s+/).filter(Boolean);
+    const active = words.length > 0 || kind !== 'all';
+    let shown = 0;
+    pubItems.forEach((li) => {
+      const match = (kind === 'all' || li.dataset.kind === kind)
+        && words.every((w) => li.dataset.text.includes(w));
+      li.classList.toggle('is-out', !match);
+      if (match) shown += 1;
+    });
+    groups.forEach((g) => g.classList.toggle('is-out', !g.querySelector('li:not(.is-out)')));
+    // While filtering, every match is shown, so the collapse and its button step aside.
+    pubList.classList.toggle('filtering', active);
+    if (pubToggle) pubToggle.hidden = active;
+    count.textContent = !active ? ''
+      : shown ? countTpl.replace('{n}', shown).replace('{total}', pubItems.length)
+      : noneText;
+  };
+
+  search.addEventListener('input', apply);
+  search.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && search.value) { search.value = ''; apply(); }
+  });
+  chips.forEach((chip) => chip.addEventListener('click', () => {
+    kind = chip.dataset.kind;
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+    apply();
+  }));
+  pubTools.hidden = false;
+}
+
 // Keep --nav-h equal to the sticky navbar's height so anchor jumps
 // (scroll-padding-top in style.css) land just below it at every width.
 const siteNav = document.querySelector('.site-nav');

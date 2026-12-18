@@ -292,7 +292,7 @@ li:last-child { margin-bottom: 0; }
 .course-grid li:hover { border-color: var(--accent); background: var(--accent-soft); }
 
 /* Collapsed list: script.js marks everything past the first few papers. */
-.pub-groups.collapsed .is-extra { display: none; }
+.pub-groups.collapsed:not(.filtering) .is-extra { display: none; }
 .list-toggle {
   display: inline-flex; align-items: center; gap: 6px;
   background: var(--accent-soft);
@@ -307,6 +307,69 @@ li:last-child { margin-bottom: 0; }
   transition: background .15s ease, color .15s ease;
 }
 .list-toggle:hover { background: var(--accent); color: var(--on-accent); }
+
+/* Screen-reader-only text (labels the search box and the filter group). */
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* Selected publications: a highlighted box above the full list. */
+.pub-selected {
+  margin: 0 0 20px; padding: 14px 16px 10px;
+  border: 1px solid var(--line); border-left: 3px solid var(--accent);
+  border-radius: 12px; background: var(--accent-soft);
+}
+.pub-selected h3 {
+  margin: 0 0 6px; font-size: .8rem; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--accent);
+}
+.pub-selected-list { margin: 0; padding: 0; list-style: none; }
+.pub-selected-list li { padding: 6px 0 6px 22px; position: relative; }
+.pub-selected-list li + li { border-top: 1px solid var(--line); }
+.pub-selected-list li::before {
+  content: "★"; position: absolute; left: 0; top: 6px;
+  color: var(--accent); font-size: .85rem;
+}
+.pub-selected-list li > a:first-child { font-weight: 600; color: var(--ink); }
+.pub-selected-list li > a:first-child:hover { color: var(--link); }
+.pub-selected-list .venue { color: var(--muted); font-style: italic; }
+.pub-sel-year {
+  display: inline-block; margin-left: 4px; padding: 0 8px;
+  border: 1px solid var(--line); border-radius: 999px;
+  color: var(--muted); font-size: .75rem; font-weight: 600;
+  font-variant-numeric: tabular-nums; vertical-align: 1px;
+}
+
+/* Search box and type filter. */
+.pub-tools { margin: 0 0 16px; }
+.pub-search {
+  width: 100%; box-sizing: border-box;
+  padding: 9px 14px; font: inherit; font-size: .95rem;
+  color: var(--ink); background: var(--paper);
+  border: 1px solid var(--line); border-radius: 999px;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.pub-search:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.pub-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 12px; font: inherit; font-size: .84rem;
+  color: var(--ink); background: transparent;
+  border: 1px solid var(--line); border-radius: 999px;
+  cursor: pointer; transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.chip-n { font-size: .74rem; opacity: .75; font-variant-numeric: tabular-nums; }
+.pub-count { margin: 8px 0 0; font-size: .85rem; color: var(--muted); }
+.pub-count:empty { display: none; }
+
+/* Filtering: each paper keeps its own number, every match shows even past the
+   collapse point, and anything that does not match is hidden. */
+.pub-list li[data-n]::before { content: attr(data-n); }
+.pub-groups .is-out { display: none !important; }
 
 .profile-links-grid {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;
@@ -451,6 +514,7 @@ footer a { color: var(--muted); }
 
   /* Interactive chrome has no meaning on paper. */
   .skip-link, .site-nav, .theme-toggle, .lang-toggle, .list-toggle,
+  .pub-selected, .pub-tools,
   .profile-link-card .badge, header::after { display: none !important; }
 
   /* Flatten the hero into a plain CV masthead. */
@@ -494,6 +558,8 @@ footer a { color: var(--muted); }
 
   /* The publication list is collapsed on screen; a CV needs all of it. */
   .pub-groups.collapsed .is-extra { display: revert; }
+  .pub-groups .is-out { display: revert !important; }
+  .pub-list li[data-n]::before { content: attr(data-n) "."; }
   .pub-group { display: block; border: none; padding-top: 0; margin-top: 6px; }
   .pub-group + .pub-group { margin-top: 6px; }
   .pub-year { font-size: 10.5pt; color: #111; padding: 0 0 2px; break-after: avoid; page-break-after: avoid; }

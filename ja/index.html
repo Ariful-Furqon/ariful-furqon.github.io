@@ -44,7 +44,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:wght@500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/style.css?v=35" />
+    <link rel="stylesheet" href="/style.css?v=36" />
     <script>
       (function () {
         var t = null;
@@ -734,6 +734,10 @@
             "author": {
               "@id": "https://orcid.org/0000-0002-1031-3567"
             },
+            "publisher": {
+              "@type": "Organization",
+              "name": "PAPUMA: Journal of Community Services"
+            },
             "datePublished": "2024"
           }
         },
@@ -1332,6 +1336,29 @@
 
       <section id="publications" aria-labelledby="publications-heading">
         <h2 id="publications-heading" data-i18n="h_publications">論文業績</h2>
+        <!-- Selected publications: edit the links below (any link from the list) to change them.
+             script.js copies those entries here; without JS this block stays hidden. -->
+        <div class="pub-selected" id="pub-selected" hidden
+             data-selected="https://doi.org/10.11591/ijeecs.v42.i1.pp194-204 https://doi.org/10.1109/ICoMMS66553.2025.11200184 https://doi.org/10.14710/jmasif.17.2.87838 https://doi.org/10.22146/jnteti.v14i2.19050 https://doi.org/10.1109/ICITISEE.2018.8720984">
+          <h3 data-i18n="pub_selected_h">主要論文</h3>
+          <ol class="pub-selected-list"></ol>
+        </div>
+        <div class="pub-tools" id="pub-tools" hidden>
+          <label class="visually-hidden" for="pub-search" data-i18n="pub_search_label">タイトル・掲載誌で検索…</label>
+          <input type="search" id="pub-search" class="pub-search" autocomplete="off" spellcheck="false" />
+          <div class="pub-filters" role="group" aria-labelledby="pub-filter-label">
+            <span class="visually-hidden" id="pub-filter-label" data-i18n="pub_filter_label">論文の種類</span>
+            <button type="button" class="chip" data-kind="all" aria-pressed="true"><span data-i18n="pub_f_all">すべて</span> <span class="chip-n"></span></button>
+            <button type="button" class="chip" data-kind="journal" aria-pressed="false"><span data-i18n="pub_f_journal">論文誌</span> <span class="chip-n"></span></button>
+            <button type="button" class="chip" data-kind="conf" aria-pressed="false"><span data-i18n="pub_f_conf">国際会議・学会</span> <span class="chip-n"></span></button>
+            <button type="button" class="chip" data-kind="service" aria-pressed="false"><span data-i18n="pub_f_service">社会貢献</span> <span class="chip-n"></span></button>
+            <button type="button" class="chip" data-kind="preprint" aria-pressed="false"><span data-i18n="pub_f_preprint">プレプリント</span> <span class="chip-n"></span></button>
+            <button type="button" class="chip" data-kind="thesis" aria-pressed="false"><span data-i18n="pub_f_thesis">学位論文</span> <span class="chip-n"></span></button>
+          </div>
+          <p class="pub-count" id="pub-count" aria-live="polite"></p>
+          <span hidden id="pub-count-tpl" data-i18n="pub_count_tpl">{total}件中{n}件を表示</span>
+          <span hidden id="pub-none-tpl" data-i18n="pub_none">該当する論文はありません。</span>
+        </div>
         <div class="pub-groups collapsed" id="pub-list">
           <div class="pub-group">
             <h3 class="pub-year">2026</h3>
@@ -1377,7 +1404,7 @@
               <li><a href="https://doi.org/10.2991/978-94-6463-445-7_4" target="_blank" rel="noreferrer">Drug Sales Forecasting Using Single Exponential Smoothing (Case Study: NDM Pharmacy)</a>. <span class="venue">2nd International Conference on Neural Networks and Machine Learning</span>.</li>
               <li><a href="https://doi.org/10.35143/jkt.v10i1.6307" target="_blank" rel="noreferrer">Critical Exploratory Data Analysis on Stroke Prediction Dataset</a>. <span class="venue">Jurnal Komputer Terapan</span>.</li>
               <li><a href="https://www.semanticscholar.org/paper/94ad3816246e52c4c876690efb90ebdaa32a16e7" target="_blank" rel="noreferrer">Pelatihan Pemrograman Visual Kodular Bagi Siswa SMPS Mitra Patrang Jember</a>. <span class="venue">Abdiformatika: Jurnal Pengabdian Masyarakat Informatika</span>.</li>
-              <li><a href="https://doi.org/10.19184/papuma.v2i02.1377" target="_blank" rel="noreferrer">Pelatihan dan Pengenalan Teknologi Informasi (TI) Dasar untuk Anak-anak Desa Ampelan Bondowoso</a>.</li>
+              <li><a href="https://doi.org/10.19184/papuma.v2i02.1377" target="_blank" rel="noreferrer">Pelatihan dan Pengenalan Teknologi Informasi (TI) Dasar untuk Anak-anak Desa Ampelan Bondowoso</a>. <span class="venue">PAPUMA: Journal of Community Services</span>.</li>
             </ol>
           </div>
           <div class="pub-group">
@@ -1549,6 +1576,6 @@
       <div>© <span id="year"></span> Muhammad Ariful Furqon — Universitas Jember · JAIST</div>
       <div class="print-url">https://ariful-furqon.github.io/ja/</div>
     </footer>
-    <script src="/script.js?v=22"></script>
+    <script src="/script.js?v=23"></script>
   </body>
 </html>
