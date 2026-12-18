@@ -124,11 +124,12 @@ def make_key(fields, used):
 
 def fix_owner(entry):
     """Publishers spell the owner's name in odd ways ("Ariful Furqon, Muhammad",
-    "Furqon, Muhammad ’Ariful"); write it one way everywhere. Safe to run twice."""
+    "Furqon, Muhammad ’Ariful", or plain "Furqon, Muhammad"); write it one way everywhere. Safe to run twice."""
     m = re.search(r"(\n\s*author\s*=\s*\{)(.*?)(\},?\n)", entry, re.S)
     if not m:
         return entry
-    names = [OWNER if "furqon" in ascii_word(n) and "ariful" in ascii_word(n) else n
+    names = [OWNER if "furqon" in ascii_word(n) and ("ariful" in ascii_word(n)
+                                                      or ascii_word(n) == "furqonmuhammad") else n
              for n in m.group(2).split(" and ")]
     return entry[:m.start(2)] + " and ".join(names) + entry[m.end(2):]
 
@@ -210,9 +211,28 @@ def build_entry(link, title, venue, year):
     if doi:
         try:
             kind, fields = from_doi(urllib.parse.unquote(doi))
-            return page_overrides(kind, fields, title, venue, year), "doi"
+            names = fields.get("author", "")
+            if not names:
+                # Some registrations carry no authors (IJETT's Crossref record): ask OpenAlex.
+                if record is None:
+                    try:
+                        record = lookup(title)
+                    except (urllib.error.URLError, ValueError):
+                        record = None
+                found = [bib_name(n) for n in (record or {}).get("authors") or []]
+                fields["author"] = " and ".join(found) if found else OWNER
+                names = fields["author"]
+            if record is not None and "furqon" not in ascii_word(names):
+                # A DOI found by title search must be the owner's paper: OpenAlex
+                # sometimes merges a same-titled paper by other people.
+                print("  rejected %s for %r: the owner is not among its authors" % (doi, title[:50]),
+                      file=sys.stderr)
+            else:
+                return page_overrides(kind, fields, title, venue, year), "doi"
         except (urllib.error.URLError, ValueError) as exc:
             print("  doi.org failed for %s: %s" % (doi, exc), file=sys.stderr)
+        if record is not None and "furqon" not in ascii_word(" ".join(record.get("authors") or [])):
+            record = None
     authors = [bib_name(n) for n in (record or {}).get("authors") or []]
     kind, fields = from_page(link, title, venue, year, authors)
     return (kind, fields), "openalex" if authors else "page only"

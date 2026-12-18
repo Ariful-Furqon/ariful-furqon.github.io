@@ -6,6 +6,9 @@ marked with data-i18n="<key>" in the markup, and the values live in i18n.json.
 This script rewrites those strings plus the per-language head metadata and the
 JSON-LD graph, then writes en/index.html and ja/index.html.
 
+It first rebuilds the publication list's JSON-LD in index.html itself from the
+visible list, bibtex.json and pubindex.json (see sync_publications_jsonld).
+
 Run after any edit to index.html or i18n.json:
 
     python tools/build.py
@@ -234,7 +237,7 @@ def build_sitemap(base, langs, lastmod, image):
         out.append("    <loc>%s%s</loc>" % (base, cfg["path"]))
         out.append(alternates.rstrip("\n"))
         out.append("    <lastmod>%s</lastmod>" % lastmod)
-        out.append("    <changefreq>monthly</changefreq>")
+        out.append("    <changefreq>weekly</changefreq>")
         out.append("    <priority>%s</priority>" % ("1.0" if code == SOURCE_LANG else "0.9"))
         out.append("    <image:image>")
         out.append("      <image:loc>%s</image:loc>" % image)
@@ -246,6 +249,93 @@ def build_sitemap(base, langs, lastmod, image):
     return "\n".join(out) + "\n"
 
 
+# --------------------------------------------------------------------------- publications JSON-LD
+
+MONTHS = {m: i for i, m in enumerate(
+    ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
+
+
+def sync_publications_jsonld():
+    """Rebuild the JSON-LD ItemList in index.html from the visible publication list.
+
+    The list on the page is the source of truth; bibtex.json (tools/update_bib.py)
+    adds the full author list, DOI, month and publisher, and pubindex.json
+    (tools/update_index.py) the journal's ISSNs. Co-authors are named, the owner is
+    the Person node itself (his ORCID @id), which ties the graph together.
+    """
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import update_bib  # page parsing and the BibTeX parser
+
+    html = read("index.html")
+    try:
+        bibs = json.loads(read("bibtex.json"))
+    except (IOError, OSError, ValueError):
+        bibs = {}
+    try:
+        index = json.loads(read("pubindex.json"))
+    except (IOError, OSError, ValueError):
+        index = {}
+    graph_start = html.index('<script type="application/ld+json">')
+    orcid = re.search(r'"@type": "Person",\s*"@id": "([^"]+)"', html[graph_start:]).group(1)
+
+    items = []
+    for pos, (link, title, venue, year) in enumerate(update_bib.page_pubs(), 1):
+        kind, fields = "misc", {}
+        if link in bibs:
+            try:
+                kind, fields = update_bib.parse_bibtex(bibs[link])
+            except ValueError:
+                pass
+        authors = []
+        for name in (fields.get("author") or "").split(" and "):
+            name = name.strip()
+            if not name:
+                continue
+            if "," in name:
+                last, first = [x.strip() for x in name.split(",", 1)]
+                name = ("%s %s" % (first, last)).strip()
+            if "furqon" in name.lower() and "ariful" in name.lower():
+                authors.append({"@id": orcid})
+            else:
+                authors.append({"@type": "Person", "name": name})
+        if not authors:
+            authors = [{"@id": orcid}]
+
+        is_thesis = kind in ("mastersthesis", "phdthesis") or re.search(r"skripsi|tesis", venue, re.I)
+        item = {"@type": "Thesis" if is_thesis else "ScholarlyArticle", "name": title, "url": link,
+                "author": authors if len(authors) > 1 else authors[0]}
+        month = MONTHS.get((fields.get("month") or "")[:3].lower())
+        item["datePublished"] = "%d-%02d" % (year, month) if month else str(year)
+        if venue and not is_thesis:
+            container = {"@type": "Periodical" if kind == "article" or index.get(venue, {}).get("issn")
+                         and kind != "inproceedings" else "CreativeWork", "name": venue}
+            issns = index.get(venue, {}).get("issn")
+            if issns and container["@type"] == "Periodical":
+                container["issn"] = issns if len(issns) > 1 else issns[0]
+            item["isPartOf"] = container
+        if is_thesis and fields.get("school"):
+            item["sourceOrganization"] = {"@type": "CollegeOrUniversity", "name": fields["school"]}
+        if fields.get("publisher"):
+            item["publisher"] = {"@type": "Organization", "name": fields["publisher"]}
+        doi = fields.get("doi")
+        if doi:
+            item["identifier"] = {"@type": "PropertyValue", "propertyID": "DOI", "value": doi}
+            if item["url"] != "https://doi.org/" + doi:
+                item["sameAs"] = "https://doi.org/" + doi
+        items.append({"@type": "ListItem", "position": pos, "item": item})
+
+    key = '"itemListElement": '
+    at = html.index(key, graph_start) + len(key)
+    indent = html[html.rindex("\n", 0, at) + 1:at - len(key)]
+    _old, stop = json.JSONDecoder().raw_decode(html, at)
+    body = json.dumps(items, ensure_ascii=False, indent=2).replace("\n", "\n" + indent)
+    new = html[:at] + body + html[stop:]
+    new = re.sub(r'"numberOfItems": \d+', '"numberOfItems": %d' % len(items), new, count=1)
+    if new != html:
+        write("index.html", new)
+        print("synced publication JSON-LD (%d items)" % len(items))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--stamp-date", action="store_true",
@@ -254,6 +344,8 @@ def main():
 
     if args.stamp_date:
         stamp_date(datetime.date.today().isoformat())
+
+    sync_publications_jsonld()
 
     config = json.loads(read("i18n.json"))
     base, langs = config["base"], config["languages"]
@@ -270,7 +362,8 @@ def main():
     lastmod = DATE_MODIFIED.search(source)
     if not lastmod:
         sys.exit("build: no dateModified found in index.html")
-    image = re.search(r'<meta property="og:image" content="([^"]+)"', source).group(1)
+    # The sitemap points image search at the portrait, not the social share card.
+    image = re.search(r'"image": "([^"]+)"', source).group(1)
     write("sitemap.xml", build_sitemap(base, langs, lastmod.group(2)[:10], image))
     print("built sitemap.xml")
 
