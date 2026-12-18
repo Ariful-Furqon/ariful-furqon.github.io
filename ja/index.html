@@ -44,7 +44,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:wght@500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/style.css?v=36" />
+    <link rel="stylesheet" href="/style.css?v=37" />
     <script>
       (function () {
         var t = null;
@@ -1475,11 +1475,28 @@
         </div>
         <button type="button" class="list-toggle" id="pub-toggle" aria-expanded="false" aria-controls="pub-list" data-show="全62件の論文を表示 ▾" data-hide="表示を減らす ▴">全62件の論文を表示 ▾</button>
         <p class="meta"><a href="https://scholar.google.com/citations?user=IkUbP6sAAAAJ&hl=en" target="_blank" rel="noreferrer">Google Scholar</a> — h-index 8 · i10-index 7 · 307 <span data-i18n="lbl_citations">被引用数</span>.</p>
+        <p class="meta cite-all"><a href="/publications.bib" download data-i18n="cite_all">BibTeX を一括ダウンロード</a></p>
+        <dialog class="cite-dialog" id="cite-dialog" aria-labelledby="cite-title">
+          <h3 id="cite-title" data-i18n="cite_title">この論文を引用 (BibTeX)</h3>
+          <pre class="cite-bib" id="cite-bib" tabindex="0"></pre>
+          <div class="cite-actions">
+            <button type="button" class="chip chip-primary" id="cite-copy"><span data-i18n="cite_copy">コピー</span></button>
+            <a class="chip" id="cite-download" href="#" download="citation.bib"><span data-i18n="cite_download">.bib をダウンロード</span></a>
+            <button type="button" class="chip" id="cite-close"><span data-i18n="cite_close">閉じる</span></button>
+          </div>
+          <span hidden id="cite-btn-tpl" data-i18n="cite_btn">引用</span>
+          <span hidden id="cite-copied-tpl" data-i18n="cite_copied">コピーしました ✓</span>
+          <span hidden id="cite-error-tpl" data-i18n="cite_error">この論文の BibTeX はまだありません。</span>
+        </dialog>
       </section>
 
       <section id="grants" aria-labelledby="grants-heading">
         <h2 id="grants-heading" data-i18n="h_grants">研究助成</h2>
         <ol class="grant-list">
+          <li><span class="item-title"><span data-i18n="grant_9">カカオのVascular Streak Dieback（VSD）早期検出のための、ハイブリッドGNN-CNNアーキテクチャに基づくエキスパートシステムの開発。</span></span><span class="year">2026</span></li>
+          <li><span class="item-title"><span data-i18n="grant_10">農業ビッグデータ管理のためのグラフ検索拡張生成（Graph RAG）質問応答システム。</span></span><span class="year">2026</span></li>
+          <li><span class="item-title"><span data-i18n="grant_11">香り特性に基づく、ビンロウジを混合したコーヒー品種分類のための電子鼻信号解析。</span></span><span class="year">2026</span></li>
+          <li><span class="item-title"><span data-i18n="grant_12">農村経済におけるエコロジカル・フットプリントと自然の神聖化の慣行：東ジャワの慣習村と保全村の研究。</span></span><span class="year">2026</span></li>
           <li><span class="item-title"><span data-i18n="grant_1">グラフベースモデルを用いた機械学習の農業データ分類への応用。</span></span><span class="year">2025</span></li>
           <li><span class="item-title"><span data-i18n="grant_2">ジェンベル県における食料安全保障と食料自給の実現に向けた、統合食料・栄養情報システム開発のためのエンタープライズアーキテクチャ（EA）モデルの設計。</span></span><span class="year">2025</span></li>
           <li><span class="item-title"><span data-i18n="grant_3">ディープ知識グラフに基づくイネ病害虫診断エキスパートシステム。</span></span><span class="year">2024</span></li>
@@ -1576,6 +1593,6 @@
       <div>© <span id="year"></span> Muhammad Ariful Furqon — Universitas Jember · JAIST</div>
       <div class="print-url">https://ariful-furqon.github.io/ja/</div>
     </footer>
-    <script src="/script.js?v=23"></script>
+    <script src="/script.js?v=24"></script>
   </body>
 </html>

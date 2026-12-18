@@ -56,6 +56,60 @@ pubItems.forEach((li, i) => {
   li.dataset.text = pubNorm(li.textContent);
 });
 
+// "Cite" button on every paper (the selected copies below inherit it). The
+// BibTeX lives in /bibtex.json, keyed by the paper's link, made by
+// tools/update_bib.py; it is fetched on the first click only.
+const citeDialog = document.getElementById('cite-dialog');
+if (citeDialog && pubItems.length && typeof citeDialog.showModal === 'function') {
+  const label = document.getElementById('cite-btn-tpl').textContent;
+  pubItems.forEach((li) => {
+    li.insertAdjacentHTML('beforeend', ' <button type="button" class="cite-btn"></button>');
+    li.lastElementChild.textContent = label;
+  });
+
+  const bibBox = document.getElementById('cite-bib');
+  const copyBtn = document.getElementById('cite-copy');
+  const copyLabel = copyBtn.textContent;
+  const download = document.getElementById('cite-download');
+  let bibs = null;
+  let downloadUrl = null;
+  const loadBibs = () => bibs || (bibs = fetch('/bibtex.json').then((r) => {
+    if (!r.ok) throw new Error(r.status);
+    return r.json();
+  }).catch(() => { bibs = null; return {}; }));
+
+  document.addEventListener('click', async (e) => {
+    const btn = e.target.closest('.cite-btn');
+    if (!btn) return;
+    const link = btn.parentElement.querySelector('a').getAttribute('href');
+    const bib = (await loadBibs())[link];
+    bibBox.textContent = bib || document.getElementById('cite-error-tpl').textContent;
+    copyBtn.hidden = download.hidden = !bib;
+    copyBtn.textContent = copyLabel;
+    if (downloadUrl) URL.revokeObjectURL(downloadUrl);
+    if (bib) {
+      downloadUrl = URL.createObjectURL(new Blob([bib + '\n'], { type: 'application/x-bibtex' }));
+      download.href = downloadUrl;
+      download.download = (bib.match(/^@\w+\{([^,]+),/) || [, 'citation'])[1] + '.bib';
+    }
+    citeDialog.showModal();
+  });
+
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(bibBox.textContent);
+    } catch {
+      // Older or non-secure contexts: select the text so Ctrl+C works.
+      getSelection().selectAllChildren(bibBox);
+      return;
+    }
+    copyBtn.textContent = document.getElementById('cite-copied-tpl').textContent;
+  });
+  document.getElementById('cite-close').addEventListener('click', () => citeDialog.close());
+  // A click on the backdrop (outside the box) closes it too.
+  citeDialog.addEventListener('click', (e) => { if (e.target === citeDialog) citeDialog.close(); });
+}
+
 // Selected publications: copies of the entries whose links are listed in
 // data-selected, in that order, each with its year.
 const pubSelected = document.getElementById('pub-selected');
@@ -68,8 +122,12 @@ if (pubSelected && pubItems.length) {
     copy.className = '';
     ['n', 'kind', 'text'].forEach((key) => delete copy.dataset[key]);
     const year = li.closest('.pub-group').querySelector('.pub-year').textContent;
-    copy.insertAdjacentHTML('beforeend', ' <span class="pub-sel-year"></span>');
-    copy.lastElementChild.textContent = year;
+    const badge = document.createElement('span');
+    badge.className = 'pub-sel-year';
+    badge.textContent = year;
+    const cite = copy.querySelector('.cite-btn');
+    copy.insertBefore(badge, cite); // year first, then the Cite button
+    copy.insertBefore(document.createTextNode(' '), badge);
     target.appendChild(copy);
   });
   if (target.children.length) pubSelected.hidden = false;

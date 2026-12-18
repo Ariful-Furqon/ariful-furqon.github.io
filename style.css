@@ -366,6 +366,36 @@ li:last-child { margin-bottom: 0; }
 .pub-count { margin: 8px 0 0; font-size: .85rem; color: var(--muted); }
 .pub-count:empty { display: none; }
 
+/* Cite button (one per paper) and the BibTeX dialog. */
+.cite-btn {
+  margin-left: 2px; padding: 0 8px;
+  font: inherit; font-size: .74rem; font-weight: 600; line-height: 1.6;
+  color: var(--link); background: transparent;
+  border: 1px solid var(--line); border-radius: 999px;
+  cursor: pointer; vertical-align: 1px;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+.cite-btn:hover, .cite-btn:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.cite-dialog {
+  width: min(680px, calc(100vw - 32px)); box-sizing: border-box;
+  padding: 18px 20px 16px; color: var(--ink); background: var(--paper);
+  border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow);
+}
+.cite-dialog::backdrop { background: rgba(10, 16, 22, .55); }
+.cite-dialog h3 { margin: 0 0 10px; font-size: 1rem; }
+.cite-bib {
+  margin: 0; padding: 12px 14px; max-height: 55vh; overflow: auto;
+  font: .8rem/1.5 ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  white-space: pre-wrap; overflow-wrap: anywhere;
+  color: var(--ink); background: var(--accent-soft);
+  border: 1px solid var(--line); border-radius: 10px;
+}
+.cite-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.cite-actions .chip { text-decoration: none; border-bottom: 1px solid var(--line); }
+.cite-actions .chip:hover { color: var(--ink); }
+.chip-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.cite-actions .chip-primary:hover { color: var(--on-accent); }
+
 /* Filtering: each paper keeps its own number, every match shows even past the
    collapse point, and anything that does not match is hidden. */
 .pub-list li[data-n]::before { content: attr(data-n); }
@@ -514,7 +544,7 @@ footer a { color: var(--muted); }
 
   /* Interactive chrome has no meaning on paper. */
   .skip-link, .site-nav, .theme-toggle, .lang-toggle, .list-toggle,
-  .pub-selected, .pub-tools,
+  .pub-selected, .pub-tools, .cite-btn, .cite-dialog, .cite-all,
   .profile-link-card .badge, header::after { display: none !important; }
 
   /* Flatten the hero into a plain CV masthead. */

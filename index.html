@@ -44,7 +44,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:wght@500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css?v=36" />
+    <link rel="stylesheet" href="style.css?v=37" />
     <script>
       (function () {
         var t = null;
@@ -1456,11 +1456,28 @@
         </div>
         <button type="button" class="list-toggle" id="pub-toggle" aria-expanded="false" aria-controls="pub-list" data-show="Tampilkan semua 62 publikasi ▾" data-hide="Tampilkan lebih sedikit ▴">Tampilkan semua 62 publikasi ▾</button>
         <p class="meta"><a href="https://scholar.google.com/citations?user=IkUbP6sAAAAJ&hl=en" target="_blank" rel="noreferrer">Google Scholar</a> — h-index 8 · i10-index 7 · 307 <span data-i18n="lbl_citations">sitasi</span>.</p>
+        <p class="meta cite-all"><a href="/publications.bib" download data-i18n="cite_all">Unduh semua BibTeX</a></p>
+        <dialog class="cite-dialog" id="cite-dialog" aria-labelledby="cite-title">
+          <h3 id="cite-title" data-i18n="cite_title">Kutip publikasi ini (BibTeX)</h3>
+          <pre class="cite-bib" id="cite-bib" tabindex="0"></pre>
+          <div class="cite-actions">
+            <button type="button" class="chip chip-primary" id="cite-copy"><span data-i18n="cite_copy">Salin</span></button>
+            <a class="chip" id="cite-download" href="#" download="citation.bib"><span data-i18n="cite_download">Unduh .bib</span></a>
+            <button type="button" class="chip" id="cite-close"><span data-i18n="cite_close">Tutup</span></button>
+          </div>
+          <span hidden id="cite-btn-tpl" data-i18n="cite_btn">Kutip</span>
+          <span hidden id="cite-copied-tpl" data-i18n="cite_copied">Tersalin ✓</span>
+          <span hidden id="cite-error-tpl" data-i18n="cite_error">BibTeX untuk publikasi ini belum tersedia.</span>
+        </dialog>
       </section>
 
       <section id="grants" aria-labelledby="grants-heading">
         <h2 id="grants-heading" data-i18n="h_grants">Hibah Penelitian</h2>
         <ol class="grant-list">
+          <li><span class="item-title"><span data-i18n="grant_9">Pengembangan Sistem Pakar Berbasis Arsitektur Hybrid GNN-CNN untuk Deteksi Dini Penyakit Vascular Streak Dieback (VSD) pada Tanaman Kakao.</span></span><span class="year">2026</span></li>
+          <li><span class="item-title"><span data-i18n="grant_10">Graph Retrieval-Augmented Generation Question Answering System for Agricultural Big Data Management.</span></span><span class="year">2026</span></li>
+          <li><span class="item-title"><span data-i18n="grant_11">Analisis Sinyal Electronic Nose untuk Klasifikasi Varietas Kopi dengan Campuran Pinang Berdasarkan Karakteristik Aroma.</span></span><span class="year">2026</span></li>
+          <li><span class="item-title"><span data-i18n="grant_12">Ecological Footprint dan Praktik Sakralisasi Alam pada Ekonomi Perdesaan: Studi di Desa Adat dan Desa Konservasi di Jawa Timur.</span></span><span class="year">2026</span></li>
           <li><span class="item-title"><span data-i18n="grant_1">The Application of Machine Learning with Graph-Based Models for Agricultural Data Classification.</span></span><span class="year">2025</span></li>
           <li><span class="item-title"><span data-i18n="grant_2">Perancangan Model Enterprise Architecture (EA) dalam Pengembangan Sistem Informasi Pangan dan Gizi Terintegrasi untuk Mewujudkan Ketahanan dan Swasembada Pangan di Kabupaten Jember.</span></span><span class="year">2025</span></li>
           <li><span class="item-title"><span data-i18n="grant_3">Sistem Pakar Diagnosis Hama dan Penyakit Tanaman Padi Berbasis Deep Knowledge Graph.</span></span><span class="year">2024</span></li>
@@ -1557,6 +1574,6 @@
       <div>© <span id="year"></span> Muhammad Ariful Furqon — Universitas Jember · JAIST</div>
       <div class="print-url">https://ariful-furqon.github.io/</div>
     </footer>
-    <script src="script.js?v=23"></script>
+    <script src="script.js?v=24"></script>
   </body>
 </html>
