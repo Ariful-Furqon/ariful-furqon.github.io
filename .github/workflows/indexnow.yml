@@ -1,0 +1,28 @@
+name: Notify search engines (IndexNow)
+
+# After GitHub Pages publishes a new build, tell Bing and the other IndexNow
+# engines which pages changed, so they recrawl them within days instead of weeks.
+# The key file (<32 hex>.txt at the site root) proves the ping is ours.
+
+on:
+  page_build:
+  workflow_dispatch:
+    inputs:
+      all:
+        description: 'Submit every page, not only the ones the last commit changed'
+        type: boolean
+        default: false
+
+jobs:
+  ping:
+    if: github.event_name == 'workflow_dispatch' || github.event.build.status == 'built'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.x'
+      - name: Submit changed pages
+        run: python tools/indexnow.py ${{ inputs.all && '--all' || '' }}
