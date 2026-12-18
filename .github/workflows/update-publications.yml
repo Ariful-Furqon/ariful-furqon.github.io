@@ -6,6 +6,8 @@ name: Update publications
 #      BibTeX for the "Cite" buttons (tools/update_bib.py) -> a pull
 #      request to review first, because titles from these sources are sometimes
 #      misspelled or duplicated.
+#   3. Broken-link check (tools/check_links.py) -> one GitHub issue, kept up to date and
+#      closed automatically once every link works.
 # Can also be started by hand from the Actions tab.
 #
 # Needs: repository secret SERPAPI_KEY. For step 2, Settings > Actions > General >
@@ -78,3 +80,42 @@ jobs:
 
             Check titles and venues before merging. To reject an entry for good,
             add its title to `tools/pubs-ignore.txt` and close this PR.
+
+  # ---- 3. Broken links: keep one issue up to date ------------------------
+  # Runs alongside the update. Opens an issue "Broken links on the website" when a
+  # link is broken (GitHub emails the owner), rewrites it on later runs, and closes
+  # it once no link is broken. Timeouts are listed but do not open an issue alone.
+  links:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.x'
+
+      - name: Check links
+        id: links
+        run: python tools/check_links.py --report broken-links.md
+
+      - name: Open, update or close the broken-links issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BROKEN: ${{ steps.links.outputs.broken }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Broken links on the website"
+          number=$(gh issue list --state open --label broken-links --json number --jq '.[0].number // empty')
+          if [ "$BROKEN" -gt 0 ]; then
+            printf '\n[Weekly run](%s)\n' "$RUN_URL" >> broken-links.md
+            if [ -n "$number" ]; then
+              gh issue edit "$number" --body-file broken-links.md
+            else
+              gh label create broken-links --color d73a4a --description "Found by the weekly link check" 2>/dev/null || true
+              gh issue create --title "$title" --label broken-links --body-file broken-links.md
+            fi
+          elif [ -n "$number" ]; then
+            gh issue close "$number" --comment "No broken links in the [latest weekly check]($RUN_URL). Closing."
+          fi
