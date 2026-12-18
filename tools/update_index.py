@@ -21,15 +21,24 @@ What the script does:
     https://www.scimagojr.com/journalrank.php ("Download data"), then run
         python tools/update_index.py --sjr scimagojr.csv
 
+  * with --sinta, fills "sinta" from SINTA's journal search
+    (https://sinta.kemdiktisaintek.go.id/journals). A result counts only if one
+    of its ISSNs is the venue's (or, for a venue without ISSN, its name is the
+    same). SINTA refuses GitHub's servers, so run this on your own computer.
+        python tools/update_index.py --sinta
+
 Values already in the file are never overwritten (fix one by hand and it
-stays), except "scopus" when --sjr finds a quartile for that ISSN. SINTA ranks
-are entered by hand (from https://sinta.kemdiktisaintek.go.id/journals).
+stays), except "scopus" when --sjr finds a quartile for that ISSN. --sinta
+only fills ranks that are still null (add --sinta-refresh to redo them all,
+e.g. after an accreditation round).
 """
 
 import argparse
 import csv
+import html
 import io
 import json
+import re
 import os
 import sys
 import time
@@ -58,6 +67,39 @@ def issns_for(link):
     return ((w.get("primary_location") or {}).get("source") or {}).get("issn") or []
 
 
+def sinta_search(query):
+    """[(name, {ISSN without hyphen}, rank or None)] from one SINTA journal search page."""
+    page = U.fetch("https://sinta.kemdiktisaintek.go.id/journals?q=" + urllib.parse.quote_plus(query),
+                   {"User-Agent": U.BROWSER_UA})
+    out = []
+    for block in page.split('<div class="list-item row')[1:]:
+        name = re.search(r'class="affil-name[^>]*>\s*<a[^>]*>(.*?)<', block, re.S)
+        issns = re.findall(r"ISSN\s*:\s*([0-9Xx]{8})", block)
+        rank = re.search(r"\bS([1-6])\s*<span[^>]*>\s*Accredited", block)
+        if name:
+            out.append((html.unescape(name.group(1)).strip(), {i.upper() for i in issns},
+                        int(rank.group(1)) if rank else None))
+    return out
+
+
+def sinta_rank(venue, issns):
+    """SINTA rank for a venue, or None. Tries the name, the part before ':' or '(',
+    then each ISSN, and stops at the first result that really is this venue."""
+    wanted = {i.replace("-", "").upper() for i in issns}
+    queries = [venue, re.split(r"[:(]", venue)[0].strip()] + sorted(wanted)
+    for q in dict.fromkeys(q for q in queries if len(q) >= 4):
+        try:
+            results = sinta_search(q)
+        except (urllib.error.URLError, ValueError) as exc:
+            print("  SINTA failed for %r: %s" % (q, exc), file=sys.stderr)
+            return None
+        time.sleep(1.5)  # be gentle with SINTA
+        for name, found, rank in results:
+            if (wanted and wanted & found) or (not wanted and U.norm(name) == U.norm(venue)):
+                return rank, name
+    return None
+
+
 def read_sjr(path):
     """{ISSN without hyphen: (quartile or None)} from SCImago's CSV (semicolon-separated)."""
     with io.open(path, encoding="utf-8-sig") as fh:
@@ -76,6 +118,8 @@ def read_sjr(path):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--sjr", help="SCImago journalrank CSV to fill the Scopus quartiles from")
+    ap.add_argument("--sinta", action="store_true", help="fill missing SINTA ranks from SINTA's journal search")
+    ap.add_argument("--sinta-refresh", action="store_true", help="with --sinta: look up every venue again")
     args = ap.parse_args()
 
     try:
@@ -108,10 +152,25 @@ def main():
                         filled += 1
                     break
 
+    ranked = 0
+    if args.sinta:
+        for venue, entry in sorted(index.items()):
+            if entry["sinta"] is not None and not args.sinta_refresh:
+                continue
+            hit = sinta_rank(venue, entry["issn"])
+            if hit and hit[0]:
+                entry["sinta"] = hit[0]
+                ranked += 1
+                print("  SINTA %d  %s%s" % (hit[0], venue[:70], "" if U.norm(hit[1]) == U.norm(venue) else "  (SINTA: %s)" % hit[1][:50]))
+            elif hit:
+                print("  in SINTA, not accredited: %s" % venue[:70])
+            else:
+                print("  not in SINTA: %s" % venue[:70])
+
     U.write(INDEX_JSON, json.dumps(dict(sorted(index.items())), ensure_ascii=False, indent=1) + "\n")
-    print("pubindex.json: %d venues (%d new), %d Scopus labels set from SJR; "
+    print("pubindex.json: %d venues (%d new), %d Scopus labels set from SJR, %d SINTA ranks set; "
           "%d with a Scopus label, %d with a SINTA rank"
-          % (len(index), added, filled, sum(1 for e in index.values() if e["scopus"]),
+          % (len(index), added, filled, ranked, sum(1 for e in index.values() if e["scopus"]),
              sum(1 for e in index.values() if e["sinta"])))
 
 
