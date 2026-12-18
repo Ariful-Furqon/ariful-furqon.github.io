@@ -44,7 +44,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:wght@500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/style.css?v=38" />
+    <link rel="stylesheet" href="/style.css?v=39" />
     <script>
       (function () {
         var t = null;
@@ -1264,10 +1264,11 @@
         <a class="nav-logo" href="/ja/" aria-label="Muhammad Ariful Furqon">MAF</a>
         <ul class="nav-links">
           <li><a href="#about" data-i18n="h_about">自己紹介</a></li>
+          <li><a href="#news" data-i18n="nav_news">最新情報</a></li>
           <li><a href="#education" data-i18n="h_education">学歴</a></li>
           <li><a href="#positions" data-i18n="h_positions">職歴</a></li>
           <li><a href="#publications" data-i18n="h_publications">論文業績</a></li>
-          <li><a href="#grants" data-i18n="h_grants">研究助成</a></li>
+          <li><a href="#grants" data-i18n="nav_grants">研究助成</a></li>
           <li><a href="#patents" data-i18n="h_patents">知的財産</a></li>
           <li><a href="#teaching" data-i18n="h_teaching">担当科目</a></li>
           <li><a href="#contact" data-i18n="h_contact">連絡先</a></li>
@@ -1304,6 +1305,20 @@
       <section id="about" aria-labelledby="about-heading">
         <h2 id="about-heading" data-i18n="h_about">自己紹介</h2>
         <p data-i18n="about_text">私はジェンベル大学計算機科学部情報学科の常勤講師で、職位は助教です。研究分野は知識グラフの構築と応用、深層学習、自然言語処理で、主に植物の病害虫診断や農業収量予測に応用しています。現在、北陸先端科学技術大学院大学(JAIST)で博士課程に在学中です。</p>
+      </section>
+
+      <section id="news" aria-labelledby="news-heading">
+        <h2 id="news-heading" data-i18n="h_news">最新情報</h2>
+        <!-- Newest first. Each item needs its text in i18n.json (id/en/ja); dates without a
+             known month are plain years and need no translation. -->
+        <ul class="plain-list news-list">
+          <li><span class="yr">2026</span><span><span data-i18n="news_1">2026年度の研究助成4件が採択されました（チームメンバーとして参加）。農業ビッグデータ管理のためのGraph RAG（国際共同研究助成）や、カカオのVSD早期検出のためのハイブリッドGNN-CNNエキスパートシステム（PRGB）などです。</span> <a href="#grants" data-i18n="news_grants_link">研究助成の一覧へ</a></span></li>
+          <li><span class="yr" data-i18n="news_2_date">2026年11月</span><span><span data-i18n="news_2">Jurnal Masyarakat Informatika に論文が掲載されました：</span> <a href="https://doi.org/10.14710/jmasif.17.2.87838" target="_blank" rel="noreferrer">An Empirical Evaluation of MetaPath2Vec Initialization and GraphSAGE Aggregation for Link Prediction in Sparse Bipartite Knowledge Graphs</a></span></li>
+          <li><span class="yr">2026</span><span><span data-i18n="news_3">サーベイ論文のプレプリントを SSRN で公開しました：</span> <a href="https://doi.org/10.2139/ssrn.7782600" target="_blank" rel="noreferrer">Multimodal Knowledge Representation in Knowledge Graphs: Methods, Challenges, and Future Directions</a></span></li>
+          <li><span class="yr" data-i18n="news_4_date">2026年9月</span><span><span data-i18n="news_4">Preprints.org でプレプリントを公開しました：</span> <a href="https://doi.org/10.20944/preprints202609.1369.v1" target="_blank" rel="noreferrer">ME-Net: A Morpho-Evidential Gated Dual-Stream Network for Indonesian Hoax Detection</a></span></li>
+          <li><span class="yr" data-i18n="news_5_date">2026年4月</span><span><span data-i18n="news_5">Indonesian Journal of Electrical Engineering and Computer Science（IJEECS）に論文が掲載されました：</span> <a href="https://doi.org/10.11591/ijeecs.v42.i1.pp194-204" target="_blank" rel="noreferrer">A Graph Neural Network Framework for Vascular Streak Dieback Recognition</a></span></li>
+          <li><span class="yr" data-i18n="news_6_date">2026年2月</span><span><span data-i18n="news_6">Journal of Applied Agricultural Science and Technology に論文が掲載されました：</span> <a href="https://doi.org/10.55043/jaast.v10i1.332" target="_blank" rel="noreferrer">Rice Deep Knowledge Graph-Based Expert System: An Intelligent Solution for Identifying Rice Pests and Diseases</a></span></li>
+        </ul>
       </section>
 
       <section id="research" aria-labelledby="research-heading">

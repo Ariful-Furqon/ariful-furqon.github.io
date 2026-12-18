@@ -448,6 +448,8 @@ li:last-child { margin-bottom: 0; }
 .plain-list { list-style: none; padding-left: 0; }
 .plain-list li { display: flex; gap: 14px; padding: 5px 0; }
 .plain-list .yr { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; min-width: 160px; flex-shrink: 0; }
+.news-list .yr { min-width: 96px; }
+.news-list a { font-weight: 600; }
 
 .tight-text { color: var(--ink); }
 
@@ -565,6 +567,7 @@ footer a { color: var(--muted); }
   /* Interactive chrome has no meaning on paper. */
   .skip-link, .site-nav, .theme-toggle, .lang-toggle, .list-toggle,
   .pub-selected, .pub-tools, .cite-btn, .cite-dialog, .cite-all, .cites, .pdf-btn,
+  #news,
   .profile-link-card .badge, header::after { display: none !important; }
 
   /* Flatten the hero into a plain CV masthead. */
