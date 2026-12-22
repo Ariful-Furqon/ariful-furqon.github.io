@@ -363,6 +363,8 @@ li:last-child { margin-bottom: 0; }
 .chip:hover { border-color: var(--accent); }
 .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .chip-n { font-size: .74rem; opacity: .75; font-variant-numeric: tabular-nums; }
+/* Faded white on the accent fill falls below 4.5:1, so the selected chip shows its count at full strength. */
+.chip[aria-pressed="true"] .chip-n { opacity: 1; }
 .pub-count { margin: 8px 0 0; font-size: .85rem; color: var(--muted); }
 .pub-count:empty { display: none; }
 
