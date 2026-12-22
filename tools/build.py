@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Generate the English and Japanese pages from index.html.
+"""Generate the English and Japanese pages from index.html, and the research
+topic pages (all three languages) from topics.json.
 
 index.html is the Indonesian source of truth. Every translatable string is
 marked with data-i18n="<key>" in the markup, and the values live in i18n.json.
@@ -220,22 +221,24 @@ def stamp_date(today):
     print("stamped dateModified %s -> %s" % (match.group(2), stamp))
 
 
-def build_sitemap(base, langs, lastmod, image):
-    """One <url> per language, each listing all three as alternates."""
-    alternates = "".join(
-        '    <xhtml:link rel="alternate" hreflang="%s" href="%s%s" />\n' % (code, base, c["path"])
-        for code, c in langs.items())
-    alternates += '    <xhtml:link rel="alternate" hreflang="x-default" href="%s%s" />\n' % (
-        base, langs[SOURCE_LANG]["path"])
+def build_sitemap(base, langs, lastmod, image, topics=None):
+    """One <url> per language, each listing all three as alternates; then the same
+    for every research topic page."""
+    def alternates(paths):
+        out = "".join('    <xhtml:link rel="alternate" hreflang="%s" href="%s%s" />\n' % (code, base, p)
+                      for code, p in paths.items())
+        return out + '    <xhtml:link rel="alternate" hreflang="x-default" href="%s%s" />' % (
+            base, paths[SOURCE_LANG])
 
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'
            ' xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'
            ' xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    home = alternates({code: c["path"] for code, c in langs.items()})
     for code, cfg in langs.items():
         out.append("  <url>")
         out.append("    <loc>%s%s</loc>" % (base, cfg["path"]))
-        out.append(alternates.rstrip("\n"))
+        out.append(home)
         out.append("    <lastmod>%s</lastmod>" % lastmod)
         out.append("    <changefreq>weekly</changefreq>")
         out.append("    <priority>%s</priority>" % ("1.0" if code == SOURCE_LANG else "0.9"))
@@ -245,8 +248,169 @@ def build_sitemap(base, langs, lastmod, image):
         out.append("      <image:caption>%s</image:caption>" % esc(cfg["meta"]["sitemap_caption"]))
         out.append("    </image:image>")
         out.append("  </url>")
+    for topic in (topics or {}).values():
+        links = alternates(topic["paths"])
+        for code, path in topic["paths"].items():
+            out.append("  <url>")
+            out.append("    <loc>%s%s</loc>" % (base, path))
+            out.append(links)
+            out.append("    <lastmod>%s</lastmod>" % lastmod)
+            out.append("    <changefreq>monthly</changefreq>")
+            out.append("    <priority>%s</priority>" % ("0.8" if code == SOURCE_LANG else "0.7"))
+            out.append("  </url>")
     out.append("</urlset>")
     return "\n".join(out) + "\n"
+
+
+# --------------------------------------------------------------------------- research topic pages
+
+TOPIC_PAGE = """<!doctype html>
+<html lang="{lang}">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="{description}" />
+    <meta name="author" content="Muhammad Ariful Furqon" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="theme-color" content="#0f6e6e" />
+    <title>{meta_title}</title>
+    <link rel="icon" type="image/svg+xml" href="{favicon}" />
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="canonical" href="{url}" />
+{hreflang}
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Muhammad Ariful Furqon" />
+    <meta property="og:locale" content="{locale}" />
+    <meta property="og:title" content="{meta_title}" />
+    <meta property="og:description" content="{description}" />
+    <meta property="og:url" content="{url}" />
+    <meta property="og:image" content="{og_image}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="{og_image_alt}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{meta_title}" />
+    <meta name="twitter:description" content="{description}" />
+    <meta name="twitter:image" content="{og_image}" />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/source-sans-3-latin.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-latin.woff2" crossorigin />
+    <link rel="stylesheet" href="{stylesheet}" />
+    <script>
+      (function () {{
+        var t = null;
+        try {{ t = localStorage.getItem('theme'); }} catch (e) {{}}
+        if (t !== 'dark' && t !== 'light') {{
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }}
+        document.documentElement.setAttribute('data-theme', t);
+      }})();
+    </script>
+    <script type="application/ld+json">
+{jsonld}
+    </script>
+  </head>
+  <body>
+    <nav class="site-nav" aria-label="{nav_label}">
+      <div class="nav-inner">
+        <a class="nav-logo" href="{home}" aria-label="Muhammad Ariful Furqon">MAF</a>
+        <ul class="nav-links">
+          <li><a href="{home}">Muhammad Ariful Furqon</a></li>
+        </ul>
+        <div class="lang-toggle" role="group" aria-label="{language_label}">
+          {switcher}
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="{theme_label}" title="{theme_label}">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-15 1.8 3h-3.6L12 2zm0 20-1.8-3h3.6L12 22zM2 12l3-1.8v3.6L2 12zm20 0-3 1.8v-3.6l3 1.8zM4.9 4.9l3.4.6-2.1 2.7-1.3-3.3zm14.2 14.2-3.4-.6 2.1-2.7 1.3 3.3zM19.1 4.9l-1.3 3.3-2.1-2.7 3.4-.6zM4.9 19.1l1.3-3.3 2.1 2.7-3.4.6z" /></svg>
+        </button>
+      </div>
+    </nav>
+    <main class="page topic-page" id="main">
+      <p class="topic-back"><a href="{home}">{back}</a></p>
+      <h1>{title}</h1>
+      <p class="topic-lead">{lead}</p>
+{sections}
+      <section aria-labelledby="papers-heading">
+        <h2 id="papers-heading">{papers_h}</h2>
+        <ol class="topic-papers">
+{papers}
+        </ol>
+      </section>
+    </main>
+
+    <footer>
+      <div>© <span id="year"></span> Muhammad Ariful Furqon — Universitas Jember · JAIST</div>
+    </footer>
+    <script src="{script}"></script>
+  </body>
+</html>
+"""
+
+
+def build_topic(key, topic, lang, base, langs, home_html, pubs, orcid):
+    """One research topic page, generated whole from topics.json (no source HTML)."""
+    t = topic[lang]
+    cfg = langs[lang]
+    url = base + topic["paths"][lang]
+    home = "/" + cfg["path"]
+
+    head = re.search(r"<head>(.*?)</head>", home_html, re.S).group(1)
+    favicon = re.search(r'<link rel="icon" type="image/svg\+xml" href="([^"]+)"', head).group(1)
+    stylesheet = re.search(r'<link rel="stylesheet" href="([^"]+)"', head).group(1).lstrip("/")
+    script = re.search(r'<script src="([^"]+)"></script>', home_html).group(1).lstrip("/")
+    og_image = re.search(r'<meta property="og:image" content="([^"]+)"', head).group(1)
+
+    hreflang = "\n".join('    <link rel="alternate" hreflang="%s" href="%s%s" />' % (code, base, p)
+                         for code, p in topic["paths"].items())
+    hreflang += '\n    <link rel="alternate" hreflang="x-default" href="%s%s" />' % (
+        base, topic["paths"][SOURCE_LANG])
+    switcher = "".join(
+        '<a href="/%s" data-lang="%s" hreflang="%s" lang="%s"%s>%s</a>' % (
+            p, code, code, code, ' class="active" aria-current="page"' if code == lang else "", code.upper())
+        for code, p in topic["paths"].items())
+
+    sections = []
+    for i, sec in enumerate(t["sections"], 1):
+        paras = "\n".join("        <p>%s</p>" % esc(p) for p in sec["p"])
+        sections.append('      <section aria-labelledby="s%d-heading">\n        <h2 id="s%d-heading">%s</h2>\n%s\n'
+                        "      </section>" % (i, i, esc(sec["h"]), paras))
+
+    by_link = {link: (title, venue, year) for link, title, venue, year in pubs}
+    missing = [link for link in topic["papers"] if link not in by_link]
+    if missing:
+        sys.exit("build: topic %s lists papers not on the page: %s" % (key, ", ".join(missing)))
+    papers, mentions = [], []
+    for link in topic["papers"]:
+        title, venue, year = by_link[link]
+        papers.append('          <li><a href="%s" target="_blank" rel="noreferrer">%s</a>'
+                      '<span class="topic-paper-meta">%s%s</span></li>'
+                      % (esc(link), esc(title), esc(venue) + ", " if venue else "", year))
+        mentions.append({"@type": "ScholarlyArticle", "name": title, "url": link, "datePublished": str(year)})
+
+    jsonld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": t["title"],
+         "description": t["description"], "inLanguage": lang,
+         "isPartOf": {"@id": base + "#website"}, "author": {"@id": orcid},
+         "breadcrumb": {"@id": url + "#breadcrumb"},
+         "about": [{"@type": "Thing", "name": a["name"],
+                    "sameAs": "https://www.wikidata.org/wiki/" + a["wikidata"]} for a in topic["about"]],
+         "mentions": mentions},
+        {"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Muhammad Ariful Furqon", "item": base + cfg["path"]},
+            {"@type": "ListItem", "position": 2, "name": t["title"], "item": url}]},
+    ]}
+    jsonld = "      " + json.dumps(jsonld, ensure_ascii=False, indent=2).replace("\n", "\n      ")
+
+    return TOPIC_PAGE.format(
+        lang=lang, url=url, home=home, locale=cfg["locale"], favicon=favicon, hreflang=hreflang,
+        meta_title=esc(t["meta_title"]), description=esc(t["description"]), title=esc(t["title"]),
+        lead=esc(t["lead"]), back=esc(t["back"]), papers_h=esc(t["papers_h"]),
+        og_image=og_image, og_image_alt=esc(cfg["meta"]["og_image_alt"]),
+        stylesheet="/" + stylesheet, script="/" + script, jsonld=jsonld, switcher=switcher,
+        nav_label=esc(cfg["meta"]["nav_label"]), language_label=esc(cfg["meta"]["language_label"]),
+        theme_label=esc(cfg["meta"]["theme_label"]),
+        sections="\n".join(sections), papers="\n".join(papers))
 
 
 # --------------------------------------------------------------------------- publications JSON-LD
@@ -350,13 +514,38 @@ def main():
     config = json.loads(read("i18n.json"))
     base, langs = config["base"], config["languages"]
     source = read("index.html")
+    topics = {k: v for k, v in json.loads(read("topics.json")).items() if not k.startswith("_")}
+
+    # The home page links to each topic page; the link text comes from topics.json
+    # and the address is the topic page in the same language.
+    for key, topic in topics.items():
+        for lang, cfg in langs.items():
+            cfg["dict"]["topic_%s_link" % key] = topic[lang]["home_link"]
+        link = '<a href="/%s" data-i18n="topic_%s_link">%s</a>' % (
+            topic["paths"][SOURCE_LANG], key, esc(topic[SOURCE_LANG]["home_link"]))
+        if link not in source:
+            sys.exit("build: index.html should link to topic %s as\n  %s" % (key, link))
 
     for lang, cfg in langs.items():
         if lang == SOURCE_LANG:
             continue
+        html = build(lang, cfg, source, base, langs)
+        for key, topic in topics.items():
+            html = replace_once(html, 'href="/%s"' % topic["paths"][SOURCE_LANG],
+                                'href="/%s"' % topic["paths"][lang], "link to topic %s" % key)
         out = os.path.join(cfg["path"], "index.html").replace("\\", "/")
-        write(out, build(lang, cfg, source, base, langs))
+        write(out, html)
         print("built %s" % out)
+
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import update_bib
+    pubs = update_bib.page_pubs()
+    orcid = re.search(r'"@type": "Person",\s*"@id": "([^"]+)"', source).group(1)
+    for key, topic in topics.items():
+        for lang in langs:
+            out = topic["paths"][lang] + "index.html"
+            write(out, build_topic(key, topic, lang, base, langs, source, pubs, orcid))
+            print("built %s" % out)
 
     # index.html's dateModified is the single source of truth for the sitemap.
     lastmod = DATE_MODIFIED.search(source)
@@ -364,7 +553,7 @@ def main():
         sys.exit("build: no dateModified found in index.html")
     # The sitemap points image search at the portrait, not the social share card.
     image = re.search(r'"image": "([^"]+)"', source).group(1)
-    write("sitemap.xml", build_sitemap(base, langs, lastmod.group(2)[:10], image))
+    write("sitemap.xml", build_sitemap(base, langs, lastmod.group(2)[:10], image, topics))
     print("built sitemap.xml")
 
 

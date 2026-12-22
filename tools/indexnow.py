@@ -18,7 +18,11 @@ import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = "https://ariful-furqon.github.io/"
-PAGES = {"index.html": BASE, "en/index.html": BASE + "en/", "ja/index.html": BASE + "ja/"}
+def page_url(path):
+    """The address of a generated page (any .../index.html), or None for other files."""
+    if path == "index.html" or path.endswith("/index.html"):
+        return BASE + path[:-len("index.html")]
+    return None
 
 
 def key():
@@ -31,7 +35,7 @@ def key():
 def changed_pages():
     out = subprocess.run(["git", "diff", "--name-only", "HEAD~1", "HEAD"],
                          cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
-    return [PAGES[f] for f in out if f in PAGES]
+    return [u for u in map(page_url, out) if u]
 
 
 def main():
@@ -39,7 +43,11 @@ def main():
     ap.add_argument("--all", action="store_true", help="submit every page, changed or not")
     args = ap.parse_args()
 
-    urls = list(PAGES.values()) if args.all else changed_pages()
+    if args.all:
+        urls = sorted(filter(None, (page_url(p.relative_to(ROOT).as_posix())
+                                    for p in ROOT.rglob("index.html") if ".git" not in p.parts)))
+    else:
+        urls = changed_pages()
     if not urls:
         print("No page changed; nothing to submit.")
         return
