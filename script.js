@@ -56,6 +56,9 @@ pubItems.forEach((li, i) => {
   li.dataset.text = pubNorm(li.textContent);
 });
 
+// The paper's title (its link text), used to tell its buttons apart.
+const pubTitleOf = (li) => li.querySelector('a').textContent.trim();
+
 // "Cite" button on every paper (the selected copies below inherit it). The
 // BibTeX lives in /bibtex.json, keyed by the paper's link, made by
 // tools/update_bib.py; it is fetched on the first click only.
@@ -65,6 +68,8 @@ if (citeDialog && pubItems.length && typeof citeDialog.showModal === 'function')
   pubItems.forEach((li) => {
     li.insertAdjacentHTML('beforeend', ' <button type="button" class="cite-btn"></button>');
     li.lastElementChild.textContent = label;
+    // Every button reads "Cite"; name the paper too so screen readers can tell them apart.
+    li.lastElementChild.setAttribute('aria-label', label + ': ' + pubTitleOf(li));
   });
 
   const bibBox = document.getElementById('cite-bib');
@@ -166,6 +171,7 @@ if (pubItems.length && document.getElementById('cites-tpl')) {
         pdf.rel = 'noreferrer';
         pdf.title = pdfTitle;
         pdf.textContent = pdfLabel;
+        pdf.setAttribute('aria-label', pdfLabel + ': ' + pubTitleOf(li));
         add(pdf);
       }
     });
