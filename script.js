@@ -284,14 +284,20 @@ if (pubTools && pubItems.length) {
 // (scroll-padding-top in style.css) land just below it at every width.
 const siteNav = document.querySelector('.site-nav');
 if (siteNav) {
-  const setNavHeight = () => {
-    document.documentElement.style.setProperty('--nav-h', siteNav.offsetHeight + 'px');
+  const setNavHeight = (h) => {
+    document.documentElement.style.setProperty('--nav-h', h + 'px');
   };
-  setNavHeight();
   if ('ResizeObserver' in window) {
-    new ResizeObserver(setNavHeight).observe(siteNav);
+    // The observer reports the size on its first callback too, so there is no
+    // need to read offsetHeight here (that forced a layout mid-script).
+    new ResizeObserver(([entry]) => {
+      const box = entry.borderBoxSize && entry.borderBoxSize[0];
+      setNavHeight(box ? box.blockSize : siteNav.offsetHeight);
+    }).observe(siteNav);
   } else {
-    window.addEventListener('resize', setNavHeight);
+    const measure = () => setNavHeight(siteNav.offsetHeight);
+    measure();
+    window.addEventListener('resize', measure);
   }
 }
 
