@@ -1,0 +1,97 @@
+{
+  "_comment": "Research topic pages, built by tools/build.py into one page per language. Text is plain (no HTML); papers are links exactly as they appear in index.html's publication list, newest first. about: topics with their Wikidata items, for the page's JSON-LD.",
+  "agriculture": {
+    "paths": {"id": "riset/pertanian/", "en": "en/research/agriculture/", "ja": "ja/research/agriculture/"},
+    "about": [
+      {"name": "Knowledge graph", "wikidata": "Q33002955"},
+      {"name": "Graph neural network", "wikidata": "Q107750691"},
+      {"name": "Expert system", "wikidata": "Q184609"},
+      {"name": "Plant disease", "wikidata": "Q2662845"},
+      {"name": "Crop yield", "wikidata": "Q889514"},
+      {"name": "Agriculture", "wikidata": "Q11451"}
+    ],
+    "papers": [
+      "https://doi.org/10.55043/jaast.v10i1.332",
+      "https://doi.org/10.11591/ijeecs.v42.i1.pp194-204",
+      "https://doi.org/10.37595/mediainfo.v25i2.496",
+      "https://doi.org/10.14710/jmasif.17.2.87838",
+      "https://doi.org/10.2139/ssrn.7782600",
+      "https://doi.org/10.1109/ICoMMS66553.2025.11200184",
+      "https://doi.org/10.35143/jiter-pm.v3i4.6839",
+      "https://www.semanticscholar.org/paper/302211a4ff65d28382dd99a4b9963a6ed5bf997c",
+      "https://ijair.id/index.php/ijair/article/view/1022"
+    ],
+    "id": {
+      "title": "Knowledge Graph dan AI untuk Pertanian",
+      "meta_title": "Knowledge Graph dan AI untuk Pertanian — Muhammad Ariful Furqon",
+      "description": "Riset knowledge graph dan graph neural network untuk diagnosis hama dan penyakit padi, kakao, dan pisang, serta peramalan hasil panen di Indonesia.",
+      "lead": "Riset saya berfokus pada bagaimana knowledge graph dan graph neural network (GNN) dapat membantu petani Indonesia: mendiagnosis hama dan penyakit tanaman, meramalkan hasil panen, dan membawa teknologi itu langsung ke lahan.",
+      "sections": [
+        {"h": "Diagnosis hama dan penyakit tanaman", "p": [
+          "Saya membangun knowledge graph hama dan penyakit padi (2023), lalu mengembangkannya menjadi RiceDKG, sistem pakar yang menggabungkan knowledge graph dengan LSTM untuk diagnosis berbasis pola gejala. RiceDKG mendiagnosis benar 21 dari 25 kasus uji (akurasi 84%) dibandingkan penilaian pakar.",
+          "Untuk kakao, kerangka hibrida CNN–GNN mengenali penyakit vascular streak dieback (VSD) dari 1.000 foto daun yang diambil langsung di perkebunan Kabupaten Jember, dengan akurasi validasi 95,2% dan AUC sekitar 0,94. Untuk pisang, sistem pakar berbasis forward chaining dan certainty factor mencakup 10 hama dan penyakit dengan 37 gejala."
+        ]},
+        {"h": "Peramalan hasil panen", "p": [
+          "Model Agri-GNN merepresentasikan data hasil padi tahunan Indonesia sebagai graf temporal dan dilengkapi estimasi ketidakpastian (Monte Carlo Dropout). RMSE-nya 0,314, lebih baik daripada regresi linear (0,498) dan ARIMA (0,579). Tinjauan sistematis terhadap 20 studi (2015–2025) menunjukkan bahwa model deep learning dan hibrida makin dominan untuk prediksi hasil panen berbasis data penginderaan jauh."
+        ]},
+        {"h": "Graph learning pada knowledge graph kecil", "p": [
+          "Knowledge graph domain spesifik umumnya kecil dan jarang (sparse). Pada graf tanaman obat tradisional (99 herbal, 111 indikasi, 488 relasi), saya menunjukkan bahwa inisialisasi yang lebih kaya, aggregator yang lebih kompleks, dan model yang lebih dalam tidak otomatis memberi hasil lebih baik. Saat ini saya juga meneliti representasi pengetahuan multimodal dalam knowledge graph (2026)."
+        ]},
+        {"h": "Dari riset ke petani", "p": [
+          "Melalui pengabdian masyarakat di Desa Sukorejo, Kabupaten Jember, saya mengembangkan aplikasi smart farming GermasTani dan mendampingi petani selama enam bulan. Dari pendampingan itu terbentuk Kelompok Tani Digital, dan literasi digital petani meningkat, termasuk petani lanjut usia."
+        ]}
+      ],
+      "papers_h": "Publikasi terkait",
+      "back": "← Kembali ke profil",
+      "home_link": "Riset: Knowledge Graph dan AI untuk Pertanian →"
+    },
+    "en": {
+      "title": "Knowledge Graphs and AI for Agriculture",
+      "meta_title": "Knowledge Graphs and AI for Agriculture — Muhammad Ariful Furqon",
+      "description": "Research on knowledge graphs and graph neural networks for diagnosing rice, cocoa and banana pests and diseases and forecasting harvests in Indonesia.",
+      "lead": "My research asks how knowledge graphs and graph neural networks (GNNs) can help Indonesian farmers: diagnosing crop pests and diseases, forecasting harvests, and bringing these tools to the field.",
+      "sections": [
+        {"h": "Diagnosing crop pests and diseases", "p": [
+          "I built a knowledge graph of rice pests and diseases (2023) and developed it into RiceDKG, an expert system that combines the knowledge graph with an LSTM network to diagnose from symptom patterns. RiceDKG diagnosed 21 of 25 test cases correctly (84% accuracy) against expert judgement.",
+          "For cocoa, a hybrid CNN–GNN framework recognises vascular streak dieback (VSD) from 1,000 leaf photographs taken in plantations in Jember Regency, reaching 95.2% validation accuracy and an AUC of about 0.94. For bananas, an expert system based on forward chaining and certainty factors covers 10 pests and diseases with 37 symptoms."
+        ]},
+        {"h": "Forecasting harvests", "p": [
+          "Agri-GNN represents Indonesia's annual rice yields as a temporal graph and estimates its own uncertainty with Monte Carlo dropout. It reached an RMSE of 0.314, better than linear regression (0.498) and ARIMA (0.579). A systematic review of 20 studies (2015–2025) shows deep and hybrid models increasingly dominating crop-yield prediction from remote-sensing data."
+        ]},
+        {"h": "Graph learning on small knowledge graphs", "p": [
+          "Domain knowledge graphs are usually small and sparse. On a graph of traditional herbal medicine (99 herbs, 111 indications, 488 links) I showed that richer initialisation, more complex aggregators and deeper models do not automatically do better. I am also studying multimodal knowledge representation in knowledge graphs (2026)."
+        ]},
+        {"h": "From research to the field", "p": [
+          "In a community-service programme in Sukorejo village, Jember Regency, I developed the GermasTani smart-farming app and mentored farmers for six months. The programme formed a Digital Farmers Group and raised the farmers' digital literacy, older farmers included."
+        ]}
+      ],
+      "papers_h": "Related publications",
+      "back": "← Back to profile",
+      "home_link": "Research: Knowledge Graphs and AI for Agriculture →"
+    },
+    "ja": {
+      "title": "農業のためのナレッジグラフとAI",
+      "meta_title": "農業のためのナレッジグラフとAI — Muhammad Ariful Furqon",
+      "description": "イネ・カカオ・バナナの病害虫診断とインドネシアの収穫量予測のための、ナレッジグラフとグラフニューラルネットワークの研究。",
+      "lead": "私の研究は、ナレッジグラフとグラフニューラルネットワーク（GNN）がインドネシアの農家をどう支援できるかを探るものです。作物の病害虫の診断、収穫量の予測、そしてこれらの技術を現場に届けることに取り組んでいます。",
+      "sections": [
+        {"h": "作物の病害虫の診断", "p": [
+          "イネの病害虫に関するナレッジグラフを構築し（2023年）、それをナレッジグラフとLSTMを組み合わせて症状パターンから診断するエキスパートシステム「RiceDKG」へと発展させました。RiceDKGは、専門家の判断と比較して25件のテストケースのうち21件を正しく診断しました（正解率84%）。",
+          "カカオについては、ジェンベル県の農園で撮影した1,000枚の葉の写真から、CNNとGNNを組み合わせたハイブリッド手法でVSD（vascular streak dieback）を識別し、検証精度95.2%、AUC約0.94を達成しました。バナナについては、前向き推論（forward chaining）と確信度（certainty factor）に基づくエキスパートシステムで、10種類の病害虫と37の症状を扱っています。"
+        ]},
+        {"h": "収穫量の予測", "p": [
+          "Agri-GNNは、インドネシアの年間コメ収量を時系列グラフとして表現し、モンテカルロ・ドロップアウトで予測の不確実性も推定します。RMSEは0.314で、線形回帰（0.498）やARIMA（0.579）を上回りました。また、20件の研究（2015〜2025年）を対象とした系統的レビューでは、リモートセンシングデータを用いた収量予測で深層学習モデルとハイブリッドモデルが主流になりつつあることを示しました。"
+        ]},
+        {"h": "小規模ナレッジグラフにおけるグラフ学習", "p": [
+          "特定分野のナレッジグラフは一般に小規模で疎です。伝統的な薬用植物のグラフ（薬草99、効能111、関係488）を用いて、より豊かな初期化、より複雑な集約関数、より深いモデルが必ずしも良い結果につながらないことを示しました。現在は、ナレッジグラフにおけるマルチモーダルな知識表現についても研究しています（2026年）。"
+        ]},
+        {"h": "研究から現場へ", "p": [
+          "ジェンベル県スコレジョ村での地域貢献活動として、スマート農業アプリ「GermasTani」を開発し、6か月間にわたって農家を支援しました。この活動を通じて「デジタル農家グループ」が結成され、高齢の農家を含め、農家のデジタルリテラシーが向上しました。"
+        ]}
+      ],
+      "papers_h": "関連論文",
+      "back": "← プロフィールに戻る",
+      "home_link": "研究紹介：農業のためのナレッジグラフとAI →"
+    }
+  }
+}
