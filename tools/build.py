@@ -328,9 +328,22 @@ TOPIC_PAGE = """<!doctype html>
     </nav>
     <main class="page topic-page" id="main">
       <p class="topic-back"><a href="{home}">{back}</a></p>
-      <h1>{title}</h1>
-      <p class="topic-lead">{lead}</p>
+      <header class="topic-hero">
+        <div class="topic-hero-text">
+          <h1>{title}</h1>
+          <p class="topic-lead">{lead}</p>
+        </div>
+{illustration}
+      </header>
+      <section aria-labelledby="stats-heading">
+        <h2 id="stats-heading" class="visually-hidden">{stats_h}</h2>
+        <ul class="topic-stats">
+{stats}
+        </ul>
+      </section>
+      <div class="topic-grid">
 {sections}
+      </div>
       <section aria-labelledby="papers-heading">
         <h2 id="papers-heading">{papers_h}</h2>
         <ol class="topic-papers">
@@ -346,6 +359,30 @@ TOPIC_PAGE = """<!doctype html>
   </body>
 </html>
 """
+
+
+# Line icons for the section cards (24x24, drawn with currentColor).
+TOPIC_ICONS = {
+    "leaf": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z"/><path d="M5 19l8-8"/></svg>',
+    "chart": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-3M12 16V9M17 16V6"/><path d="M5 10l5-4 4 3 6-5"/></svg>',
+    "graph": '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><circle cx="19" cy="17" r="1.8"/><path d="M8.3 6.4l7.2.4M7.3 8.2l3.6 7.6M16.9 9.2l-3.8 6.6M14.5 18l2.7-.7"/></svg>',
+    "people": '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.3"/><path d="M15.8 14.2c2.4-.3 4.3 1.2 4.7 4.3"/></svg>',
+}
+
+# Decorative knowledge-graph drawing for the topic hero: an entity in the middle,
+# related entities around it, a few second-hop links. No text, so one for all languages.
+TOPIC_ILLUSTRATION = """        <svg class="topic-art" viewBox="0 0 260 200" aria-hidden="true">
+          <g stroke="rgba(255,255,255,.45)" stroke-width="2" fill="none">
+            <path d="M130 100 60 45M130 100 205 40M130 100 222 120M130 100 160 175M130 100 48 150M130 100 30 92"/>
+            <path d="M60 45 30 92M205 40 222 120M160 175 222 120M48 150 30 92" stroke-dasharray="4 5"/>
+          </g>
+          <circle cx="130" cy="100" r="30" fill="#5ecfc4"/>
+          <path d="M117 113c0-14 9-23 24-23 0 14-9 23-24 23zm0 0 11-11" fill="none" stroke="#0e3b3f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <g fill="#ffffff"><circle cx="60" cy="45" r="15"/><circle cx="205" cy="40" r="13"/><circle cx="222" cy="120" r="16"/></g>
+          <g fill="#ffd27a"><circle cx="160" cy="175" r="13"/><circle cx="48" cy="150" r="14"/></g>
+          <circle cx="30" cy="92" r="10" fill="#9fe3dc"/>
+          <g fill="rgba(255,255,255,.3)"><circle cx="245" cy="170" r="5"/><circle cx="100" cy="20" r="4"/><circle cx="12" cy="40" r="4"/></g>
+        </svg>"""
 
 
 def build_topic(key, topic, lang, base, langs, home_html, pubs, orcid):
@@ -372,9 +409,12 @@ def build_topic(key, topic, lang, base, langs, home_html, pubs, orcid):
 
     sections = []
     for i, sec in enumerate(t["sections"], 1):
-        paras = "\n".join("        <p>%s</p>" % esc(p) for p in sec["p"])
-        sections.append('      <section aria-labelledby="s%d-heading">\n        <h2 id="s%d-heading">%s</h2>\n%s\n'
-                        "      </section>" % (i, i, esc(sec["h"]), paras))
+        paras = "\n".join("          <p>%s</p>" % esc(p) for p in sec["p"])
+        sections.append('        <section class="topic-card" aria-labelledby="s%d-heading">\n'
+                        '          <h2 id="s%d-heading"><span class="topic-icon">%s</span>%s</h2>\n%s\n'
+                        "        </section>" % (i, i, TOPIC_ICONS[sec["icon"]], esc(sec["h"]), paras))
+    stats = "\n".join('          <li><strong>%s</strong><span>%s</span></li>' % (esc(x["n"]), esc(x["label"]))
+                       for x in t["stats"])
 
     by_link = {link: (title, venue, year) for link, title, venue, year in pubs}
     missing = [link for link in topic["papers"] if link not in by_link]
@@ -410,7 +450,8 @@ def build_topic(key, topic, lang, base, langs, home_html, pubs, orcid):
         stylesheet="/" + stylesheet, script="/" + script, jsonld=jsonld, switcher=switcher,
         nav_label=esc(cfg["meta"]["nav_label"]), language_label=esc(cfg["meta"]["language_label"]),
         theme_label=esc(cfg["meta"]["theme_label"]),
-        sections="\n".join(sections), papers="\n".join(papers))
+        sections="\n".join(sections), papers="\n".join(papers),
+        stats=stats, stats_h=esc(t["stats_h"]), illustration=TOPIC_ILLUSTRATION)
 
 
 # --------------------------------------------------------------------------- publications JSON-LD

@@ -32,7 +32,7 @@
     <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og-card.jpg" />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-sans-3-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-latin.woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css?v=43" />
+    <link rel="stylesheet" href="/style.css?v=44" />
     <script>
       (function () {
         var t = null;
@@ -192,25 +192,52 @@
     </nav>
     <main class="page topic-page" id="main">
       <p class="topic-back"><a href="/">← Kembali ke profil</a></p>
-      <h1>Knowledge Graph dan AI untuk Pertanian</h1>
-      <p class="topic-lead">Riset saya berfokus pada bagaimana knowledge graph dan graph neural network (GNN) dapat membantu petani Indonesia: mendiagnosis hama dan penyakit tanaman, meramalkan hasil panen, dan membawa teknologi itu langsung ke lahan.</p>
-      <section aria-labelledby="s1-heading">
-        <h2 id="s1-heading">Diagnosis hama dan penyakit tanaman</h2>
-        <p>Saya membangun knowledge graph hama dan penyakit padi (2023), lalu mengembangkannya menjadi RiceDKG, sistem pakar yang menggabungkan knowledge graph dengan LSTM untuk diagnosis berbasis pola gejala. RiceDKG mendiagnosis benar 21 dari 25 kasus uji (akurasi 84%) dibandingkan penilaian pakar.</p>
-        <p>Untuk kakao, kerangka hibrida CNN–GNN mengenali penyakit vascular streak dieback (VSD) dari 1.000 foto daun yang diambil langsung di perkebunan Kabupaten Jember, dengan akurasi validasi 95,2% dan AUC sekitar 0,94. Untuk pisang, sistem pakar berbasis forward chaining dan certainty factor mencakup 10 hama dan penyakit dengan 37 gejala.</p>
+      <header class="topic-hero">
+        <div class="topic-hero-text">
+          <h1>Knowledge Graph dan AI untuk Pertanian</h1>
+          <p class="topic-lead">Riset saya berfokus pada bagaimana knowledge graph dan graph neural network (GNN) dapat membantu petani Indonesia: mendiagnosis hama dan penyakit tanaman, meramalkan hasil panen, dan membawa teknologi itu langsung ke lahan.</p>
+        </div>
+        <svg class="topic-art" viewBox="0 0 260 200" aria-hidden="true">
+          <g stroke="rgba(255,255,255,.45)" stroke-width="2" fill="none">
+            <path d="M130 100 60 45M130 100 205 40M130 100 222 120M130 100 160 175M130 100 48 150M130 100 30 92"/>
+            <path d="M60 45 30 92M205 40 222 120M160 175 222 120M48 150 30 92" stroke-dasharray="4 5"/>
+          </g>
+          <circle cx="130" cy="100" r="30" fill="#5ecfc4"/>
+          <path d="M117 113c0-14 9-23 24-23 0 14-9 23-24 23zm0 0 11-11" fill="none" stroke="#0e3b3f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <g fill="#ffffff"><circle cx="60" cy="45" r="15"/><circle cx="205" cy="40" r="13"/><circle cx="222" cy="120" r="16"/></g>
+          <g fill="#ffd27a"><circle cx="160" cy="175" r="13"/><circle cx="48" cy="150" r="14"/></g>
+          <circle cx="30" cy="92" r="10" fill="#9fe3dc"/>
+          <g fill="rgba(255,255,255,.3)"><circle cx="245" cy="170" r="5"/><circle cx="100" cy="20" r="4"/><circle cx="12" cy="40" r="4"/></g>
+        </svg>
+      </header>
+      <section aria-labelledby="stats-heading">
+        <h2 id="stats-heading" class="visually-hidden">Angka kunci</h2>
+        <ul class="topic-stats">
+          <li><strong>84%</strong><span>akurasi diagnosis RiceDKG (21 dari 25 kasus)</span></li>
+          <li><strong>95,2%</strong><span>akurasi validasi deteksi VSD pada kakao</span></li>
+          <li><strong>0,314</strong><span>RMSE peramalan hasil padi Agri-GNN</span></li>
+          <li><strong>6 bulan</strong><span>pendampingan petani dengan GermasTani</span></li>
+        </ul>
       </section>
-      <section aria-labelledby="s2-heading">
-        <h2 id="s2-heading">Peramalan hasil panen</h2>
-        <p>Model Agri-GNN merepresentasikan data hasil padi tahunan Indonesia sebagai graf temporal dan dilengkapi estimasi ketidakpastian (Monte Carlo Dropout). RMSE-nya 0,314, lebih baik daripada regresi linear (0,498) dan ARIMA (0,579). Tinjauan sistematis terhadap 20 studi (2015–2025) menunjukkan bahwa model deep learning dan hibrida makin dominan untuk prediksi hasil panen berbasis data penginderaan jauh.</p>
-      </section>
-      <section aria-labelledby="s3-heading">
-        <h2 id="s3-heading">Graph learning pada knowledge graph kecil</h2>
-        <p>Knowledge graph domain spesifik umumnya kecil dan jarang (sparse). Pada graf tanaman obat tradisional (99 herbal, 111 indikasi, 488 relasi), saya menunjukkan bahwa inisialisasi yang lebih kaya, aggregator yang lebih kompleks, dan model yang lebih dalam tidak otomatis memberi hasil lebih baik. Saat ini saya juga meneliti representasi pengetahuan multimodal dalam knowledge graph (2026).</p>
-      </section>
-      <section aria-labelledby="s4-heading">
-        <h2 id="s4-heading">Dari riset ke petani</h2>
-        <p>Melalui pengabdian masyarakat di Desa Sukorejo, Kabupaten Jember, saya mengembangkan aplikasi smart farming GermasTani dan mendampingi petani selama enam bulan. Dari pendampingan itu terbentuk Kelompok Tani Digital, dan literasi digital petani meningkat, termasuk petani lanjut usia.</p>
-      </section>
+      <div class="topic-grid">
+        <section class="topic-card" aria-labelledby="s1-heading">
+          <h2 id="s1-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z"/><path d="M5 19l8-8"/></svg></span>Diagnosis hama dan penyakit tanaman</h2>
+          <p>Saya membangun knowledge graph hama dan penyakit padi (2023), lalu mengembangkannya menjadi RiceDKG, sistem pakar yang menggabungkan knowledge graph dengan LSTM untuk diagnosis berbasis pola gejala. RiceDKG mendiagnosis benar 21 dari 25 kasus uji (akurasi 84%) dibandingkan penilaian pakar.</p>
+          <p>Untuk kakao, kerangka hibrida CNN–GNN mengenali penyakit vascular streak dieback (VSD) dari 1.000 foto daun yang diambil langsung di perkebunan Kabupaten Jember, dengan akurasi validasi 95,2% dan AUC sekitar 0,94. Untuk pisang, sistem pakar berbasis forward chaining dan certainty factor mencakup 10 hama dan penyakit dengan 37 gejala.</p>
+        </section>
+        <section class="topic-card" aria-labelledby="s2-heading">
+          <h2 id="s2-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-3M12 16V9M17 16V6"/><path d="M5 10l5-4 4 3 6-5"/></svg></span>Peramalan hasil panen</h2>
+          <p>Model Agri-GNN merepresentasikan data hasil padi tahunan Indonesia sebagai graf temporal dan dilengkapi estimasi ketidakpastian (Monte Carlo Dropout). RMSE-nya 0,314, lebih baik daripada regresi linear (0,498) dan ARIMA (0,579). Tinjauan sistematis terhadap 20 studi (2015–2025) menunjukkan bahwa model deep learning dan hibrida makin dominan untuk prediksi hasil panen berbasis data penginderaan jauh.</p>
+        </section>
+        <section class="topic-card" aria-labelledby="s3-heading">
+          <h2 id="s3-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><circle cx="19" cy="17" r="1.8"/><path d="M8.3 6.4l7.2.4M7.3 8.2l3.6 7.6M16.9 9.2l-3.8 6.6M14.5 18l2.7-.7"/></svg></span>Graph learning pada knowledge graph kecil</h2>
+          <p>Knowledge graph domain spesifik umumnya kecil dan jarang (sparse). Pada graf tanaman obat tradisional (99 herbal, 111 indikasi, 488 relasi), saya menunjukkan bahwa inisialisasi yang lebih kaya, aggregator yang lebih kompleks, dan model yang lebih dalam tidak otomatis memberi hasil lebih baik. Saat ini saya juga meneliti representasi pengetahuan multimodal dalam knowledge graph (2026).</p>
+        </section>
+        <section class="topic-card" aria-labelledby="s4-heading">
+          <h2 id="s4-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.3"/><path d="M15.8 14.2c2.4-.3 4.3 1.2 4.7 4.3"/></svg></span>Dari riset ke petani</h2>
+          <p>Melalui pengabdian masyarakat di Desa Sukorejo, Kabupaten Jember, saya mengembangkan aplikasi smart farming GermasTani dan mendampingi petani selama enam bulan. Dari pendampingan itu terbentuk Kelompok Tani Digital, dan literasi digital petani meningkat, termasuk petani lanjut usia.</p>
+        </section>
+      </div>
       <section aria-labelledby="papers-heading">
         <h2 id="papers-heading">Publikasi terkait</h2>
         <ol class="topic-papers">
