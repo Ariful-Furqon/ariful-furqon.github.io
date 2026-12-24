@@ -282,7 +282,7 @@ li:last-child { margin-bottom: 0; }
   font-weight: 600; color: var(--ink); border-bottom: 1px solid transparent;
 }
 .pub-list li > a:first-child:hover { color: var(--link); border-color: var(--link); }
-.pub-list li > a:first-child::after { content: " ↗"; font-weight: 400; color: var(--muted); }
+.pub-list li > a:first-child::after { content: "\00a0↗"; font-weight: 400; color: var(--muted); }
 
 /* Grants and IP: title on the left, year as a badge on the right. */
 .grant-list li { display: flex; align-items: flex-start; gap: 16px; }
@@ -395,8 +395,8 @@ li:last-child { margin-bottom: 0; }
 
 /* Cite button (one per paper) and the BibTeX dialog. */
 .cite-btn {
-  margin-left: 2px; padding: 0 8px;
-  font: inherit; font-size: .74rem; font-weight: 600; line-height: 1.6;
+  margin-left: 2px; padding: 0 10px;
+  font: inherit; font-size: .74rem; font-weight: 600; line-height: 24px;
   color: var(--link); background: transparent;
   border: 1px solid var(--line); border-radius: 999px;
   cursor: pointer; vertical-align: 1px;
@@ -432,8 +432,8 @@ li:last-child { margin-bottom: 0; }
   font-variant-numeric: tabular-nums; cursor: help;
 }
 .pub-list li > a.pdf-btn, .pub-selected-list li > a.pdf-btn {
-  display: inline-block; padding: 0 8px;
-  font-size: .74rem; font-weight: 600; line-height: 1.6;
+  display: inline-block; padding: 0 10px;
+  font-size: .74rem; font-weight: 600; line-height: 24px;
   color: var(--link); border: 1px solid var(--line); border-radius: 999px;
   vertical-align: 1px; text-decoration: none;
   transition: background .15s ease, border-color .15s ease, color .15s ease;
@@ -558,7 +558,10 @@ footer a { color: var(--muted); }
   header h1 { font-size: 1.55rem; }
   :root[lang="ja"] .name-ja { font-size: .85rem; }
   .avatar { width: 108px; height: 108px; }
-  .profile-links-grid { grid-template-columns: 1fr; }
+  .profile-links-grid { gap: 10px; }
+  .profile-link-card { padding: 10px 12px; }
+  .profile-link-text { min-width: 0; font-size: .92rem; }
+  .profile-link-url { display: none; }
   .links { display: flex; flex-wrap: wrap; justify-content: center; }
   .plain-list li { flex-direction: column; gap: 2px; }
   .plain-list .yr { min-width: auto; }

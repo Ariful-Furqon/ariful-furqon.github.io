@@ -310,7 +310,7 @@ if (cvPrint) {
 
 // Highlight the nav link for the section currently on screen.
 const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
-if (navLinks.length && 'IntersectionObserver' in window) {
+if (navLinks.length) {
   const linkFor = new Map();
   const sections = [];
   navLinks.forEach((a) => {
@@ -336,13 +336,24 @@ if (navLinks.length && 'IntersectionObserver' in window) {
     }
   };
 
-  const visible = new Set();
+  // The current section is the last one whose top has passed a line just below the
+  // navbar. The end of the page is special: its short sections never get that far
+  // up, so there the one that was clicked counts, or else the last one.
+  const LINE = 120;
+  let shown = null;
   const setCurrent = () => {
-    // Several sections can be on screen at once; the topmost one wins.
-    const current = sections.find((s) => visible.has(s));
+    let current = null;
+    sections.forEach((s) => { if (s.getBoundingClientRect().top <= LINE) current = s; });
+    const page = document.documentElement;
+    if (window.scrollY > 0 && window.innerHeight + window.scrollY >= page.scrollHeight - 4) {
+      const target = sections.find((s) => '#' + s.id === location.hash);
+      current = target && target.getBoundingClientRect().top > 0 ? target : sections[sections.length - 1];
+    }
+    if (current === shown) return;
+    shown = current;
     navLinks.forEach((a) => {
-      const on = current && linkFor.get(current) === a;
-      a.classList.toggle('is-current', !!on);
+      const on = !!current && linkFor.get(current) === a;
+      a.classList.toggle('is-current', on);
       if (on) {
         a.setAttribute('aria-current', 'true');
         revealInNav(a);
@@ -351,18 +362,16 @@ if (navLinks.length && 'IntersectionObserver' in window) {
       }
     });
   };
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (e.isIntersecting) {
-        visible.add(e.target);
-      } else {
-        visible.delete(e.target);
-      }
-    });
-    setCurrent();
-  }, { rootMargin: '-64px 0px -55% 0px' });
-  sections.forEach((s) => observer.observe(s));
+  let queued = false;
+  const queue = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; setCurrent(); });
+  };
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  window.addEventListener('hashchange', queue);
+  queue();
 }
 
 // Dark / light theme toggle (initial value is set inline in <head> to avoid a flash).
