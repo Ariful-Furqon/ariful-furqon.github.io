@@ -110,15 +110,15 @@
         "topic": "health",
         "id": {
           "h": "AI dan Analisis Data untuk Kesehatan",
-          "p": "Klasifikasi kanker payudara dan aritmia, analisis data stroke dan COVID-19, serta sistem pendukung keputusan gagal jantung berbasis web semantik."
+          "p": "Klasifikasi kanker payudara, analisis data stroke dan COVID-19, serta sistem pendukung keputusan gagal jantung berbasis web semantik."
         },
         "en": {
           "h": "AI and Data Analysis for Health",
-          "p": "Classifying breast cancer and arrhythmia, analysing stroke and COVID-19 data, and decision support for heart failure based on the semantic web."
+          "p": "Classifying breast cancer, analysing stroke and COVID-19 data, and decision support for heart failure based on the semantic web."
         },
         "ja": {
           "h": "医療・健康のためのAIとデータ分析",
-          "p": "乳がんと不整脈の分類、脳卒中やCOVID-19のデータ分析、セマンティックウェブに基づく心不全の意思決定支援システム。"
+          "p": "乳がんの分類、脳卒中やCOVID-19のデータ分析、セマンティックウェブに基づく心不全の意思決定支援システム。"
         }
       },
       {
@@ -1017,10 +1017,6 @@
         "wikidata": "Q12202"
       },
       {
-        "name": "Arrhythmia",
-        "wikidata": "Q189331"
-      },
-      {
         "name": "Heart failure",
         "wikidata": "Q181754"
       },
@@ -1032,7 +1028,6 @@
     "papers": [
       "https://doi.org/10.31284/j.integer.2026.v11i1.7984",
       "https://doi.org/10.35143/jkt.v10i1.6307",
-      "https://scholar.google.com/scholar?q=Arrhythmia%20Classification%20Using%20EfficientNet-V2%20with%202-D%20Scalogram%20Image%20Representation",
       "https://doi.org/10.48550/arxiv.2011.07679",
       "https://doi.org/10.13140/RG.2.2.29186.71363",
       "https://doi.org/10.1109/ICITISEE.2018.8720984"
@@ -1040,7 +1035,7 @@
     "id": {
       "title": "AI dan Analisis Data untuk Kesehatan",
       "meta_title": "AI dan Analisis Data untuk Kesehatan — Muhammad Ariful Furqon",
-      "description": "Riset AI dan analisis data kesehatan: klasifikasi kanker payudara dan aritmia, faktor risiko stroke, prediksi gagal jantung, dan penyebaran COVID-19.",
+      "description": "Riset AI dan analisis data kesehatan: klasifikasi kanker payudara, faktor risiko stroke, prediksi gagal jantung, dan penyebaran COVID-19.",
       "lead": "Topik ini menggunakan machine learning, analisis data, dan web semantik untuk membantu memahami penyakit dan mendukung keputusan di bidang kesehatan.",
       "sections": [
         {
@@ -1051,10 +1046,9 @@
           "icon": "shield"
         },
         {
-          "h": "Stroke dan aritmia",
+          "h": "Faktor risiko stroke",
           "p": [
-            "Analisis data eksploratori pada dataset prediksi stroke menemukan hubungan yang signifikan antara stroke dan usia, hipertensi, penyakit jantung, serta rata-rata kadar glukosa. Peran indeks massa tubuh lebih lemah.",
-            "Untuk aritmia, penelitian ini mengklasifikasikan citra skalogram 2-D menggunakan EfficientNet-V2."
+            "Analisis data eksploratori pada dataset prediksi stroke menemukan hubungan yang signifikan antara stroke dan usia, hipertensi, penyakit jantung, serta rata-rata kadar glukosa. Peran indeks massa tubuh lebih lemah."
           ],
           "icon": "pulse"
         },
@@ -1097,7 +1091,7 @@
     "en": {
       "title": "AI and Data Analysis for Health",
       "meta_title": "AI and Data Analysis for Health — Muhammad Ariful Furqon",
-      "description": "AI and data analysis for health: classifying breast cancer and arrhythmia, stroke risk factors, heart-failure prediction, and the spread of COVID-19.",
+      "description": "AI and data analysis for health: classifying breast cancer, stroke risk factors, heart-failure prediction, and the spread of COVID-19.",
       "lead": "This topic uses machine learning, data analysis and the semantic web to help understand disease and support decisions in healthcare.",
       "sections": [
         {
@@ -1108,10 +1102,9 @@
           "icon": "shield"
         },
         {
-          "h": "Stroke and arrhythmia",
+          "h": "Stroke risk factors",
           "p": [
-            "Exploratory data analysis of a stroke-prediction dataset found significant relationships between stroke and age, hypertension, heart disease and average glucose level. Body mass index played a weaker role.",
-            "For arrhythmia, the research classifies 2-D scalogram images with EfficientNet-V2."
+            "Exploratory data analysis of a stroke-prediction dataset found significant relationships between stroke and age, hypertension, heart disease and average glucose level. Body mass index played a weaker role."
           ],
           "icon": "pulse"
         },
@@ -1154,7 +1147,7 @@
     "ja": {
       "title": "医療・健康のためのAIとデータ分析",
       "meta_title": "医療・健康のためのAIとデータ分析 — Muhammad Ariful Furqon",
-      "description": "医療・健康のためのAIとデータ分析の研究：乳がんと不整脈の分類、脳卒中のリスク要因、心不全の予測、COVID-19の感染拡大の分析。",
+      "description": "医療・健康のためのAIとデータ分析の研究：乳がんの分類、脳卒中のリスク要因、心不全の予測、COVID-19の感染拡大の分析。",
       "lead": "機械学習、データ分析、セマンティックウェブを用いて、病気の理解と医療分野の意思決定を支援する研究です。",
       "sections": [
         {
@@ -1165,10 +1158,9 @@
           "icon": "shield"
         },
         {
-          "h": "脳卒中と不整脈",
+          "h": "脳卒中のリスク要因",
           "p": [
-            "脳卒中予測データセットの探索的データ分析により、脳卒中と年齢、高血圧、心疾患、平均血糖値との間に有意な関係を確認しました。BMIとの関係はより弱いものでした。",
-            "不整脈については、2次元スカログラム画像をEfficientNet-V2で分類する研究を行いました。"
+            "脳卒中予測データセットの探索的データ分析により、脳卒中と年齢、高血圧、心疾患、平均血糖値との間に有意な関係を確認しました。BMIとの関係はより弱いものでした。"
           ],
           "icon": "pulse"
         },
@@ -1444,10 +1436,7 @@
         "id": "NLP",
         "en": "NLP",
         "ja": "自然言語処理",
-        "topic": "nlp",
-        "papers": [
-          "https://scholar.google.com/scholar?q=Indonesian%20Hoax%20News%20Detection%20Using%20One-Dimensional%20Convolutional%20Neural%20Network"
-        ]
+        "topic": "nlp"
       },
       {
         "id": "Pemerintahan Digital",
