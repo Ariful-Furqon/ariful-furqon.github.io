@@ -829,6 +829,24 @@ def sync_publications_jsonld():
         print("synced publication JSON-LD (%d items)" % len(items))
 
 
+def sync_topic_cards(html, home_topics):
+    """Write the topic cards into index.html, between their two marker comments."""
+    cards = "\n".join(
+        '          <li><span class="topic-icon" aria-hidden="true">%s</span>'
+        '<h3><a href="/%s" data-i18n="topic_%s_h">%s</a></h3><p data-i18n="topic_%s_p">%s</p></li>' % (
+            TOPIC_ICONS[topic["icon"]], topic["paths"][SOURCE_LANG], key, esc(theme[SOURCE_LANG]["h"]),
+            key, esc(theme[SOURCE_LANG]["p"])) for key, theme, topic in home_topics)
+    block = re.compile(r"(<!-- topic cards: [^>]*-->\n).*?( *<!-- /topic cards -->)", re.S)
+    if len(block.findall(html)) != 1:
+        sys.exit("build: index.html needs one pair of topic cards comments")
+    new = block.sub(lambda m: '%s        <ul class="home-topics">\n%s\n        </ul>\n%s' % (
+        m.group(1), cards, m.group(2)), html)
+    if new != html:
+        write("index.html", new)
+        print("synced topic cards (%d)" % len(home_topics))
+    return new
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--stamp-date", action="store_true",
@@ -847,16 +865,14 @@ def main():
     index = topics.pop("index")
     graph = topics.pop("graph")
 
-    # The home page links to each topic page that has a home_link; the link text comes from topics.json
-    # and the address is the topic page in the same language.
-    home_topics = {k: v for k, v in topics.items() if "home_link" in v[SOURCE_LANG]}
-    for key, topic in home_topics.items():
+    # The topic cards under "Research Interests" come from topics.json; each language gets its own
+    # text and the address of the topic page in the same language.
+    home_topics = [(theme["topic"], theme, topics[theme["topic"]]) for theme in index["themes"]]
+    for key, theme, _topic in home_topics:
         for lang, cfg in langs.items():
-            cfg["dict"]["topic_%s_link" % key] = topic[lang]["home_link"]
-        link = '<a href="/%s" data-i18n="topic_%s_link">%s</a>' % (
-            topic["paths"][SOURCE_LANG], key, esc(topic[SOURCE_LANG]["home_link"]))
-        if link not in source:
-            sys.exit("build: index.html should link to topic %s as\n  %s" % (key, link))
+            cfg["dict"]["topic_%s_h" % key] = theme[lang]["h"]
+            cfg["dict"]["topic_%s_p" % key] = theme[lang]["p"]
+    source = sync_topic_cards(source, home_topics)
 
     singles = [("topic_index_link", index), ("graph_link", graph)]
     for name, page in singles:
@@ -878,7 +894,7 @@ def main():
         if lang == SOURCE_LANG:
             continue
         html = build(lang, cfg, source, base, langs)
-        for key, topic in home_topics.items():
+        for key, _theme, topic in home_topics:
             html = replace_once(html, 'href="/%s"' % topic["paths"][SOURCE_LANG],
                                 'href="/%s"' % topic["paths"][lang], "link to topic %s" % key)
         for name, page in singles:

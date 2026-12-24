@@ -35,6 +35,31 @@ if (pubList && pubToggle) {
   });
 }
 
+// Grants and intellectual property: the newest few, the rest behind a button.
+// The button is hidden in the markup, so without JS the full lists stay visible.
+const RECORDS_SHOWN = 5;
+['grants', 'patents'].forEach((name) => {
+  const section = document.getElementById(name);
+  const button = document.getElementById(name + '-toggle');
+  const list = section && section.querySelector('.grant-list');
+  if (!list || !button || !pubToggle || list.children.length <= RECORDS_SHOWN + 1) return;
+  const show = button.textContent.replace('{n}', list.children.length);
+  Array.from(list.children).slice(RECORDS_SHOWN).forEach((li) => li.classList.add('is-extra'));
+  list.classList.add('collapsed');
+  list.id = name + '-list';
+  button.setAttribute('aria-controls', list.id);
+  button.textContent = show;
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    const collapsed = list.classList.toggle('collapsed');
+    button.setAttribute('aria-expanded', String(!collapsed));
+    button.textContent = collapsed ? show : pubToggle.dataset.hide;
+    if (collapsed && section.getBoundingClientRect().top < 0) {
+      section.scrollIntoView({ behavior: reducedMotion ? 'instant' : 'smooth' });
+    }
+  });
+});
+
 // Publication search and type filter. The type is read from the venue, so new
 // entries added by tools/update_pubs.py are sorted without any extra markup;
 // anything that matches none of these patterns counts as a journal article.
@@ -145,6 +170,7 @@ const tplText = (id) => (document.getElementById(id) || {}).textContent || '';
 if (pubItems.length && document.getElementById('cites-tpl')) {
   fetch('/pubmeta.json').then((r) => (r.ok ? r.json() : {})).then((meta) => {
     const citesLabel = tplText('cites-tpl');
+    const citesOne = tplText('cites-one-tpl');
     const citesTitle = tplText('cites-title-tpl');
     const pdfLabel = tplText('pdf-btn-tpl');
     const pdfTitle = tplText('pdf-title-tpl');
@@ -160,7 +186,7 @@ if (pubItems.length && document.getElementById('cites-tpl')) {
         const badge = document.createElement('span');
         badge.className = 'cites';
         badge.title = citesTitle;
-        badge.textContent = citesLabel.replace('{n}', info.cites);
+        badge.textContent = info.cites === 1 ? citesOne : citesLabel.replace('{n}', info.cites);
         add(badge);
       }
       if (info.pdf) {

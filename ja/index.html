@@ -44,7 +44,7 @@
     <meta name="twitter:image:alt" content="Muhammad Ariful Furqon のプロフィールカード" />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-sans-3-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-latin.woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css?v=54" />
+    <link rel="stylesheet" href="/style.css?v=55" />
     <script>
       (function () {
         var t = null;
@@ -2507,6 +2507,10 @@
           <p class="links">
             <a href="mailto:ariful.furqon@unej.ac.id">ariful.furqon@unej.ac.id</a><span class="sep">·</span><a href="mailto:ariful.furqon@jaist.ac.jp">ariful.furqon@jaist.ac.jp</a>
           </p>
+          <p class="hero-actions">
+            <a class="is-main" href="/cv/Muhammad-Ariful-Furqon-CV-ja.pdf" download data-i18n="hero_cv">CV をダウンロード</a>
+            <a href="https://scholar.google.com/citations?user=IkUbP6sAAAAJ&hl=en" target="_blank" rel="noreferrer">Google Scholar</a>
+          </p>
         </div>
       </header>
 
@@ -2543,7 +2547,16 @@
           <li data-i18n="ri_4">自然言語処理</li>
           <li data-i18n="ri_5">ゲーム開発</li>
         </ul>
-        <p class="topic-link"><a href="/ja/research/agriculture/" data-i18n="topic_agriculture_link">研究紹介：農業のためのナレッジグラフとAI →</a></p>
+        <!-- topic cards: written by tools/build.py from topics.json -->
+        <ul class="home-topics">
+          <li><span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z"/><path d="M5 19l8-8"/></svg></span><h3><a href="/ja/research/agriculture/" data-i18n="topic_agriculture_h">農業のためのナレッジグラフとAI</a></h3><p data-i18n="topic_agriculture_p">イネ・カカオ・バナナの病害虫診断、収穫量の予測、そしてジェンベルの農家とともに進める現場での活用。</p></li>
+          <li><span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><circle cx="19" cy="17" r="1.8"/><path d="M8.3 6.4l7.2.4M7.3 8.2l3.6 7.6M16.9 9.2l-3.8 6.6M14.5 18l2.7-.7"/></svg></span><h3><a href="/ja/research/graph-learning/" data-i18n="topic_graph_learning_h">知識表現とグラフ学習</a></h3><p data-i18n="topic_graph_learning_p">マルチモーダルな知識表現、疎なナレッジグラフにおけるリンク予測、医療分野やマレー建築を対象としたグラフモデリング。</p></li>
+          <li><span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M8 9h8M8 12.5h5"/></svg></span><h3><a href="/ja/research/nlp/" data-i18n="topic_nlp_h">自然言語処理</a></h3><p data-i18n="topic_nlp_p">インドネシア語のフェイクニュース検出、感情分析、BERTを用いた音楽推薦、論文執筆ガイドの仮想アシスタント。</p></li>
+          <li><span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-3M12 16V9M17 16V6"/><path d="M5 10l5-4 4 3 6-5"/></svg></span><h3><a href="/ja/research/forecasting/" data-i18n="topic_forecasting_h">時系列予測</a></h3><p data-i18n="topic_forecasting_p">ファジィ時系列、ARIMA、Holt-Winters法、ニューラルネットワークなどを用いた、食品価格、インフレ率、売上、観光客数、結核症例数の予測。</p></li>
+          <li><span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><h3><a href="/ja/research/health/" data-i18n="topic_health_h">医療・健康のためのAIとデータ分析</a></h3><p data-i18n="topic_health_p">乳がんの分類、脳卒中やCOVID-19のデータ分析、セマンティックウェブに基づく心不全の意思決定支援システム。</p></li>
+          <li><span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 10.5v4M6 12.5h4M15 11.5h.01M17.5 13.5h.01"/></svg></span><h3><a href="/ja/research/games/" data-i18n="topic_games_h">ゲーム開発</a></h3><p data-i18n="topic_games_p">小学生や職業高校生向けの教育ゲーム、フローチャート型のビジュアルプログラミングゲーム、有限状態機械によるキャラクター（NPC）の行動制御。</p></li>
+        </ul>
+        <!-- /topic cards -->
         <p class="topic-link"><a href="/ja/research/" data-i18n="topic_index_link">研究テーマ一覧を見る →</a></p>
       </section>
 
@@ -2720,6 +2733,7 @@
           </div>
           <span hidden id="cite-btn-tpl" data-i18n="cite_btn">引用</span>
           <span hidden id="cites-tpl" data-i18n="cites_label">被引用 {n}</span>
+          <span hidden id="cites-one-tpl" data-i18n="cites_one">被引用 1</span>
           <span hidden id="cites-title-tpl" data-i18n="cites_title">OpenAlex による被引用数（毎週更新）</span>
           <span hidden id="pdf-btn-tpl" data-i18n="pdf_btn">PDF</span>
           <span hidden id="pdf-title-tpl" data-i18n="pdf_title">PDF をダウンロード（オープンアクセス）</span>
@@ -2744,6 +2758,7 @@
           <li><span class="item-title"><span data-i18n="grant_7">植物病害虫を同定するための知識グラフの設計と構築。</span></span><span class="year">2022</span></li>
           <li><span class="item-title"><span data-i18n="grant_8">ニューノーマル政策への準備状況を測るための、インドネシアにおけるCOVID-19感染拡大の批判的データ分析。</span></span><span class="year">2021</span></li>
         </ol>
+        <button type="button" class="list-toggle" id="grants-toggle" aria-expanded="false" hidden data-i18n="grants_show">研究助成 全{n}件を表示 ▾</button>
       </section>
 
       <section id="patents" aria-labelledby="patents-heading">
@@ -2761,6 +2776,7 @@
           <li><span class="item-title"><span data-i18n="ip_f18e5d2c">植物病害虫診断のための知識グラフ。</span> <span class="kind" data-i18n="kind_copyright">著作権登録（インドネシア）</span></span><span class="year">2022</span></li>
           <li><span class="item-title"><span data-i18n="ip_f62bb31c">Germas Tani／ジェンベル県バンサルサリ郡スコレジョ村における、地域資源を活かしたスマート農業実現のための情報技術の応用。</span> <span class="kind" data-i18n="kind_copyright">著作権登録（インドネシア）</span></span><span class="year">2022</span></li>
         </ol>
+        <button type="button" class="list-toggle" id="patents-toggle" aria-expanded="false" hidden data-i18n="patents_show">知的財産 全{n}件を表示 ▾</button>
       </section>
 
       <section id="teaching" aria-labelledby="teaching-heading">
@@ -2833,6 +2849,6 @@
       <div>© <span id="year"></span> Muhammad Ariful Furqon — Universitas Jember · JAIST</div>
       <div class="print-url">https://ariful-furqon.github.io/ja/</div>
     </footer>
-    <script src="/script.js?v=31"></script>
+    <script src="/script.js?v=32"></script>
   </body>
 </html>

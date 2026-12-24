@@ -44,7 +44,7 @@
     <meta name="twitter:image:alt" content="Kartu profil Muhammad Ariful Furqon" />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-sans-3-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-latin.woff2" crossorigin />
-    <link rel="stylesheet" href="style.css?v=54" />
+    <link rel="stylesheet" href="style.css?v=55" />
     <script>
       (function () {
         var t = null;
@@ -2488,6 +2488,10 @@
           <p class="links">
             <a href="mailto:ariful.furqon@unej.ac.id">ariful.furqon@unej.ac.id</a><span class="sep">·</span><a href="mailto:ariful.furqon@jaist.ac.jp">ariful.furqon@jaist.ac.jp</a>
           </p>
+          <p class="hero-actions">
+            <a class="is-main" href="/cv/Muhammad-Ariful-Furqon-CV-id.pdf" download data-i18n="hero_cv">Unduh CV</a>
+            <a href="https://scholar.google.com/citations?user=IkUbP6sAAAAJ&hl=en" target="_blank" rel="noreferrer">Google Scholar</a>
+          </p>
         </div>
       </header>
 
@@ -2524,7 +2528,16 @@
           <li data-i18n="ri_4">Natural Language Processing</li>
           <li data-i18n="ri_5">Game Development</li>
         </ul>
-        <p class="topic-link"><a href="/riset/pertanian/" data-i18n="topic_agriculture_link">Riset: Knowledge Graph dan AI untuk Pertanian →</a></p>
+        <!-- topic cards: written by tools/build.py from topics.json -->
+        <ul class="home-topics">
+          <li><span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z"/><path d="M5 19l8-8"/></svg></span><h3><a href="/riset/pertanian/" data-i18n="topic_agriculture_h">Knowledge Graph dan AI untuk Pertanian</a></h3><p data-i18n="topic_agriculture_p">Diagnosis hama dan penyakit padi, kakao, dan pisang, peramalan hasil panen, serta penerapannya bersama petani di Jember.</p></li>
+          <li><span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><circle cx="19" cy="17" r="1.8"/><path d="M8.3 6.4l7.2.4M7.3 8.2l3.6 7.6M16.9 9.2l-3.8 6.6M14.5 18l2.7-.7"/></svg></span><h3><a href="/riset/graph-learning/" data-i18n="topic_graph_learning_h">Representasi Pengetahuan dan Graph Learning</a></h3><p data-i18n="topic_graph_learning_p">Representasi pengetahuan multimodal, prediksi relasi pada knowledge graph yang jarang (sparse), dan pemodelan graf untuk bidang kesehatan dan arsitektur Melayu.</p></li>
+          <li><span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M8 9h8M8 12.5h5"/></svg></span><h3><a href="/riset/nlp/" data-i18n="topic_nlp_h">Natural Language Processing</a></h3><p data-i18n="topic_nlp_p">Deteksi hoaks berbahasa Indonesia, analisis sentimen, sistem rekomendasi musik berbasis BERT, dan asisten virtual untuk panduan skripsi.</p></li>
+          <li><span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-3M12 16V9M17 16V6"/><path d="M5 10l5-4 4 3 6-5"/></svg></span><h3><a href="/riset/peramalan/" data-i18n="topic_forecasting_h">Peramalan Deret Waktu</a></h3><p data-i18n="topic_forecasting_p">Peramalan harga pangan, inflasi, penjualan, kunjungan wisata, dan kasus tuberkulosis dengan metode seperti fuzzy time series, ARIMA, Holt-Winters, dan jaringan saraf.</p></li>
+          <li><span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><h3><a href="/riset/kesehatan/" data-i18n="topic_health_h">AI dan Analisis Data untuk Kesehatan</a></h3><p data-i18n="topic_health_p">Klasifikasi kanker payudara, analisis data stroke dan COVID-19, serta sistem pendukung keputusan gagal jantung berbasis web semantik.</p></li>
+          <li><span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 10.5v4M6 12.5h4M15 11.5h.01M17.5 13.5h.01"/></svg></span><h3><a href="/riset/game/" data-i18n="topic_games_h">Pengembangan Game</a></h3><p data-i18n="topic_games_p">Game edukasi untuk siswa SD dan SMK, game pemrograman visual berbasis flowchart, dan perilaku karakter (NPC) dengan finite state machine.</p></li>
+        </ul>
+        <!-- /topic cards -->
         <p class="topic-link"><a href="/riset/" data-i18n="topic_index_link">Lihat semua topik riset →</a></p>
       </section>
 
@@ -2701,6 +2714,7 @@
           </div>
           <span hidden id="cite-btn-tpl" data-i18n="cite_btn">Kutip</span>
           <span hidden id="cites-tpl" data-i18n="cites_label">{n} sitasi</span>
+          <span hidden id="cites-one-tpl" data-i18n="cites_one">1 sitasi</span>
           <span hidden id="cites-title-tpl" data-i18n="cites_title">Jumlah sitasi menurut OpenAlex, diperbarui tiap minggu</span>
           <span hidden id="pdf-btn-tpl" data-i18n="pdf_btn">PDF</span>
           <span hidden id="pdf-title-tpl" data-i18n="pdf_title">Unduh PDF (akses terbuka)</span>
@@ -2725,6 +2739,7 @@
           <li><span class="item-title"><span data-i18n="grant_7">Desain dan Konstruksi Graf Pengetahuan untuk Mengidentifikasi Hama dan Penyakit Tanaman.</span></span><span class="year">2022</span></li>
           <li><span class="item-title"><span data-i18n="grant_8">Critical Data Analysis of COVID-19 Spreading in Indonesia to Measure the Readiness of New-Normal Policy.</span></span><span class="year">2021</span></li>
         </ol>
+        <button type="button" class="list-toggle" id="grants-toggle" aria-expanded="false" hidden data-i18n="grants_show">Tampilkan semua {n} hibah ▾</button>
       </section>
 
       <section id="patents" aria-labelledby="patents-heading">
@@ -2742,6 +2757,7 @@
           <li><span class="item-title"><span data-i18n="ip_f18e5d2c">Graf Pengetahuan Diagnosis Hama dan Penyakit Tanaman.</span> <span class="kind" data-i18n="kind_copyright">Hak Cipta Nasional</span></span><span class="year">2022</span></li>
           <li><span class="item-title"><span data-i18n="ip_f62bb31c">Germas Tani / Penerapan Teknologi Informasi dalam Mewujudkan Smart Farming Berbasis Potensi Wilayah di Desa Sukorejo Kecamatan Bangsalsari Kabupaten Jember.</span> <span class="kind" data-i18n="kind_copyright">Hak Cipta Nasional</span></span><span class="year">2022</span></li>
         </ol>
+        <button type="button" class="list-toggle" id="patents-toggle" aria-expanded="false" hidden data-i18n="patents_show">Tampilkan semua {n} kekayaan intelektual ▾</button>
       </section>
 
       <section id="teaching" aria-labelledby="teaching-heading">
@@ -2814,6 +2830,6 @@
       <div>© <span id="year"></span> Muhammad Ariful Furqon — Universitas Jember · JAIST</div>
       <div class="print-url">https://ariful-furqon.github.io/</div>
     </footer>
-    <script src="script.js?v=31"></script>
+    <script src="script.js?v=32"></script>
   </body>
 </html>

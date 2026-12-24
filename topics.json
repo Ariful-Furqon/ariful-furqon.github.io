@@ -1,5 +1,5 @@
 {
-  "_comment": "Research topic pages, built by tools/build.py into one page per language. Text is plain (no HTML); papers are links exactly as they appear in index.html's publication list, newest first. about: topics with their Wikidata items, for the page's JSON-LD. Each section has an icon (a key of TOPIC_ICONS in tools/build.py); stats are the key numbers shown under the title. A topic with home_link is also linked from the home page. \"index\" is the list of all topics (/riset/): each theme names its topic, and takes its papers from it. \"graph\" is the publication graph: each group is a topic page (\"topic\"), extra papers, or both; the \"rest\" group takes every publication no other group lists. aliases joins spellings of one co-author.",
+  "_comment": "Research topic pages, built by tools/build.py into one page per language. Text is plain (no HTML); papers are links exactly as they appear in index.html's publication list, newest first. about: topics with their Wikidata items, for the page's JSON-LD. Each section has an icon (a key of TOPIC_ICONS in tools/build.py); stats are the key numbers shown under the title. index.themes also gives the topic cards on the home page. \"index\" is the list of all topics (/riset/): each theme names its topic, and takes its papers from it. \"graph\" is the publication graph: each group is a topic page (\"topic\"), extra papers, or both; the \"rest\" group takes every publication no other group lists. aliases joins spellings of one co-author.",
   "index": {
     "paths": {
       "id": "riset/",
@@ -220,7 +220,6 @@
         }
       ],
       "papers_h": "Publikasi terkait",
-      "home_link": "Riset: Knowledge Graph dan AI untuk Pertanian →",
       "stats": [
         {
           "n": "84%",
@@ -278,7 +277,6 @@
         }
       ],
       "papers_h": "Related publications",
-      "home_link": "Research: Knowledge Graphs and AI for Agriculture →",
       "stats": [
         {
           "n": "84%",
@@ -336,7 +334,6 @@
         }
       ],
       "papers_h": "関連論文",
-      "home_link": "研究紹介：農業のためのナレッジグラフとAI →",
       "stats": [
         {
           "n": "84%",
