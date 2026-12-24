@@ -7,8 +7,8 @@
       "locale": "id_ID",
       "meta": {
         "title": "Muhammad Ariful Furqon — Informatika Universitas Jember & JAIST",
-        "description": "Muhammad Ariful Furqon, dosen Informatika Universitas Jember dan kandidat doktor JAIST, Jepang. Riset Knowledge Graph, Machine Learning, dan NLP untuk pertanian.",
-        "og_description": "Asisten Ahli, Program Studi Informatika, Universitas Jember. Kandidat doktor (PhD) di JAIST. Riset Knowledge Graph, Machine Learning, dan NLP.",
+        "description": "Muhammad Ariful Furqon, dosen Informatika Universitas Jember dan mahasiswa doktoral JAIST, Jepang. Riset Knowledge Graph, Machine Learning, dan NLP untuk pertanian.",
+        "og_description": "Asisten Ahli, Program Studi Informatika, Universitas Jember. Mahasiswa doktoral (PhD) di JAIST. Riset Knowledge Graph, Machine Learning, dan NLP.",
         "keywords": "Muhammad Ariful Furqon, Ariful Furqon, ムハンマド・アリフル・フルコン, dosen Informatika Universitas Jember, JAIST, knowledge graph, machine learning, deep learning, natural language processing, graph neural network, sistem pakar, smart farming",
         "image_alt": "Foto Muhammad Ariful Furqon, dosen Informatika Universitas Jember",
         "og_image_alt": "Kartu profil Muhammad Ariful Furqon",
@@ -18,11 +18,11 @@
         "nav_label": "Utama",
         "language_label": "Bahasa",
         "cv_label": "Cetak / Unduh CV (PDF)",
-        "sitemap_caption": "Muhammad Ariful Furqon — dosen Informatika Universitas Jember, kandidat doktor di JAIST"
+        "sitemap_caption": "Muhammad Ariful Furqon — dosen Informatika Universitas Jember, mahasiswa doktoral di JAIST"
       },
       "jsonld": {
         "job_title": "Asisten Ahli, Program Studi Informatika",
-        "person_description": "Dosen Program Studi Informatika, Universitas Jember dan kandidat doktor (PhD) di Japan Advanced Institute of Science and Technology (JAIST). Riset pada knowledge graph, machine learning, deep learning, dan NLP untuk bidang pertanian.",
+        "person_description": "Dosen Program Studi Informatika, Universitas Jember dan mahasiswa doktoral (PhD) di Japan Advanced Institute of Science and Technology (JAIST). Riset pada knowledge graph, machine learning, deep learning, dan NLP untuk bidang pertanian.",
         "occupation_name": "Dosen Informatika",
         "list_name": "Publikasi Muhammad Ariful Furqon",
         "list_description": "Daftar publikasi ilmiah Muhammad Ariful Furqon pada bidang knowledge graph, machine learning, deep learning, dan NLP."
@@ -143,9 +143,9 @@
       "locale": "en_US",
       "meta": {
         "title": "Muhammad Ariful Furqon — Informatics, University of Jember & JAIST",
-        "description": "Muhammad Ariful Furqon, informatics lecturer at the University of Jember and PhD candidate at JAIST, Japan. Research on knowledge graphs, machine learning, and NLP.",
-        "og_description": "Assistant Professor, Department of Informatics, University of Jember. PhD candidate at JAIST. Research on knowledge graphs, machine learning, and NLP.",
-        "keywords": "Muhammad Ariful Furqon, Ariful Furqon, University of Jember informatics lecturer, JAIST PhD candidate, knowledge graph, machine learning, deep learning, natural language processing, graph neural network, expert system, smart farming",
+        "description": "Muhammad Ariful Furqon, informatics lecturer at the University of Jember and PhD student at JAIST, Japan. Research on knowledge graphs, machine learning, and NLP.",
+        "og_description": "Assistant Professor, Department of Informatics, University of Jember. PhD student at JAIST. Research on knowledge graphs, machine learning, and NLP.",
+        "keywords": "Muhammad Ariful Furqon, Ariful Furqon, University of Jember informatics lecturer, JAIST PhD student, knowledge graph, machine learning, deep learning, natural language processing, graph neural network, expert system, smart farming",
         "image_alt": "Photo of Muhammad Ariful Furqon, informatics lecturer at the University of Jember",
         "og_image_alt": "Profile card of Muhammad Ariful Furqon",
         "theme_label": "Toggle dark/light theme",
@@ -154,11 +154,11 @@
         "nav_label": "Main",
         "language_label": "Language",
         "cv_label": "Print / Download CV (PDF)",
-        "sitemap_caption": "Muhammad Ariful Furqon — informatics lecturer at the University of Jember, PhD candidate at JAIST"
+        "sitemap_caption": "Muhammad Ariful Furqon — informatics lecturer at the University of Jember, PhD student at JAIST"
       },
       "jsonld": {
         "job_title": "Assistant Professor, Department of Informatics",
-        "person_description": "Lecturer in the Department of Informatics, University of Jember, and PhD candidate at the Japan Advanced Institute of Science and Technology (JAIST). Research on knowledge graphs, machine learning, deep learning, and NLP for agriculture.",
+        "person_description": "Lecturer in the Department of Informatics, University of Jember, and PhD student at the Japan Advanced Institute of Science and Technology (JAIST). Research on knowledge graphs, machine learning, deep learning, and NLP for agriculture.",
         "occupation_name": "Informatics Lecturer",
         "list_name": "Publications by Muhammad Ariful Furqon",
         "list_description": "List of scholarly publications by Muhammad Ariful Furqon on knowledge graphs, machine learning, deep learning, and NLP."
@@ -166,7 +166,7 @@
       "dict": {
         "role_unej": "Assistant Professor, Department of Informatics, ",
         "org_unej": "University of Jember",
-        "role_jaist": "PhD Candidate, ",
+        "role_jaist": "PhD Student, ",
         "org_jaist": "Japan Advanced Institute of Science and Technology",
         "h_about": "About",
         "about_text": "I am an assistant professor in the Department of Informatics, Faculty of Computer Science, University of Jember, holding the academic rank of Assistant Professor. My research focuses on the construction and application of knowledge graphs, deep learning, and NLP, mostly applied to plant pest/disease diagnosis and agricultural yield forecasting. I am currently pursuing my PhD at the Japan Advanced Institute of Science and Technology (JAIST), Japan.",
