@@ -313,11 +313,13 @@ TOPIC_PAGE = """<!doctype html>
     </script>
   </head>
   <body>
+    <a class="skip-link" href="#main">{skip_link}</a>
     <nav class="site-nav" aria-label="{nav_label}">
       <div class="nav-inner">
         <a class="nav-logo" href="{home}" aria-label="Muhammad Ariful Furqon">MAF</a>
         <ul class="nav-links">
           <li><a href="{home}">Muhammad Ariful Furqon</a></li>
+{menu}
         </ul>
         <div class="lang-toggle" role="group" aria-label="{language_label}">
           {switcher}
@@ -364,6 +366,13 @@ TOPIC_MAIN = """      <p class="topic-back"><a href="{back_href}">{back}</a></p>
         <ol class="topic-papers">
 {papers}
         </ol>
+        <p class="topic-link"><a href="{graph_href}">{see_topic}</a></p>
+      </section>
+      <section aria-labelledby="others-heading">
+        <h2 id="others-heading">{others_h}</h2>
+        <ul class="topic-others">
+{others}
+        </ul>
       </section>"""
 
 TOPIC_INDEX_MAIN = """      <p class="topic-back"><a href="{home}">{back}</a></p>
@@ -502,7 +511,11 @@ def topic_page(t, paths, lang, base, langs, home_html, main, jsonld):
             p, code, code, code, ' class="active" aria-current="page"' if code == lang else "", code.upper())
         for code, p in paths.items())
 
+    menu = "\n".join('          <li><a href="/%s"%s>%s</a></li>' % (
+        path, ' class="is-current" aria-current="page"' if path == paths[lang] else "", esc(name))
+        for name, path in cfg["menu"])
     return TOPIC_PAGE.format(
+        menu=menu, skip_link=esc(cfg["dict"]["skip_link"]),
         lang=lang, url=base + paths[lang], home="/" + cfg["path"], locale=cfg["locale"], favicon=favicon,
         hreflang=hreflang, meta_title=esc(t["meta_title"]), description=esc(t["description"]),
         og_image=og_image, og_image_alt=esc(cfg["meta"]["og_image_alt"]),
@@ -512,8 +525,9 @@ def topic_page(t, paths, lang, base, langs, home_html, main, jsonld):
         theme_label=esc(cfg["meta"]["theme_label"]), main=main)
 
 
-def build_topic(key, topic, lang, base, langs, home_html, pubs, orcid, index):
+def build_topic(key, topics, lang, base, langs, home_html, pubs, orcid, index, graph):
     """One research topic page, generated whole from topics.json (no source HTML)."""
+    topic = topics[key]
     t = topic[lang]
     cfg = langs[lang]
     url = base + topic["paths"][lang]
@@ -541,7 +555,12 @@ def build_topic(key, topic, lang, base, langs, home_html, pubs, orcid, index):
             {"@type": "ListItem", "position": 2, "name": index[lang]["title"], "item": base + index["paths"][lang]},
             {"@type": "ListItem", "position": 3, "name": t["title"], "item": url}]},
     ]}
+    others = "\n".join('          <li><a href="/%s">%s</a></li>' % (other["paths"][lang], esc(other[lang]["title"]))
+                       for k, other in ((theme["topic"], topics[theme["topic"]]) for theme in index["themes"])
+                       if k != key)
     main = TOPIC_MAIN.format(
+        graph_href="/%s#%s" % (graph["paths"][lang], key), see_topic=esc(graph[lang]["see_topic"]),
+        others=others, others_h=esc(index[lang]["others_h"]),
         back_href="/" + index["paths"][lang], back=esc(index[lang]["topic_back"]),
         title=esc(t["title"]), lead=esc(t["lead"]), papers_h=esc(t["papers_h"]),
         sections="\n".join(sections), papers="\n".join(papers),
@@ -643,7 +662,8 @@ def build_graph(graph, index, topics, lang, base, langs, home_html, pubs, orcid)
     at = {n: i for i, n in enumerate(people)}
 
     data = {
-        "topics": [{"name": g[lang], **({"url": "/" + topics[g["topic"]]["paths"][lang]} if "topic" in g else {})}
+        "topics": [{"name": g[lang], **({"id": g["topic"], "url": "/" + topics[g["topic"]]["paths"][lang]}
+                                        if "topic" in g else {})}
                    for g in graph["groups"]],
         "pubs": [{"t": title, "v": venue, "y": year, "u": link,
                   "g": [i for i, links in enumerate(members) if link in links],
@@ -834,10 +854,12 @@ def main():
     import update_bib
     pubs = update_bib.page_pubs()
     orcid = re.search(r'"@type": "Person",\s*"@id": "([^"]+)"', source).group(1)
+    for lang, cfg in langs.items():
+        cfg["menu"] = [(page[lang]["title"], page["paths"][lang]) for page in (index, graph)]
     for key, topic in topics.items():
         for lang in langs:
             out = topic["paths"][lang] + "index.html"
-            write(out, build_topic(key, topic, lang, base, langs, source, pubs, orcid, index))
+            write(out, build_topic(key, topics, lang, base, langs, source, pubs, orcid, index, graph))
             print("built %s" % out)
 
     for lang in langs:

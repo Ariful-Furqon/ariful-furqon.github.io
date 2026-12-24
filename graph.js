@@ -29,7 +29,7 @@
   };
 
   // ---- nodes and links
-  const topics = data.topics.map((t, i) => ({ kind: 'topic', name: t.name, url: t.url, i }));
+  const topics = data.topics.map((t, i) => ({ kind: 'topic', name: t.name, url: t.url, id: t.id, i }));
   const pubs = data.pubs.map((p) => ({ kind: 'pub', name: p.t, venue: p.v, year: p.y, url: p.u, p, cites: 0 }));
   const authors = data.people.map((n) => ({ kind: 'person', name: n }));
   const nodes = topics.concat(pubs, authors);
@@ -126,6 +126,7 @@
   let zoom = 1;
   const visible = (n) => n.kind !== 'person' || people.checked;
   function fit() {
+    showTip(null);
     const w = stage.clientWidth, h = stage.clientHeight;
     const on = nodes.filter(visible);
     const xs = on.map((n) => n.x), ys = on.map((n) => n.y);
@@ -155,6 +156,7 @@
     });
   }
   function zoomBy(f, cx, cy) {
+    showTip(null);
     const next = Math.max(0.6, Math.min(6, zoom * f));
     f = next / zoom; zoom = next;
     if (cx == null) { cx = stage.clientWidth / 2; cy = stage.clientHeight / 2; }
@@ -259,7 +261,7 @@
       down.moved = true;
       svg.setPointerCapture(e.pointerId);
       svg.classList.add('is-dragging');
-      hover(null);
+      hover(null); showTip(null);
       if (down.node && down.type === 'mouse') { dragged = down.node; cooling = 40; requestAnimationFrame(settle); }
     }
     if (dragged) {
@@ -269,7 +271,11 @@
     } else { view.x = down.vx + dx; view.y = down.vy + dy; draw(); }
   });
   const release = (e) => {
-    if (down && !down.moved && e.type === 'pointerup') { hover(null); select(down.node); }
+    if (down && !down.moved && e.type === 'pointerup') {
+      hover(null); select(down.node);
+      // No hovering on a touch screen: name the tapped node next to it.
+      showTip(down.type === 'mouse' ? null : down.node);
+    }
     down = null; dragged = null;
     svg.classList.remove('is-dragging');
   };
@@ -310,6 +316,13 @@
     if (stage.clientWidth !== width) { width = stage.clientWidth; fit(); }
   }).observe(stage);
   select(null); root.classList.add('is-ready'); fit();
+  // Topic pages link here as #nlp, #health, ...: open with that topic selected.
+  const fromHash = () => {
+    const n = topics.find((t) => t.id && '#' + t.id === location.hash);
+    if (n) { select(n); root.scrollIntoView({ behavior: 'instant' }); }
+  };
+  fromHash();
+  window.addEventListener('hashchange', fromHash);
   fetch('/pubmeta.json').then((r) => r.json()).then((m) => {
     pubs.forEach((n) => { n.cites = (m[n.url] && m[n.url].cites) || 0; });
     size(); draw(); if (selected) select(selected);

@@ -725,6 +725,10 @@ footer a { color: var(--muted); }
 .topic-papers { padding-left: 1.4em; }
 .topic-papers li { margin: 0 0 12px; }
 .topic-paper-meta { display: block; font-size: .88rem; color: var(--muted); }
+.topic-others { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.topic-others li { margin: 0; }
+.topic-others a { display: block; padding: 7px 15px; border: 1px solid var(--line); border-radius: 999px; font-size: .95rem; }
+.topic-others a:hover { background: var(--accent-soft); border-color: var(--accent); }
 .topic-card .topic-more { margin: 0 0 12px; font-weight: 600; }
 .topic-details summary { cursor: pointer; font-size: .92rem; font-weight: 600; color: var(--muted); }
 .topic-details .topic-papers { margin: 12px 0 0; font-size: .95rem; }

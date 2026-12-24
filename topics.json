@@ -16,7 +16,8 @@
       "home_link": "Lihat semua topik riset →",
       "more": "Baca selengkapnya →",
       "count": "{n} publikasi",
-      "count_one": "1 publikasi"
+      "count_one": "1 publikasi",
+      "others_h": "Topik lain"
     },
     "en": {
       "title": "Research Topics",
@@ -28,7 +29,8 @@
       "home_link": "See all research topics →",
       "more": "Read more →",
       "count": "{n} publications",
-      "count_one": "1 publication"
+      "count_one": "1 publication",
+      "others_h": "Other topics"
     },
     "ja": {
       "title": "研究テーマ",
@@ -40,7 +42,8 @@
       "home_link": "研究テーマ一覧を見る →",
       "more": "詳しく見る →",
       "count": "論文{n}件",
-      "count_one": "論文1件"
+      "count_one": "論文1件",
+      "others_h": "ほかのテーマ"
     },
     "themes": [
       {
@@ -177,6 +180,7 @@
       "https://doi.org/10.1109/ICoMMS66553.2025.11200184",
       "https://doi.org/10.35143/jiter-pm.v3i4.6839",
       "https://www.semanticscholar.org/paper/302211a4ff65d28382dd99a4b9963a6ed5bf997c",
+      "https://scholar.google.com/scholar?q=Communication%20Effectiveness%20Model%20for%20Farmer%20Behavior%20Changes%20in%20Utilizing%20Information%20Technology",
       "https://ijair.id/index.php/ijair/article/view/1022"
     ],
     "id": {
@@ -1416,10 +1420,7 @@
         "id": "Pertanian",
         "en": "Agriculture",
         "ja": "農業",
-        "topic": "agriculture",
-        "papers": [
-          "https://scholar.google.com/scholar?q=Communication%20Effectiveness%20Model%20for%20Farmer%20Behavior%20Changes%20in%20Utilizing%20Information%20Technology"
-        ]
+        "topic": "agriculture"
       },
       {
         "id": "Graph Learning",
@@ -1557,7 +1558,8 @@
         "topics_h": "Topik",
         "people_h": "Rekan penulis",
         "papers_h": "Publikasi"
-      }
+      },
+      "see_topic": "Lihat topik ini di graf publikasi →"
     },
     "en": {
       "title": "Publication Graph",
@@ -1601,7 +1603,8 @@
         "topics_h": "Topics",
         "people_h": "Co-authors",
         "papers_h": "Publications"
-      }
+      },
+      "see_topic": "See this topic in the publication graph →"
     },
     "ja": {
       "title": "論文グラフ",
@@ -1645,7 +1648,8 @@
         "topics_h": "テーマ",
         "people_h": "共著者",
         "papers_h": "論文"
-      }
+      },
+      "see_topic": "このテーマを論文グラフで見る →"
     }
   }
 }
