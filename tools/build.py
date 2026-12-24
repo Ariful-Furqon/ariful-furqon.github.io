@@ -366,7 +366,7 @@ TOPIC_PAGE = """<!doctype html>
     </main>
 
     <footer>
-      <div>© <span id="year"></span> Muhammad Ariful Furqon — Universitas Jember · JAIST</div>
+      <div>© <span id="year"></span> Muhammad Ariful Furqon&nbsp;— {org} · JAIST</div>
     </footer>
     <script src="{script}"></script>
   </body>
@@ -546,7 +546,7 @@ def topic_page(t, paths, lang, base, langs, home_html, main, jsonld):
         path, ' class="is-current" aria-current="page"' if path == paths[lang] else "", esc(name))
         for name, path in cfg["menu"])
     return TOPIC_PAGE.format(
-        menu=menu, skip_link=esc(cfg["dict"]["skip_link"]),
+        menu=menu, skip_link=esc(cfg["dict"]["skip_link"]), org=esc(cfg["dict"]["org_unej"]),
         lang=lang, url=base + paths[lang], home="/" + cfg["path"], locale=cfg["locale"], favicon=favicon,
         hreflang=hreflang, meta_title=esc(t["meta_title"]), description=esc(t["description"]),
         og_image=og_image, og_image_alt=esc(cfg["meta"]["og_image_alt"]),

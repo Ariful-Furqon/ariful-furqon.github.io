@@ -143,16 +143,17 @@
     view.y = (h - foot) / 2 - (y0 + y1) / 2 * view.k * view.s;
     draw();
   }
-  // A topic's name goes above its circle, or below when that would cover another name.
+  // A topic's name goes above its circle, or below when that would cover another topic.
   function placeTopicLabels() {
-    const taken = [];
+    const circle = (n) => [n.sx - n.r, n.sy - n.r, n.sx + n.r, n.sy + n.r];
+    const taken = topics.map(circle);
     const hits = (r) => taken.filter((q) => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1]).length;
     topics.forEach((n) => {
       const half = (n.textWidth || (n.textWidth = n.label.getComputedTextLength())) / 2 + 3;
       const box = (y) => [n.sx - half, y - 13, n.sx + half, y + 4];
       const up = n.sy - n.r - 6, low = n.sy + n.r + 15;
       const y = hits(box(up)) > hits(box(low)) ? low : up;
-      taken.push(box(y), [n.sx - n.r, n.sy - n.r, n.sx + n.r, n.sy + n.r]);
+      taken.push(box(y));
       n.label.setAttribute('y', y.toFixed(1));
     });
   }

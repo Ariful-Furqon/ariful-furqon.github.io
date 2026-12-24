@@ -57,6 +57,9 @@
   --on-accent: #0e141a;
   color-scheme: dark;
 }
+/* Japanese headings and affiliations break between phrases, not inside a word. */
+:root[lang="ja"] :is(h1, h2, h3, .affil) { word-break: auto-phrase; text-wrap: balance; }
+:root[lang="ja"] .plain-list { word-break: auto-phrase; }
 :root[data-theme="dark"] section h2 { color: var(--ink); }
 * { box-sizing: border-box; }
 /* Anchor jumps stop below the sticky navbar. script.js keeps --nav-h equal to
@@ -424,7 +427,7 @@ li:last-child { margin-bottom: 0; }
 .pub-selected-list li > a:first-child:hover { color: var(--link); }
 .pub-selected-list .venue { color: var(--muted); font-style: italic; }
 .pub-sel-year {
-  display: inline-block; margin-left: 4px; padding: 0 8px;
+  display: inline-block; padding: 0 8px;
   border: 1px solid var(--line); border-radius: 999px;
   color: var(--muted); font-size: .75rem; font-weight: 600;
   font-variant-numeric: tabular-nums; vertical-align: 1px;
@@ -458,7 +461,7 @@ li:last-child { margin-bottom: 0; }
 
 /* Cite button (one per paper) and the BibTeX dialog. */
 .cite-btn {
-  margin-left: 2px; padding: 0 10px;
+  margin: 0; padding: 0 10px;
   font: inherit; font-size: .74rem; font-weight: 600; line-height: 24px;
   color: var(--link); background: transparent;
   border: 1px solid var(--line); border-radius: 999px;
@@ -495,7 +498,7 @@ li:last-child { margin-bottom: 0; }
   font-variant-numeric: tabular-nums; cursor: help;
 }
 .pub-list li > a.pdf-btn, .pub-selected-list li > a.pdf-btn {
-  display: inline-block; padding: 0 10px;
+  display: inline-block; margin-right: 5px; padding: 0 10px;
   font-size: .74rem; font-weight: 600; line-height: 24px;
   color: var(--link); border: 1px solid var(--line); border-radius: 999px;
   vertical-align: 1px; text-decoration: none;
@@ -557,7 +560,7 @@ li:last-child { margin-bottom: 0; }
 
 footer {
   max-width: 1060px; margin: 0 auto; padding: 24px 32px 60px;
-  color: var(--muted); font-size: .82rem; text-align: center;
+  color: var(--muted); font-size: .82rem; text-align: center; text-wrap: balance;
   border-top: 1px solid var(--line); margin-top: 12px;
 }
 footer a { color: var(--muted); }
@@ -804,7 +807,7 @@ footer a { color: var(--muted); }
   width: 40px; height: 40px; border-radius: 50%; background: var(--accent-soft); color: var(--accent);
 }
 .topic-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.topic-papers { padding-left: 1.4em; }
+.topic-papers { padding-left: 0; }
 .topic-papers li { margin: 0 0 12px; }
 .topic-paper-meta { display: block; font-size: .88rem; color: var(--muted); }
 .topic-card h2 a { color: inherit; border: 0; min-height: 24px; }
@@ -815,7 +818,7 @@ footer a { color: var(--muted); }
 .topic-others a:hover { background: var(--accent-soft); border-color: var(--accent); }
 .topic-card .topic-more { margin: 0 0 12px; font-weight: 600; }
 .topic-details summary { cursor: pointer; font-size: .92rem; font-weight: 600; color: var(--muted); }
-.topic-details .topic-papers { margin: 12px 0 0; font-size: .95rem; }
+.topic-details .topic-papers { margin: 12px 0 0; padding-left: 1.2em; font-size: .95rem; }
 /* Publication graph (riset/graf-publikasi/, drawn by graph.js). Node colours were
    checked for colour-blind readers on both surfaces; shape and size differ too. */
 .pub-graph { --g-topic: #257de0; --g-pub: #f47230; --g-person: #00b894; }
@@ -883,6 +886,7 @@ footer a { color: var(--muted); }
 .pub-graph > .topic-paper-meta { margin: 10px 0 0; }
 .graph-hint { color: var(--muted); }
 .graph-group { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.graph-group + .topic-paper-meta { margin-top: 14px; }
 .graph-group summary { font-size: 1rem; color: var(--ink); }
 @media (max-width: 860px) {
   .graph-body { grid-template-columns: 1fr; }

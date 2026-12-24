@@ -464,7 +464,7 @@
         "pub_f_thesis": "学位論文",
         "pub_count_tpl": "{total}件中{n}件を表示",
         "pub_none": "該当する論文はありません。",
-        "lbl_citations": "被引用数",
+        "lbl_citations": "回引用",
         "h_grants": "研究助成",
         "nav_grants": "研究助成",
         "nav_research": "研究",
