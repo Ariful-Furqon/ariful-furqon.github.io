@@ -189,7 +189,7 @@
         "preprint": "Preprints",
         "service": "Community service articles",
         "thesis": "Theses",
-        "note": "Titles are in the language of publication. SINTA is Indonesia's national journal accreditation (1 = highest, 6 = lowest).",
+        "note": "Titles are in the language of publication.",
         "tesis": "Master's thesis",
         "skripsi": "Undergraduate thesis"
       },
@@ -367,7 +367,7 @@
         "preprint": "プレプリント",
         "service": "社会貢献活動に関する論文",
         "thesis": "学位論文",
-        "note": "題名は発表時の言語で記載。SINTA はインドネシアの国内学術誌認定制度（1 が最上位、6 が最下位）。",
+        "note": "題名は発表時の言語で記載。",
         "tesis": "修士論文",
         "skripsi": "卒業論文"
       },

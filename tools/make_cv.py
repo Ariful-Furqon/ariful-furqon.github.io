@@ -2,8 +2,7 @@
 """Make the downloadable CVs, cv/Muhammad-Ariful-Furqon-CV-<lang>.pdf.
 
 Everything comes from the generated home pages (index.html, en/, ja/) plus
-bibtex.json (authors, volume, pages, DOI), pubindex.json (SINTA/Scopus) and
-courses.json (teaching history), so
+bibtex.json (authors, volume, pages, DOI) and courses.json (teaching history), so
 there is no separate CV text to maintain. Run it after tools/build.py:
 
     python tools/make_cv.py            # remake the PDFs whose content changed
@@ -91,7 +90,6 @@ ol li > .n {{ position: absolute; left: 0; width: 6.5mm; text-align: right; colo
 .courses {{ list-style: none; columns: 2; column-gap: 8mm; margin-top: 1.5mm; }}
 .courses li {{ display: flex; justify-content: space-between; gap: 3mm; padding: .5mm 0; break-inside: avoid; }}
 .courses li span:last-child {{ color: #5b6670; font-size: 8.4pt; text-align: right; flex-shrink: 0; max-width: 30mm; }}
-.tag {{ font-size: 8.2pt; font-weight: 600; color: #0f6e6a; white-space: nowrap; }}
 .muted {{ color: #5b6670; }}
 </style>
 </head>
@@ -135,7 +133,7 @@ def people(field):
     return out[0] if len(out) == 1 else ", ".join(out[:-1]) + ", &amp; " + out[-1]
 
 
-def paper(n, link, title, venue, year, bibs, index, cv):
+def paper(n, link, title, venue, year, bibs, cv):
     fields = update_bib.parse_bibtex(bibs[link])[1] if link in bibs else {}
     shown_venue = re.sub(r"^(Tesis|Skripsi)\b", lambda m: cv.get(m.group(1).lower(), m.group(1)), venue)
     where = "<i>%s</i>" % esc(shown_venue) if venue else ""
@@ -144,26 +142,18 @@ def paper(n, link, title, venue, year, bibs, index, cv):
         if fields.get("number"):
             where += "(%s)" % esc(fields["number"].lstrip("0"))
     if fields.get("pages"):
-        where += ", %s" % esc(fields["pages"])
+        where += ', <span class="keep">%s</span>' % esc(fields["pages"])
     # A DOI is printed in full; long search and record addresses only by site name.
     shown = re.sub(r"^https?://(www\.)?", "", link)
     if not shown.startswith("doi.org/"):
         shown = shown.split("/")[0]
-    labels = index.get(venue, {})
-    tags = []
-    # As in script.js: a source Scopus dropped only counts up to its last covered year.
-    if labels.get("scopus") and year <= labels.get("scopus_until", year):
-        tags.append("Scopus" if labels["scopus"] == "Scopus" else "Scopus " + labels["scopus"])
-    if labels.get("sinta"):
-        tags.append("SINTA %s" % labels["sinta"])
     end = "" if title.endswith(("?", "!", ".")) else "."
-    return ('<li><span class="n">%d.</span>%s (%d). %s%s %s%s <a class="doi" href="%s">%s</a></li>' % (
+    return ('<li><span class="n">%d.</span>%s (%d). %s%s %s <a class="doi" href="%s">%s</a></li>' % (
         n, people(fields.get("author", "")), year, esc(title), end, where + "." if where else "",
-        ' <span class="tag">[%s]</span>' % ", ".join(tags) if tags else "",
         esc(link), esc(shown)))
 
 
-def cv_html(lang, cfg, pubs, bibs, index):
+def cv_html(lang, cfg, pubs, bibs):
     page = read(cfg["path"] + "index.html")
     cv, words = cfg["cv"], cfg["dict"]
 
@@ -202,7 +192,7 @@ def cv_html(lang, cfg, pubs, bibs, index):
             items = []
             for pub in groups[kind]:
                 n += 1
-                items.append(paper(n, *pub, bibs=bibs, index=index, cv=cv))
+                items.append(paper(n, *pub, bibs=bibs, cv=cv))
             lists.append("<h3>%s (%d)</h3>\n<ol>\n%s\n</ol>" % (esc(cv[kind]), len(items), "\n".join(items)))
     h, i10, cites = re.search(r"h-index (\d+) · i10-index (\d+) · (\d+) <span", page).groups()
     summary = '<p class="muted">%s</p>' % esc(cv["summary"].format(total=len(pubs), h=h, i10=i10, cites=cites))
@@ -306,11 +296,10 @@ def main():
     args = ap.parse_args()
 
     pubs, bibs = update_bib.page_pubs(), json.loads(read("bibtex.json"))
-    index = json.loads(read("pubindex.json"))
     old = json.loads(read(HASHES)) if os.path.exists(os.path.join(ROOT, HASHES)) else {}
     new, stale = {}, []
     for lang, cfg in read_config()["languages"].items():
-        source = cv_html(lang, cfg, pubs, bibs, index)
+        source = cv_html(lang, cfg, pubs, bibs)
         content = re.sub(r'<p class="muted">[^<]*h-index.*?</p>', "", source)
         new[lang] = hashlib.sha256(content.encode("utf-8")).hexdigest()
         if args.force or old.get(lang) != new[lang] or not os.path.exists(os.path.join(ROOT, PDF % lang)):
