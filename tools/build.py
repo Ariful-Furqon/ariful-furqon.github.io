@@ -385,23 +385,36 @@ TOPIC_ICONS = {
     "text": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M8 9h8M8 12.5h5"/></svg>',
     "pulse": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>',
     "game": '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 10.5v4M6 12.5h4M15 11.5h.01M17.5 13.5h.01"/></svg>',
+    "shield": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.5v5.5c0 4.3-2.9 7.5-7 9-4.1-1.5-7-4.7-7-9V6z"/><path d="M9 12l2.2 2.2L15.2 10"/></svg>',
+    "music": '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="17.5" r="2.5"/><circle cx="17" cy="15.5" r="2.5"/><path d="M9.5 17.5V6.5l10-2v11"/></svg>',
+    "cup": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M9 3.5v2.5M12.5 3.5v2.5"/></svg>',
+    "building": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M6 9.5V19h12V9.5M3 19h18M10 19v-5h4v5"/></svg>',
     "people": '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.3"/><path d="M15.8 14.2c2.4-.3 4.3 1.2 4.7 4.3"/></svg>',
 }
 
 # Decorative knowledge-graph drawing for the topic hero: an entity in the middle,
-# related entities around it, a few second-hop links. No text, so one for all languages.
+# related entities around it, a few second-hop links. No text, so one for all languages;
+# {icon} is the topic's own icon, drawn on the middle entity.
 TOPIC_ILLUSTRATION = """        <svg class="topic-art" viewBox="0 0 260 200" aria-hidden="true">
           <g stroke="rgba(255,255,255,.45)" stroke-width="2" fill="none">
             <path d="M130 100 60 45M130 100 205 40M130 100 222 120M130 100 160 175M130 100 48 150M130 100 30 92"/>
             <path d="M60 45 30 92M205 40 222 120M160 175 222 120M48 150 30 92" stroke-dasharray="4 5"/>
           </g>
           <circle cx="130" cy="100" r="30" fill="#5ecfc4"/>
-          <path d="M117 113c0-14 9-23 24-23 0 14-9 23-24 23zm0 0 11-11" fill="none" stroke="#0e3b3f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+{icon}
           <g fill="#ffffff"><circle cx="60" cy="45" r="15"/><circle cx="205" cy="40" r="13"/><circle cx="222" cy="120" r="16"/></g>
           <g fill="#ffd27a"><circle cx="160" cy="175" r="13"/><circle cx="48" cy="150" r="14"/></g>
           <circle cx="30" cy="92" r="10" fill="#9fe3dc"/>
           <g fill="rgba(255,255,255,.3)"><circle cx="245" cy="170" r="5"/><circle cx="100" cy="20" r="4"/><circle cx="12" cy="40" r="4"/></g>
         </svg>"""
+
+
+def topic_art(icon):
+    """The hero drawing with one of TOPIC_ICONS in the middle."""
+    shapes = re.search(r"<svg[^>]*>(.*)</svg>", TOPIC_ICONS[icon]).group(1)
+    return TOPIC_ILLUSTRATION.replace("{icon}", (
+        '          <g transform="translate(109.2 79.2) scale(1.733)" fill="none" stroke="#0e3b3f" stroke-width="1.85"'
+        ' stroke-linecap="round" stroke-linejoin="round">%s</g>') % shapes)
 
 
 def topic_papers(key, links, pubs):
@@ -481,26 +494,24 @@ def build_topic(key, topic, lang, base, langs, home_html, pubs, orcid, index):
         back_href="/" + index["paths"][lang], back=esc(index[lang]["topic_back"]),
         title=esc(t["title"]), lead=esc(t["lead"]), papers_h=esc(t["papers_h"]),
         sections="\n".join(sections), papers="\n".join(papers),
-        stats=stats, stats_h=esc(t["stats_h"]), illustration=TOPIC_ILLUSTRATION)
+        stats=stats, stats_h=esc(t["stats_h"]), illustration=topic_art(topic["icon"]))
     return topic_page(t, topic["paths"], lang, base, langs, home_html, main, jsonld)
 
 
 def build_topic_index(index, topics, lang, base, langs, home_html, pubs, orcid):
-    """The list of all research topics; a theme with its own page links to it."""
+    """The list of all research topics; each links to its own page."""
     t = index[lang]
     url = base + index["paths"][lang]
     themes, parts = [], []
     for i, theme in enumerate(index["themes"], 1):
-        topic = topics[theme["topic"]] if "topic" in theme else None
-        papers, mentions = topic_papers("index/" + theme["en"]["h"], (topic or theme)["papers"], pubs)
+        topic = topics[theme["topic"]]
+        papers, mentions = topic_papers(theme["topic"], topic["papers"], pubs)
         count = t["count_one"] if len(papers) == 1 else t["count"].format(n=len(papers))
-        more = ""
-        part = {"@type": "CreativeWork", "name": theme[lang]["h"], "description": theme[lang]["p"]}
-        if topic:
-            href = topic["paths"][lang]
-            more = ('          <p class="topic-more"><a href="/%s" aria-label="%s: %s">%s</a></p>\n'
-                    % (href, esc(t["more"].rstrip(" →")), esc(theme[lang]["h"]), esc(t["more"])))
-            part.update({"@type": "WebPage", "@id": base + href + "#webpage", "url": base + href})
+        href = topic["paths"][lang]
+        more = ('          <p class="topic-more"><a href="/%s" aria-label="%s: %s">%s</a></p>\n'
+                % (href, esc(t["more"].rstrip(" →")), esc(theme[lang]["h"]), esc(t["more"])))
+        part = {"@type": "WebPage", "@id": base + href + "#webpage", "url": base + href,
+                "name": theme[lang]["h"], "description": theme[lang]["p"]}
         part["mentions"] = mentions
         parts.append(part)
         themes.append('        <section class="topic-card" aria-labelledby="t%d-heading">\n'
@@ -508,7 +519,7 @@ def build_topic_index(index, topics, lang, base, langs, home_html, pubs, orcid):
                       '          <p>%s</p>\n%s'
                       '          <details class="topic-details">\n            <summary>%s</summary>\n'
                       '            <ol class="topic-papers">\n%s\n            </ol>\n          </details>\n'
-                      "        </section>" % (i, i, TOPIC_ICONS[theme["icon"]], esc(theme[lang]["h"]),
+                      "        </section>" % (i, i, TOPIC_ICONS[topic["icon"]], esc(theme[lang]["h"]),
                                               esc(theme[lang]["p"]), more, esc(count),
                                               "\n".join("    " + p for p in papers)))
 
@@ -523,7 +534,7 @@ def build_topic_index(index, topics, lang, base, langs, home_html, pubs, orcid):
     ]}
     main = TOPIC_INDEX_MAIN.format(
         home="/" + langs[lang]["path"], back=esc(t["back"]), title=esc(t["title"]), lead=esc(t["lead"]),
-        illustration=TOPIC_ILLUSTRATION, themes="\n".join(themes))
+        illustration=topic_art("graph"), themes="\n".join(themes))
     return topic_page(t, index["paths"], lang, base, langs, home_html, main, jsonld)
 
 
@@ -631,9 +642,10 @@ def main():
     topics = {k: v for k, v in json.loads(read("topics.json")).items() if not k.startswith("_")}
     index = topics.pop("index")
 
-    # The home page links to each topic page; the link text comes from topics.json
+    # The home page links to each topic page that has a home_link; the link text comes from topics.json
     # and the address is the topic page in the same language.
-    for key, topic in topics.items():
+    home_topics = {k: v for k, v in topics.items() if "home_link" in v[SOURCE_LANG]}
+    for key, topic in home_topics.items():
         for lang, cfg in langs.items():
             cfg["dict"]["topic_%s_link" % key] = topic[lang]["home_link"]
         link = '<a href="/%s" data-i18n="topic_%s_link">%s</a>' % (
@@ -652,7 +664,7 @@ def main():
         if lang == SOURCE_LANG:
             continue
         html = build(lang, cfg, source, base, langs)
-        for key, topic in topics.items():
+        for key, topic in home_topics.items():
             html = replace_once(html, 'href="/%s"' % topic["paths"][SOURCE_LANG],
                                 'href="/%s"' % topic["paths"][lang], "link to topic %s" % key)
         html = replace_once(html, 'href="/%s"' % index["paths"][SOURCE_LANG],

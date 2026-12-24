@@ -1,5 +1,5 @@
 {
-  "_comment": "Research topic pages, built by tools/build.py into one page per language. Text is plain (no HTML); papers are links exactly as they appear in index.html's publication list, newest first. about: topics with their Wikidata items, for the page's JSON-LD. Each section has an icon (leaf, chart, graph, people); stats are the key numbers shown under the title. \"index\" is the list of all topics (/riset/): a theme with \"topic\" links to that topic's own page and takes its papers from it; the others list their papers here.",
+  "_comment": "Research topic pages, built by tools/build.py into one page per language. Text is plain (no HTML); papers are links exactly as they appear in index.html's publication list, newest first. about: topics with their Wikidata items, for the page's JSON-LD. Each section has an icon (a key of TOPIC_ICONS in tools/build.py); stats are the key numbers shown under the title. A topic with home_link is also linked from the home page. \"index\" is the list of all topics (/riset/): each theme names its topic, and takes its papers from it.",
   "index": {
     "paths": {
       "id": "riset/",
@@ -44,7 +44,6 @@
     },
     "themes": [
       {
-        "icon": "leaf",
         "topic": "agriculture",
         "id": {
           "h": "Knowledge Graph dan AI untuk Pertanian",
@@ -60,13 +59,7 @@
         }
       },
       {
-        "icon": "graph",
-        "papers": [
-          "https://doi.org/10.2139/ssrn.7782600",
-          "https://doi.org/10.14710/jmasif.17.2.87838",
-          "https://doi.org/10.35143/jkt.v8i1.5373",
-          "https://doi.org/10.38027/iccaua2021139n7"
-        ],
+        "topic": "graph_learning",
         "id": {
           "h": "Representasi Pengetahuan dan Graph Learning",
           "p": "Representasi pengetahuan multimodal, prediksi relasi pada knowledge graph yang jarang (sparse), dan pemodelan graf untuk bidang kesehatan dan arsitektur Melayu."
@@ -81,15 +74,7 @@
         }
       },
       {
-        "icon": "text",
-        "papers": [
-          "https://doi.org/10.20944/preprints202609.1369.v1",
-          "https://doi.org/10.55981/jet.660",
-          "https://www.semanticscholar.org/paper/4506384c47a66af20caa88277b9b20ccb2e849c9",
-          "https://doi.org/10.22146/jnteti.v14i2.19050",
-          "https://doi.org/10.35970/jinita.v6i2.2400",
-          "https://doi.org/10.24014/ijaidm.v6i2.23473"
-        ],
+        "topic": "nlp",
         "id": {
           "h": "Natural Language Processing",
           "p": "Deteksi hoaks berbahasa Indonesia, analisis sentimen, sistem rekomendasi musik berbasis BERT, dan asisten virtual untuk panduan skripsi."
@@ -104,18 +89,7 @@
         }
       },
       {
-        "icon": "chart",
-        "papers": [
-          "https://doi.org/10.36805/5a61hr55",
-          "https://doi.org/10.31284/p.snestik.2025.7066",
-          "https://doi.org/10.20944/PREPRINTS202501.1769.V1",
-          "https://doi.org/10.34010/komputika.v13i2.12108",
-          "https://doi.org/10.2991/978-94-6463-445-7_4",
-          "https://doi.org/10.24176/simet.v14i2.9549",
-          "https://doi.org/10.34010/komputika.v12i2.10644",
-          "https://doi.org/10.35143/jkt.v9i1.5834",
-          "https://doi.org/10.1109/ICOVET50258.2020.9229889"
-        ],
+        "topic": "forecasting",
         "id": {
           "h": "Peramalan Deret Waktu",
           "p": "Peramalan harga pangan, inflasi, penjualan, kunjungan wisata, dan kasus tuberkulosis dengan metode seperti fuzzy time series, ARIMA, Holt-Winters, dan jaringan saraf."
@@ -130,15 +104,7 @@
         }
       },
       {
-        "icon": "pulse",
-        "papers": [
-          "https://doi.org/10.31284/j.integer.2026.v11i1.7984",
-          "https://doi.org/10.35143/jkt.v10i1.6307",
-          "https://scholar.google.com/scholar?q=Arrhythmia%20Classification%20Using%20EfficientNet-V2%20with%202-D%20Scalogram%20Image%20Representation",
-          "https://doi.org/10.48550/arxiv.2011.07679",
-          "https://doi.org/10.13140/RG.2.2.29186.71363",
-          "https://doi.org/10.1109/ICITISEE.2018.8720984"
-        ],
+        "topic": "health",
         "id": {
           "h": "AI dan Analisis Data untuk Kesehatan",
           "p": "Klasifikasi kanker payudara dan aritmia, analisis data stroke dan COVID-19, serta sistem pendukung keputusan gagal jantung berbasis web semantik."
@@ -153,13 +119,7 @@
         }
       },
       {
-        "icon": "game",
-        "papers": [
-          "https://doi.org/10.24821/jags.v12i1.13952",
-          "https://doi.org/10.21512/jggag.v10i3.12133",
-          "https://doi.org/10.21512/jggag.v9i1.10894",
-          "https://doi.org/10.13140/RG.2.2.10428.67206"
-        ],
+        "topic": "games",
         "id": {
           "h": "Pengembangan Game",
           "p": "Game edukasi untuk siswa SD dan SMK, game pemrograman visual berbasis flowchart, dan perilaku karakter (NPC) dengan finite state machine."
@@ -176,6 +136,7 @@
     ]
   },
   "agriculture": {
+    "icon": "leaf",
     "paths": {
       "id": "riset/pertanian/",
       "en": "en/research/agriculture/",
@@ -391,6 +352,1057 @@
         }
       ],
       "stats_h": "主な成果"
+    }
+  },
+  "graph_learning": {
+    "icon": "graph",
+    "paths": {
+      "id": "riset/graph-learning/",
+      "en": "en/research/graph-learning/",
+      "ja": "ja/research/graph-learning/"
+    },
+    "about": [
+      {
+        "name": "Knowledge graph",
+        "wikidata": "Q33002955"
+      },
+      {
+        "name": "Knowledge representation and reasoning",
+        "wikidata": "Q3478658"
+      },
+      {
+        "name": "Multimodal learning",
+        "wikidata": "Q25052564"
+      },
+      {
+        "name": "Link prediction",
+        "wikidata": "Q98925312"
+      },
+      {
+        "name": "Graph neural network",
+        "wikidata": "Q107750691"
+      },
+      {
+        "name": "Graph database",
+        "wikidata": "Q595971"
+      }
+    ],
+    "papers": [
+      "https://doi.org/10.2139/ssrn.7782600",
+      "https://doi.org/10.14710/jmasif.17.2.87838",
+      "https://doi.org/10.35143/jkt.v8i1.5373",
+      "https://doi.org/10.38027/iccaua2021139n7"
+    ],
+    "id": {
+      "title": "Representasi Pengetahuan dan Graph Learning",
+      "meta_title": "Representasi Pengetahuan dan Graph Learning — Muhammad Ariful Furqon",
+      "description": "Riset representasi pengetahuan multimodal, prediksi relasi pada knowledge graph kecil dan jarang, serta pemodelan graf untuk kesehatan dan arsitektur Melayu.",
+      "lead": "Bagaimana pengetahuan sebaiknya direpresentasikan dalam bentuk graf, dan apa yang benar-benar membantu model belajar dari graf itu? Topik ini mencakup survei metode, eksperimen, dan pemodelan graf untuk domain tertentu.",
+      "sections": [
+        {
+          "h": "Representasi pengetahuan multimodal",
+          "p": [
+            "Knowledge graph multimodal menggabungkan informasi struktur, teks, gambar, dan sumber lain. Survei ini mengikuti pedoman PRISMA dan mengelompokkan metodenya ke dalam empat paradigma: embedding, fusi, attention, dan contrastive learning.",
+            "Dari 194 metode yang disintesis, hanya 40 yang menguji kinerja saat modalitas sengaja diturunkan kualitasnya, dan 70 yang melaporkan biaya komputasi. Survei ini membahas lima tantangan terbuka dan empat arah riset."
+          ],
+          "icon": "graph"
+        },
+        {
+          "h": "Prediksi relasi pada graf yang jarang",
+          "p": [
+            "Studi ini membandingkan inisialisasi acak dan MetaPath2Vec dengan empat aggregator GraphSAGE pada graf tanaman obat tradisional (99 herbal, 111 indikasi, 488 relasi). Inisialisasi acak mencapai mean reciprocal rank lebih tinggi daripada MetaPath2Vec (0,134 berbanding 0,122).",
+            "Aggregator sum dengan 46.528 parameter setara dengan LSTM yang memakai 179.648 parameter. Artinya, model yang lebih kompleks tidak otomatis lebih baik pada graf kecil."
+          ],
+          "icon": "chart"
+        },
+        {
+          "h": "Knowledge graph di bidang kesehatan",
+          "p": [
+            "Analisis bibliometrik terhadap 867 artikel dari tiga basis data, terbit dalam rentang tiga tahun, memetakan tren pemodelan knowledge graph di bidang kesehatan dan menghasilkan rekomendasi topik penelitian."
+          ],
+          "icon": "pulse"
+        },
+        {
+          "h": "Graf untuk arsitektur Melayu",
+          "p": [
+            "Untuk mendukung pelestarian digital arsitektur Melayu, data Industry Foundation Classes (IFC) dari perangkat lunak BIM diurai lalu dimodelkan sebagai basis data graf, baik metadata maupun objek bangunannya."
+          ],
+          "icon": "building"
+        }
+      ],
+      "papers_h": "Publikasi terkait",
+      "stats_h": "Angka kunci",
+      "stats": [
+        {
+          "n": "194",
+          "label": "metode multimodal disintesis dalam survei"
+        },
+        {
+          "n": "867",
+          "label": "artikel dalam analisis bibliometrik kesehatan"
+        },
+        {
+          "n": "0,134",
+          "label": "MRR inisialisasi acak (MetaPath2Vec: 0,122)"
+        },
+        {
+          "n": "488",
+          "label": "relasi dalam graf tanaman obat"
+        }
+      ]
+    },
+    "en": {
+      "title": "Knowledge Representation and Graph Learning",
+      "meta_title": "Knowledge Representation and Graph Learning — Muhammad Ariful Furqon",
+      "description": "Research on multimodal knowledge representation, link prediction in small, sparse knowledge graphs, and graph models for healthcare and Malay architecture.",
+      "lead": "How should knowledge be represented as a graph, and what actually helps a model learn from it? This topic covers a survey of methods, experiments, and graph models for specific domains.",
+      "sections": [
+        {
+          "h": "Multimodal knowledge representation",
+          "p": [
+            "Multimodal knowledge graphs combine structure, text, images and other information. This survey follows the PRISMA guidelines and organises the methods into four paradigms: embedding, fusion, attention and contrastive learning.",
+            "Of the 194 methods synthesised, only 40 test performance under deliberately degraded modalities and 70 report computational cost. The survey analyses five open challenges and derives four research directions."
+          ],
+          "icon": "graph"
+        },
+        {
+          "h": "Link prediction in sparse graphs",
+          "p": [
+            "This study compares random and MetaPath2Vec initialisation across four GraphSAGE aggregators on a graph of traditional herbal medicine (99 herbs, 111 indications, 488 links). Random initialisation reached a higher mean reciprocal rank than MetaPath2Vec (0.134 versus 0.122).",
+            "A sum aggregator with 46,528 parameters performed comparably to an LSTM with 179,648. On small graphs, a more complex model is not automatically a better one."
+          ],
+          "icon": "chart"
+        },
+        {
+          "h": "Knowledge graphs in healthcare",
+          "p": [
+            "A bibliometric analysis of 867 articles from three databases, covering a three-year period, maps the trends in healthcare knowledge-graph modelling and recommends research topics."
+          ],
+          "icon": "pulse"
+        },
+        {
+          "h": "Graphs for Malay architecture",
+          "p": [
+            "To support the digital preservation of Malay architecture, Industry Foundation Classes (IFC) data from BIM software is parsed and modelled as a graph database, covering both the metadata and the building objects."
+          ],
+          "icon": "building"
+        }
+      ],
+      "papers_h": "Related publications",
+      "stats_h": "Key results",
+      "stats": [
+        {
+          "n": "194",
+          "label": "multimodal methods synthesised in the survey"
+        },
+        {
+          "n": "867",
+          "label": "articles in the healthcare bibliometric analysis"
+        },
+        {
+          "n": "0.134",
+          "label": "MRR with random initialisation (MetaPath2Vec: 0.122)"
+        },
+        {
+          "n": "488",
+          "label": "links in the herbal-medicine graph"
+        }
+      ]
+    },
+    "ja": {
+      "title": "知識表現とグラフ学習",
+      "meta_title": "知識表現とグラフ学習 — Muhammad Ariful Furqon",
+      "description": "マルチモーダルな知識表現、小規模で疎なナレッジグラフにおけるリンク予測、医療とマレー建築を対象としたグラフモデリングの研究。",
+      "lead": "知識をグラフとしてどう表現すべきか、そしてモデルの学習に本当に役立つものは何か。このテーマでは、手法のサーベイ、実験、特定分野のグラフモデリングに取り組んでいます。",
+      "sections": [
+        {
+          "h": "マルチモーダルな知識表現",
+          "p": [
+            "マルチモーダルナレッジグラフは、構造、テキスト、画像などの情報を統合します。このサーベイではPRISMAガイドラインに従い、手法を埋め込み、融合、アテンション、対照学習の4つのパラダイムに整理しました。",
+            "対象とした194手法のうち、モダリティを意図的に劣化させて性能を検証したものは40件、計算コストを報告したものは70件にとどまります。5つの未解決課題を分析し、4つの研究の方向性を示しました。"
+          ],
+          "icon": "graph"
+        },
+        {
+          "h": "疎なグラフにおけるリンク予測",
+          "p": [
+            "伝統的な薬用植物のグラフ（薬草99、効能111、関係488）を用いて、ランダム初期化とMetaPath2Vecを、GraphSAGEの4種類の集約関数で比較しました。平均逆順位（MRR）はランダム初期化のほうが高い結果でした（0.134対0.122）。",
+            "パラメータ数46,528のsum集約は、179,648のLSTM集約と同等の性能を示しました。小規模なグラフでは、複雑なモデルが必ずしも優れているわけではありません。"
+          ],
+          "icon": "chart"
+        },
+        {
+          "h": "医療分野のナレッジグラフ",
+          "p": [
+            "3つのデータベースから収集した3年間の論文867件を計量書誌学的に分析し、医療分野におけるナレッジグラフモデリングの動向を可視化して、研究テーマを提案しました。"
+          ],
+          "icon": "pulse"
+        },
+        {
+          "h": "マレー建築のグラフ化",
+          "p": [
+            "マレー建築のデジタル保存を支援するため、BIMソフトウェアから出力したIFC（Industry Foundation Classes）データを解析し、メタデータと建物のオブジェクトをグラフデータベースとしてモデル化しました。"
+          ],
+          "icon": "building"
+        }
+      ],
+      "papers_h": "関連論文",
+      "stats_h": "主な成果",
+      "stats": [
+        {
+          "n": "194",
+          "label": "サーベイで整理したマルチモーダル手法"
+        },
+        {
+          "n": "867",
+          "label": "医療分野の計量書誌分析の対象論文"
+        },
+        {
+          "n": "0.134",
+          "label": "ランダム初期化のMRR（MetaPath2Vecは0.122）"
+        },
+        {
+          "n": "488",
+          "label": "薬用植物グラフの関係数"
+        }
+      ]
+    }
+  },
+  "nlp": {
+    "icon": "text",
+    "paths": {
+      "id": "riset/nlp/",
+      "en": "en/research/nlp/",
+      "ja": "ja/research/nlp/"
+    },
+    "about": [
+      {
+        "name": "Natural language processing",
+        "wikidata": "Q30642"
+      },
+      {
+        "name": "Fake news",
+        "wikidata": "Q28549308"
+      },
+      {
+        "name": "Sentiment analysis",
+        "wikidata": "Q2271421"
+      },
+      {
+        "name": "Recommender system",
+        "wikidata": "Q554950"
+      },
+      {
+        "name": "Chatbot",
+        "wikidata": "Q870780"
+      }
+    ],
+    "papers": [
+      "https://doi.org/10.20944/preprints202609.1369.v1",
+      "https://doi.org/10.55981/jet.660",
+      "https://www.semanticscholar.org/paper/4506384c47a66af20caa88277b9b20ccb2e849c9",
+      "https://doi.org/10.22146/jnteti.v14i2.19050",
+      "https://doi.org/10.35970/jinita.v6i2.2400",
+      "https://doi.org/10.24014/ijaidm.v6i2.23473"
+    ],
+    "id": {
+      "title": "Natural Language Processing",
+      "meta_title": "Natural Language Processing — Muhammad Ariful Furqon",
+      "description": "Riset NLP bahasa Indonesia: deteksi berita hoaks dengan 1D-CNN dan ME-Net, analisis sentimen, rekomendasi musik dengan IndoBERT, dan chatbot panduan skripsi.",
+      "lead": "Sebagian besar riset NLP ini mengolah teks berbahasa Indonesia: berita, cuitan, ulasan aplikasi, dan lirik lagu.",
+      "sections": [
+        {
+          "h": "Deteksi hoaks berbahasa Indonesia",
+          "p": [
+            "Model 1D-CNN dilatih dengan 12.151 artikel (5.276 berita valid dan 6.875 hoaks). Dengan 10-fold cross-validation, akurasi rata-ratanya 97,74%, lebih baik daripada metode pembanding seperti CNN-BiLSTM, GRU, naïve Bayes, dan SVM.",
+            "ME-Net (preprint, 2026) menggabungkan CNN dengan 13 fitur linguistik, seperti imbuhan dan penanda sumber informasi. Temuan awal menunjukkan model ini lebih hemat data latih, tetapi pada benchmark yang sudah jenuh akurasinya setara dengan penggabungan fitur biasa. Studi empiris lengkapnya masih menjadi pekerjaan lanjutan."
+          ],
+          "icon": "shield"
+        },
+        {
+          "h": "Analisis sentimen",
+          "p": [
+            "Gabungan metode berbasis aturan, leksikon, dan SVM mencapai akurasi 86,3% pada 1.728 cuitan berbahasa Indonesia tentang ChatGPT, yang sentimennya cenderung positif.",
+            "Untuk 1.097 ulasan aplikasi Sister for Student Universitas Jember, Gaussian Naive Bayes dengan TF-IDF mencapai akurasi 68%."
+          ],
+          "icon": "text"
+        },
+        {
+          "h": "Rekomendasi musik dari lirik",
+          "p": [
+            "Sistem ini memakai TF-IDF dan IndoBERT untuk menemukan lagu dengan tema serupa dari 8.944 lagu berbahasa Indonesia. Precision@k-nya berkisar antara 0,7965 dan 0,8371."
+          ],
+          "icon": "music"
+        },
+        {
+          "h": "Asisten virtual panduan skripsi",
+          "p": [
+            "Chatbot berbasis jaringan saraf tiruan membantu mahasiswa memahami petunjuk teknis skripsi, dengan akurasi 99,49% dan F1-score 91% pada pengujian model."
+          ],
+          "icon": "people"
+        }
+      ],
+      "papers_h": "Publikasi terkait",
+      "stats_h": "Angka kunci",
+      "stats": [
+        {
+          "n": "97,74%",
+          "label": "akurasi deteksi hoaks dengan 1D-CNN"
+        },
+        {
+          "n": "12.151",
+          "label": "artikel berita dalam data latih dan uji hoaks"
+        },
+        {
+          "n": "86,3%",
+          "label": "akurasi analisis sentimen ChatGPT"
+        },
+        {
+          "n": "8.944",
+          "label": "lagu Indonesia dalam sistem rekomendasi"
+        }
+      ]
+    },
+    "en": {
+      "title": "Natural Language Processing",
+      "meta_title": "Natural Language Processing — Muhammad Ariful Furqon",
+      "description": "Indonesian NLP research: hoax detection with a 1D-CNN and ME-Net, sentiment analysis, IndoBERT music recommendation, and a chatbot for thesis guidelines.",
+      "lead": "Most of this NLP research works with Indonesian text: news, tweets, app reviews and song lyrics.",
+      "sections": [
+        {
+          "h": "Indonesian hoax detection",
+          "p": [
+            "A 1D-CNN was trained on 12,151 articles (5,276 valid and 6,875 hoaxes). Under 10-fold cross-validation it averaged 97.74% accuracy, better than comparison methods such as CNN-BiLSTM, GRU, naïve Bayes and SVM.",
+            "ME-Net (preprint, 2026) combines a CNN with 13 linguistic features, such as affixes and markers of where information comes from. Preliminary findings show better data efficiency, but on a saturated benchmark its accuracy matches plain concatenation. A full empirical study is left to future work."
+          ],
+          "icon": "shield"
+        },
+        {
+          "h": "Sentiment analysis",
+          "p": [
+            "A combination of rule-based, lexicon-based and SVM methods reached 86.3% accuracy on 1,728 Indonesian tweets about ChatGPT, whose sentiment tended to be positive.",
+            "On 1,097 reviews of Universitas Jember's Sister for Student app, Gaussian Naive Bayes with TF-IDF reached 68% accuracy."
+          ],
+          "icon": "text"
+        },
+        {
+          "h": "Music recommendation from lyrics",
+          "p": [
+            "The system uses TF-IDF and IndoBERT to find songs with similar themes among 8,944 Indonesian songs. Its Precision@k ranges from 0.7965 to 0.8371."
+          ],
+          "icon": "music"
+        },
+        {
+          "h": "A virtual assistant for thesis guidelines",
+          "p": [
+            "A chatbot built on an artificial neural network helps students with the technical guidelines for their thesis. The model scored 99.49% accuracy and a 91% F1-score in testing."
+          ],
+          "icon": "people"
+        }
+      ],
+      "papers_h": "Related publications",
+      "stats_h": "Key results",
+      "stats": [
+        {
+          "n": "97.74%",
+          "label": "hoax-detection accuracy with a 1D-CNN"
+        },
+        {
+          "n": "12,151",
+          "label": "news articles in the hoax dataset"
+        },
+        {
+          "n": "86.3%",
+          "label": "accuracy of ChatGPT sentiment analysis"
+        },
+        {
+          "n": "8,944",
+          "label": "Indonesian songs in the recommender"
+        }
+      ]
+    },
+    "ja": {
+      "title": "自然言語処理",
+      "meta_title": "自然言語処理 — Muhammad Ariful Furqon",
+      "description": "インドネシア語の自然言語処理の研究：1D-CNNとME-Netによるフェイクニュース検出、感情分析、IndoBERTによる音楽推薦、論文執筆ガイドのチャットボット。",
+      "lead": "ニュース、ツイート、アプリのレビュー、歌詞など、主にインドネシア語のテキストを対象とした自然言語処理の研究です。",
+      "sections": [
+        {
+          "h": "インドネシア語のフェイクニュース検出",
+          "p": [
+            "12,151件の記事（正しいニュース5,276件、フェイクニュース6,875件）で1D-CNNを学習させました。10分割交差検証での平均正解率は97.74%で、CNN-BiLSTM、GRU、ナイーブベイズ、SVMなどの比較手法を上回りました。",
+            "ME-Net（プレプリント、2026年）は、CNNと、接辞や情報源を示す表現など13の言語的特徴を組み合わせたモデルです。予備的な結果では少ないデータでも効率よく学習できましたが、性能が飽和したベンチマークでの正解率は単純な結合と同等でした。本格的な実証研究は今後の課題です。"
+          ],
+          "icon": "shield"
+        },
+        {
+          "h": "感情分析",
+          "p": [
+            "ルールベース、辞書ベース、SVMを組み合わせた手法で、ChatGPTに関するインドネシア語のツイート1,728件を分析し、正解率86.3%を達成しました。全体として肯定的な傾向が見られました。",
+            "ジェンベル大学のアプリ「Sister for Student」のレビュー1,097件では、TF-IDFを用いたガウシアンナイーブベイズの正解率は68%でした。"
+          ],
+          "icon": "text"
+        },
+        {
+          "h": "歌詞に基づく音楽推薦",
+          "p": [
+            "TF-IDFとIndoBERTを用いて、インドネシア語の楽曲8,944曲の中からテーマの近い曲を推薦するシステムです。Precision@kは0.7965〜0.8371でした。"
+          ],
+          "icon": "music"
+        },
+        {
+          "h": "論文執筆ガイドの仮想アシスタント",
+          "p": [
+            "人工ニューラルネットワークに基づくチャットボットが、学生に学位論文の技術的な執筆要領を案内します。モデルの評価では正解率99.49%、F1スコア91%でした。"
+          ],
+          "icon": "people"
+        }
+      ],
+      "papers_h": "関連論文",
+      "stats_h": "主な成果",
+      "stats": [
+        {
+          "n": "97.74%",
+          "label": "1D-CNNによるフェイクニュース検出の正解率"
+        },
+        {
+          "n": "12,151",
+          "label": "フェイクニュース研究の記事数"
+        },
+        {
+          "n": "86.3%",
+          "label": "ChatGPTに関する感情分析の正解率"
+        },
+        {
+          "n": "8,944",
+          "label": "音楽推薦の対象楽曲数"
+        }
+      ]
+    }
+  },
+  "forecasting": {
+    "icon": "chart",
+    "paths": {
+      "id": "riset/peramalan/",
+      "en": "en/research/forecasting/",
+      "ja": "ja/research/forecasting/"
+    },
+    "about": [
+      {
+        "name": "Time series",
+        "wikidata": "Q186588"
+      },
+      {
+        "name": "Forecasting",
+        "wikidata": "Q7216332"
+      },
+      {
+        "name": "Fuzzy logic",
+        "wikidata": "Q224821"
+      },
+      {
+        "name": "Exponential smoothing",
+        "wikidata": "Q775837"
+      },
+      {
+        "name": "Autoregressive integrated moving average",
+        "wikidata": "Q2566298"
+      }
+    ],
+    "papers": [
+      "https://doi.org/10.36805/5a61hr55",
+      "https://doi.org/10.31284/p.snestik.2025.7066",
+      "https://doi.org/10.20944/PREPRINTS202501.1769.V1",
+      "https://doi.org/10.34010/komputika.v13i2.12108",
+      "https://doi.org/10.2991/978-94-6463-445-7_4",
+      "https://doi.org/10.24176/simet.v14i2.9549",
+      "https://doi.org/10.34010/komputika.v12i2.10644",
+      "https://doi.org/10.35143/jkt.v9i1.5834",
+      "https://doi.org/10.1109/ICOVET50258.2020.9229889"
+    ],
+    "id": {
+      "title": "Peramalan Deret Waktu",
+      "meta_title": "Peramalan Deret Waktu — Muhammad Ariful Furqon",
+      "description": "Riset peramalan deret waktu untuk penjualan kopi dan obat, harga cabai dan minyak goreng, inflasi, wisata Kawah Ijen, dan kasus tuberkulosis.",
+      "lead": "Penelitian ini menerapkan metode peramalan pada kebutuhan nyata, dari stok usaha kecil di Bondowoso hingga harga pangan dan inflasi nasional.",
+      "sections": [
+        {
+          "h": "Penjualan dan stok usaha",
+          "p": [
+            "Untuk produsen kopi KOTEM Bondowoso, model hibrida ARIMA dan jaringan saraf menghasilkan MAPE 1,0%, lebih baik daripada ARIMA saja (1,3%). Di Kafe Tjap Daoen, Extreme Learning Machine mencapai MAPE 1,845% untuk Arabica Specialty dan 10,373% untuk Arabica Wine.",
+            "Metode yang lebih sederhana juga diuji: single exponential smoothing untuk penjualan tiga kategori obat di apotek (MAPE 11,97–14,56%) dan weighted moving average untuk stok kaos sablon (MAPE di bawah 10%)."
+          ],
+          "icon": "cup"
+        },
+        {
+          "h": "Harga pangan dan inflasi",
+          "p": [
+            "Tiga varian fuzzy time series diterapkan pada data ekonomi: model Lee untuk harga cabai rawit di Jawa Timur (MAPE 13,09% untuk cabai merah dan 6,72% untuk cabai hijau), model Chen untuk harga minyak goreng curah (4,77%), dan model Cheng untuk inflasi Indonesia (9,54%)."
+          ],
+          "icon": "chart"
+        },
+        {
+          "h": "Kunjungan wisata Kawah Ijen",
+          "p": [
+            "Holt-Winters multiplicative meramalkan jumlah pengunjung Kawah Ijen dengan MAPE 9% bila data tahun 2020 dikeluarkan. Bila data 2020 disertakan, MAPE melonjak menjadi 209%, yang menunjukkan betapa pekanya metode ini terhadap data yang tidak biasa."
+          ],
+          "icon": "people"
+        },
+        {
+          "h": "Kasus tuberkulosis",
+          "p": [
+            "SARIMA dibandingkan dengan Holt-Winters aditif dan multiplicative untuk meramalkan kasus tuberkulosis. Holt-Winters multiplicative memberikan galat terendah, dengan RMSE 124,60."
+          ],
+          "icon": "pulse"
+        }
+      ],
+      "papers_h": "Publikasi terkait",
+      "stats_h": "Angka kunci",
+      "stats": [
+        {
+          "n": "1,0%",
+          "label": "MAPE penjualan kopi dengan ARIMA-NN"
+        },
+        {
+          "n": "4,77%",
+          "label": "MAPE harga minyak goreng curah"
+        },
+        {
+          "n": "6,72%",
+          "label": "MAPE harga cabai rawit hijau"
+        },
+        {
+          "n": "9%",
+          "label": "MAPE pengunjung Kawah Ijen (tanpa data 2020)"
+        }
+      ]
+    },
+    "en": {
+      "title": "Time-Series Forecasting",
+      "meta_title": "Time-Series Forecasting — Muhammad Ariful Furqon",
+      "description": "Time-series forecasting research on coffee and drug sales, chili and cooking-oil prices, inflation, visitors to Kawah Ijen, and tuberculosis cases.",
+      "lead": "This research applies forecasting methods to practical needs, from the stock of small businesses in Bondowoso to food prices and national inflation.",
+      "sections": [
+        {
+          "h": "Sales and stock for businesses",
+          "p": [
+            "For the coffee producer KOTEM Bondowoso, a hybrid of ARIMA and a neural network reached a MAPE of 1.0%, better than ARIMA alone (1.3%). At the Tjap Daoen café, an Extreme Learning Machine reached 1.845% for Arabica Specialty and 10.373% for Arabica Wine.",
+            "Simpler methods were tested too: single exponential smoothing for three categories of drugs at a pharmacy (MAPE 11.97–14.56%), and a weighted moving average for screen-printed T-shirt stock (MAPE below 10%)."
+          ],
+          "icon": "cup"
+        },
+        {
+          "h": "Food prices and inflation",
+          "p": [
+            "Three variants of fuzzy time series were applied to economic data: Lee's model for bird's-eye chili prices in East Java (MAPE 13.09% for red and 6.72% for green chilies), Chen's for bulk cooking-oil prices (4.77%), and Cheng's for Indonesian inflation (9.54%)."
+          ],
+          "icon": "chart"
+        },
+        {
+          "h": "Visitors to Kawah Ijen",
+          "p": [
+            "Multiplicative Holt-Winters forecast visitor numbers at the Kawah Ijen crater with a MAPE of 9% when 2020 was left out. With 2020 included, the MAPE jumped to 209%, which shows how sensitive the method is to unusual data."
+          ],
+          "icon": "people"
+        },
+        {
+          "h": "Tuberculosis cases",
+          "p": [
+            "SARIMA was compared with additive and multiplicative Holt-Winters for forecasting tuberculosis cases. Multiplicative Holt-Winters gave the lowest error, with an RMSE of 124.60."
+          ],
+          "icon": "pulse"
+        }
+      ],
+      "papers_h": "Related publications",
+      "stats_h": "Key results",
+      "stats": [
+        {
+          "n": "1.0%",
+          "label": "MAPE for coffee sales with ARIMA-NN"
+        },
+        {
+          "n": "4.77%",
+          "label": "MAPE for bulk cooking-oil prices"
+        },
+        {
+          "n": "6.72%",
+          "label": "MAPE for green chili prices"
+        },
+        {
+          "n": "9%",
+          "label": "MAPE for Kawah Ijen visitors (without 2020)"
+        }
+      ]
+    },
+    "ja": {
+      "title": "時系列予測",
+      "meta_title": "時系列予測 — Muhammad Ariful Furqon",
+      "description": "コーヒーや医薬品の売上、唐辛子や食用油の価格、インフレ率、イジェン火口の観光客数、結核症例数を対象とした時系列予測の研究。",
+      "lead": "ボンドウォソの小規模事業者の在庫から、食品価格や国のインフレ率まで、実際のニーズに予測手法を応用する研究です。",
+      "sections": [
+        {
+          "h": "事業者の売上と在庫",
+          "p": [
+            "コーヒー生産者KOTEM Bondowosoの売上予測では、ARIMAとニューラルネットワークのハイブリッドモデルがMAPE 1.0%を達成し、ARIMA単独（1.3%）を上回りました。カフェTjap Daoenでは、Extreme Learning MachineのMAPEがArabica Specialtyで1.845%、Arabica Wineで10.373%でした。",
+            "より単純な手法も検証しました。薬局の3分類の医薬品売上には単純指数平滑法（MAPE 11.97〜14.56%）、プリントTシャツの在庫には加重移動平均（MAPE 10%未満）を用いました。"
+          ],
+          "icon": "cup"
+        },
+        {
+          "h": "食品価格とインフレ率",
+          "p": [
+            "ファジィ時系列の3つのモデルを経済データに適用しました。東ジャワ州の唐辛子価格にはLeeモデル（MAPEは赤唐辛子13.09%、青唐辛子6.72%）、量り売り食用油の価格にはChenモデル（4.77%）、インドネシアのインフレ率にはChengモデル（9.54%）です。"
+          ],
+          "icon": "chart"
+        },
+        {
+          "h": "イジェン火口の観光客数",
+          "p": [
+            "乗法型Holt-Winters法による観光客数の予測では、2020年のデータを除いた場合のMAPEは9%でした。2020年を含めると209%に跳ね上がり、この手法が例外的なデータに敏感であることがわかります。"
+          ],
+          "icon": "people"
+        },
+        {
+          "h": "結核の症例数",
+          "p": [
+            "結核症例数の予測で、SARIMAと加法型・乗法型のHolt-Winters法を比較しました。誤差が最も小さかったのは乗法型Holt-Winters法で、RMSEは124.60でした。"
+          ],
+          "icon": "pulse"
+        }
+      ],
+      "papers_h": "関連論文",
+      "stats_h": "主な成果",
+      "stats": [
+        {
+          "n": "1.0%",
+          "label": "ARIMA-NNによるコーヒー売上予測のMAPE"
+        },
+        {
+          "n": "4.77%",
+          "label": "量り売り食用油の価格予測のMAPE"
+        },
+        {
+          "n": "6.72%",
+          "label": "青唐辛子の価格予測のMAPE"
+        },
+        {
+          "n": "9%",
+          "label": "イジェン火口の観光客数予測のMAPE（2020年を除く）"
+        }
+      ]
+    }
+  },
+  "health": {
+    "icon": "pulse",
+    "paths": {
+      "id": "riset/kesehatan/",
+      "en": "en/research/health/",
+      "ja": "ja/research/health/"
+    },
+    "about": [
+      {
+        "name": "Health informatics",
+        "wikidata": "Q870895"
+      },
+      {
+        "name": "Breast cancer",
+        "wikidata": "Q128581"
+      },
+      {
+        "name": "Stroke",
+        "wikidata": "Q12202"
+      },
+      {
+        "name": "Arrhythmia",
+        "wikidata": "Q189331"
+      },
+      {
+        "name": "Heart failure",
+        "wikidata": "Q181754"
+      },
+      {
+        "name": "COVID-19",
+        "wikidata": "Q84263196"
+      }
+    ],
+    "papers": [
+      "https://doi.org/10.31284/j.integer.2026.v11i1.7984",
+      "https://doi.org/10.35143/jkt.v10i1.6307",
+      "https://scholar.google.com/scholar?q=Arrhythmia%20Classification%20Using%20EfficientNet-V2%20with%202-D%20Scalogram%20Image%20Representation",
+      "https://doi.org/10.48550/arxiv.2011.07679",
+      "https://doi.org/10.13140/RG.2.2.29186.71363",
+      "https://doi.org/10.1109/ICITISEE.2018.8720984"
+    ],
+    "id": {
+      "title": "AI dan Analisis Data untuk Kesehatan",
+      "meta_title": "AI dan Analisis Data untuk Kesehatan — Muhammad Ariful Furqon",
+      "description": "Riset AI dan analisis data kesehatan: klasifikasi kanker payudara dan aritmia, faktor risiko stroke, prediksi gagal jantung, dan penyebaran COVID-19.",
+      "lead": "Topik ini menggunakan machine learning, analisis data, dan web semantik untuk membantu memahami penyakit dan mendukung keputusan di bidang kesehatan.",
+      "sections": [
+        {
+          "h": "Klasifikasi kanker payudara",
+          "p": [
+            "Tiga metode seleksi fitur (sequential, chi-square, dan embedded) dibandingkan pada dataset Wisconsin Breast Cancer yang berisi 569 data. Hasil terbaik diperoleh random forest dengan sequential feature selection dan 20 fitur: akurasi 97,37% dan recall 97,87%."
+          ],
+          "icon": "shield"
+        },
+        {
+          "h": "Stroke dan aritmia",
+          "p": [
+            "Analisis data eksploratori pada dataset prediksi stroke menemukan hubungan yang signifikan antara stroke dan usia, hipertensi, penyakit jantung, serta rata-rata kadar glukosa. Peran indeks massa tubuh lebih lemah.",
+            "Untuk aritmia, penelitian ini mengklasifikasikan citra skalogram 2-D menggunakan EfficientNet-V2."
+          ],
+          "icon": "pulse"
+        },
+        {
+          "h": "Pendukung keputusan gagal jantung",
+          "p": [
+            "Tinjauan literatur sistematis (2018) memetakan metode semantik untuk sistem pendukung keputusan gagal jantung, seperti ontologi, SWRL, dan Bayesian network. Tesis magister saya (2019) melanjutkan topik ini dengan prediksi gagal jantung kongestif menggunakan Semantic Bayesian Network."
+          ],
+          "icon": "graph"
+        },
+        {
+          "h": "Kesiapan new normal COVID-19",
+          "p": [
+            "Analisis statistik dan peramalan pada tahun 2020 mengukur kesiapan Indonesia memasuki masa new normal. Kasus baru terkonfirmasi naik lebih dari dua kali lipat dalam sebulan, lebih cepat daripada hasil prediksi, sehingga studi ini menyarankan agar kebijakan tersebut ditinjau ulang."
+          ],
+          "icon": "chart"
+        }
+      ],
+      "papers_h": "Publikasi terkait",
+      "stats_h": "Angka kunci",
+      "stats": [
+        {
+          "n": "97,37%",
+          "label": "akurasi klasifikasi kanker payudara"
+        },
+        {
+          "n": "97,87%",
+          "label": "recall klasifikasi kanker payudara"
+        },
+        {
+          "n": "20",
+          "label": "fitur pada model kanker payudara terbaik"
+        },
+        {
+          "n": "569",
+          "label": "data dalam dataset kanker payudara"
+        }
+      ]
+    },
+    "en": {
+      "title": "AI and Data Analysis for Health",
+      "meta_title": "AI and Data Analysis for Health — Muhammad Ariful Furqon",
+      "description": "AI and data analysis for health: classifying breast cancer and arrhythmia, stroke risk factors, heart-failure prediction, and the spread of COVID-19.",
+      "lead": "This topic uses machine learning, data analysis and the semantic web to help understand disease and support decisions in healthcare.",
+      "sections": [
+        {
+          "h": "Classifying breast cancer",
+          "p": [
+            "Three feature-selection methods (sequential, chi-square and embedded) were compared on the Wisconsin Breast Cancer dataset of 569 records. A random forest with sequential feature selection and 20 features did best: 97.37% accuracy and 97.87% recall."
+          ],
+          "icon": "shield"
+        },
+        {
+          "h": "Stroke and arrhythmia",
+          "p": [
+            "Exploratory data analysis of a stroke-prediction dataset found significant relationships between stroke and age, hypertension, heart disease and average glucose level. Body mass index played a weaker role.",
+            "For arrhythmia, the research classifies 2-D scalogram images with EfficientNet-V2."
+          ],
+          "icon": "pulse"
+        },
+        {
+          "h": "Decision support for heart failure",
+          "p": [
+            "A systematic literature review (2018) maps the semantic methods used in heart-failure decision support, such as ontologies, SWRL and Bayesian networks. My master's thesis (2019) continued the topic by predicting congestive heart failure with a Semantic Bayesian Network."
+          ],
+          "icon": "graph"
+        },
+        {
+          "h": "Readiness for the COVID-19 new normal",
+          "p": [
+            "Statistical analysis and forecasting in 2020 measured how ready Indonesia was for its new-normal period. New confirmed cases more than doubled in a month, faster than predicted, so the study recommended that the policy be reviewed."
+          ],
+          "icon": "chart"
+        }
+      ],
+      "papers_h": "Related publications",
+      "stats_h": "Key results",
+      "stats": [
+        {
+          "n": "97.37%",
+          "label": "accuracy in classifying breast cancer"
+        },
+        {
+          "n": "97.87%",
+          "label": "recall in classifying breast cancer"
+        },
+        {
+          "n": "20",
+          "label": "features in the best breast-cancer model"
+        },
+        {
+          "n": "569",
+          "label": "records in the breast-cancer dataset"
+        }
+      ]
+    },
+    "ja": {
+      "title": "医療・健康のためのAIとデータ分析",
+      "meta_title": "医療・健康のためのAIとデータ分析 — Muhammad Ariful Furqon",
+      "description": "医療・健康のためのAIとデータ分析の研究：乳がんと不整脈の分類、脳卒中のリスク要因、心不全の予測、COVID-19の感染拡大の分析。",
+      "lead": "機械学習、データ分析、セマンティックウェブを用いて、病気の理解と医療分野の意思決定を支援する研究です。",
+      "sections": [
+        {
+          "h": "乳がんの分類",
+          "p": [
+            "569件のデータからなるWisconsin Breast Cancerデータセットで、3つの特徴選択手法（逐次選択、カイ二乗、埋め込み型）を比較しました。最も良い結果は、逐次特徴選択で選んだ20の特徴を用いたランダムフォレストで、正解率97.37%、再現率97.87%でした。"
+          ],
+          "icon": "shield"
+        },
+        {
+          "h": "脳卒中と不整脈",
+          "p": [
+            "脳卒中予測データセットの探索的データ分析により、脳卒中と年齢、高血圧、心疾患、平均血糖値との間に有意な関係を確認しました。BMIとの関係はより弱いものでした。",
+            "不整脈については、2次元スカログラム画像をEfficientNet-V2で分類する研究を行いました。"
+          ],
+          "icon": "pulse"
+        },
+        {
+          "h": "心不全の意思決定支援",
+          "p": [
+            "系統的文献レビュー（2018年）で、オントロジー、SWRL、ベイジアンネットワークなど、心不全の意思決定支援に使われるセマンティック手法を整理しました。修士論文（2019年）ではこのテーマを発展させ、Semantic Bayesian Networkによるうっ血性心不全の予測に取り組みました。"
+          ],
+          "icon": "graph"
+        },
+        {
+          "h": "COVID-19の「ニューノーマル」への準備状況",
+          "p": [
+            "2020年に統計分析と予測を行い、インドネシアがニューノーマル期に移行する準備ができているかを評価しました。新規感染者数は1か月で2倍以上に増え、予測を上回る速さだったため、政策の見直しを提言しました。"
+          ],
+          "icon": "chart"
+        }
+      ],
+      "papers_h": "関連論文",
+      "stats_h": "主な成果",
+      "stats": [
+        {
+          "n": "97.37%",
+          "label": "乳がん分類の正解率"
+        },
+        {
+          "n": "97.87%",
+          "label": "乳がん分類の再現率"
+        },
+        {
+          "n": "20",
+          "label": "最良の乳がん分類モデルの特徴数"
+        },
+        {
+          "n": "569",
+          "label": "乳がんデータセットの件数"
+        }
+      ]
+    }
+  },
+  "games": {
+    "icon": "game",
+    "paths": {
+      "id": "riset/game/",
+      "en": "en/research/games/",
+      "ja": "ja/research/games/"
+    },
+    "about": [
+      {
+        "name": "Educational game",
+        "wikidata": "Q1140363"
+      },
+      {
+        "name": "Finite-state machine",
+        "wikidata": "Q176452"
+      },
+      {
+        "name": "Visual programming language",
+        "wikidata": "Q683111"
+      },
+      {
+        "name": "Non-player character",
+        "wikidata": "Q466466"
+      }
+    ],
+    "papers": [
+      "https://doi.org/10.24821/jags.v12i1.13952",
+      "https://doi.org/10.21512/jggag.v10i3.12133",
+      "https://doi.org/10.21512/jggag.v9i1.10894",
+      "https://doi.org/10.13140/RG.2.2.10428.67206"
+    ],
+    "id": {
+      "title": "Pengembangan Game",
+      "meta_title": "Pengembangan Game — Muhammad Ariful Furqon",
+      "description": "Riset pengembangan game: game edukasi Vocab. Me untuk siswa SD, game pemrograman visual berbasis flowchart, dan perilaku NPC dengan finite state machine.",
+      "lead": "Game dapat menjadi media belajar yang menarik. Penelitian ini mengembangkan game edukasi dan menggunakan finite state machine (FSM) untuk mengatur perilaku karakter di dalamnya.",
+      "sections": [
+        {
+          "h": "Vocab. Me: belajar kosakata bahasa Inggris",
+          "p": [
+            "Vocab. Me adalah game Android untuk siswa kelas 4 SD yang dikembangkan dengan metode Multimedia Development Life Cycle dan diuji di SD Negeri Tamanan 1, Bondowoso. Hasil belajar siswa meningkat 9,70% dari pretest ke posttest, dan evaluasi keseluruhannya mencapai skor 96,33%."
+          ],
+          "icon": "text"
+        },
+        {
+          "h": "Belajar pemrograman lewat flowchart",
+          "p": [
+            "Dalam game ini, pemain menyusun strategi dengan membuat flowchart melalui antarmuka drag-and-drop. Flowchart itu diterjemahkan menjadi FSM yang mengendalikan unit permainan. Pengujian alpha menunjukkan bahwa unit bergerak sesuai kondisi yang disusun pemain; pengujian beta belum dilakukan."
+          ],
+          "icon": "graph"
+        },
+        {
+          "h": "NPC dalam simulasi kepemimpinan",
+          "p": [
+            "Tiga state machine (permainan inti, pergerakan, dan status) mengatur perilaku karakter non-pemain (NPC) dalam game simulasi kepemimpinan. Gerak dan status NPC berubah secara dinamis mengikuti lima tingkat kepemimpinan (The 5 Levels of Leadership)."
+          ],
+          "icon": "people"
+        },
+        {
+          "h": "Awal mula: game untuk siswa SMK",
+          "p": [
+            "Ketertarikan saya pada game edukasi berawal dari skripsi (2016), yaitu pengembangan game edukasi mobile pada kompetensi pengalamatan jaringan untuk siswa SMK program keahlian Teknik Komputer dan Jaringan (TKJ)."
+          ],
+          "icon": "game"
+        }
+      ],
+      "papers_h": "Publikasi terkait",
+      "stats_h": "Angka kunci",
+      "stats": [
+        {
+          "n": "96,33%",
+          "label": "skor evaluasi keseluruhan Vocab. Me"
+        },
+        {
+          "n": "9,70%",
+          "label": "peningkatan hasil pretest ke posttest"
+        },
+        {
+          "n": "3",
+          "label": "state machine yang mengatur perilaku NPC"
+        },
+        {
+          "n": "2016",
+          "label": "awal riset game edukasi saya"
+        }
+      ]
+    },
+    "en": {
+      "title": "Game Development",
+      "meta_title": "Game Development — Muhammad Ariful Furqon",
+      "description": "Game development research: the Vocab. Me educational game for primary pupils, a flowchart-based programming game, and NPC behaviour with state machines.",
+      "lead": "Games can be an engaging way to learn. This research develops educational games and uses finite state machines (FSMs) to control how their characters behave.",
+      "sections": [
+        {
+          "h": "Vocab. Me: learning English vocabulary",
+          "p": [
+            "Vocab. Me is an Android game for fourth-grade pupils, developed with the Multimedia Development Life Cycle and tested at SD Negeri Tamanan 1, a primary school in Bondowoso. Results rose by 9.70% from pretest to posttest, and the overall evaluation score was 96.33%."
+          ],
+          "icon": "text"
+        },
+        {
+          "h": "Learning to program with flowcharts",
+          "p": [
+            "In this game, players design a strategy by building a flowchart in a drag-and-drop interface. The flowchart is translated into an FSM that controls the game units. Alpha testing showed the units behaving as the players' conditions specify; beta testing has not been done."
+          ],
+          "icon": "graph"
+        },
+        {
+          "h": "NPCs in a leadership simulation",
+          "p": [
+            "Three state machines (core game, movement and status) control the non-playable characters (NPCs) in a leadership simulation game. Their movement and status change dynamically, following The 5 Levels of Leadership."
+          ],
+          "icon": "people"
+        },
+        {
+          "h": "Where it began: a game for vocational students",
+          "p": [
+            "My interest in educational games goes back to my undergraduate thesis (2016), a mobile educational game on network addressing for vocational high school students of computer and network engineering."
+          ],
+          "icon": "game"
+        }
+      ],
+      "papers_h": "Related publications",
+      "stats_h": "Key results",
+      "stats": [
+        {
+          "n": "96.33%",
+          "label": "overall evaluation score of Vocab. Me"
+        },
+        {
+          "n": "9.70%",
+          "label": "improvement from pretest to posttest"
+        },
+        {
+          "n": "3",
+          "label": "state machines controlling NPC behaviour"
+        },
+        {
+          "n": "2016",
+          "label": "the start of my educational-game research"
+        }
+      ]
+    },
+    "ja": {
+      "title": "ゲーム開発",
+      "meta_title": "ゲーム開発 — Muhammad Ariful Furqon",
+      "description": "ゲーム開発の研究：小学生向けの英単語学習ゲーム「Vocab. Me」、フローチャート型プログラミングゲーム、有限状態機械によるNPCの行動制御。",
+      "lead": "ゲームは楽しく学べる教材になります。この研究では、教育ゲームを開発し、有限状態機械（FSM）を用いてキャラクターの行動を制御しています。",
+      "sections": [
+        {
+          "h": "Vocab. Me：英単語を学ぶゲーム",
+          "p": [
+            "Vocab. Meは小学4年生向けのAndroidゲームです。Multimedia Development Life Cycleに沿って開発し、ボンドウォソの小学校（SD Negeri Tamanan 1）でテストしました。事前テストから事後テストにかけて成績が9.70%向上し、総合評価は96.33%でした。"
+          ],
+          "icon": "text"
+        },
+        {
+          "h": "フローチャートで学ぶプログラミング",
+          "p": [
+            "プレイヤーはドラッグ＆ドロップでフローチャートを組み立てて戦略を設計します。フローチャートはFSMに変換され、ゲーム内のユニットを制御します。アルファテストでは、ユニットがプレイヤーの設定した条件どおりに動くことを確認しました。ベータテストは未実施です。"
+          ],
+          "icon": "graph"
+        },
+        {
+          "h": "リーダーシップ・シミュレーションのNPC",
+          "p": [
+            "リーダーシップを題材としたシミュレーションゲームで、3つの状態機械（コアゲーム、移動、ステータス）がノンプレイヤーキャラクター（NPC）の行動を制御します。NPCの動きと状態は「The 5 Levels of Leadership」の5段階に応じて動的に変化します。"
+          ],
+          "icon": "people"
+        },
+        {
+          "h": "原点：職業高校生向けのゲーム",
+          "p": [
+            "教育ゲームへの関心は、学士論文（2016年）に始まります。コンピュータ・ネットワークを専攻する職業高校生のために、ネットワークアドレスを学ぶモバイル教育ゲームを開発しました。"
+          ],
+          "icon": "game"
+        }
+      ],
+      "papers_h": "関連論文",
+      "stats_h": "主な成果",
+      "stats": [
+        {
+          "n": "96.33%",
+          "label": "Vocab. Meの総合評価"
+        },
+        {
+          "n": "9.70%",
+          "label": "事前テストから事後テストへの向上"
+        },
+        {
+          "n": "3",
+          "label": "NPCの行動を制御する状態機械の数"
+        },
+        {
+          "n": "2016",
+          "label": "教育ゲーム研究を始めた年"
+        }
+      ]
     }
   }
 }

@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Riset representasi pengetahuan multimodal, prediksi relasi pada knowledge graph kecil dan jarang, serta pemodelan graf untuk kesehatan dan arsitektur Melayu." />
+    <meta name="author" content="Muhammad Ariful Furqon" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="theme-color" content="#0f6e6e" />
+    <title>Representasi Pengetahuan dan Graph Learning — Muhammad Ariful Furqon</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f6e6e'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='24' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EMAF%3C/text%3E%3C/svg%3E" />
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="canonical" href="https://ariful-furqon.github.io/riset/graph-learning/" />
+    <link rel="alternate" hreflang="id" href="https://ariful-furqon.github.io/riset/graph-learning/" />
+    <link rel="alternate" hreflang="en" href="https://ariful-furqon.github.io/en/research/graph-learning/" />
+    <link rel="alternate" hreflang="ja" href="https://ariful-furqon.github.io/ja/research/graph-learning/" />
+    <link rel="alternate" hreflang="x-default" href="https://ariful-furqon.github.io/riset/graph-learning/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Muhammad Ariful Furqon" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:title" content="Representasi Pengetahuan dan Graph Learning — Muhammad Ariful Furqon" />
+    <meta property="og:description" content="Riset representasi pengetahuan multimodal, prediksi relasi pada knowledge graph kecil dan jarang, serta pemodelan graf untuk kesehatan dan arsitektur Melayu." />
+    <meta property="og:url" content="https://ariful-furqon.github.io/riset/graph-learning/" />
+    <meta property="og:image" content="https://ariful-furqon.github.io/img/og-card.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Kartu profil Muhammad Ariful Furqon" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Representasi Pengetahuan dan Graph Learning — Muhammad Ariful Furqon" />
+    <meta name="twitter:description" content="Riset representasi pengetahuan multimodal, prediksi relasi pada knowledge graph kecil dan jarang, serta pemodelan graf untuk kesehatan dan arsitektur Melayu." />
+    <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og-card.jpg" />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/source-sans-3-latin.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-latin.woff2" crossorigin />
+    <link rel="stylesheet" href="/style.css?v=46" />
+    <script>
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        if (t !== 'dark' && t !== 'light') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      })();
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://ariful-furqon.github.io/riset/graph-learning/#webpage",
+            "url": "https://ariful-furqon.github.io/riset/graph-learning/",
+            "name": "Representasi Pengetahuan dan Graph Learning",
+            "description": "Riset representasi pengetahuan multimodal, prediksi relasi pada knowledge graph kecil dan jarang, serta pemodelan graf untuk kesehatan dan arsitektur Melayu.",
+            "inLanguage": "id",
+            "isPartOf": {
+              "@id": "https://ariful-furqon.github.io/#website"
+            },
+            "author": {
+              "@id": "https://orcid.org/0000-0002-1031-3567"
+            },
+            "breadcrumb": {
+              "@id": "https://ariful-furqon.github.io/riset/graph-learning/#breadcrumb"
+            },
+            "about": [
+              {
+                "@type": "Thing",
+                "name": "Knowledge graph",
+                "sameAs": "https://www.wikidata.org/wiki/Q33002955"
+              },
+              {
+                "@type": "Thing",
+                "name": "Knowledge representation and reasoning",
+                "sameAs": "https://www.wikidata.org/wiki/Q3478658"
+              },
+              {
+                "@type": "Thing",
+                "name": "Multimodal learning",
+                "sameAs": "https://www.wikidata.org/wiki/Q25052564"
+              },
+              {
+                "@type": "Thing",
+                "name": "Link prediction",
+                "sameAs": "https://www.wikidata.org/wiki/Q98925312"
+              },
+              {
+                "@type": "Thing",
+                "name": "Graph neural network",
+                "sameAs": "https://www.wikidata.org/wiki/Q107750691"
+              },
+              {
+                "@type": "Thing",
+                "name": "Graph database",
+                "sameAs": "https://www.wikidata.org/wiki/Q595971"
+              }
+            ],
+            "mentions": [
+              {
+                "@type": "ScholarlyArticle",
+                "name": "Multimodal Knowledge Representation in Knowledge Graphs: Methods, Challenges, and Future Directions",
+                "url": "https://doi.org/10.2139/ssrn.7782600",
+                "datePublished": "2026"
+              },
+              {
+                "@type": "ScholarlyArticle",
+                "name": "An Empirical Evaluation of MetaPath2Vec Initialization and GraphSAGE Aggregation for Link Prediction in Sparse Bipartite Knowledge Graphs",
+                "url": "https://doi.org/10.14710/jmasif.17.2.87838",
+                "datePublished": "2026"
+              },
+              {
+                "@type": "ScholarlyArticle",
+                "name": "Knowledge Graph Modeling in Healthcare: A Bibliometric Analysis",
+                "url": "https://doi.org/10.35143/jkt.v8i1.5373",
+                "datePublished": "2022"
+              },
+              {
+                "@type": "ScholarlyArticle",
+                "name": "Graph Database Modelling on Malay Architecture IFC Data",
+                "url": "https://doi.org/10.38027/iccaua2021139n7",
+                "datePublished": "2021"
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://ariful-furqon.github.io/riset/graph-learning/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Muhammad Ariful Furqon",
+                "item": "https://ariful-furqon.github.io/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Topik Riset",
+                "item": "https://ariful-furqon.github.io/riset/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Representasi Pengetahuan dan Graph Learning",
+                "item": "https://ariful-furqon.github.io/riset/graph-learning/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <nav class="site-nav" aria-label="Utama">
+      <div class="nav-inner">
+        <a class="nav-logo" href="/" aria-label="Muhammad Ariful Furqon">MAF</a>
+        <ul class="nav-links">
+          <li><a href="/">Muhammad Ariful Furqon</a></li>
+        </ul>
+        <div class="lang-toggle" role="group" aria-label="Bahasa">
+          <a href="/riset/graph-learning/" data-lang="id" hreflang="id" lang="id" class="active" aria-current="page">ID</a><a href="/en/research/graph-learning/" data-lang="en" hreflang="en" lang="en">EN</a><a href="/ja/research/graph-learning/" data-lang="ja" hreflang="ja" lang="ja">JA</a>
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Ganti tema gelap/terang" title="Ganti tema gelap/terang">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-15 1.8 3h-3.6L12 2zm0 20-1.8-3h3.6L12 22zM2 12l3-1.8v3.6L2 12zm20 0-3 1.8v-3.6l3 1.8zM4.9 4.9l3.4.6-2.1 2.7-1.3-3.3zm14.2 14.2-3.4-.6 2.1-2.7 1.3 3.3zM19.1 4.9l-1.3 3.3-2.1-2.7 3.4-.6zM4.9 19.1l1.3-3.3 2.1 2.7-3.4.6z" /></svg>
+        </button>
+      </div>
+    </nav>
+    <main class="page topic-page" id="main">
+      <p class="topic-back"><a href="/riset/">← Semua topik riset</a></p>
+      <header class="topic-hero">
+        <div class="topic-hero-text">
+          <h1>Representasi Pengetahuan dan Graph Learning</h1>
+          <p class="topic-lead">Bagaimana pengetahuan sebaiknya direpresentasikan dalam bentuk graf, dan apa yang benar-benar membantu model belajar dari graf itu? Topik ini mencakup survei metode, eksperimen, dan pemodelan graf untuk domain tertentu.</p>
+        </div>
+        <svg class="topic-art" viewBox="0 0 260 200" aria-hidden="true">
+          <g stroke="rgba(255,255,255,.45)" stroke-width="2" fill="none">
+            <path d="M130 100 60 45M130 100 205 40M130 100 222 120M130 100 160 175M130 100 48 150M130 100 30 92"/>
+            <path d="M60 45 30 92M205 40 222 120M160 175 222 120M48 150 30 92" stroke-dasharray="4 5"/>
+          </g>
+          <circle cx="130" cy="100" r="30" fill="#5ecfc4"/>
+          <g transform="translate(109.2 79.2) scale(1.733)" fill="none" stroke="#0e3b3f" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><circle cx="19" cy="17" r="1.8"/><path d="M8.3 6.4l7.2.4M7.3 8.2l3.6 7.6M16.9 9.2l-3.8 6.6M14.5 18l2.7-.7"/></g>
+          <g fill="#ffffff"><circle cx="60" cy="45" r="15"/><circle cx="205" cy="40" r="13"/><circle cx="222" cy="120" r="16"/></g>
+          <g fill="#ffd27a"><circle cx="160" cy="175" r="13"/><circle cx="48" cy="150" r="14"/></g>
+          <circle cx="30" cy="92" r="10" fill="#9fe3dc"/>
+          <g fill="rgba(255,255,255,.3)"><circle cx="245" cy="170" r="5"/><circle cx="100" cy="20" r="4"/><circle cx="12" cy="40" r="4"/></g>
+        </svg>
+      </header>
+      <section aria-labelledby="stats-heading">
+        <h2 id="stats-heading" class="visually-hidden">Angka kunci</h2>
+        <ul class="topic-stats">
+          <li><strong>194</strong><span>metode multimodal disintesis dalam survei</span></li>
+          <li><strong>867</strong><span>artikel dalam analisis bibliometrik kesehatan</span></li>
+          <li><strong>0,134</strong><span>MRR inisialisasi acak (MetaPath2Vec: 0,122)</span></li>
+          <li><strong>488</strong><span>relasi dalam graf tanaman obat</span></li>
+        </ul>
+      </section>
+      <div class="topic-grid">
+        <section class="topic-card" aria-labelledby="s1-heading">
+          <h2 id="s1-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><circle cx="19" cy="17" r="1.8"/><path d="M8.3 6.4l7.2.4M7.3 8.2l3.6 7.6M16.9 9.2l-3.8 6.6M14.5 18l2.7-.7"/></svg></span>Representasi pengetahuan multimodal</h2>
+          <p>Knowledge graph multimodal menggabungkan informasi struktur, teks, gambar, dan sumber lain. Survei ini mengikuti pedoman PRISMA dan mengelompokkan metodenya ke dalam empat paradigma: embedding, fusi, attention, dan contrastive learning.</p>
+          <p>Dari 194 metode yang disintesis, hanya 40 yang menguji kinerja saat modalitas sengaja diturunkan kualitasnya, dan 70 yang melaporkan biaya komputasi. Survei ini membahas lima tantangan terbuka dan empat arah riset.</p>
+        </section>
+        <section class="topic-card" aria-labelledby="s2-heading">
+          <h2 id="s2-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-3M12 16V9M17 16V6"/><path d="M5 10l5-4 4 3 6-5"/></svg></span>Prediksi relasi pada graf yang jarang</h2>
+          <p>Studi ini membandingkan inisialisasi acak dan MetaPath2Vec dengan empat aggregator GraphSAGE pada graf tanaman obat tradisional (99 herbal, 111 indikasi, 488 relasi). Inisialisasi acak mencapai mean reciprocal rank lebih tinggi daripada MetaPath2Vec (0,134 berbanding 0,122).</p>
+          <p>Aggregator sum dengan 46.528 parameter setara dengan LSTM yang memakai 179.648 parameter. Artinya, model yang lebih kompleks tidak otomatis lebih baik pada graf kecil.</p>
+        </section>
+        <section class="topic-card" aria-labelledby="s3-heading">
+          <h2 id="s3-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>Knowledge graph di bidang kesehatan</h2>
+          <p>Analisis bibliometrik terhadap 867 artikel dari tiga basis data, terbit dalam rentang tiga tahun, memetakan tren pemodelan knowledge graph di bidang kesehatan dan menghasilkan rekomendasi topik penelitian.</p>
+        </section>
+        <section class="topic-card" aria-labelledby="s4-heading">
+          <h2 id="s4-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M6 9.5V19h12V9.5M3 19h18M10 19v-5h4v5"/></svg></span>Graf untuk arsitektur Melayu</h2>
+          <p>Untuk mendukung pelestarian digital arsitektur Melayu, data Industry Foundation Classes (IFC) dari perangkat lunak BIM diurai lalu dimodelkan sebagai basis data graf, baik metadata maupun objek bangunannya.</p>
+        </section>
+      </div>
+      <section aria-labelledby="papers-heading">
+        <h2 id="papers-heading">Publikasi terkait</h2>
+        <ol class="topic-papers">
+          <li><a href="https://doi.org/10.2139/ssrn.7782600" target="_blank" rel="noreferrer">Multimodal Knowledge Representation in Knowledge Graphs: Methods, Challenges, and Future Directions</a><span class="topic-paper-meta">SSRN Preprint, 2026</span></li>
+          <li><a href="https://doi.org/10.14710/jmasif.17.2.87838" target="_blank" rel="noreferrer">An Empirical Evaluation of MetaPath2Vec Initialization and GraphSAGE Aggregation for Link Prediction in Sparse Bipartite Knowledge Graphs</a><span class="topic-paper-meta">Jurnal Masyarakat Informatika, 2026</span></li>
+          <li><a href="https://doi.org/10.35143/jkt.v8i1.5373" target="_blank" rel="noreferrer">Knowledge Graph Modeling in Healthcare: A Bibliometric Analysis</a><span class="topic-paper-meta">Jurnal Komputer Terapan, 2022</span></li>
+          <li><a href="https://doi.org/10.38027/iccaua2021139n7" target="_blank" rel="noreferrer">Graph Database Modelling on Malay Architecture IFC Data</a><span class="topic-paper-meta">4th International Conference of Contemporary Affairs in Architecture and Urbanism (ICCAUA-2021), 2021</span></li>
+        </ol>
+      </section>
+    </main>
+
+    <footer>
+      <div>© <span id="year"></span> Muhammad Ariful Furqon — Universitas Jember · JAIST</div>
+    </footer>
+    <script src="/script.js?v=29"></script>
+  </body>
+</html>
