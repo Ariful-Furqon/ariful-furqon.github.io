@@ -315,6 +315,11 @@ li:last-child { margin-bottom: 0; }
   font-variant-numeric: tabular-nums;
 }
 .course-grid li:hover { border-color: var(--accent); background: var(--accent-soft); }
+.course-years { margin-left: auto; text-align: right; font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.course-note { margin: 0 0 12px; }
+.course-past { margin-top: 14px; }
+.course-past summary { cursor: pointer; padding: 6px 0; font-size: .92rem; font-weight: 600; color: var(--link); }
+.course-past .course-grid { margin-top: 8px; }
 
 /* Collapsed list: script.js marks everything past the first few papers. */
 .pub-groups.collapsed:not(.filtering) .is-extra { display: none; }
@@ -571,6 +576,7 @@ footer a { color: var(--muted); }
   .pub-list li::before, .grant-list li::before { left: 2px; }
   .grant-list li { gap: 10px; }
   .course-grid { grid-template-columns: 1fr; }
+  .course-years { flex: 0 0 auto; max-width: 7.2rem; }
 }
 
 /* ---------------------------------------------------------------------------
@@ -665,6 +671,9 @@ footer a { color: var(--muted); }
 
   .grant-list .year { border: none; padding: 0; font-size: inherit; font-weight: 400; color: #444; }
 
+  .course-past::details-content { content-visibility: visible; display: block; }
+  .course-past summary { display: none; }
+  .course-years { font-size: 9pt; }
   .course-grid { display: block; columns: 2; column-gap: 24px; }
   .course-grid li { border: none; padding: 1px 0; font-size: 10pt; break-inside: avoid; }
 

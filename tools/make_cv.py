@@ -58,12 +58,12 @@ PAGE = """<!DOCTYPE html>
 @font-face {{ font-family: "CV Sans"; font-weight: 400 700; font-display: block; src: url(fonts/source-sans-3-latin-ext.woff2); unicode-range: U+0100-02FF, U+1E00-1EFF; }}
 @font-face {{ font-family: "CV Serif"; font-weight: 500 700; font-display: block; src: url(fonts/source-serif-4-latin.woff2); unicode-range: U+0000-00FF, U+2000-206F; }}
 @page {{
-  size: A4; margin: 16mm 17mm 17mm;
+  size: A4; margin: 14mm 16mm 16mm;
   @bottom-left {{ content: "{footer}"; font: 8pt "CV Sans", {cjk}; color: #5b6670; }}
   @bottom-right {{ content: counter(page) " / " counter(pages); font: 8pt "CV Sans"; color: #5b6670; }}
 }}
 * {{ box-sizing: border-box; }}
-body {{ margin: 0; font: 9.6pt/1.42 "CV Sans", {cjk}; color: #16202a; }}
+body {{ margin: 0; font: 9.3pt/1.38 "CV Sans", {cjk}; color: #16202a; }}
 a {{ color: inherit; text-decoration: none; }}
 h1, h2, h3, p, ul, ol, dl, dd {{ margin: 0; padding: 0; }}
 header {{ display: flex; gap: 7mm; align-items: center; padding-bottom: 4.5mm; border-bottom: 1.6pt solid #0f6e6a; }}
@@ -73,7 +73,8 @@ h1 {{ font: 600 21pt/1.15 "CV Serif", {cjk}; margin-bottom: 1.2mm; }}
 .contact {{ margin-top: 1.6mm; font-size: 8.9pt; color: #3d4954; }}
 .contact span {{ white-space: nowrap; }}
 .contact div span:not(:last-child)::after {{ content: "\\00a0\\00a0·\\00a0"; }}
-section {{ margin-top: 5mm; }}
+section {{ margin-top: 4.4mm; }}
+section:last-child {{ break-inside: avoid; }}
 h2 {{ font: 600 12.4pt/1.3 "CV Serif", {cjk}; color: #0f6e6a; border-bottom: .6pt solid #b9c6c9; padding-bottom: .8mm; margin-bottom: 2mm; break-after: avoid; }}
 h3 {{ font-size: 10pt; font-weight: 700; margin: 3.2mm 0 1.2mm; break-after: avoid; }}
 .rows div {{ display: grid; grid-template-columns: {yearcol} 1fr; gap: 3mm; padding: .55mm 0; break-inside: avoid; }}
@@ -83,9 +84,12 @@ dt {{ color: #5b6670; }}
 .kind, .keep {{ white-space: nowrap; }}
 :lang(ja) dd, :lang(ja) section:not(:first-of-type) > p {{ word-break: auto-phrase; text-wrap: pretty; }}
 ol {{ list-style: none; }}
-ol li {{ position: relative; padding: 0 0 1.5mm 8.5mm; break-inside: avoid; orphans: 3; widows: 3; }}
+ol li {{ position: relative; padding: 0 0 1.2mm 8.5mm; break-inside: avoid; orphans: 3; widows: 3; }}
 ol li > .n {{ position: absolute; left: 0; width: 6.5mm; text-align: right; color: #5b6670; }}
 .doi {{ color: #1c5f8a; overflow-wrap: anywhere; }}
+.courses {{ list-style: none; columns: 2; column-gap: 8mm; margin-top: 1.5mm; }}
+.courses li {{ display: flex; justify-content: space-between; gap: 3mm; padding: .5mm 0; break-inside: avoid; }}
+.courses li span:last-child {{ color: #5b6670; font-size: 8.4pt; text-align: right; flex-shrink: 0; max-width: 30mm; }}
 .tag {{ font-size: 8.2pt; font-weight: 600; color: #0f6e6a; white-space: nowrap; }}
 .muted {{ color: #5b6670; }}
 </style>
@@ -216,7 +220,8 @@ def cv_html(lang, cfg, pubs, bibs, index):
     affil = "\n".join("<p>%s</p>" % esc(words[a] + words[b])
                       for a, b in (("role_unej", "org_unej"), ("role_jaist", "org_jaist")))
     interests = [text_of(x) for x in re.findall(r"<li data-i18n=\"ri_\d+\">(.*?)</li>", section("research"))]
-    courses = [text_of(x) for x in re.findall(r"<li data-i18n=\"course_\d+\">(.*?)</li>", section("teaching"))]
+    courses = re.findall(r'<li><span data-i18n="course_\d+">(.*?)</span> <span class="course-years">(.*?)</span></li>',
+                         section("teaching"))
     sep = "、" if lang == "ja" else ", "
     year, month = DATE_MODIFIED.search(read("index.html")).group(2)[:7].split("-")
     updated = cv["updated"].format(month=cv["months"].split()[int(month) - 1], year=year)
@@ -229,7 +234,9 @@ def cv_html(lang, cfg, pubs, bibs, index):
         block(words["h_publications"], summary + "\n" + "\n".join(lists)),
         block(words["h_grants"], awards("grants")),
         block(words["h_patents"], awards("patents")),
-        block(words["h_teaching"], "<p>%s</p>" % esc(sep.join(courses))),
+        block(words["h_teaching"], 
+              '<p class="muted">%s</p>\n<ul class="courses">\n%s\n</ul>' % (esc(words["course_note"]), "\n".join(
+                  "<li><span>%s</span> <span>%s</span></li>" % (esc(text_of(a)), esc(text_of(b))) for a, b in courses))),
     ])
     # Nothing may go missing quietly when the markup of the home page changes.
     for key, tag in (("education", 'class="yr"'), ("positions", 'class="yr"'),
@@ -237,7 +244,7 @@ def cv_html(lang, cfg, pubs, bibs, index):
         made = (timeline if "yr" in tag else awards)(key).count("<dt>")
         if made != section(key).count(tag):
             sys.exit("make_cv: %s has %d entries on the page but %d in the CV" % (key, section(key).count(tag), made))
-    if not interests or not courses:
+    if not interests or len(courses) != section("teaching").count("<li>"):
         sys.exit("make_cv: research interests or courses not found")
 
     return PAGE.format(
@@ -299,7 +306,7 @@ def main():
     new, stale = {}, []
     for lang, cfg in read_config()["languages"].items():
         source = cv_html(lang, cfg, pubs, bibs, index)
-        content = re.sub(r'<p class="muted">.*?</p>', "", source)
+        content = re.sub(r'<p class="muted">[^<]*h-index.*?</p>', "", source)
         new[lang] = hashlib.sha256(content.encode("utf-8")).hexdigest()
         if args.force or old.get(lang) != new[lang] or not os.path.exists(os.path.join(ROOT, PDF % lang)):
             stale.append((lang, source))
