@@ -134,13 +134,14 @@ def people(field):
     return out[0] if len(out) == 1 else ", ".join(out[:-1]) + ", &amp; " + out[-1]
 
 
-def paper(n, link, title, venue, year, bibs, index):
+def paper(n, link, title, venue, year, bibs, index, cv):
     fields = update_bib.parse_bibtex(bibs[link])[1] if link in bibs else {}
-    where = "<i>%s</i>" % esc(venue) if venue else ""
+    shown_venue = re.sub(r"^(Tesis|Skripsi)\b", lambda m: cv.get(m.group(1).lower(), m.group(1)), venue)
+    where = "<i>%s</i>" % esc(shown_venue) if venue else ""
     if fields.get("volume"):
-        where += ", <i>%s</i>" % esc(fields["volume"])
+        where += ", <i>%s</i>" % esc(fields["volume"].lstrip("0"))
         if fields.get("number"):
-            where += "(%s)" % esc(fields["number"])
+            where += "(%s)" % esc(fields["number"].lstrip("0"))
     if fields.get("pages"):
         where += ", %s" % esc(fields["pages"])
     # A DOI is printed in full; long search and record addresses only by site name.
@@ -199,10 +200,12 @@ def cv_html(lang, cfg, pubs, bibs, index):
             items = []
             for pub in groups[kind]:
                 n += 1
-                items.append(paper(n, *pub, bibs=bibs, index=index))
+                items.append(paper(n, *pub, bibs=bibs, index=index, cv=cv))
             lists.append("<h3>%s (%d)</h3>\n<ol>\n%s\n</ol>" % (esc(cv[kind]), len(items), "\n".join(items)))
     h, i10, cites = re.search(r"h-index (\d+) · i10-index (\d+) · (\d+) <span", page).groups()
     summary = '<p class="muted">%s</p>' % esc(cv["summary"].format(total=len(pubs), h=h, i10=i10, cites=cites))
+    if cv.get("note"):
+        summary += '\n<p class="muted">%s</p>' % esc(cv["note"])
 
     cards = {}
     for href, name, value in re.findall(r'class="profile-link-card"[^>]*? href="([^"]+)".*?<strong>(.*?)</strong>'
