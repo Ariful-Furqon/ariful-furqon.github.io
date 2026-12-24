@@ -12,3 +12,5 @@ Prediction of the Use of Liquid Chemical Materials using Machine Learning Method
 Arrhythmia Classification Using EfficientNet-V2 with 2-D Scalogram Image Representation
 # English title of the paper already listed as "Deteksi Berita Hoaks Berbahasa Indonesia ...".
 Indonesian Hoax News Detection Using One-Dimensional Convolutional Neural Network
+# Registry title of the paper listed under its printed title, "Analisis Sosial Media ... Respons Warganet" (same DOI).
+Analisis Jenis Posting Media Sosial Pemerintah Daerah di Indonesia Berdasarkan Like dan Analisis Sentimental Masyarakat
