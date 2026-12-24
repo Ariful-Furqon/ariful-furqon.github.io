@@ -72,7 +72,7 @@ h1 {{ font: 600 21pt/1.15 "CV Serif", {cjk}; margin-bottom: 1.2mm; }}
 .name-ja {{ color: #5b6670; margin-bottom: 1mm; }}
 .contact {{ margin-top: 1.6mm; font-size: 8.9pt; color: #3d4954; }}
 .contact span {{ white-space: nowrap; }}
-.contact span:not(:last-child)::after {{ content: "\\00a0\\00a0·\\00a0"; }}
+.contact div span:not(:last-child)::after {{ content: "\\00a0\\00a0·\\00a0"; }}
 section {{ margin-top: 5mm; }}
 h2 {{ font: 600 12.4pt/1.3 "CV Serif", {cjk}; color: #0f6e6a; border-bottom: .6pt solid #b9c6c9; padding-bottom: .8mm; margin-bottom: 2mm; break-after: avoid; }}
 h3 {{ font-size: 10pt; font-weight: 700; margin: 3.2mm 0 1.2mm; break-after: avoid; }}
@@ -80,6 +80,8 @@ h3 {{ font-size: 10pt; font-weight: 700; margin: 3.2mm 0 1.2mm; break-after: avo
 .short div {{ grid-template-columns: 11mm 1fr; }}
 dt {{ color: #5b6670; }}
 .kind {{ color: #5b6670; }}
+.kind, .keep {{ white-space: nowrap; }}
+:lang(ja) dd, :lang(ja) section:not(:first-of-type) > p {{ word-break: auto-phrase; text-wrap: pretty; }}
 ol {{ list-style: none; }}
 ol li {{ position: relative; padding: 0 0 1.5mm 8.5mm; break-inside: avoid; orphans: 3; widows: 3; }}
 ol li > .n {{ position: absolute; left: 0; width: 6.5mm; text-align: right; color: #5b6670; }}
@@ -94,7 +96,7 @@ ol li > .n {{ position: absolute; left: 0; width: 6.5mm; text-align: right; colo
 <div>
 <h1>Muhammad Ariful Furqon</h1>
 {name_ja}{affil}
-<p class="contact">{contact}</p>
+<div class="contact">{contact}</div>
 </div>
 </header>
 {sections}
@@ -178,7 +180,10 @@ def cv_html(lang, cfg, pubs, bibs, index):
                                       section(key), re.S):
             kind = re.search(r'<span class="kind"[^>]*>(.*?)</span>', title)
             name = text_of(title[:kind.start()] if kind else title)
-            out.append((year, esc(name) + (' <span class="kind">%s</span>' % esc(text_of(kind.group(1))) if kind else "")))
+            if lang == "ja":
+                name = name.rstrip("。")  # titles take no full stop in Japanese
+            name = esc(name).replace("COVID-19", '<span class="keep">COVID-19</span>')
+            out.append((year, name + (' <span class="kind">%s</span>' % esc(text_of(kind.group(1))) if kind else "")))
         return rows(out, " short")
 
     groups = {k: [] for k in KIND_ORDER}
@@ -239,9 +244,10 @@ def cv_html(lang, cfg, pubs, bibs, index):
         lang=lang, root="{root}", title=esc(cv["title"]), sections=sections, affil=affil,
         footer=("Muhammad Ariful Furqon · " + updated).replace('"', ""),
         yearcol="33mm" if lang != "ja" else "28mm",
-        cjk='"Noto Sans CJK JP", "Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif',
+        cjk='"Noto Sans CJK JP", "Yu Gothic Medium", "Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif',
         name_ja='<p class="name-ja">ムハンマド・アリフル・フルコン</p>\n' if lang == "ja" else "",
-        contact=" ".join("<span>%s</span>" % c for c in contact))
+        contact="".join("<div>%s</div>" % " ".join("<span>%s</span>" % c for c in line)
+                        for line in (contact[:3], contact[3:7], contact[7:]) if line))
 
 
 def read_config():
