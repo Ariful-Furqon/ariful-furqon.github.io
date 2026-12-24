@@ -1079,12 +1079,12 @@
           "label": "recall klasifikasi kanker payudara"
         },
         {
-          "n": "20",
-          "label": "fitur pada model kanker payudara terbaik"
+          "n": "4",
+          "label": "faktor yang berkaitan dengan stroke"
         },
         {
-          "n": "569",
-          "label": "data dalam dataset kanker payudara"
+          "n": ">2×",
+          "label": "kenaikan kasus baru COVID-19 dalam sebulan (2020)"
         }
       ]
     },
@@ -1135,12 +1135,12 @@
           "label": "recall in classifying breast cancer"
         },
         {
-          "n": "20",
-          "label": "features in the best breast-cancer model"
+          "n": "4",
+          "label": "factors linked to stroke"
         },
         {
-          "n": "569",
-          "label": "records in the breast-cancer dataset"
+          "n": ">2×",
+          "label": "rise in new COVID-19 cases in a month (2020)"
         }
       ]
     },
@@ -1191,12 +1191,12 @@
           "label": "乳がん分類の再現率"
         },
         {
-          "n": "20",
-          "label": "最良の乳がん分類モデルの特徴数"
+          "n": "4",
+          "label": "脳卒中と関連のある要因"
         },
         {
-          "n": "569",
-          "label": "乳がんデータセットの件数"
+          "n": ">2×",
+          "label": "1か月間のCOVID-19新規感染者の増加（2020年）"
         }
       ]
     }
@@ -1546,7 +1546,8 @@
         "open_paper": "Buka publikasi ↗",
         "topics_h": "Topik",
         "people_h": "Rekan penulis",
-        "papers_h": "Publikasi"
+        "papers_h": "Publikasi",
+        "top_h": "Paling sering berkolaborasi"
       },
       "see_topic": "Lihat topik ini di graf publikasi →"
     },
@@ -1591,7 +1592,8 @@
         "open_paper": "Open the publication ↗",
         "topics_h": "Topics",
         "people_h": "Co-authors",
-        "papers_h": "Publications"
+        "papers_h": "Publications",
+        "top_h": "Most frequent co-authors"
       },
       "see_topic": "See this topic in the publication graph →"
     },
@@ -1636,7 +1638,8 @@
         "open_paper": "論文を開く ↗",
         "topics_h": "テーマ",
         "people_h": "共著者",
-        "papers_h": "論文"
+        "papers_h": "論文",
+        "top_h": "共著の多い研究者"
       },
       "see_topic": "このテーマを論文グラフで見る →"
     }

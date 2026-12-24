@@ -131,16 +131,30 @@
     const on = nodes.filter(visible);
     const xs = on.map((n) => n.x), ys = on.map((n) => n.y);
     const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-    const px = Math.min(60, w * 0.09), py = 34;
-    const kx = (w - 2 * px) / (x1 - x0), ky = (h - 2 * py) / (y1 - y0);
+    const px = Math.min(60, w * 0.09), py = 34, foot = 30; // foot: room for the zoom buttons
+    const kx = (w - 2 * px) / (x1 - x0), ky = (h - 2 * py - foot) / (y1 - y0);
     zoom = 1;
     view.k = Math.min(kx, ky);
-    view.s = Math.max(1, Math.min(1.5, ky / view.k));
+    view.s = Math.max(1, Math.min(w < 560 ? 2 : 1.5, ky / view.k));
     small = w < 560 ? 0.75 : 1;
+    topics.forEach((n) => { n.textWidth = 0; });
     size();
     view.x = w / 2 - (x0 + x1) / 2 * view.k;
-    view.y = h / 2 - (y0 + y1) / 2 * view.k * view.s;
+    view.y = (h - foot) / 2 - (y0 + y1) / 2 * view.k * view.s;
     draw();
+  }
+  // A topic's name goes above its circle, or below when that would cover another name.
+  function placeTopicLabels() {
+    const taken = [];
+    const hits = (r) => taken.filter((q) => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1]).length;
+    topics.forEach((n) => {
+      const half = (n.textWidth || (n.textWidth = n.label.getComputedTextLength())) / 2 + 3;
+      const box = (y) => [n.sx - half, y - 13, n.sx + half, y + 4];
+      const up = n.sy - n.r - 6, low = n.sy + n.r + 15;
+      const y = hits(box(up)) > hits(box(low)) ? low : up;
+      taken.push(box(y), [n.sx - n.r, n.sy - n.r, n.sx + n.r, n.sy + n.r]);
+      n.label.setAttribute('y', y.toFixed(1));
+    });
   }
   function draw() {
     svg.style.touchAction = zoom > 1.01 ? 'none' : 'pan-y';
@@ -150,6 +164,7 @@
       n.label.setAttribute('x', n.sx.toFixed(1));
       n.label.setAttribute('y', (n.sy - n.r - 6).toFixed(1));
     });
+    placeTopicLabels();
     links.forEach((l) => {
       l.el.setAttribute('x1', l.a.sx.toFixed(1)); l.el.setAttribute('y1', l.a.sy.toFixed(1));
       l.el.setAttribute('x2', l.b.sx.toFixed(1)); l.el.setAttribute('y2', l.b.sy.toFixed(1));
@@ -193,12 +208,12 @@
     }
     return (n.kind === 'topic' ? S.topic : S.person) + ' · ' + papers(n.near.size);
   }
-  function group(title, list, parent) {
+  function group(title, list, parent, count) {
     if (!list.length) return;
-    html('h4', title, parent);
+    html(count ? 'h3' : 'h4', title, parent, 'graph-sub');
     const ul = html('ul', null, parent);
     list.forEach((q) => {
-      const b = html('button', q.name, html('li', null, ul));
+      const b = html('button', q.name + (count ? ' (' + q.near.size + ')' : ''), html('li', null, ul));
       b.type = 'button';
       b.addEventListener('click', () => { select(q); panel.focus({ preventScroll: true }); });
     });
@@ -207,8 +222,11 @@
     selected = n;
     if (n && n.kind === 'person' && !people.checked) { people.checked = true; }
     panel.textContent = '';
-    if (!n) html('p', S.hint, panel, 'graph-hint');
-    else {
+    if (!n) {
+      html('p', S.hint, panel, 'graph-hint');
+      const top = authors.filter((q) => q.near.size > 1).sort((a, b) => b.near.size - a.near.size).slice(0, 8);
+      group(S.top_h, top, panel, true);
+    } else {
       html('h3', n.name, panel);
       html('p', meta(n), panel, 'topic-paper-meta');
       if (n.url) {

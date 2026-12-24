@@ -410,11 +410,6 @@ GRAPH_MAIN = """      <p class="topic-back"><a href="{back_href}">{back}</a></p>
           <input type="search" id="graph-search" list="graph-names" placeholder="{search}" aria-label="{search}" autocomplete="off" />
           <datalist id="graph-names"></datalist>
           <label><input type="checkbox" id="graph-people" checked /> {show_people}</label>
-          <span class="graph-zoom">
-            <button type="button" data-zoom="out" aria-label="{zoom_out}" title="{zoom_out}">−</button>
-            <button type="button" data-zoom="in" aria-label="{zoom_in}" title="{zoom_in}">+</button>
-            <button type="button" data-zoom="reset">{reset}</button>
-          </span>
         </div>
         <ul class="graph-legend">
 {legend}
@@ -423,6 +418,11 @@ GRAPH_MAIN = """      <p class="topic-back"><a href="{back_href}">{back}</a></p>
           <div class="graph-stage">
             <svg role="img" aria-label="{aria}"></svg>
             <div class="graph-tip" hidden></div>
+            <span class="graph-zoom">
+              <button type="button" data-zoom="out" aria-label="{zoom_out}" title="{zoom_out}">−</button>
+              <button type="button" data-zoom="in" aria-label="{zoom_in}" title="{zoom_in}">+</button>
+              <button type="button" data-zoom="reset">{reset}</button>
+            </span>
           </div>
           <div class="graph-panel" id="graph-panel" tabindex="-1" aria-live="polite"></div>
         </div>
@@ -585,11 +585,11 @@ def build_topic_index(index, topics, lang, base, langs, home_html, pubs, orcid, 
         part["mentions"] = mentions
         parts.append(part)
         themes.append('        <section class="topic-card" aria-labelledby="t%d-heading">\n'
-                      '          <h2 id="t%d-heading"><span class="topic-icon">%s</span>%s</h2>\n'
+                      '          <h2 id="t%d-heading"><span class="topic-icon">%s</span><a href="/%s">%s</a></h2>\n'
                       '          <p>%s</p>\n%s'
                       '          <details class="topic-details">\n            <summary>%s</summary>\n'
                       '            <ol class="topic-papers">\n%s\n            </ol>\n          </details>\n'
-                      "        </section>" % (i, i, TOPIC_ICONS[topic["icon"]], esc(theme[lang]["h"]),
+                      "        </section>" % (i, i, TOPIC_ICONS[topic["icon"]], href, esc(theme[lang]["h"]),
                                               esc(theme[lang]["p"]), more, esc(count),
                                               "\n".join("    " + p for p in papers)))
 
