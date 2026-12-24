@@ -193,14 +193,36 @@ header h1 {
 .affil { color: rgba(255, 255, 255, .88); font-size: 1.02rem; line-height: 1.6; margin-bottom: 16px; }
 .affil a { color: #fff; border-color: rgba(255, 255, 255, .5); }
 .affil a:hover { color: #fff; border-color: #fff; }
-.links { font-size: .92rem; }
-.links a { color: #fff; border: none; background: rgba(255, 255, 255, .16); padding: 6px 14px; border-radius: 999px; margin: 2px 6px 2px 0; display: inline-block; }
-.links a:hover { background: rgba(255, 255, 255, .3); color: #fff; }
+/* Home page hero: photo, text and drawing in one row, the numbers in a strip below. */
+.home-hero { flex-wrap: wrap; gap: 32px 28px; padding: 40px 40px 24px; }
+.home-hero source { display: none; } /* else it is an empty flex item with its own gap */
+.home-hero .avatar { width: 160px; height: 160px; box-shadow: 0 0 0 7px rgba(255, 255, 255, .12), 0 10px 26px rgba(0, 0, 0, .28); }
+.hero-text { flex: 1; min-width: 0; }
+.home-hero .topic-art { width: 156px; opacity: .92; }
+.home-hero h1 { margin-bottom: 4px; }
+.hero-tagline { margin: 0 0 14px; font-size: 1.12rem; font-weight: 600; line-height: 1.45; color: #a5ebe3; text-wrap: balance; word-break: auto-phrase; }
+.home-hero .affil { margin-bottom: 12px; font-size: 1rem; }
+.hero-text svg {
+  width: 17px; height: 17px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.hero-stats { flex: 0 0 100%; display: grid; grid-template-columns: repeat(4, 1fr); padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .18); }
+.hero-stats li { margin: 0; text-align: center; }
+.hero-stats li + li { border-left: 1px solid rgba(255, 255, 255, .18); }
+.hero-stats strong {
+  display: block; font-family: "Source Serif 4", Georgia, serif; font-size: 1.6rem; line-height: 1.2; color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.hero-stats span { font-size: .86rem; color: rgba(255, 255, 255, .8); }
+.links { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0; font-size: .95rem; }
+.links a { display: inline-flex; align-items: center; gap: 7px; min-height: 28px; color: rgba(255, 255, 255, .92); border: none; }
+.links a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
 .links span.sep { display: none; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; font-size: .92rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; font-size: .95rem; }
 .hero-actions a {
+  display: inline-flex; align-items: center; gap: 8px;
   color: #fff; border: 1px solid rgba(255, 255, 255, .6); border-radius: 999px;
-  padding: 6px 16px; font-weight: 600;
+  padding: 7px 18px; font-weight: 600;
 }
 .hero-actions a:hover { color: #fff; border-color: #fff; background: rgba(255, 255, 255, .16); }
 .hero-actions a.is-main { background: #fff; border-color: #fff; color: #0f4c4c; }
@@ -552,6 +574,7 @@ footer a { color: var(--muted); }
    controls. They get their own single row that scrolls sideways instead of
    wrapping, so the sticky bar stays two rows high at most. */
 @media (max-width: 1023px) {
+  .home-hero .topic-art { display: none; }
   .nav-inner { padding-bottom: 0; gap: 8px 12px; }
   .nav-logo { order: 1; }
   .lang-toggle { order: 2; margin-left: auto; }
@@ -573,6 +596,8 @@ footer a { color: var(--muted); }
 
 @media (max-width: 860px) {
   .home-topics { grid-template-columns: repeat(2, 1fr); }
+  .home-hero { padding: 34px 30px 22px; }
+  .home-hero .avatar { width: 136px; height: 136px; }
   .profile-links-grid { grid-template-columns: repeat(2, 1fr); }
   header { gap: 28px; padding: 34px 30px; }
   .avatar { width: 124px; height: 124px; }
@@ -590,7 +615,12 @@ footer a { color: var(--muted); }
   .profile-link-card { padding: 10px 12px; }
   .profile-link-text { min-width: 0; font-size: .92rem; }
   .profile-link-url { display: none; }
-  .links, .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; }
+  .links, .hero-actions { justify-content: center; }
+  .home-hero { flex-wrap: nowrap; padding: 28px 18px 18px; }
+  .home-hero .avatar { width: 120px; height: 120px; }
+  .hero-stats { flex: none; width: 100%; padding-top: 16px; }
+  .hero-stats strong { font-size: 1.35rem; }
+  .hero-stats span { font-size: .76rem; }
   .home-topics { grid-template-columns: 1fr; gap: 10px; }
   .home-topics li { padding: 14px 16px; gap: 8px 12px; }
   .plain-list li { flex-direction: column; gap: 2px; }
@@ -639,7 +669,7 @@ footer a { color: var(--muted); }
   /* Interactive chrome has no meaning on paper. */
   .skip-link, .site-nav, .theme-toggle, .lang-toggle, .list-toggle,
   .pub-selected, .pub-tools, .cite-btn, .cite-dialog, .cite-all, .cites, .pdf-btn,
-  #news, .topic-link, .home-topics, .hero-actions,
+  #news, .topic-link, .home-topics, .hero-actions, .hero-tagline, .hero-stats, .topic-art, .hero-text svg,
   .profile-link-card .badge, header::after { display: none !important; }
 
   /* Flatten the hero into a plain CV masthead. */
@@ -656,7 +686,9 @@ footer a { color: var(--muted); }
   :root[lang="ja"] .name-ja { color: #444; margin: 0 0 6px; }
   .affil { color: #111; font-size: 10.5pt; margin-bottom: 6px; }
   .affil a, .links a, a { color: #111; border: none; background: none; }
-  .links { font-size: 10pt; }
+  .home-hero { padding: 0 0 12px; }
+  .home-hero .avatar { width: 26mm; height: 26mm; box-shadow: none; }
+  .links { display: block; font-size: 10pt; }
   .links a { padding: 0; margin: 0; }
   .links span.sep { display: inline; margin: 0 6px; color: #444; }
 

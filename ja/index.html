@@ -44,7 +44,7 @@
     <meta name="twitter:image:alt" content="Muhammad Ariful Furqon のプロフィールカード" />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-sans-3-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-latin.woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css?v=55" />
+    <link rel="stylesheet" href="/style.css?v=56" />
     <script>
       (function () {
         var t = null;
@@ -2492,26 +2492,47 @@
       </div>
     </nav>
     <main class="page" id="main">
-      <header>
+      <header class="home-hero">
         <picture>
           <source srcset="/img/avatar.webp" type="image/webp" />
           <img class="avatar" src="/img/avatar.jpg" alt="ジェンベル大学情報学科助教 Muhammad Ariful Furqon の写真" fetchpriority="high" decoding="async" width="148" height="148" />
         </picture>
-        <div>
+        <div class="hero-text">
           <h1>Muhammad Ariful Furqon</h1>
           <p class="name-ja" lang="ja" translate="no">ムハンマド・アリフル・フルコン</p>
+          <p class="hero-tagline" data-i18n="hero_tagline">インドネシアの農業を支えるナレッジグラフとAI</p>
           <p class="affil">
             <span data-i18n="role_unej">助教、情報学科、</span><a href="https://unej.ac.id" target="_blank" rel="noreferrer" data-i18n="org_unej">ジェンベル大学</a><br />
             <span data-i18n="role_jaist">博士課程在学中、</span><a href="https://www.jaist.ac.jp/english/" target="_blank" rel="noreferrer" data-i18n="org_jaist">北陸先端科学技術大学院大学（JAIST）</a>
           </p>
           <p class="links">
-            <a href="mailto:ariful.furqon@unej.ac.id">ariful.furqon@unej.ac.id</a><span class="sep">·</span><a href="mailto:ariful.furqon@jaist.ac.jp">ariful.furqon@jaist.ac.jp</a>
+            <a href="mailto:ariful.furqon@unej.ac.id"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg>ariful.furqon@unej.ac.id</a><span class="sep">·</span><a href="mailto:ariful.furqon@jaist.ac.jp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg>ariful.furqon@jaist.ac.jp</a>
           </p>
           <p class="hero-actions">
-            <a class="is-main" href="/cv/Muhammad-Ariful-Furqon-CV-ja.pdf" download data-i18n="hero_cv">CV をダウンロード</a>
-            <a href="https://scholar.google.com/citations?user=IkUbP6sAAAAJ&hl=en" target="_blank" rel="noreferrer">Google Scholar</a>
+            <a class="is-main" href="/cv/Muhammad-Ariful-Furqon-CV-ja.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg><span data-i18n="hero_cv">CV をダウンロード</span></a>
+            <a href="https://scholar.google.com/citations?user=IkUbP6sAAAAJ&hl=en" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5 2.5 9.5 12 14l9.5-4.5zM6.5 11.5V16c1.6 1.4 3.4 2 5.5 2s3.9-.6 5.5-2v-4.5"/></svg>Google Scholar</a>
           </p>
         </div>
+        <!-- hero extras: drawing and numbers, written by tools/build.py -->
+        <svg class="topic-art" viewBox="0 0 260 200" aria-hidden="true">
+          <g stroke="rgba(255,255,255,.45)" stroke-width="2" fill="none">
+            <path d="M130 100 60 45M130 100 205 40M130 100 222 120M130 100 160 175M130 100 48 150M130 100 30 92"/>
+            <path d="M60 45 30 92M205 40 222 120M160 175 222 120M48 150 30 92" stroke-dasharray="4 5"/>
+          </g>
+          <circle cx="130" cy="100" r="30" fill="#5ecfc4"/>
+          <g transform="translate(109.2 79.2) scale(1.733)" fill="none" stroke="#0e3b3f" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z"/><path d="M5 19l8-8"/></g>
+          <g fill="#ffffff"><circle cx="60" cy="45" r="15"/><circle cx="205" cy="40" r="13"/><circle cx="222" cy="120" r="16"/></g>
+          <g fill="#ffd27a"><circle cx="160" cy="175" r="13"/><circle cx="48" cy="150" r="14"/></g>
+          <circle cx="30" cy="92" r="10" fill="#9fe3dc"/>
+          <g fill="rgba(255,255,255,.3)"><circle cx="245" cy="170" r="5"/><circle cx="100" cy="20" r="4"/><circle cx="12" cy="40" r="4"/></g>
+        </svg>
+        <ul class="hero-stats">
+          <li><strong>58</strong><span data-i18n="stat_pubs">論文</span></li>
+          <li><strong>309</strong><span data-i18n="stat_cites">被引用数</span></li>
+          <li><strong>8</strong><span data-i18n="stat_h">h-index</span></li>
+          <li><strong>12</strong><span data-i18n="stat_grants">研究助成</span></li>
+        </ul>
+        <!-- /hero extras -->
       </header>
 
       <section id="about" aria-labelledby="about-heading">

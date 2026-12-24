@@ -836,14 +836,31 @@ def sync_topic_cards(html, home_topics):
         '<h3><a href="/%s" data-i18n="topic_%s_h">%s</a></h3><p data-i18n="topic_%s_p">%s</p></li>' % (
             TOPIC_ICONS[topic["icon"]], topic["paths"][SOURCE_LANG], key, esc(theme[SOURCE_LANG]["h"]),
             key, esc(theme[SOURCE_LANG]["p"])) for key, theme, topic in home_topics)
-    block = re.compile(r"(<!-- topic cards: [^>]*-->\n).*?( *<!-- /topic cards -->)", re.S)
+    return sync_block(html, "topic cards", '        <ul class="home-topics">\n%s\n        </ul>' % cards)
+
+
+def sync_hero(html, words):
+    """Write the drawing and the numbers of the home page's hero into index.html. The numbers
+    are counted from the page itself; citations and h-index come from its Google Scholar line."""
+    import update_bib
+    h, cites = re.search(r"h-index (\d+) · i10-index \d+ · (\d+) <span", html).groups()
+    grants = html[html.index('<section id="grants"'):html.index('<section id="patents"')].count('class="item-title"')
+    stats = [(len(update_bib.page_pubs()), "stat_pubs"), (cites, "stat_cites"), (h, "stat_h"), (grants, "stat_grants")]
+    rows = "\n".join('          <li><strong>%s</strong><span data-i18n="%s">%s</span></li>' % (n, key, esc(words[key]))
+                     for n, key in stats)
+    return sync_block(html, "hero extras", '%s\n        <ul class="hero-stats">\n%s\n        </ul>' % (
+        topic_art("leaf"), rows))
+
+
+def sync_block(html, name, body):
+    """Replace what stands between the comments "name: ..." and "/name" in index.html."""
+    block = re.compile(r"(<!-- %s: [^>]*-->\n).*?( *<!-- /%s -->)" % (name, name), re.S)
     if len(block.findall(html)) != 1:
-        sys.exit("build: index.html needs one pair of topic cards comments")
-    new = block.sub(lambda m: '%s        <ul class="home-topics">\n%s\n        </ul>\n%s' % (
-        m.group(1), cards, m.group(2)), html)
+        sys.exit("build: index.html needs one pair of %s comments" % name)
+    new = block.sub(lambda m: m.group(1) + body + "\n" + m.group(2), html)
     if new != html:
         write("index.html", new)
-        print("synced topic cards (%d)" % len(home_topics))
+        print("synced %s" % name)
     return new
 
 
@@ -873,6 +890,7 @@ def main():
             cfg["dict"]["topic_%s_h" % key] = theme[lang]["h"]
             cfg["dict"]["topic_%s_p" % key] = theme[lang]["p"]
     source = sync_topic_cards(source, home_topics)
+    source = sync_hero(source, langs[SOURCE_LANG]["dict"])
 
     singles = [("topic_index_link", index), ("graph_link", graph)]
     for name, page in singles:
