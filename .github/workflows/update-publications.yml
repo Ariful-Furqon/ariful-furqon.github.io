@@ -47,10 +47,15 @@ jobs:
         id: cites
         run: python tools/update_cites.py
 
+      # Chrome is on the runner; the Japanese CV needs a Japanese font.
+      - name: Install a Japanese font for the CV
+        if: steps.metrics.outputs.changed == 'true' || steps.cites.outputs.changed == 'true'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
+
       - name: Commit metrics to main
         if: steps.metrics.outputs.changed == 'true' || steps.cites.outputs.changed == 'true'
         run: |
-          if [ "${{ steps.metrics.outputs.changed }}" = "true" ]; then python tools/build.py --stamp-date; fi
+          if [ "${{ steps.metrics.outputs.changed }}" = "true" ]; then python tools/build.py --stamp-date; python tools/make_cv.py; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
@@ -69,6 +74,8 @@ jobs:
           python tools/update_cites.py
           python tools/update_index.py
           python tools/build.py --stamp-date
+          fc-list :lang=ja | grep -q . || { sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk; }
+          python tools/make_cv.py
 
       - name: Open or update the pull request
         if: steps.pubs.outputs.changed == 'true'

@@ -301,13 +301,6 @@ if (siteNav) {
   }
 }
 
-// "Print / Download CV": the page's print stylesheet *is* the CV layout,
-// so the browser's print dialog (Save as PDF) is all that is needed.
-const cvPrint = document.getElementById('cv-print');
-if (cvPrint) {
-  cvPrint.addEventListener('click', () => window.print());
-}
-
 // Highlight the nav link for the section currently on screen.
 const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
 if (navLinks.length) {

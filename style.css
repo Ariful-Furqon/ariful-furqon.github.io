@@ -203,7 +203,7 @@ header h1 {
   display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
   height: 32px; padding: 0 12px;
   background: none; border: 1px solid var(--line); border-radius: 999px;
-  color: var(--muted); cursor: pointer; line-height: 1;
+  color: var(--muted); cursor: pointer; line-height: 1; text-decoration: none;
   transition: background .15s ease, color .15s ease, border-color .15s ease;
 }
 .cv-print svg {
@@ -589,7 +589,7 @@ footer a { color: var(--muted); }
 }
 
 @media print {
-  @page { margin: 14mm 13mm 16mm; }
+  @page { size: A4; margin: 14mm 13mm 16mm; }
 
   :root, :root[data-theme="dark"] {
     --ink: #111111;
@@ -609,7 +609,7 @@ footer a { color: var(--muted); }
   /* Interactive chrome has no meaning on paper. */
   .skip-link, .site-nav, .theme-toggle, .lang-toggle, .list-toggle,
   .pub-selected, .pub-tools, .cite-btn, .cite-dialog, .cite-all, .cites, .pdf-btn,
-  #news,
+  #news, .topic-link,
   .profile-link-card .badge, header::after { display: none !important; }
 
   /* Flatten the hero into a plain CV masthead. */
@@ -652,7 +652,7 @@ footer a { color: var(--muted); }
   .pub-list li > a:first-child::after { content: none; }
 
   /* The publication list is collapsed on screen; a CV needs all of it. */
-  .pub-groups.collapsed .is-extra { display: revert; }
+  .pub-groups.collapsed:not(.filtering) .is-extra { display: revert; }
   .pub-groups .is-out { display: revert !important; }
   .pub-list li[data-n]::before { content: attr(data-n) "."; }
   .pub-group { display: block; border: none; padding-top: 0; margin-top: 6px; }

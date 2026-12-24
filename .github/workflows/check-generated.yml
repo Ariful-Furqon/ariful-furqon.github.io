@@ -30,3 +30,13 @@ jobs:
             exit 1
           fi
           echo "Generated files are up to date."
+
+      - name: Fail if a CV PDF is stale
+        run: python tools/make_cv.py --check
+
+      # The weekly updater prints the CVs on a runner like this one.
+      - name: Try printing the CVs
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
+          python tools/make_cv.py --force
+          ls -l cv

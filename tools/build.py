@@ -175,6 +175,9 @@ def build(lang, cfg, source, base, langs):
     html = replace_once(html, '<div class="print-url">%s</div>' % src_url,
                         '<div class="print-url">%s</div>' % page_url, "print URL")
 
+    html = replace_once(html, 'href="/cv/Muhammad-Ariful-Furqon-CV-%s.pdf"' % SOURCE_LANG,
+                        'href="/cv/Muhammad-Ariful-Furqon-CV-%s.pdf"' % lang, "CV link")
+
     # Landmark labels that screen readers read out.
     html = replace_once(html, '<nav class="site-nav" aria-label="%s">' % esc(src_meta["nav_label"]),
                         '<nav class="site-nav" aria-label="%s">' % esc(meta["nav_label"]), "nav label")

@@ -4,6 +4,17 @@
   "languages": {
     "id": {
       "path": "",
+      "cv": {
+        "title": "CV – Muhammad Ariful Furqon",
+        "updated": "Diperbarui {month} {year}",
+        "months": "Januari Februari Maret April Mei Juni Juli Agustus September Oktober November Desember",
+        "summary": "{total} publikasi. Google Scholar: {cites} sitasi, h-index {h}, i10-index {i10}.",
+        "journal": "Artikel jurnal",
+        "conf": "Prosiding konferensi dan seminar",
+        "preprint": "Preprint",
+        "service": "Artikel pengabdian masyarakat",
+        "thesis": "Tesis dan skripsi"
+      },
       "locale": "id_ID",
       "meta": {
         "title": "Muhammad Ariful Furqon — Informatika Universitas Jember & JAIST",
@@ -17,7 +28,7 @@
         "pub_toggle_hide": "Tampilkan lebih sedikit ▴",
         "nav_label": "Utama",
         "language_label": "Bahasa",
-        "cv_label": "Cetak / Unduh CV (PDF)",
+        "cv_label": "Unduh CV (PDF)",
         "sitemap_caption": "Muhammad Ariful Furqon — dosen Informatika Universitas Jember, mahasiswa doktoral di JAIST"
       },
       "jsonld": {
@@ -140,6 +151,17 @@
     },
     "en": {
       "path": "en/",
+      "cv": {
+        "title": "CV – Muhammad Ariful Furqon",
+        "updated": "Updated {month} {year}",
+        "months": "January February March April May June July August September October November December",
+        "summary": "{total} publications. Google Scholar: {cites} citations, h-index {h}, i10-index {i10}.",
+        "journal": "Journal articles",
+        "conf": "Conference papers",
+        "preprint": "Preprints",
+        "service": "Community service articles",
+        "thesis": "Theses"
+      },
       "locale": "en_US",
       "meta": {
         "title": "Muhammad Ariful Furqon — Informatics, University of Jember & JAIST",
@@ -153,7 +175,7 @@
         "pub_toggle_hide": "Show fewer ▴",
         "nav_label": "Main",
         "language_label": "Language",
-        "cv_label": "Print / Download CV (PDF)",
+        "cv_label": "Download CV (PDF)",
         "sitemap_caption": "Muhammad Ariful Furqon — informatics lecturer at the University of Jember, PhD student at JAIST"
       },
       "jsonld": {
@@ -276,6 +298,17 @@
     },
     "ja": {
       "path": "ja/",
+      "cv": {
+        "title": "履歴書・業績一覧 – Muhammad Ariful Furqon",
+        "updated": "{year}年{month}更新",
+        "months": "1月 2月 3月 4月 5月 6月 7月 8月 9月 10月 11月 12月",
+        "summary": "論文等 {total} 件。Google Scholar：被引用数 {cites}、h-index {h}、i10-index {i10}。",
+        "journal": "学術雑誌論文",
+        "conf": "国際会議・セミナー論文",
+        "preprint": "プレプリント",
+        "service": "社会貢献活動に関する論文",
+        "thesis": "学位論文"
+      },
       "locale": "ja_JP",
       "meta": {
         "title": "Muhammad Ariful Furqon — ジェンベル大学 情報学 / JAIST",
@@ -289,7 +322,7 @@
         "pub_toggle_hide": "表示を減らす ▴",
         "nav_label": "メイン",
         "language_label": "言語",
-        "cv_label": "CV を印刷・保存（PDF）",
+        "cv_label": "CV をダウンロード（PDF）",
         "sitemap_caption": "Muhammad Ariful Furqon — ジェンベル大学情報学科助教、JAIST博士課程在学中"
       },
       "jsonld": {
