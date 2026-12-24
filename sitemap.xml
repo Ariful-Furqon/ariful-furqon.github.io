@@ -46,6 +46,36 @@
     </image:image>
   </url>
   <url>
+    <loc>https://ariful-furqon.github.io/riset/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ariful-furqon.github.io/riset/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ariful-furqon.github.io/en/research/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ariful-furqon.github.io/ja/research/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ariful-furqon.github.io/riset/" />
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ariful-furqon.github.io/en/research/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ariful-furqon.github.io/riset/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ariful-furqon.github.io/en/research/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ariful-furqon.github.io/ja/research/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ariful-furqon.github.io/riset/" />
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ariful-furqon.github.io/ja/research/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ariful-furqon.github.io/riset/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ariful-furqon.github.io/en/research/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ariful-furqon.github.io/ja/research/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ariful-furqon.github.io/riset/" />
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://ariful-furqon.github.io/riset/pertanian/</loc>
     <xhtml:link rel="alternate" hreflang="id" href="https://ariful-furqon.github.io/riset/pertanian/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://ariful-furqon.github.io/en/research/agriculture/" />

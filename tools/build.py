@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generate the English and Japanese pages from index.html, and the research
-topic pages (all three languages) from topics.json.
+topic pages and their list (all three languages) from topics.json.
 
 index.html is the Indonesian source of truth. Every translatable string is
 marked with data-i18n="<key>" in the markup, and the values live in i18n.json.
@@ -327,7 +327,20 @@ TOPIC_PAGE = """<!doctype html>
       </div>
     </nav>
     <main class="page topic-page" id="main">
-      <p class="topic-back"><a href="{home}">{back}</a></p>
+{main}
+    </main>
+
+    <footer>
+      <div>© <span id="year"></span> Muhammad Ariful Furqon — Universitas Jember · JAIST</div>
+    </footer>
+    <script src="{script}"></script>
+  </body>
+</html>
+"""
+
+
+# What goes inside <main>: one topic, and the list of all topics.
+TOPIC_MAIN = """      <p class="topic-back"><a href="{back_href}">{back}</a></p>
       <header class="topic-hero">
         <div class="topic-hero-text">
           <h1>{title}</h1>
@@ -349,16 +362,19 @@ TOPIC_PAGE = """<!doctype html>
         <ol class="topic-papers">
 {papers}
         </ol>
-      </section>
-    </main>
+      </section>"""
 
-    <footer>
-      <div>© <span id="year"></span> Muhammad Ariful Furqon — Universitas Jember · JAIST</div>
-    </footer>
-    <script src="{script}"></script>
-  </body>
-</html>
-"""
+TOPIC_INDEX_MAIN = """      <p class="topic-back"><a href="{home}">{back}</a></p>
+      <header class="topic-hero">
+        <div class="topic-hero-text">
+          <h1>{title}</h1>
+          <p class="topic-lead">{lead}</p>
+        </div>
+{illustration}
+      </header>
+      <div class="topic-grid">
+{themes}
+      </div>"""
 
 
 # Line icons for the section cards (24x24, drawn with currentColor).
@@ -366,6 +382,9 @@ TOPIC_ICONS = {
     "leaf": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z"/><path d="M5 19l8-8"/></svg>',
     "chart": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-3M12 16V9M17 16V6"/><path d="M5 10l5-4 4 3 6-5"/></svg>',
     "graph": '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><circle cx="19" cy="17" r="1.8"/><path d="M8.3 6.4l7.2.4M7.3 8.2l3.6 7.6M16.9 9.2l-3.8 6.6M14.5 18l2.7-.7"/></svg>',
+    "text": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M8 9h8M8 12.5h5"/></svg>',
+    "pulse": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>',
+    "game": '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 10.5v4M6 12.5h4M15 11.5h.01M17.5 13.5h.01"/></svg>',
     "people": '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.3"/><path d="M15.8 14.2c2.4-.3 4.3 1.2 4.7 4.3"/></svg>',
 }
 
@@ -385,13 +404,25 @@ TOPIC_ILLUSTRATION = """        <svg class="topic-art" viewBox="0 0 260 200" ari
         </svg>"""
 
 
-def build_topic(key, topic, lang, base, langs, home_html, pubs, orcid):
-    """One research topic page, generated whole from topics.json (no source HTML)."""
-    t = topic[lang]
-    cfg = langs[lang]
-    url = base + topic["paths"][lang]
-    home = "/" + cfg["path"]
+def topic_papers(key, links, pubs):
+    """The <li> items and JSON-LD mentions for papers given by their links on the page."""
+    by_link = {link: (title, venue, year) for link, title, venue, year in pubs}
+    missing = [link for link in links if link not in by_link]
+    if missing:
+        sys.exit("build: topic %s lists papers not on the page: %s" % (key, ", ".join(missing)))
+    papers, mentions = [], []
+    for link in links:
+        title, venue, year = by_link[link]
+        papers.append('          <li><a href="%s" target="_blank" rel="noreferrer">%s</a>'
+                      '<span class="topic-paper-meta">%s%s</span></li>'
+                      % (esc(link), esc(title), esc(venue) + ", " if venue else "", year))
+        mentions.append({"@type": "ScholarlyArticle", "name": title, "url": link, "datePublished": str(year)})
+    return papers, mentions
 
+
+def topic_page(t, paths, lang, base, langs, home_html, main, jsonld):
+    """The shared page around a topic's <main>: head metadata, menu, footer."""
+    cfg = langs[lang]
     head = re.search(r"<head>(.*?)</head>", home_html, re.S).group(1)
     favicon = re.search(r'<link rel="icon" type="image/svg\+xml" href="([^"]+)"', head).group(1)
     stylesheet = re.search(r'<link rel="stylesheet" href="([^"]+)"', head).group(1).lstrip("/")
@@ -399,14 +430,29 @@ def build_topic(key, topic, lang, base, langs, home_html, pubs, orcid):
     og_image = re.search(r'<meta property="og:image" content="([^"]+)"', head).group(1)
 
     hreflang = "\n".join('    <link rel="alternate" hreflang="%s" href="%s%s" />' % (code, base, p)
-                         for code, p in topic["paths"].items())
+                         for code, p in paths.items())
     hreflang += '\n    <link rel="alternate" hreflang="x-default" href="%s%s" />' % (
-        base, topic["paths"][SOURCE_LANG])
+        base, paths[SOURCE_LANG])
     switcher = "".join(
         '<a href="/%s" data-lang="%s" hreflang="%s" lang="%s"%s>%s</a>' % (
             p, code, code, code, ' class="active" aria-current="page"' if code == lang else "", code.upper())
-        for code, p in topic["paths"].items())
+        for code, p in paths.items())
 
+    return TOPIC_PAGE.format(
+        lang=lang, url=base + paths[lang], home="/" + cfg["path"], locale=cfg["locale"], favicon=favicon,
+        hreflang=hreflang, meta_title=esc(t["meta_title"]), description=esc(t["description"]),
+        og_image=og_image, og_image_alt=esc(cfg["meta"]["og_image_alt"]),
+        stylesheet="/" + stylesheet, script="/" + script, switcher=switcher,
+        jsonld="      " + json.dumps(jsonld, ensure_ascii=False, indent=2).replace("\n", "\n      "),
+        nav_label=esc(cfg["meta"]["nav_label"]), language_label=esc(cfg["meta"]["language_label"]),
+        theme_label=esc(cfg["meta"]["theme_label"]), main=main)
+
+
+def build_topic(key, topic, lang, base, langs, home_html, pubs, orcid, index):
+    """One research topic page, generated whole from topics.json (no source HTML)."""
+    t = topic[lang]
+    cfg = langs[lang]
+    url = base + topic["paths"][lang]
     sections = []
     for i, sec in enumerate(t["sections"], 1):
         paras = "\n".join("          <p>%s</p>" % esc(p) for p in sec["p"])
@@ -416,17 +462,7 @@ def build_topic(key, topic, lang, base, langs, home_html, pubs, orcid):
     stats = "\n".join('          <li><strong>%s</strong><span>%s</span></li>' % (esc(x["n"]), esc(x["label"]))
                        for x in t["stats"])
 
-    by_link = {link: (title, venue, year) for link, title, venue, year in pubs}
-    missing = [link for link in topic["papers"] if link not in by_link]
-    if missing:
-        sys.exit("build: topic %s lists papers not on the page: %s" % (key, ", ".join(missing)))
-    papers, mentions = [], []
-    for link in topic["papers"]:
-        title, venue, year = by_link[link]
-        papers.append('          <li><a href="%s" target="_blank" rel="noreferrer">%s</a>'
-                      '<span class="topic-paper-meta">%s%s</span></li>'
-                      % (esc(link), esc(title), esc(venue) + ", " if venue else "", year))
-        mentions.append({"@type": "ScholarlyArticle", "name": title, "url": link, "datePublished": str(year)})
+    papers, mentions = topic_papers(key, topic["papers"], pubs)
 
     jsonld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": t["title"],
@@ -438,20 +474,57 @@ def build_topic(key, topic, lang, base, langs, home_html, pubs, orcid):
          "mentions": mentions},
         {"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Muhammad Ariful Furqon", "item": base + cfg["path"]},
-            {"@type": "ListItem", "position": 2, "name": t["title"], "item": url}]},
+            {"@type": "ListItem", "position": 2, "name": index[lang]["title"], "item": base + index["paths"][lang]},
+            {"@type": "ListItem", "position": 3, "name": t["title"], "item": url}]},
     ]}
-    jsonld = "      " + json.dumps(jsonld, ensure_ascii=False, indent=2).replace("\n", "\n      ")
-
-    return TOPIC_PAGE.format(
-        lang=lang, url=url, home=home, locale=cfg["locale"], favicon=favicon, hreflang=hreflang,
-        meta_title=esc(t["meta_title"]), description=esc(t["description"]), title=esc(t["title"]),
-        lead=esc(t["lead"]), back=esc(t["back"]), papers_h=esc(t["papers_h"]),
-        og_image=og_image, og_image_alt=esc(cfg["meta"]["og_image_alt"]),
-        stylesheet="/" + stylesheet, script="/" + script, jsonld=jsonld, switcher=switcher,
-        nav_label=esc(cfg["meta"]["nav_label"]), language_label=esc(cfg["meta"]["language_label"]),
-        theme_label=esc(cfg["meta"]["theme_label"]),
+    main = TOPIC_MAIN.format(
+        back_href="/" + index["paths"][lang], back=esc(index[lang]["topic_back"]),
+        title=esc(t["title"]), lead=esc(t["lead"]), papers_h=esc(t["papers_h"]),
         sections="\n".join(sections), papers="\n".join(papers),
         stats=stats, stats_h=esc(t["stats_h"]), illustration=TOPIC_ILLUSTRATION)
+    return topic_page(t, topic["paths"], lang, base, langs, home_html, main, jsonld)
+
+
+def build_topic_index(index, topics, lang, base, langs, home_html, pubs, orcid):
+    """The list of all research topics; a theme with its own page links to it."""
+    t = index[lang]
+    url = base + index["paths"][lang]
+    themes, parts = [], []
+    for i, theme in enumerate(index["themes"], 1):
+        topic = topics[theme["topic"]] if "topic" in theme else None
+        papers, mentions = topic_papers("index/" + theme["en"]["h"], (topic or theme)["papers"], pubs)
+        count = t["count_one"] if len(papers) == 1 else t["count"].format(n=len(papers))
+        more = ""
+        part = {"@type": "CreativeWork", "name": theme[lang]["h"], "description": theme[lang]["p"]}
+        if topic:
+            href = topic["paths"][lang]
+            more = ('          <p class="topic-more"><a href="/%s" aria-label="%s: %s">%s</a></p>\n'
+                    % (href, esc(t["more"].rstrip(" →")), esc(theme[lang]["h"]), esc(t["more"])))
+            part.update({"@type": "WebPage", "@id": base + href + "#webpage", "url": base + href})
+        part["mentions"] = mentions
+        parts.append(part)
+        themes.append('        <section class="topic-card" aria-labelledby="t%d-heading">\n'
+                      '          <h2 id="t%d-heading"><span class="topic-icon">%s</span>%s</h2>\n'
+                      '          <p>%s</p>\n%s'
+                      '          <details class="topic-details">\n            <summary>%s</summary>\n'
+                      '            <ol class="topic-papers">\n%s\n            </ol>\n          </details>\n'
+                      "        </section>" % (i, i, TOPIC_ICONS[theme["icon"]], esc(theme[lang]["h"]),
+                                              esc(theme[lang]["p"]), more, esc(count),
+                                              "\n".join("    " + p for p in papers)))
+
+    jsonld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "CollectionPage", "@id": url + "#webpage", "url": url, "name": t["title"],
+         "description": t["description"], "inLanguage": lang,
+         "isPartOf": {"@id": base + "#website"}, "author": {"@id": orcid},
+         "breadcrumb": {"@id": url + "#breadcrumb"}, "hasPart": parts},
+        {"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Muhammad Ariful Furqon", "item": base + langs[lang]["path"]},
+            {"@type": "ListItem", "position": 2, "name": t["title"], "item": url}]},
+    ]}
+    main = TOPIC_INDEX_MAIN.format(
+        home="/" + langs[lang]["path"], back=esc(t["back"]), title=esc(t["title"]), lead=esc(t["lead"]),
+        illustration=TOPIC_ILLUSTRATION, themes="\n".join(themes))
+    return topic_page(t, index["paths"], lang, base, langs, home_html, main, jsonld)
 
 
 # --------------------------------------------------------------------------- publications JSON-LD
@@ -556,6 +629,7 @@ def main():
     base, langs = config["base"], config["languages"]
     source = read("index.html")
     topics = {k: v for k, v in json.loads(read("topics.json")).items() if not k.startswith("_")}
+    index = topics.pop("index")
 
     # The home page links to each topic page; the link text comes from topics.json
     # and the address is the topic page in the same language.
@@ -568,12 +642,21 @@ def main():
             sys.exit("build: index.html should link to topic %s as\n  %s" % (key, link))
 
     for lang, cfg in langs.items():
+        cfg["dict"]["topic_index_link"] = index[lang]["home_link"]
+    link = '<a href="/%s" data-i18n="topic_index_link">%s</a>' % (
+        index["paths"][SOURCE_LANG], esc(index[SOURCE_LANG]["home_link"]))
+    if link not in source:
+        sys.exit("build: index.html should link to the topic list as\n  %s" % link)
+
+    for lang, cfg in langs.items():
         if lang == SOURCE_LANG:
             continue
         html = build(lang, cfg, source, base, langs)
         for key, topic in topics.items():
             html = replace_once(html, 'href="/%s"' % topic["paths"][SOURCE_LANG],
                                 'href="/%s"' % topic["paths"][lang], "link to topic %s" % key)
+        html = replace_once(html, 'href="/%s"' % index["paths"][SOURCE_LANG],
+                            'href="/%s"' % index["paths"][lang], "link to the topic list")
         out = os.path.join(cfg["path"], "index.html").replace("\\", "/")
         write(out, html)
         print("built %s" % out)
@@ -585,8 +668,13 @@ def main():
     for key, topic in topics.items():
         for lang in langs:
             out = topic["paths"][lang] + "index.html"
-            write(out, build_topic(key, topic, lang, base, langs, source, pubs, orcid))
+            write(out, build_topic(key, topic, lang, base, langs, source, pubs, orcid, index))
             print("built %s" % out)
+
+    for lang in langs:
+        out = index["paths"][lang] + "index.html"
+        write(out, build_topic_index(index, topics, lang, base, langs, source, pubs, orcid))
+        print("built %s" % out)
 
     # index.html's dateModified is the single source of truth for the sitemap.
     lastmod = DATE_MODIFIED.search(source)
@@ -594,7 +682,8 @@ def main():
         sys.exit("build: no dateModified found in index.html")
     # The sitemap points image search at the portrait, not the social share card.
     image = re.search(r'"image": "([^"]+)"', source).group(1)
-    write("sitemap.xml", build_sitemap(base, langs, lastmod.group(2)[:10], image, topics))
+    write("sitemap.xml", build_sitemap(base, langs, lastmod.group(2)[:10], image,
+                                       {"index": index, **topics}))
     print("built sitemap.xml")
 
 

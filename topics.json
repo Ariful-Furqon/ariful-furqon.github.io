@@ -1,5 +1,180 @@
 {
-  "_comment": "Research topic pages, built by tools/build.py into one page per language. Text is plain (no HTML); papers are links exactly as they appear in index.html's publication list, newest first. about: topics with their Wikidata items, for the page's JSON-LD. Each section has an icon (leaf, chart, graph, people); stats are the key numbers shown under the title.",
+  "_comment": "Research topic pages, built by tools/build.py into one page per language. Text is plain (no HTML); papers are links exactly as they appear in index.html's publication list, newest first. about: topics with their Wikidata items, for the page's JSON-LD. Each section has an icon (leaf, chart, graph, people); stats are the key numbers shown under the title. \"index\" is the list of all topics (/riset/): a theme with \"topic\" links to that topic's own page and takes its papers from it; the others list their papers here.",
+  "index": {
+    "paths": {
+      "id": "riset/",
+      "en": "en/research/",
+      "ja": "ja/research/"
+    },
+    "id": {
+      "title": "Topik Riset",
+      "meta_title": "Topik Riset — Muhammad Ariful Furqon",
+      "description": "Daftar topik riset Muhammad Ariful Furqon: knowledge graph, AI untuk pertanian dan kesehatan, NLP bahasa Indonesia, peramalan deret waktu, dan game.",
+      "lead": "Knowledge graph dan penerapannya di pertanian adalah fokus utama riset saya. Di halaman ini Anda juga dapat menelusuri topik lain yang saya kerjakan, beserta publikasinya.",
+      "back": "← Kembali ke profil",
+      "topic_back": "← Semua topik riset",
+      "home_link": "Lihat semua topik riset →",
+      "more": "Baca selengkapnya →",
+      "count": "{n} publikasi",
+      "count_one": "1 publikasi"
+    },
+    "en": {
+      "title": "Research Topics",
+      "meta_title": "Research Topics — Muhammad Ariful Furqon",
+      "description": "Research topics of Muhammad Ariful Furqon: knowledge graphs, AI for agriculture and health, Indonesian NLP, time-series forecasting, and games.",
+      "lead": "Knowledge graphs and their use in agriculture are the main focus of my research. This page also covers the other topics I work on, with the publications for each.",
+      "back": "← Back to profile",
+      "topic_back": "← All research topics",
+      "home_link": "See all research topics →",
+      "more": "Read more →",
+      "count": "{n} publications",
+      "count_one": "1 publication"
+    },
+    "ja": {
+      "title": "研究テーマ",
+      "meta_title": "研究テーマ — Muhammad Ariful Furqon",
+      "description": "Muhammad Ariful Furqonの研究テーマ一覧：ナレッジグラフ、農業・医療のためのAI、インドネシア語の自然言語処理、時系列予測、ゲーム開発。",
+      "lead": "研究の中心は、ナレッジグラフとその農業への応用です。このページでは、そのほかに取り組んでいるテーマも、関連論文とあわせて紹介します。",
+      "back": "← プロフィールに戻る",
+      "topic_back": "← 研究テーマ一覧",
+      "home_link": "研究テーマ一覧を見る →",
+      "more": "詳しく見る →",
+      "count": "論文{n}件",
+      "count_one": "論文1件"
+    },
+    "themes": [
+      {
+        "icon": "leaf",
+        "topic": "agriculture",
+        "id": {
+          "h": "Knowledge Graph dan AI untuk Pertanian",
+          "p": "Diagnosis hama dan penyakit padi, kakao, dan pisang, peramalan hasil panen, serta penerapannya bersama petani di Jember."
+        },
+        "en": {
+          "h": "Knowledge Graphs and AI for Agriculture",
+          "p": "Diagnosing pests and diseases of rice, cocoa and bananas, forecasting harvests, and putting the tools to use with farmers in Jember."
+        },
+        "ja": {
+          "h": "農業のためのナレッジグラフとAI",
+          "p": "イネ・カカオ・バナナの病害虫診断、収穫量の予測、そしてジェンベルの農家とともに進める現場での活用。"
+        }
+      },
+      {
+        "icon": "graph",
+        "papers": [
+          "https://doi.org/10.2139/ssrn.7782600",
+          "https://doi.org/10.14710/jmasif.17.2.87838",
+          "https://doi.org/10.35143/jkt.v8i1.5373",
+          "https://doi.org/10.38027/iccaua2021139n7"
+        ],
+        "id": {
+          "h": "Representasi Pengetahuan dan Graph Learning",
+          "p": "Representasi pengetahuan multimodal, prediksi relasi pada knowledge graph yang jarang (sparse), dan pemodelan graf untuk bidang kesehatan dan arsitektur Melayu."
+        },
+        "en": {
+          "h": "Knowledge Representation and Graph Learning",
+          "p": "Multimodal knowledge representation, link prediction in sparse knowledge graphs, and graph modelling for healthcare and Malay architecture."
+        },
+        "ja": {
+          "h": "知識表現とグラフ学習",
+          "p": "マルチモーダルな知識表現、疎なナレッジグラフにおけるリンク予測、医療分野やマレー建築を対象としたグラフモデリング。"
+        }
+      },
+      {
+        "icon": "text",
+        "papers": [
+          "https://doi.org/10.20944/preprints202609.1369.v1",
+          "https://doi.org/10.55981/jet.660",
+          "https://www.semanticscholar.org/paper/4506384c47a66af20caa88277b9b20ccb2e849c9",
+          "https://doi.org/10.22146/jnteti.v14i2.19050",
+          "https://doi.org/10.35970/jinita.v6i2.2400",
+          "https://doi.org/10.24014/ijaidm.v6i2.23473"
+        ],
+        "id": {
+          "h": "Natural Language Processing",
+          "p": "Deteksi hoaks berbahasa Indonesia, analisis sentimen, sistem rekomendasi musik berbasis BERT, dan asisten virtual untuk panduan skripsi."
+        },
+        "en": {
+          "h": "Natural Language Processing",
+          "p": "Indonesian hoax detection, sentiment analysis, BERT-based music recommendation, and a virtual assistant for thesis guidelines."
+        },
+        "ja": {
+          "h": "自然言語処理",
+          "p": "インドネシア語のフェイクニュース検出、感情分析、BERTを用いた音楽推薦、論文執筆ガイドの仮想アシスタント。"
+        }
+      },
+      {
+        "icon": "chart",
+        "papers": [
+          "https://doi.org/10.36805/5a61hr55",
+          "https://doi.org/10.31284/p.snestik.2025.7066",
+          "https://doi.org/10.20944/PREPRINTS202501.1769.V1",
+          "https://doi.org/10.34010/komputika.v13i2.12108",
+          "https://doi.org/10.2991/978-94-6463-445-7_4",
+          "https://doi.org/10.24176/simet.v14i2.9549",
+          "https://doi.org/10.34010/komputika.v12i2.10644",
+          "https://doi.org/10.35143/jkt.v9i1.5834",
+          "https://doi.org/10.1109/ICOVET50258.2020.9229889"
+        ],
+        "id": {
+          "h": "Peramalan Deret Waktu",
+          "p": "Peramalan harga pangan, inflasi, penjualan, kunjungan wisata, dan kasus tuberkulosis dengan metode seperti fuzzy time series, ARIMA, Holt-Winters, dan jaringan saraf."
+        },
+        "en": {
+          "h": "Time-Series Forecasting",
+          "p": "Forecasting food prices, inflation, sales, tourist visits and tuberculosis cases with methods such as fuzzy time series, ARIMA, Holt-Winters and neural networks."
+        },
+        "ja": {
+          "h": "時系列予測",
+          "p": "ファジィ時系列、ARIMA、Holt-Winters法、ニューラルネットワークなどを用いた、食品価格、インフレ率、売上、観光客数、結核症例数の予測。"
+        }
+      },
+      {
+        "icon": "pulse",
+        "papers": [
+          "https://doi.org/10.31284/j.integer.2026.v11i1.7984",
+          "https://doi.org/10.35143/jkt.v10i1.6307",
+          "https://scholar.google.com/scholar?q=Arrhythmia%20Classification%20Using%20EfficientNet-V2%20with%202-D%20Scalogram%20Image%20Representation",
+          "https://doi.org/10.48550/arxiv.2011.07679",
+          "https://doi.org/10.13140/RG.2.2.29186.71363",
+          "https://doi.org/10.1109/ICITISEE.2018.8720984"
+        ],
+        "id": {
+          "h": "AI dan Analisis Data untuk Kesehatan",
+          "p": "Klasifikasi kanker payudara dan aritmia, analisis data stroke dan COVID-19, serta sistem pendukung keputusan gagal jantung berbasis web semantik."
+        },
+        "en": {
+          "h": "AI and Data Analysis for Health",
+          "p": "Classifying breast cancer and arrhythmia, analysing stroke and COVID-19 data, and decision support for heart failure based on the semantic web."
+        },
+        "ja": {
+          "h": "医療・健康のためのAIとデータ分析",
+          "p": "乳がんと不整脈の分類、脳卒中やCOVID-19のデータ分析、セマンティックウェブに基づく心不全の意思決定支援システム。"
+        }
+      },
+      {
+        "icon": "game",
+        "papers": [
+          "https://doi.org/10.24821/jags.v12i1.13952",
+          "https://doi.org/10.21512/jggag.v10i3.12133",
+          "https://doi.org/10.21512/jggag.v9i1.10894",
+          "https://doi.org/10.13140/RG.2.2.10428.67206"
+        ],
+        "id": {
+          "h": "Pengembangan Game",
+          "p": "Game edukasi untuk siswa SD dan SMK, game pemrograman visual berbasis flowchart, dan perilaku karakter (NPC) dengan finite state machine."
+        },
+        "en": {
+          "h": "Game Development",
+          "p": "Educational games for primary and vocational school students, a flowchart-based visual programming game, and character (NPC) behaviour with finite state machines."
+        },
+        "ja": {
+          "h": "ゲーム開発",
+          "p": "小学生や職業高校生向けの教育ゲーム、フローチャート型のビジュアルプログラミングゲーム、有限状態機械によるキャラクター（NPC）の行動制御。"
+        }
+      }
+    ]
+  },
   "agriculture": {
     "paths": {
       "id": "riset/pertanian/",
@@ -80,7 +255,6 @@
         }
       ],
       "papers_h": "Publikasi terkait",
-      "back": "← Kembali ke profil",
       "home_link": "Riset: Knowledge Graph dan AI untuk Pertanian →",
       "stats": [
         {
@@ -139,7 +313,6 @@
         }
       ],
       "papers_h": "Related publications",
-      "back": "← Back to profile",
       "home_link": "Research: Knowledge Graphs and AI for Agriculture →",
       "stats": [
         {
@@ -198,7 +371,6 @@
         }
       ],
       "papers_h": "関連論文",
-      "back": "← プロフィールに戻る",
       "home_link": "研究紹介：農業のためのナレッジグラフとAI →",
       "stats": [
         {
