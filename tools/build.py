@@ -24,6 +24,7 @@ import json
 import os
 import re
 import sys
+from html import unescape as html_unescape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SOURCE_LANG = "id"
@@ -227,7 +228,31 @@ def stamp_date(today):
     print("stamped dateModified %s -> %s" % (match.group(2), stamp))
 
 
-def build_sitemap(base, langs, lastmod, image, topics=None):
+def topic_lastmods(pages, base, lastmod):
+    """{path: date} for the generated topic pages, before they are written.
+
+    A page keeps the date it has in the sitemap until its own content changes;
+    search engines ignore lastmod when every page claims to change every time.
+    """
+    def content(html):
+        return re.sub(r"\?v=[0-9a-f]+", "", html)
+
+    try:
+        dates = dict(re.findall(r"<loc>%s([^<]*)</loc>.*?<lastmod>([^<]+)</lastmod>" % re.escape(base),
+                                read("sitemap.xml"), re.S))
+    except (IOError, OSError):
+        dates = {}
+    out = {}
+    for path, html in pages.items():
+        try:
+            same = content(read(path + "index.html")) == content(html)
+        except (IOError, OSError):
+            same = False
+        out[path] = dates.get(path, lastmod) if same else lastmod
+    return out
+
+
+def build_sitemap(base, langs, lastmod, image, topics=None, topic_dates=None):
     """One <url> per language, each listing all three as alternates; then the same
     for every research topic page."""
     def alternates(paths):
@@ -260,7 +285,7 @@ def build_sitemap(base, langs, lastmod, image, topics=None):
             out.append("  <url>")
             out.append("    <loc>%s%s</loc>" % (base, path))
             out.append(links)
-            out.append("    <lastmod>%s</lastmod>" % lastmod)
+            out.append("    <lastmod>%s</lastmod>" % (topic_dates or {}).get(path, lastmod))
             out.append("    <changefreq>monthly</changefreq>")
             out.append("    <priority>%s</priority>" % ("0.8" if code == SOURCE_LANG else "0.7"))
             out.append("  </url>")
@@ -281,6 +306,7 @@ TOPIC_PAGE = """<!doctype html>
     <meta name="theme-color" content="#0f6e6e" />
     <title>{meta_title}</title>
     <link rel="icon" type="image/svg+xml" href="{favicon}" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png" />
     <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="canonical" href="{url}" />
@@ -840,6 +866,13 @@ def main():
         if link not in source:
             sys.exit("build: index.html should contain\n  %s" % link)
 
+    # The Indonesian text lives in both files; they must not drift apart.
+    visible = re.sub(r"<!--.*?-->", "", source, flags=re.S)
+    for key, text in re.findall(r'data-i18n="([^"]+)"[^>]*>([^<]*)<', visible):
+        if html_unescape(text) != langs[SOURCE_LANG]["dict"].get(key):
+            sys.exit("build: %s differs between index.html and i18n.json:\n  %s\n  %s"
+                     % (key, text, langs[SOURCE_LANG]["dict"].get(key)))
+
     for lang, cfg in langs.items():
         if lang == SOURCE_LANG:
             continue
@@ -860,28 +893,35 @@ def main():
     orcid = re.search(r'"@type": "Person",\s*"@id": "([^"]+)"', source).group(1)
     for lang, cfg in langs.items():
         cfg["menu"] = [(page[lang]["title"], page["paths"][lang]) for page in (index, graph)]
+    pages = {}
     for key, topic in topics.items():
         for lang in langs:
-            out = topic["paths"][lang] + "index.html"
-            write(out, build_topic(key, topics, lang, base, langs, source, pubs, orcid, index, graph))
-            print("built %s" % out)
+            pages[topic["paths"][lang]] = build_topic(
+                key, topics, lang, base, langs, source, pubs, orcid, index, graph)
 
     for lang in langs:
-        out = index["paths"][lang] + "index.html"
-        write(out, build_topic_index(index, topics, lang, base, langs, source, pubs, orcid, graph))
-        print("built %s" % out)
-        out = graph["paths"][lang] + "index.html"
-        write(out, build_graph(graph, index, topics, lang, base, langs, source, pubs, orcid))
-        print("built %s" % out)
+        pages[index["paths"][lang]] = build_topic_index(
+            index, topics, lang, base, langs, source, pubs, orcid, graph)
+        pages[graph["paths"][lang]] = build_graph(
+            graph, index, topics, lang, base, langs, source, pubs, orcid)
 
-    # index.html's dateModified is the single source of truth for the sitemap.
+    # The home pages carry index.html's dateModified; topic pages the day they last changed.
     lastmod = DATE_MODIFIED.search(source)
     if not lastmod:
         sys.exit("build: no dateModified found in index.html")
+    topic_dates = topic_lastmods(pages, base, lastmod.group(2)[:10])
+    for path, html in pages.items():
+        write(path + "index.html", html)
+        print("built %sindex.html" % path)
+
+    # The 404 page is written by hand; only its stylesheet version follows the site.
+    stylesheet = re.search(r'href="(style\.css\?v=\d+)"', source).group(1)
+    write("404.html", re.sub(r'href="/style\.css\?v=\d+"', 'href="/%s"' % stylesheet, read("404.html")))
+
     # The sitemap points image search at the portrait, not the social share card.
     image = re.search(r'"image": "([^"]+)"', source).group(1)
     write("sitemap.xml", build_sitemap(base, langs, lastmod.group(2)[:10], image,
-                                       {"index": index, "graph": graph, **topics}))
+                                       {"index": index, "graph": graph, **topics}, topic_dates))
     print("built sitemap.xml")
 
 

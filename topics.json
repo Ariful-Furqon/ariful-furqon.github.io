@@ -611,7 +611,7 @@
     ],
     "id": {
       "title": "Natural Language Processing",
-      "meta_title": "Natural Language Processing — Muhammad Ariful Furqon",
+      "meta_title": "Pemrosesan Bahasa Alami (NLP) — Muhammad Ariful Furqon",
       "description": "Riset NLP bahasa Indonesia: deteksi berita hoaks dengan 1D-CNN dan ME-Net, analisis sentimen, rekomendasi musik dengan IndoBERT, dan chatbot panduan skripsi.",
       "lead": "Sebagian besar riset NLP ini mengolah teks berbahasa Indonesia: berita, cuitan, ulasan aplikasi, dan lirik lagu.",
       "sections": [

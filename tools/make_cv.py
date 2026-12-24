@@ -151,7 +151,8 @@ def paper(n, link, title, venue, year, bibs, index, cv):
         shown = shown.split("/")[0]
     labels = index.get(venue, {})
     tags = []
-    if labels.get("scopus"):
+    # As in script.js: a source Scopus dropped only counts up to its last covered year.
+    if labels.get("scopus") and year <= labels.get("scopus_until", year):
         tags.append("Scopus" if labels["scopus"] == "Scopus" else "Scopus " + labels["scopus"])
     if labels.get("sinta"):
         tags.append("SINTA %s" % labels["sinta"])
@@ -188,7 +189,7 @@ def cv_html(lang, cfg, pubs, bibs, index):
             name = text_of(title[:kind.start()] if kind else title)
             if lang == "ja":
                 name = name.rstrip("。")  # titles take no full stop in Japanese
-            name = esc(name).replace("COVID-19", '<span class="keep">COVID-19</span>')
+            name = re.sub(r"COVID-19|\(1D-CNN\)", r'<span class="keep">\g<0></span>', esc(name))
             out.append((year, name + (' <span class="kind">%s</span>' % esc(text_of(kind.group(1))) if kind else "")))
         return rows(out, " short")
 
