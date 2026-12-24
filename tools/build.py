@@ -28,6 +28,7 @@ from html import unescape as html_unescape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SOURCE_LANG = "id"
+DEFAULT_LANG = "en"  # hreflang x-default: what search engines offer readers of any other language
 
 
 def read(path):
@@ -259,7 +260,7 @@ def build_sitemap(base, langs, lastmod, image, topics=None, topic_dates=None):
         out = "".join('    <xhtml:link rel="alternate" hreflang="%s" href="%s%s" />\n' % (code, base, p)
                       for code, p in paths.items())
         return out + '    <xhtml:link rel="alternate" hreflang="x-default" href="%s%s" />' % (
-            base, paths[SOURCE_LANG])
+            base, paths[DEFAULT_LANG])
 
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'
@@ -535,7 +536,7 @@ def topic_page(t, paths, lang, base, langs, home_html, main, jsonld):
     hreflang = "\n".join('    <link rel="alternate" hreflang="%s" href="%s%s" />' % (code, base, p)
                          for code, p in paths.items())
     hreflang += '\n    <link rel="alternate" hreflang="x-default" href="%s%s" />' % (
-        base, paths[SOURCE_LANG])
+        base, paths[DEFAULT_LANG])
     switcher = "".join(
         '<a href="/%s" data-lang="%s" hreflang="%s" lang="%s"%s>%s</a>' % (
             p, code, code, code, ' class="active" aria-current="page"' if code == lang else "", code.upper())
