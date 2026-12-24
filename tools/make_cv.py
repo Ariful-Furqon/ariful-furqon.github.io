@@ -2,7 +2,8 @@
 """Make the downloadable CVs, cv/Muhammad-Ariful-Furqon-CV-<lang>.pdf.
 
 Everything comes from the generated home pages (index.html, en/, ja/) plus
-bibtex.json (authors, volume, pages, DOI) and pubindex.json (SINTA/Scopus), so
+bibtex.json (authors, volume, pages, DOI), pubindex.json (SINTA/Scopus) and
+courses.json (teaching history), so
 there is no separate CV text to maintain. Run it after tools/build.py:
 
     python tools/make_cv.py            # remake the PDFs whose content changed
@@ -223,8 +224,8 @@ def cv_html(lang, cfg, pubs, bibs, index):
     affil = "\n".join("<p>%s</p>" % esc(words[a] + words[b])
                       for a, b in (("role_unej", "org_unej"), ("role_jaist", "org_jaist")))
     interests = [text_of(x) for x in re.findall(r"<li data-i18n=\"ri_\d+\">(.*?)</li>", section("research"))]
-    courses = re.findall(r'<li><span data-i18n="course_\d+">(.*?)</span> <span class="course-years">(.*?)</span></li>',
-                         section("teaching"))
+    courses = [(words[c["name"]], c["years"]) for c in json.loads(read("courses.json"))["courses"]]
+    on_page = [text_of(x) for x in re.findall(r'<li data-i18n="course_\d+">(.*?)</li>', section("teaching"))]
     sep = "、" if lang == "ja" else ", "
     year, month = DATE_MODIFIED.search(read("index.html")).group(2)[:7].split("-")
     updated = cv["updated"].format(month=cv["months"].split()[int(month) - 1], year=year)
@@ -239,7 +240,7 @@ def cv_html(lang, cfg, pubs, bibs, index):
         block(words["h_patents"], awards("patents")),
         block(words["h_teaching"], 
               '<p class="muted">%s</p>\n<ul class="courses">\n%s\n</ul>' % (esc(words["course_note"]), "\n".join(
-                  "<li><span>%s</span> <span>%s</span></li>" % (esc(text_of(a)), esc(text_of(b))) for a, b in courses))),
+                  "<li><span>%s</span> <span>%s</span></li>" % (esc(a), esc(b)) for a, b in courses))),
     ])
     # Nothing may go missing quietly when the markup of the home page changes.
     for key, tag in (("education", 'class="yr"'), ("positions", 'class="yr"'),
@@ -247,8 +248,8 @@ def cv_html(lang, cfg, pubs, bibs, index):
         made = (timeline if "yr" in tag else awards)(key).count("<dt>")
         if made != section(key).count(tag):
             sys.exit("make_cv: %s has %d entries on the page but %d in the CV" % (key, section(key).count(tag), made))
-    if not interests or len(courses) != section("teaching").count("<li>"):
-        sys.exit("make_cv: research interests or courses not found")
+    if not interests or not on_page or set(on_page) - {name for name, _ in courses}:
+        sys.exit("make_cv: no research interests, or a course on the page is missing from courses.json")
 
     return PAGE.format(
         lang=lang, root="{root}", title=esc(cv["title"]), sections=sections, affil=affil,

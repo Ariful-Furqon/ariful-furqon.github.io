@@ -1,0 +1,31 @@
+{
+  "_comment": "Teaching history for the CV (tools/make_cv.py), from PDDikti. Names are in i18n.json; the home page lists only the latest academic year.",
+  "courses": [
+    {"name": "course_6", "years": "2020/21–2025/26"},
+    {"name": "course_1", "years": "2022/23–2025/26"},
+    {"name": "course_11", "years": "2021/22–2022/23, 2024/25–2025/26"},
+    {"name": "course_5", "years": "2021/22–2025/26"},
+    {"name": "course_2", "years": "2021/22, 2025/26"},
+    {"name": "course_3", "years": "2025/26"},
+    {"name": "course_4", "years": "2025/26"},
+    {"name": "course_7", "years": "2025/26"},
+    {"name": "course_8", "years": "2025/26"},
+    {"name": "course_9", "years": "2025/26"},
+    {"name": "course_10", "years": "2025/26"},
+    {"name": "course_12", "years": "2021/22–2024/25"},
+    {"name": "course_13", "years": "2021/22–2024/25"},
+    {"name": "course_14", "years": "2021/22–2024/25"},
+    {"name": "course_15", "years": "2023/24–2024/25"},
+    {"name": "course_16", "years": "2022/23, 2024/25"},
+    {"name": "course_17", "years": "2022/23–2024/25"},
+    {"name": "course_18", "years": "2023/24–2024/25"},
+    {"name": "course_19", "years": "2023/24"},
+    {"name": "course_20", "years": "2022/23"},
+    {"name": "course_21", "years": "2022/23"},
+    {"name": "course_22", "years": "2022/23"},
+    {"name": "course_23", "years": "2020/21–2021/22"},
+    {"name": "course_24", "years": "2021/22"},
+    {"name": "course_25", "years": "2021/22"},
+    {"name": "course_26", "years": "2021/22"}
+  ]
+}
