@@ -16,7 +16,9 @@ Run after any edit to index.html or i18n.json:
 """
 
 import argparse
+import collections
 import datetime
+import hashlib
 import io
 import json
 import os
@@ -374,7 +376,56 @@ TOPIC_INDEX_MAIN = """      <p class="topic-back"><a href="{home}">{back}</a></p
       </header>
       <div class="topic-grid">
 {themes}
-      </div>"""
+      </div>
+      <p class="topic-link"><a href="{graph_href}">{graph_link}</a></p>"""
+
+
+GRAPH_MAIN = """      <p class="topic-back"><a href="{back_href}">{back}</a></p>
+      <header class="topic-hero">
+        <div class="topic-hero-text">
+          <h1>{title}</h1>
+          <p class="topic-lead">{lead}</p>
+        </div>
+{illustration}
+      </header>
+      <section aria-labelledby="stats-heading">
+        <h2 id="stats-heading" class="visually-hidden">{stats_h}</h2>
+        <ul class="topic-stats">
+{stats}
+        </ul>
+      </section>
+      <section class="pub-graph" id="pub-graph" aria-labelledby="graph-heading">
+        <h2 id="graph-heading">{graph_h}</h2>
+        <noscript><p>{noscript}</p></noscript>
+        <div class="graph-tools">
+          <input type="search" id="graph-search" list="graph-names" placeholder="{search}" aria-label="{search}" autocomplete="off" />
+          <datalist id="graph-names"></datalist>
+          <label><input type="checkbox" id="graph-people" checked /> {show_people}</label>
+          <span class="graph-zoom">
+            <button type="button" data-zoom="out" aria-label="{zoom_out}" title="{zoom_out}">−</button>
+            <button type="button" data-zoom="in" aria-label="{zoom_in}" title="{zoom_in}">+</button>
+            <button type="button" data-zoom="reset">{reset}</button>
+          </span>
+        </div>
+        <ul class="graph-legend">
+{legend}
+        </ul>
+        <div class="graph-body">
+          <div class="graph-stage">
+            <svg role="img" aria-label="{aria}"></svg>
+            <div class="graph-tip" hidden></div>
+          </div>
+          <div class="graph-panel" id="graph-panel" tabindex="-1" aria-live="polite"></div>
+        </div>
+        <p class="topic-paper-meta">{tips}</p>
+      </section>
+      <section aria-labelledby="list-heading">
+        <h2 id="list-heading">{list_h}</h2>
+{groups}
+        <p class="topic-paper-meta">{note}</p>
+      </section>
+      <script type="application/json" id="graph-data">{data}</script>
+      <script src="/graph.js?v={version}" defer></script>"""
 
 
 # Line icons for the section cards (24x24, drawn with currentColor).
@@ -498,7 +549,7 @@ def build_topic(key, topic, lang, base, langs, home_html, pubs, orcid, index):
     return topic_page(t, topic["paths"], lang, base, langs, home_html, main, jsonld)
 
 
-def build_topic_index(index, topics, lang, base, langs, home_html, pubs, orcid):
+def build_topic_index(index, topics, lang, base, langs, home_html, pubs, orcid, graph):
     """The list of all research topics; each links to its own page."""
     t = index[lang]
     url = base + index["paths"][lang]
@@ -534,8 +585,110 @@ def build_topic_index(index, topics, lang, base, langs, home_html, pubs, orcid):
     ]}
     main = TOPIC_INDEX_MAIN.format(
         home="/" + langs[lang]["path"], back=esc(t["back"]), title=esc(t["title"]), lead=esc(t["lead"]),
-        illustration=topic_art("graph"), themes="\n".join(themes))
+        illustration=topic_art("graph"), themes="\n".join(themes),
+        graph_href="/" + graph["paths"][lang], graph_link=esc(graph[lang]["home_link"]))
     return topic_page(t, index["paths"], lang, base, langs, home_html, main, jsonld)
+
+
+# --------------------------------------------------------------------------- publication graph
+
+def coauthors(pubs, aliases):
+    """{publication link: [co-author, ...]} from bibtex.json, without the owner.
+
+    One person is often spelled in several ways: the word order is ignored, and
+    aliases (topics.json) joins the rest. The most common spelling is shown.
+    """
+    import update_bib
+    bibs = json.loads(read("bibtex.json"))
+    spellings, found = {}, {}
+    for link, _title, _venue, _year in pubs:
+        keys = []
+        try:
+            fields = update_bib.parse_bibtex(bibs[link])[1] if link in bibs else {}
+        except ValueError:
+            fields = {}
+        for name in (fields.get("author") or "").split(" and "):
+            last, _, first = [x.strip() for x in name.partition(",")]
+            words = re.sub(r"\d", "", "%s %s" % (first, last)).split()
+            name = " ".join(w for i, w in enumerate(words) if i == 0 or w != words[i - 1])
+            name = aliases.get(name, name)
+            if not name or ("furqon" in name.lower() and "ariful" in name.lower()):
+                continue
+            key = tuple(sorted(name.lower().split()))
+            spellings.setdefault(key, collections.Counter())[name] += 1
+            if key not in keys:
+                keys.append(key)
+        found[link] = keys
+    shown = {k: c.most_common(1)[0][0] for k, c in spellings.items()}
+    return {link: [shown[k] for k in keys] for link, keys in found.items()}
+
+
+def build_graph(graph, index, topics, lang, base, langs, home_html, pubs, orcid):
+    """The publication graph; graph.js draws it from the JSON in the page. The same
+    publications follow as a plain list, for readers without the picture."""
+    t = graph[lang]
+    url = base + graph["paths"][lang]
+    known = [p[0] for p in pubs]
+    members = []
+    for group in graph["groups"]:
+        links = (topics[group["topic"]]["papers"] if "topic" in group else []) + group.get("papers", [])
+        topic_papers("graph/" + group["en"], links, pubs)  # stops the build on an unknown link
+        members.append(set(links))
+    listed = set().union(*members)
+    for group, links in zip(graph["groups"], members):
+        if group.get("rest"):
+            links.update(link for link in known if link not in listed)
+    people_of = coauthors(pubs, graph["aliases"])
+    people = sorted({n for names in people_of.values() for n in names})
+    at = {n: i for i, n in enumerate(people)}
+
+    data = {
+        "topics": [{"name": g[lang], **({"url": "/" + topics[g["topic"]]["paths"][lang]} if "topic" in g else {})}
+                   for g in graph["groups"]],
+        "pubs": [{"t": title, "v": venue, "y": year, "u": link,
+                  "g": [i for i, links in enumerate(members) if link in links],
+                  "a": [at[n] for n in people_of[link]]} for link, title, venue, year in pubs],
+        "people": people, "strings": t["strings"]}
+    years = [p[3] for p in pubs]
+    numbers = [len(pubs), len(people), len(graph["groups"]), "%s–%s" % (min(years), max(years))]
+    stats = "\n".join("          <li><strong>%s</strong><span>%s</span></li>" % (n, esc(label))
+                      for n, label in zip(numbers, t["stats"]))
+    legend = "\n".join('          <li><span class="graph-key key-%s"></span>%s</li>' % (kind, esc(text))
+                       for kind, text in zip(("topic", "pub", "person"), t["legend"]))
+    groups, mentions = [], []
+    for group, links in zip(graph["groups"], members):
+        rows = []
+        for link in [x for x in known if x in links]:
+            item = topic_papers("graph", [link], pubs)[0][0]
+            if people_of[link]:
+                item = item.replace("</li>", '<span class="topic-paper-meta">%s</span></li>' % esc(
+                    t["with"].format(names=", ".join(people_of[link]))))
+            rows.append("    " + item)
+        if rows:
+            n = len(rows)
+            count = t["strings"]["paper_one"] if n == 1 else t["strings"]["papers"].format(n=n)
+            groups.append('        <details class="topic-details graph-group">\n          <summary>%s · %s</summary>\n'
+                          '            <ol class="topic-papers">\n%s\n            </ol>\n        </details>'
+                          % (esc(group[lang]), esc(count), "\n".join(rows)))
+    mentions = topic_papers("graph", known, pubs)[1]
+    jsonld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "CollectionPage", "@id": url + "#webpage", "url": url, "name": t["title"],
+         "description": t["description"], "inLanguage": lang,
+         "isPartOf": {"@id": base + "#website"}, "author": {"@id": orcid},
+         "breadcrumb": {"@id": url + "#breadcrumb"}, "mentions": mentions},
+        {"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Muhammad Ariful Furqon", "item": base + langs[lang]["path"]},
+            {"@type": "ListItem", "position": 2, "name": index[lang]["title"], "item": base + index["paths"][lang]},
+            {"@type": "ListItem", "position": 3, "name": t["title"], "item": url}]},
+    ]}
+    main = GRAPH_MAIN.format(
+        back_href="/" + index["paths"][lang], back=esc(index[lang]["topic_back"]),
+        illustration=topic_art("graph"), stats=stats, legend=legend, groups="\n".join(groups),
+        data=json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"),
+        version=hashlib.md5(read("graph.js").encode("utf-8")).hexdigest()[:8],
+        **{k: esc(t[k]) for k in ("title", "lead", "stats_h", "graph_h", "noscript", "search", "show_people",
+                                  "zoom_in", "zoom_out", "reset", "aria", "tips", "list_h", "note")})
+    return topic_page(t, graph["paths"], lang, base, langs, home_html, main, jsonld)
 
 
 # --------------------------------------------------------------------------- publications JSON-LD
@@ -641,6 +794,7 @@ def main():
     source = read("index.html")
     topics = {k: v for k, v in json.loads(read("topics.json")).items() if not k.startswith("_")}
     index = topics.pop("index")
+    graph = topics.pop("graph")
 
     # The home page links to each topic page that has a home_link; the link text comes from topics.json
     # and the address is the topic page in the same language.
@@ -653,12 +807,14 @@ def main():
         if link not in source:
             sys.exit("build: index.html should link to topic %s as\n  %s" % (key, link))
 
-    for lang, cfg in langs.items():
-        cfg["dict"]["topic_index_link"] = index[lang]["home_link"]
-    link = '<a href="/%s" data-i18n="topic_index_link">%s</a>' % (
-        index["paths"][SOURCE_LANG], esc(index[SOURCE_LANG]["home_link"]))
-    if link not in source:
-        sys.exit("build: index.html should link to the topic list as\n  %s" % link)
+    singles = [("topic_index_link", index), ("graph_link", graph)]
+    for name, page in singles:
+        for lang, cfg in langs.items():
+            cfg["dict"][name] = page[lang]["home_link"]
+        link = '<a href="/%s" data-i18n="%s">%s</a>' % (
+            page["paths"][SOURCE_LANG], name, esc(page[SOURCE_LANG]["home_link"]))
+        if link not in source:
+            sys.exit("build: index.html should contain\n  %s" % link)
 
     for lang, cfg in langs.items():
         if lang == SOURCE_LANG:
@@ -667,8 +823,9 @@ def main():
         for key, topic in home_topics.items():
             html = replace_once(html, 'href="/%s"' % topic["paths"][SOURCE_LANG],
                                 'href="/%s"' % topic["paths"][lang], "link to topic %s" % key)
-        html = replace_once(html, 'href="/%s"' % index["paths"][SOURCE_LANG],
-                            'href="/%s"' % index["paths"][lang], "link to the topic list")
+        for name, page in singles:
+            html = replace_once(html, 'href="/%s"' % page["paths"][SOURCE_LANG],
+                                'href="/%s"' % page["paths"][lang], name)
         out = os.path.join(cfg["path"], "index.html").replace("\\", "/")
         write(out, html)
         print("built %s" % out)
@@ -685,7 +842,10 @@ def main():
 
     for lang in langs:
         out = index["paths"][lang] + "index.html"
-        write(out, build_topic_index(index, topics, lang, base, langs, source, pubs, orcid))
+        write(out, build_topic_index(index, topics, lang, base, langs, source, pubs, orcid, graph))
+        print("built %s" % out)
+        out = graph["paths"][lang] + "index.html"
+        write(out, build_graph(graph, index, topics, lang, base, langs, source, pubs, orcid))
         print("built %s" % out)
 
     # index.html's dateModified is the single source of truth for the sitemap.
@@ -695,7 +855,7 @@ def main():
     # The sitemap points image search at the portrait, not the social share card.
     image = re.search(r'"image": "([^"]+)"', source).group(1)
     write("sitemap.xml", build_sitemap(base, langs, lastmod.group(2)[:10], image,
-                                       {"index": index, **topics}))
+                                       {"index": index, "graph": graph, **topics}))
     print("built sitemap.xml")
 
 

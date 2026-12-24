@@ -1,5 +1,5 @@
 {
-  "_comment": "Research topic pages, built by tools/build.py into one page per language. Text is plain (no HTML); papers are links exactly as they appear in index.html's publication list, newest first. about: topics with their Wikidata items, for the page's JSON-LD. Each section has an icon (a key of TOPIC_ICONS in tools/build.py); stats are the key numbers shown under the title. A topic with home_link is also linked from the home page. \"index\" is the list of all topics (/riset/): each theme names its topic, and takes its papers from it.",
+  "_comment": "Research topic pages, built by tools/build.py into one page per language. Text is plain (no HTML); papers are links exactly as they appear in index.html's publication list, newest first. about: topics with their Wikidata items, for the page's JSON-LD. Each section has an icon (a key of TOPIC_ICONS in tools/build.py); stats are the key numbers shown under the title. A topic with home_link is also linked from the home page. \"index\" is the list of all topics (/riset/): each theme names its topic, and takes its papers from it. \"graph\" is the publication graph: each group is a topic page (\"topic\"), extra papers, or both; the \"rest\" group takes every publication no other group lists. aliases joins spellings of one co-author.",
   "index": {
     "paths": {
       "id": "riset/",
@@ -1403,6 +1403,249 @@
           "label": "教育ゲーム研究を始めた年"
         }
       ]
+    }
+  },
+  "graph": {
+    "paths": {
+      "id": "riset/graf-publikasi/",
+      "en": "en/research/publication-graph/",
+      "ja": "ja/research/publication-graph/"
+    },
+    "groups": [
+      {
+        "id": "Pertanian",
+        "en": "Agriculture",
+        "ja": "農業",
+        "topic": "agriculture",
+        "papers": [
+          "https://scholar.google.com/scholar?q=Communication%20Effectiveness%20Model%20for%20Farmer%20Behavior%20Changes%20in%20Utilizing%20Information%20Technology"
+        ]
+      },
+      {
+        "id": "Graph Learning",
+        "en": "Graph Learning",
+        "ja": "グラフ学習",
+        "topic": "graph_learning"
+      },
+      {
+        "id": "Kesehatan",
+        "en": "Health",
+        "ja": "医療・健康",
+        "topic": "health"
+      },
+      {
+        "id": "Peramalan",
+        "en": "Forecasting",
+        "ja": "時系列予測",
+        "topic": "forecasting"
+      },
+      {
+        "id": "NLP",
+        "en": "NLP",
+        "ja": "自然言語処理",
+        "topic": "nlp",
+        "papers": [
+          "https://scholar.google.com/scholar?q=Indonesian%20Hoax%20News%20Detection%20Using%20One-Dimensional%20Convolutional%20Neural%20Network"
+        ]
+      },
+      {
+        "id": "Pemerintahan Digital",
+        "en": "Digital Government",
+        "ja": "電子行政",
+        "papers": [
+          "https://jppi.komdigi.go.id/index.php/jppi/article/view/167",
+          "https://doi.org/10.5614/SOSTEK.ITBJ.2018.17.2.1",
+          "https://doi.org/10.24089/j.sisfo.2018.05.003",
+          "https://scholar.google.com/scholar?q=Analisis%20Sosial%20Media%20Pemerintah%20Daerah%20di%20Indonesia%20Berdasarkan%20Respons%20Warganet",
+          "https://doi.org/10.5614/sostek.itbj.2021.20.1.5"
+        ]
+      },
+      {
+        "id": "Sistem Informasi",
+        "en": "Information Systems",
+        "ja": "情報システム",
+        "papers": [
+          "https://doi.org/10.22219/kinetik.v9i4.2038",
+          "https://doi.org/10.35143/jkt.v9i2.6159",
+          "https://doi.org/10.1051/e3sconf/202344802018",
+          "https://doi.org/10.25077/TEKNOSI.v8i1.2022.34-43",
+          "https://doi.org/10.30630/JOIV.5.3.479",
+          "https://scholar.google.com/scholar?q=The%20FMEA%20Traditional%20Modifications%20%28FMEA%20Improvement%29%20in%20IT%20Risk%20Assessment",
+          "https://doi.org/10.31937/TI.V12I2.1836",
+          "https://doi.org/10.1109/ITIS50118.2020.9321002",
+          "https://doi.org/10.5281/zenodo.21733734"
+        ]
+      },
+      {
+        "id": "Pengabdian Masyarakat",
+        "en": "Community Service",
+        "ja": "地域貢献",
+        "papers": [
+          "https://doi.org/10.35143/jiter-pm.v3i4.6839",
+          "https://doi.org/10.36841/integritas.v9i1.6075",
+          "https://doi.org/10.55123/abdisoshum.v3i4.4217",
+          "https://www.semanticscholar.org/paper/94ad3816246e52c4c876690efb90ebdaa32a16e7",
+          "https://doi.org/10.19184/papuma.v2i02.1377",
+          "https://doi.org/10.32528/jpmi.v9i1.474",
+          "https://doi.org/10.33096/ilkomas.v3i1.1255"
+        ]
+      },
+      {
+        "id": "Game",
+        "en": "Games",
+        "ja": "ゲーム",
+        "topic": "games",
+        "papers": [
+          "https://repository.um.ac.id/cgi/search/simple?q=%22pengalamatan+jaringan%22+Lumajang+Furqon"
+        ]
+      },
+      {
+        "id": "Topik Lain",
+        "en": "Other Topics",
+        "ja": "その他",
+        "rest": true
+      }
+    ],
+    "aliases": {
+      "Nina Najwa": "Nina Fadilah Najwa",
+      "Nina Fadillah Najwa": "Nina Fadilah Najwa",
+      "Gama Wisnu Fajariyanto": "Gama Wisnu Fajarianto",
+      "Erista Maya Safitri": "Eristya Maya Safitri",
+      "Windy Eka yulia Retnani": "Windi Eka Yulia Retnani",
+      "Mohamad Zarkasi": "Mohammad Zarkasi",
+      "Sayekti Harits": "Sayekti Harits Suryawan"
+    },
+    "id": {
+      "title": "Graf Publikasi",
+      "meta_title": "Graf Publikasi — Muhammad Ariful Furqon",
+      "description": "Graf interaktif publikasi Muhammad Ariful Furqon: jelajahi hubungan antara publikasi, topik riset, dan rekan penulis sejak 2016.",
+      "lead": "Setiap publikasi saya terhubung ke topik dan rekan penulisnya. Pilih satu titik untuk melihat hubungannya, atau cari judul dan nama di bawah.",
+      "home_link": "Jelajahi publikasi sebagai graf →",
+      "stats_h": "Ringkasan",
+      "stats": [
+        "publikasi",
+        "rekan penulis",
+        "kelompok topik",
+        "tahun publikasi"
+      ],
+      "graph_h": "Graf interaktif",
+      "aria": "Graf yang menghubungkan publikasi dengan topik dan rekan penulis. Isi yang sama tersedia sebagai daftar di bawah.",
+      "search": "Cari judul, topik, atau nama",
+      "show_people": "Tampilkan rekan penulis",
+      "zoom_in": "Perbesar",
+      "zoom_out": "Perkecil",
+      "reset": "Atur ulang",
+      "legend": [
+        "Topik",
+        "Publikasi (makin besar, makin banyak sitasi)",
+        "Rekan penulis"
+      ],
+      "tips": "Seret titik untuk memindahkannya. Untuk memperbesar, pakai tombol + atau Ctrl + scroll.",
+      "noscript": "Graf ini memerlukan JavaScript. Daftar lengkapnya ada di bawah.",
+      "list_h": "Daftar publikasi per topik",
+      "note": "Sumber: data BibTeX di situs ini dan jumlah sitasi dari OpenAlex. Beberapa publikasi belum memiliki data penulis lengkap, sehingga rekan penulisnya tidak muncul.",
+      "with": "Bersama {names}",
+      "strings": {
+        "hint": "Pilih satu titik di graf untuk melihat detailnya.",
+        "topic": "Topik",
+        "person": "Rekan penulis",
+        "papers": "{n} publikasi",
+        "paper_one": "1 publikasi",
+        "cites": "{n} sitasi",
+        "open_topic": "Buka halaman topik →",
+        "open_paper": "Buka publikasi ↗",
+        "topics_h": "Topik",
+        "people_h": "Rekan penulis",
+        "papers_h": "Publikasi"
+      }
+    },
+    "en": {
+      "title": "Publication Graph",
+      "meta_title": "Publication Graph — Muhammad Ariful Furqon",
+      "description": "An interactive graph of Muhammad Ariful Furqon's publications: explore how papers, research topics and co-authors connect since 2016.",
+      "lead": "Each of my publications is linked to its topics and co-authors. Select a point to see its connections, or search for a title or name below.",
+      "home_link": "Explore the publications as a graph →",
+      "stats_h": "Summary",
+      "stats": [
+        "publications",
+        "co-authors",
+        "topic groups",
+        "years of publication"
+      ],
+      "graph_h": "Interactive graph",
+      "aria": "A graph linking publications to topics and co-authors. The same content is available as a list below.",
+      "search": "Search titles, topics or names",
+      "show_people": "Show co-authors",
+      "zoom_in": "Zoom in",
+      "zoom_out": "Zoom out",
+      "reset": "Reset",
+      "legend": [
+        "Topic",
+        "Publication (larger means more citations)",
+        "Co-author"
+      ],
+      "tips": "Drag a point to move it. To zoom, use the + button or Ctrl + scroll.",
+      "noscript": "This graph needs JavaScript. The full list is below.",
+      "list_h": "Publications by topic",
+      "note": "Source: this site's BibTeX data, with citation counts from OpenAlex. Some publications have no complete author data yet, so their co-authors are not shown.",
+      "with": "With {names}",
+      "strings": {
+        "hint": "Select a point in the graph to see its details.",
+        "topic": "Topic",
+        "person": "Co-author",
+        "papers": "{n} publications",
+        "paper_one": "1 publication",
+        "cites": "{n} citations",
+        "open_topic": "Open the topic page →",
+        "open_paper": "Open the publication ↗",
+        "topics_h": "Topics",
+        "people_h": "Co-authors",
+        "papers_h": "Publications"
+      }
+    },
+    "ja": {
+      "title": "論文グラフ",
+      "meta_title": "論文グラフ — Muhammad Ariful Furqon",
+      "description": "Muhammad Ariful Furqonの論文のインタラクティブグラフ。2016年以降の論文、研究テーマ、共著者のつながりをたどれます。",
+      "lead": "それぞれの論文を、研究テーマと共著者に結びつけたグラフです。点を選ぶとつながりが表示されます。下の検索欄から論文名や人名でも探せます。",
+      "home_link": "論文をグラフで見る →",
+      "stats_h": "概要",
+      "stats": [
+        "論文",
+        "共著者",
+        "テーマ",
+        "発表年"
+      ],
+      "graph_h": "インタラクティブグラフ",
+      "aria": "論文を研究テーマと共著者に結びつけたグラフ。同じ内容を下の一覧でも確認できます。",
+      "search": "論文名・テーマ・人名で検索",
+      "show_people": "共著者を表示",
+      "zoom_in": "拡大",
+      "zoom_out": "縮小",
+      "reset": "リセット",
+      "legend": [
+        "テーマ",
+        "論文（大きいほど被引用数が多い）",
+        "共著者"
+      ],
+      "tips": "点はドラッグで動かせます。拡大・縮小はボタンまたはCtrl＋スクロールで行えます。",
+      "noscript": "このグラフの表示にはJavaScriptが必要です。全論文の一覧は下にあります。",
+      "list_h": "テーマ別の論文一覧",
+      "note": "出典：本サイトのBibTeXデータ、被引用数はOpenAlex。著者データが揃っていない論文では、共著者が表示されません。",
+      "with": "共著者：{names}",
+      "strings": {
+        "hint": "グラフの点を選ぶと詳細が表示されます。",
+        "topic": "テーマ",
+        "person": "共著者",
+        "papers": "論文{n}件",
+        "paper_one": "論文1件",
+        "cites": "被引用数{n}",
+        "open_topic": "テーマのページを開く →",
+        "open_paper": "論文を開く ↗",
+        "topics_h": "テーマ",
+        "people_h": "共著者",
+        "papers_h": "論文"
+      }
     }
   }
 }

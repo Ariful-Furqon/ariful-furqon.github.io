@@ -76,6 +76,36 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://ariful-furqon.github.io/riset/graf-publikasi/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ariful-furqon.github.io/riset/graf-publikasi/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ariful-furqon.github.io/en/research/publication-graph/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ariful-furqon.github.io/ja/research/publication-graph/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ariful-furqon.github.io/riset/graf-publikasi/" />
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ariful-furqon.github.io/en/research/publication-graph/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ariful-furqon.github.io/riset/graf-publikasi/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ariful-furqon.github.io/en/research/publication-graph/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ariful-furqon.github.io/ja/research/publication-graph/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ariful-furqon.github.io/riset/graf-publikasi/" />
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ariful-furqon.github.io/ja/research/publication-graph/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ariful-furqon.github.io/riset/graf-publikasi/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ariful-furqon.github.io/en/research/publication-graph/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ariful-furqon.github.io/ja/research/publication-graph/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ariful-furqon.github.io/riset/graf-publikasi/" />
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://ariful-furqon.github.io/riset/pertanian/</loc>
     <xhtml:link rel="alternate" hreflang="id" href="https://ariful-furqon.github.io/riset/pertanian/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://ariful-furqon.github.io/en/research/agriculture/" />
