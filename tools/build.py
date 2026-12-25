@@ -437,23 +437,25 @@ GRAPH_MAIN = """      <p class="topic-back"><a href="{back_href}">{back}</a></p>
       <section class="pub-graph" id="pub-graph" aria-labelledby="graph-heading">
         <h2 id="graph-heading">{graph_h}</h2>
         <noscript><p>{noscript}</p></noscript>
-        <div class="graph-tools">
-          <input type="search" id="graph-search" list="graph-names" placeholder="{search}" aria-label="{search}" autocomplete="off" />
-          <datalist id="graph-names"></datalist>
-          <label><input type="checkbox" id="graph-people" checked /> {show_people}</label>
-        </div>
-        <ul class="graph-legend">
-{legend}
-        </ul>
         <div class="graph-body">
-          <div class="graph-stage">
-            <svg role="img" aria-label="{aria}"></svg>
-            <div class="graph-tip" hidden></div>
-            <span class="graph-zoom">
-              <button type="button" data-zoom="out" aria-label="{zoom_out}" title="{zoom_out}">−</button>
-              <button type="button" data-zoom="in" aria-label="{zoom_in}" title="{zoom_in}">+</button>
-              <button type="button" data-zoom="reset">{reset}</button>
-            </span>
+          <div class="graph-tools">
+            <input type="search" id="graph-search" list="graph-names" placeholder="{search}" aria-label="{search}" autocomplete="off" />
+            <datalist id="graph-names"></datalist>
+            <label><input type="checkbox" id="graph-people" checked /> {show_people}</label>
+          </div>
+          <div class="graph-canvas">
+            <ul class="graph-legend">
+{legend}
+            </ul>
+            <div class="graph-stage">
+              <svg role="img" aria-label="{aria}"></svg>
+              <div class="graph-tip" hidden></div>
+              <span class="graph-zoom">
+                <button type="button" data-zoom="out" aria-label="{zoom_out}" title="{zoom_out}">−</button>
+                <button type="button" data-zoom="in" aria-label="{zoom_in}" title="{zoom_in}">+</button>
+                <button type="button" data-zoom="reset">{reset}</button>
+              </span>
+            </div>
           </div>
           <div class="graph-panel" id="graph-panel" tabindex="-1" aria-live="polite"></div>
         </div>
@@ -704,7 +706,7 @@ def build_graph(graph, index, topics, lang, base, langs, home_html, pubs, orcid)
     numbers = [len(pubs), len(people), len(graph["groups"]), "%s–%s" % (min(years), max(years))]
     stats = "\n".join("          <li><strong>%s</strong><span>%s</span></li>" % (n, esc(label))
                       for n, label in zip(numbers, t["stats"]))
-    legend = "\n".join('          <li><span class="graph-key key-%s"></span>%s</li>' % (kind, esc(text))
+    legend = "\n".join('              <li><span class="graph-key key-%s"></span>%s</li>' % (kind, esc(text))
                        for kind, text in zip(("topic", "pub", "person"), t["legend"]))
     groups, mentions = [], []
     for group, links in zip(graph["groups"], members):
@@ -718,7 +720,7 @@ def build_graph(graph, index, topics, lang, base, langs, home_html, pubs, orcid)
         if rows:
             n = len(rows)
             count = t["strings"]["paper_one"] if n == 1 else t["strings"]["papers"].format(n=n)
-            groups.append('        <details class="topic-details graph-group">\n          <summary>%s · %s</summary>\n'
+            groups.append('        <details class="topic-details graph-group">\n          <summary><span>%s</span> <span class="graph-count">%s</span></summary>\n'
                           '            <ol class="topic-papers">\n%s\n            </ol>\n        </details>'
                           % (esc(group[lang]), esc(count), "\n".join(rows)))
     mentions = topic_papers("graph", known, pubs)[1]

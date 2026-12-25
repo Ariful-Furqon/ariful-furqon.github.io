@@ -41,7 +41,7 @@
     n.p.a.forEach((a) => join(n, authors[a]));
   });
   const radius = (n) => {
-    if (n.kind === 'topic') return 13;
+    if (n.kind === 'topic') return 13 + Math.min(8, n.near.size * 0.45);
     if (n.kind === 'pub') return 5 + Math.min(9, Math.sqrt(n.cites) * 1.3);
     return 3 + Math.min(4, n.near.size * 0.6);
   };
@@ -60,7 +60,7 @@
   pubs.forEach((n, i) => around(n, [...n.near].filter((q) => q.kind === 'topic'), i, 50));
   authors.forEach((n, i) => around(n, [...n.near], i, 40));
   nodes.forEach((n) => { n.vx = 0; n.vy = 0; });
-  const room = { topic: 17, pub: 11, person: 6 };
+  const room = { topic: 25, pub: 11, person: 6 };
   const charge = { topic: 1500, pub: 420, person: 200 };
   function tick(heat) {
     for (let i = 0; i < nodes.length; i++) {
@@ -99,12 +99,18 @@
   const gLinks = make('g', 'graph-links', svg);
   const gNodes = make('g', 'graph-nodes', svg);
   const gLabels = make('g', 'graph-labels', svg);
-  links.forEach((l) => { l.el = make('line', l.b.kind === 'person' ? 'to-person' : '', gLinks); });
+  links.forEach((l) => { l.el = make('path', l.b.kind === 'person' ? 'to-person' : '', gLinks); });
   // Topics last, so they and their labels stay on top.
   authors.concat(pubs, topics).forEach((n) => {
     n.el = make('g', 'gn gn-' + n.kind, gNodes);
     make('circle', 'hit', n.el).setAttribute('r', n.kind === 'person' ? 9 : 14);
+    if (n.kind === 'topic') n.halo = make('circle', 'halo', n.el);
     n.mark = make(n.kind === 'person' ? 'rect' : 'circle', 'mark', n.el);
+    if (n.kind === 'topic') { // the number of publications, inside the circle
+      n.count = make('text', 'gn-count', n.el);
+      n.count.textContent = n.near.size;
+      n.count.setAttribute('dy', '.36em');
+    }
     n.label = make('text', 'gl gl-' + n.kind, gLabels);
     n.label.textContent = n.name.length > 46 ? n.name.slice(0, 44).trim() + '…' : n.name;
     n.el.__node = n;
@@ -118,6 +124,7 @@
         [['x', -s / 2], ['y', -s / 2], ['width', s], ['height', s]].forEach(([k, v]) => n.mark.setAttribute(k, v));
         n.mark.setAttribute('transform', 'rotate(45)');
       } else n.mark.setAttribute('r', n.r);
+      if (n.halo) { n.halo.setAttribute('r', n.r + 7 * small); n.count.setAttribute('font-size', (n.r * 0.95).toFixed(1)); }
     });
   }
 
@@ -143,18 +150,44 @@
     view.y = (h - foot) / 2 - (y0 + y1) / 2 * view.k * view.s;
     draw();
   }
-  // A topic's name goes above its circle, or below when that would cover another topic.
+  // A topic's name goes above its circle, or below or beside it when it would cover less
+  // there: the edge of the frame counts most, then other topics, then publications.
   function placeTopicLabels() {
     const circle = (n) => [n.sx - n.r, n.sy - n.r, n.sx + n.r, n.sy + n.r];
-    const taken = topics.map(circle);
-    const hits = (r) => taken.filter((q) => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1]).length;
-    topics.forEach((n) => {
+    const rings = topics.map(circle), dots = pubs.map(circle);
+    const w = stage.clientWidth, h = stage.clientHeight;
+    const meets = (r, q) => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1];
+    const over = (r, list) => list.filter((q) => meets(r, q)).length;
+    const options = topics.map((n) => {
       const half = (n.textWidth || (n.textWidth = n.label.getComputedTextLength())) / 2 + 3;
-      const box = (y) => [n.sx - half, y - 13, n.sx + half, y + 4];
-      const up = n.sy - n.r - 6, low = n.sy + n.r + 15;
-      const y = hits(box(up)) > hits(box(low)) ? low : up;
-      taken.push(box(y));
-      n.label.setAttribute('y', y.toFixed(1));
+      const side = n.r + 6 + half;
+      // Near the edge of the frame the name moves inwards, unless its circle is out of view.
+      const inside = (x) => (n.sx < 0 || n.sx > w ? x : Math.max(half + 2, Math.min(w - half - 2, x)));
+      const up = n.sy - n.r - 9, low = n.sy + n.r + 18, slant = Math.max(0, half - n.r);
+      return [[inside(n.sx), up], [inside(n.sx), low], [n.sx + side, n.sy + 5], [n.sx - side, n.sy + 5],
+        [inside(n.sx - slant), low], [inside(n.sx + slant), low], [inside(n.sx - slant), up], [inside(n.sx + slant), up]]
+        .map(([x, y], i) => {
+          const box = [x - half, y - 13, x + half, y + 4];
+          const outside = box[0] < 2 || box[2] > w - 2 || box[1] < 2 || box[3] > h;
+          return { x, y, box, cost: over(box, rings) * 25 + over(box, dots) * 2 + (outside ? 60 : 0) + i * 0.5 };
+        });
+    });
+    // Names must not cover each other either. The outcome depends on who chooses first, so
+    // start once from every topic, let each name choose again twice, and keep the best.
+    let best = null, least = Infinity;
+    topics.forEach((_, start) => {
+      const chosen = topics.map(() => null);
+      const price = (o, i) => o.cost + chosen.reduce((sum, q, k) => sum + (q && k !== i && meets(o.box, q.box) ? 30 : 0), 0);
+      for (let step = 0; step < topics.length * 3; step++) {
+        const i = (start + step) % topics.length;
+        chosen[i] = options[i].reduce((a, b) => (price(b, i) < price(a, i) ? b : a));
+      }
+      const total = chosen.reduce((sum, o, i) => sum + price(o, i), 0);
+      if (total < least) { least = total; best = chosen; }
+    });
+    topics.forEach((n, i) => {
+      n.label.setAttribute('x', best[i].x.toFixed(1));
+      n.label.setAttribute('y', best[i].y.toFixed(1));
     });
   }
   function draw() {
@@ -167,8 +200,8 @@
     });
     placeTopicLabels();
     links.forEach((l) => {
-      l.el.setAttribute('x1', l.a.sx.toFixed(1)); l.el.setAttribute('y1', l.a.sy.toFixed(1));
-      l.el.setAttribute('x2', l.b.sx.toFixed(1)); l.el.setAttribute('y2', l.b.sy.toFixed(1));
+      const { a, b } = l, dx = b.sx - a.sx, dy = b.sy - a.sy; // a slight curve
+      l.el.setAttribute('d', `M${a.sx.toFixed(1)} ${a.sy.toFixed(1)}Q${((a.sx + b.sx) / 2 - dy * 0.12).toFixed(1)} ${((a.sy + b.sy) / 2 + dx * 0.12).toFixed(1)} ${b.sx.toFixed(1)} ${b.sy.toFixed(1)}`);
     });
   }
   function zoomBy(f, cx, cy) {
@@ -214,8 +247,14 @@
     html(count ? 'h3' : 'h4', title, parent, 'graph-sub');
     const ul = html('ul', null, parent);
     list.forEach((q) => {
-      const b = html('button', q.name + (count ? ' (' + q.near.size + ')' : ''), html('li', null, ul));
+      const b = html('button', null, html('li', null, ul), 'is-' + q.kind);
       b.type = 'button';
+      // A person gets a round badge with initials, a topic or publication its own mark.
+      const words = q.name.split(' ');
+      const mark = html('span', q.kind === 'person' ? words[0][0] + (words.length > 1 ? words[words.length - 1][0] : '') : null, b, 'graph-badge');
+      mark.setAttribute('aria-hidden', 'true');
+      html('span', q.name, b, 'graph-name');
+      if (count) { html('span', q.near.size, b, 'graph-count'); b.setAttribute('aria-label', q.name + ', ' + papers(q.near.size)); }
       b.addEventListener('click', () => { select(q); panel.focus({ preventScroll: true }); });
     });
   }
@@ -228,10 +267,11 @@
       const top = authors.filter((q) => q.near.size > 1).sort((a, b) => b.near.size - a.near.size).slice(0, 8);
       group(S.top_h, top, panel, true);
     } else {
+      html('span', S[n.kind], panel, 'graph-kind is-' + n.kind);
       html('h3', n.name, panel);
-      html('p', meta(n), panel, 'topic-paper-meta');
+      html('p', n.kind === 'pub' ? meta(n) : papers(n.near.size), panel, 'topic-paper-meta');
       if (n.url) {
-        const a = html('a', n.kind === 'topic' ? S.open_topic : S.open_paper, html('p', null, panel));
+        const a = html('a', n.kind === 'topic' ? S.open_topic : S.open_paper, html('p', null, panel), 'graph-open');
         a.href = n.url;
         if (n.kind === 'pub') { a.target = '_blank'; a.rel = 'noreferrer'; }
       }

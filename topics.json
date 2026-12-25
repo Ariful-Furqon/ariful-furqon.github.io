@@ -1526,7 +1526,7 @@
         "Publikasi (makin besar, makin banyak sitasi)",
         "Rekan penulis"
       ],
-      "tips": "Seret titik untuk memindahkannya. Untuk memperbesar, pakai tombol + atau Ctrl + scroll.",
+      "tips": "Angka di dalam titik topik adalah jumlah publikasinya. Seret titik untuk memindahkannya. Untuk memperbesar, pakai tombol + atau Ctrl + scroll.",
       "noscript": "Graf ini memerlukan JavaScript. Daftar lengkapnya ada di bawah.",
       "list_h": "Daftar publikasi per topik",
       "note": "Sumber: data BibTeX di situs ini dan jumlah sitasi dari OpenAlex. Beberapa publikasi belum memiliki data penulis lengkap, sehingga rekan penulisnya tidak muncul.",
@@ -1534,6 +1534,7 @@
       "strings": {
         "hint": "Pilih satu titik di graf untuk melihat detailnya.",
         "topic": "Topik",
+        "pub": "Publikasi",
         "person": "Rekan penulis",
         "papers": "{n} publikasi",
         "paper_one": "1 publikasi",
@@ -1572,7 +1573,7 @@
         "Publication (larger means more citations)",
         "Co-author"
       ],
-      "tips": "Drag a point to move it. To zoom, use the + button or Ctrl + scroll.",
+      "tips": "The number inside a topic is its number of publications. Drag a point to move it. To zoom, use the + button or Ctrl + scroll.",
       "noscript": "This graph needs JavaScript. The full list is below.",
       "list_h": "Publications by topic",
       "note": "Source: this site's BibTeX data, with citation counts from OpenAlex. Some publications have no complete author data yet, so their co-authors are not shown.",
@@ -1580,6 +1581,7 @@
       "strings": {
         "hint": "Select a point in the graph to see its details.",
         "topic": "Topic",
+        "pub": "Publication",
         "person": "Co-author",
         "papers": "{n} publications",
         "paper_one": "1 publication",
@@ -1618,7 +1620,7 @@
         "論文（大きいほど被引用数が多い）",
         "共著者"
       ],
-      "tips": "点はドラッグで動かせます。拡大・縮小はボタンまたはCtrl＋スクロールで行えます。",
+      "tips": "テーマの中の数字は論文数です。点はドラッグで動かせます。拡大・縮小はボタンまたはCtrl＋スクロールで行えます。",
       "noscript": "このグラフの表示にはJavaScriptが必要です。全論文の一覧は下にあります。",
       "list_h": "テーマ別の論文一覧",
       "note": "出典：本サイトのBibTeXデータ、被引用数はOpenAlex。著者データが揃っていない論文では、共著者が表示されません。",
@@ -1626,6 +1628,7 @@
       "strings": {
         "hint": "グラフの点を選ぶと詳細が表示されます。",
         "topic": "テーマ",
+        "pub": "論文",
         "person": "共著者",
         "papers": "論文{n}件",
         "paper_one": "論文1件",
