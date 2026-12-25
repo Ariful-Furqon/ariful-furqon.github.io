@@ -3086,7 +3086,8 @@
         "cite_err": "BibTeX untuk publikasi ini belum tersedia.",
         "close": "Tutup",
         "cite_one": "1 sitasi",
-        "size_note": "Makin besar titiknya, makin banyak sitasinya."
+        "size_note": "Makin besar titiknya, makin banyak sitasinya.",
+        "missing": "“{q}” tidak ditemukan."
       },
       "see_topic": "Lihat topik ini di graf publikasi →",
       "banner": "Lihat hubungan antara publikasi, topik, dan rekan penulis saya.",
@@ -3175,7 +3176,8 @@
         "cite_err": "BibTeX for this publication is not available yet.",
         "close": "Close",
         "cite_one": "1 citation",
-        "size_note": "The larger the point, the more citations."
+        "size_note": "The larger the point, the more citations.",
+        "missing": "No match for “{q}”."
       },
       "see_topic": "See this topic in the publication graph →",
       "banner": "See how my publications, topics and co-authors are connected.",
@@ -3264,7 +3266,8 @@
         "cite_err": "この論文のBibTeXはまだありません。",
         "close": "閉じる",
         "cite_one": "被引用数1",
-        "size_note": "点が大きいほど被引用数が多い論文です。"
+        "size_note": "点が大きいほど被引用数が多い論文です。",
+        "missing": "「{q}」は見つかりませんでした。"
       },
       "see_topic": "このテーマを論文グラフで見る →",
       "banner": "論文・研究テーマ・共著者のつながりをご覧いただけます。",

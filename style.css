@@ -1117,6 +1117,7 @@ footer a { color: var(--muted); }
 }
 .graph-legend { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0; padding: 14px 20px 0; list-style: none; font-size: .88rem; color: var(--muted); }
 .graph-legend li { display: inline-flex; align-items: center; gap: 8px; margin: 0; }
+.graph-legend li[hidden] { display: none; }
 .graph-key { width: 11px; height: 11px; border-radius: 50%; background: var(--g-pub); }
 .graph-key.key-topic { width: 15px; height: 15px; background: var(--g-topic); box-shadow: 0 0 0 3px rgba(37, 179, 164, .3); }
 .graph-key.key-method { border-radius: 3px; background: var(--g-method); }
@@ -1222,7 +1223,10 @@ footer a { color: var(--muted); }
 .graph-facts dd { margin: 0; overflow-wrap: anywhere; }
 .graph-panel .graph-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0; }
 .graph-chips li { padding: 2px 11px; border: 1px solid var(--line); border-radius: 999px; font-size: .85rem; }
-.graph-panel .graph-close { display: none; }
+.graph-year { color: var(--muted); font-size: .88em; white-space: nowrap; }
+.graph-panel .graph-close {
+  display: grid; place-items: center; float: right; width: 36px; height: 36px; margin: -6px -8px 4px 8px; padding: 0; font-size: 1.5rem; line-height: 1; color: var(--muted);
+}
 
 /* Full screen: the frame covers the window, the details lie over the lower part or the side. */
 .graph-is-full { overflow: hidden; }
@@ -1253,9 +1257,7 @@ footer a { color: var(--muted); }
     background: var(--paper); border-radius: 18px 18px 0 0; box-shadow: 0 -10px 34px rgba(0, 0, 0, .4); overscroll-behavior: contain;
   }
   .is-full.has-choice .graph-panel { display: block; }
-  .is-full .graph-panel .graph-close {
-    display: grid; place-items: center; float: right; width: 40px; height: 40px; margin: -6px -6px 4px 8px; padding: 0; font-size: 1.5rem; line-height: 1;
-  }
+  .graph-panel .graph-close { width: 42px; height: 42px; }
   .is-full .graph-legend { display: none; }
   .gl-topic { font-size: 12px; }
 }
@@ -1286,7 +1288,8 @@ footer a { color: var(--muted); }
   .graph-filters select { min-height: 42px; }
   .graph-years { grid-column: 1 / -1; min-height: 42px; }
   .graph-years select { flex: 1; min-height: 40px; }
-  .graph-shown { grid-column: 1 / -1; order: 1; }
+  .graph-shown { padding-left: 6px; }
+  .graph-filters button[hidden] + .graph-shown { grid-column: 1 / -1; }
   .graph-zoom button, .graph-full { min-width: 46px; height: 46px; }
   .is-full .graph-filters { display: none; }
   /* The Reset button as a sign, so the row fits beside the full-screen button. */
@@ -1308,6 +1311,18 @@ footer a { color: var(--muted); }
   .topic-others { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .graph-banner { padding: 22px 20px; }
   .graph-banner svg { display: none; }
+}
+/* A phone on its side, full screen: one low row of tools, the details on the right. */
+@media (max-height: 520px) and (min-width: 561px) {
+  .is-full .graph-filters, .is-full .graph-legend { display: none; }
+  .is-full .graph-tools { padding: 8px 14px; }
+  .is-full .graph-tools input[type="search"] { padding-top: 5px; padding-bottom: 5px; }
+  .graph-body.is-full { grid-template-columns: minmax(0, 1fr); }
+  .is-full .graph-panel {
+    display: none; position: absolute; inset: 0 0 0 auto; z-index: 3; width: min(360px, 46%); height: auto; min-height: 0; max-height: none; padding: 16px 18px;
+    background: var(--paper); border-radius: 18px 0 0 18px; box-shadow: -10px 0 34px rgba(0, 0, 0, .4); overscroll-behavior: contain;
+  }
+  .is-full.has-choice .graph-panel { display: block; }
 }
 @media (max-width: 360px) {
   .graph-full { justify-content: center; padding: 0; gap: 0; font-size: 0; } /* the sign alone; its name stays for screen readers */

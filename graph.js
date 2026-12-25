@@ -139,8 +139,8 @@
     });
   }
 
-  // The picture may be stretched a little (s) to use the height of the frame.
-  const view = { k: 1, s: 1, x: 0, y: 0 };
+  // The picture may be stretched a little to use the height (s) or the width (t) of the frame.
+  const view = { k: 1, s: 1, t: 1, x: 0, y: 0 };
   let zoom = 1;
   const visible = (n) => n.show && (n.kind !== 'person' || people.checked) && (n.kind !== 'method' || methodsOn.checked);
   // The publications of a topic, method or person that pass the filters.
@@ -158,10 +158,11 @@
     const kx = (w - 2 * px) / Math.max(x1 - x0, 260), ky = (h - 2 * py - foot) / Math.max(y1 - y0, 200);
     view.k = Math.min(kx, ky);
     view.s = Math.max(1, Math.min(w >= 560 ? 1.5 : isFull() ? 2.6 : 2, ky / view.k));
-    small = w < 560 ? 0.75 : 1;
+    view.t = Math.max(1, Math.min(2.4, kx / view.k));
+    small = h < 340 ? 0.6 : w < 560 ? 0.75 : 1;
     topics.concat(methods).forEach((n) => { n.textWidth = 0; });
     size();
-    view.x = w / 2 - (x0 + x1) / 2 * view.k;
+    view.x = w / 2 - (x0 + x1) / 2 * view.k * view.t;
     view.y = (h - foot) / 2 - (y0 + y1) / 2 * view.k * view.s;
     draw();
   }
@@ -208,7 +209,7 @@
       n.label.setAttribute('y', best[i].y.toFixed(1));
       if (n.kind === 'method') {
         const box = best[i].box;
-        n.label.classList.toggle('is-crowded', over(box, rings) > 0 || over(box, dots) > 1
+        n.label.classList.toggle('is-crowded', over(box, rings) > 0 || over(box, dots) > 2
           || best.some((q, k) => k !== i && meets(box, q.box) && !(named[k].kind === 'method' && k > i)));
       }
     });
@@ -236,7 +237,7 @@
   function draw() {
     svg.style.touchAction = zoom > 1.01 || isFull() ? 'none' : 'pan-y';
     nodes.forEach((n) => {
-      n.sx = n.x * view.k + view.x; n.sy = n.y * view.k * view.s + view.y;
+      n.sx = n.x * view.k * view.t + view.x; n.sy = n.y * view.k * view.s + view.y;
       n.el.setAttribute('transform', `translate(${n.sx.toFixed(1)} ${n.sy.toFixed(1)})`);
       n.label.setAttribute('x', n.sx.toFixed(1));
       n.label.setAttribute('y', (n.sy - n.r - 6).toFixed(1));
@@ -269,6 +270,9 @@
     const on = n ? new Set([n, ...n.near]) : null;
     // From a topic or a person, publications matter; from a publication, both its ends.
     svg.classList.toggle('is-focused', !!n);
+    // The legend names only what is shown.
+    root.querySelector('.key-method').parentElement.hidden = !methodsOn.checked;
+    root.querySelector('.key-person').parentElement.hidden = !people.checked;
     nodes.forEach((q) => {
       const hidden = !visible(q);
       q.el.classList.toggle('is-off', hidden);
@@ -303,7 +307,8 @@
       const words = q.name.split(' ');
       const mark = html('span', q.kind === 'person' ? words[0][0] + (words.length > 1 ? words[words.length - 1][0] : '') : null, b, 'graph-badge');
       mark.setAttribute('aria-hidden', 'true');
-      html('span', q.name, b, 'graph-name');
+      const name = html('span', q.name, b, 'graph-name');
+      if (q.kind === 'pub') html('span', ' ' + q.year, name, 'graph-year');
       if (count) { html('span', live(q).length, b, 'graph-count'); b.setAttribute('aria-label', q.name + ', ' + papers(live(q).length)); }
       b.addEventListener('click', () => { select(q); panel.focus({ preventScroll: true }); });
     });
@@ -360,9 +365,9 @@
       group(S.top_m, best(methods, 6), panel, true);
       group(S.top_h, best(authors, 6), panel, true);
     } else {
-      const shut = html('button', '×', panel, 'graph-close'); // full screen only
+      const shut = html('button', '×', panel, 'graph-close');
       shut.type = 'button'; shut.title = S.close; shut.setAttribute('aria-label', S.close);
-      shut.addEventListener('click', () => { select(null); showTip(null); });
+      shut.addEventListener('click', () => { search.value = ''; select(null); showTip(null); panel.focus({ preventScroll: true }); });
       html('span', S[n.kind], panel, 'graph-kind is-' + n.kind);
       html('h3', n.name, panel);
       html('p', n.kind === 'pub' ? meta(n) : papers(live(n).length), panel, 'topic-paper-meta');
@@ -401,13 +406,17 @@
   function reveal(n) {
     if (n.sx == null) return;
     const w = stage.clientWidth, h = stage.clientHeight;
-    const low = isFull() && getComputedStyle(panel).position === 'absolute' ? h - panel.offsetHeight : h;
-    const x = n.sx < 20 || n.sx > w - 20 ? w / 2 - n.sx : 0;
+    // In full screen the details may cover the lower part (upright phone) or the right side.
+    const lies = isFull() && getComputedStyle(panel).position === 'absolute', aside = panel.offsetWidth < w;
+    const low = lies && !aside ? h - panel.offsetHeight : h, far = lies && aside ? w - panel.offsetWidth : w;
+    const x = n.sx < 20 || n.sx > far - 20 ? far / 2 - n.sx : 0;
     const y = n.sy < 20 || n.sy > low - 30 ? low / 2 - n.sy : 0;
     if (x || y) { view.x += x; view.y += y; draw(); }
   }
 
   // ---- filters: type, index and years
+  const shown = document.getElementById('graph-shown');
+  let shownText = '';
   function applyFilters() {
     const on = byKind.value || byIndex.value || from.selectedIndex || to.selectedIndex;
     pubs.forEach((n) => {
@@ -418,7 +427,7 @@
     topics.concat(methods, authors).forEach((n) => { n.show = live(n).length > 0; });
     topics.forEach((n) => { n.count.textContent = live(n).length; });
     const k = pubs.filter((n) => n.show).length;
-    document.getElementById('graph-shown').textContent = !on ? '' : k ? fill(S.shown, k).replace('{all}', pubs.length) : S.none;
+    shown.textContent = shownText = !on ? '' : k ? fill(S.shown, k).replace('{all}', pubs.length) : S.none;
     document.getElementById('graph-clear').hidden = !on;
   }
   function clearFilters() {
@@ -514,7 +523,7 @@
     }
     if (dragged) {
       const box = svg.getBoundingClientRect();
-      dragged.x = (e.clientX - box.left - view.x) / view.k;
+      dragged.x = (e.clientX - box.left - view.x) / (view.k * view.t);
       dragged.y = (e.clientY - box.top - view.y) / (view.k * view.s);
     } else { view.x = down.vx + dx; view.y = down.vy + dy; redraw(); }
   });
@@ -585,9 +594,11 @@
   nodes.forEach((n) => { html('option', null, names).value = n.name; });
   const find = (exact) => {
     const q = search.value.trim().toLowerCase();
-    if (!q) return;
+    if (!q) { shown.textContent = shownText; return; }
     const hit = nodes.find((n) => n.name.toLowerCase() === q)
       || (!exact && nodes.find((n) => n.name.toLowerCase().includes(q)));
+    if (!exact) shown.textContent = hit ? shownText : S.missing.replace('{q}', search.value.trim());
+    else if (shown.textContent !== shownText) shown.textContent = shownText;
     if (hit) { const all = nodes.filter(visible).length; select(hit); if (nodes.filter(visible).length !== all) fit(); }
   };
   search.addEventListener('input', () => find(true));
@@ -595,7 +606,7 @@
 
   let width = 0;
   new ResizeObserver(() => {
-    if (stage.clientWidth !== width) { width = stage.clientWidth; fit(); }
+    if (stage.clientWidth !== width) { width = stage.clientWidth; fit(); if (selected) reveal(selected); }
   }).observe(stage);
   // A narrow screen starts without the methods and co-authors' extra names.
   if (stage.clientWidth < 560) methodsOn.checked = false;
