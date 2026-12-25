@@ -3057,7 +3057,7 @@
       "tips_touch": "Cubit layar atau ketuk dua kali untuk memperbesar.",
       "noscript": "Graf ini memerlukan JavaScript. Daftar lengkapnya ada di bawah.",
       "list_h": "Daftar publikasi per topik",
-      "note": "Sumber: data BibTeX di situs ini dan jumlah sitasi dari OpenAlex. Metode dirangkum dari judul dan abstrak; yang tampil sebagai titik hanya metode yang dipakai di dua publikasi atau lebih. Beberapa publikasi belum memiliki data penulis lengkap, sehingga rekan penulisnya tidak muncul.",
+      "note": "Jumlah sitasi diambil dari OpenAlex. Rekan penulis di beberapa publikasi belum lengkap.",
       "with": "Bersama {names}",
       "strings": {
         "hint": "Pilih satu titik di graf untuk melihat detailnya.",
@@ -3153,7 +3153,7 @@
       "tips_touch": "Pinch or double-tap to zoom in.",
       "noscript": "This graph needs JavaScript. The full list is below.",
       "list_h": "Publications by topic",
-      "note": "Source: this site's BibTeX data, with citation counts from OpenAlex. Methods are taken from titles and abstracts; only methods used in two or more publications appear as points. Some publications have no complete author data yet, so their co-authors are not shown.",
+      "note": "Citation counts come from OpenAlex. Co-authors are missing for some publications.",
       "with": "With {names}",
       "strings": {
         "hint": "Select a point in the graph to see its details.",
@@ -3249,7 +3249,7 @@
       "tips_touch": "ピンチまたはダブルタップで拡大できます。",
       "noscript": "このグラフの表示にはJavaScriptが必要です。全論文の一覧は下にあります。",
       "list_h": "テーマ別の論文一覧",
-      "note": "出典：本サイトのBibTeXデータ、被引用数はOpenAlex。手法は論文名と要旨からまとめたもので、2件以上の論文で使われた手法だけを点で示しています。著者データが揃っていない論文では、共著者が表示されません。",
+      "note": "被引用数はOpenAlexのデータです。一部の論文では共著者が表示されていません。",
       "with": "共著者：{names}",
       "strings": {
         "hint": "グラフの点を選ぶと詳細が表示されます。",
