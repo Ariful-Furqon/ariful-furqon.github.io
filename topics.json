@@ -3024,8 +3024,8 @@
     "id": {
       "title": "Graf Publikasi",
       "meta_title": "Graf Publikasi — Muhammad Ariful Furqon",
-      "description": "Graf interaktif publikasi Muhammad Ariful Furqon: jelajahi hubungan antara publikasi, topik riset, dan rekan penulis sejak 2016.",
-      "lead": "Setiap publikasi saya terhubung ke topik dan rekan penulisnya. Pilih satu titik untuk melihat hubungannya, atau cari judul dan nama di bawah.",
+      "description": "Graf interaktif publikasi Muhammad Ariful Furqon: jelajahi hubungan antara publikasi, topik riset, metode, dan rekan penulis sejak 2016.",
+      "lead": "Setiap publikasi saya terhubung ke topik, metode, dan rekan penulisnya. Pilih satu titik untuk melihat hubungannya, atau cari judul, metode, dan nama di bawah.",
       "home_link": "Jelajahi publikasi sebagai graf →",
       "stats_h": "Ringkasan",
       "stats": [
@@ -3035,21 +3035,22 @@
         "tahun publikasi"
       ],
       "graph_h": "Graf interaktif",
-      "aria": "Graf yang menghubungkan publikasi dengan topik dan rekan penulis. Isi yang sama tersedia sebagai daftar di bawah.",
-      "search": "Cari judul, topik, atau nama",
-      "show_people": "Tampilkan rekan penulis",
+      "aria": "Graf yang menghubungkan publikasi dengan topik, metode, dan rekan penulis. Isi yang sama tersedia sebagai daftar di bawah.",
+      "search": "Cari judul, metode, atau nama",
+      "show_people": "Rekan penulis",
       "zoom_in": "Perbesar",
       "zoom_out": "Perkecil",
       "reset": "Atur ulang",
       "legend": [
         "Topik",
         "Publikasi (makin besar, makin banyak sitasi)",
+        "Metode",
         "Rekan penulis"
       ],
-      "tips": "Angka di dalam titik topik adalah jumlah publikasinya. Seret titik untuk memindahkannya. Untuk memperbesar, pakai tombol + atau Ctrl + scroll.",
+      "tips": "Angka di dalam titik topik adalah jumlah publikasinya. Di ponsel, cubit dengan dua jari atau ketuk dua kali untuk memperbesar. Di komputer, pakai tombol + atau Ctrl + scroll; titik juga bisa diseret.",
       "noscript": "Graf ini memerlukan JavaScript. Daftar lengkapnya ada di bawah.",
       "list_h": "Daftar publikasi per topik",
-      "note": "Sumber: data BibTeX di situs ini dan jumlah sitasi dari OpenAlex. Beberapa publikasi belum memiliki data penulis lengkap, sehingga rekan penulisnya tidak muncul.",
+      "note": "Sumber: data BibTeX di situs ini dan jumlah sitasi dari OpenAlex. Metode dirangkum dari judul dan abstrak; yang tampil sebagai titik hanya metode yang dipakai di dua publikasi atau lebih. Beberapa publikasi belum memiliki data penulis lengkap, sehingga rekan penulisnya tidak muncul.",
       "with": "Bersama {names}",
       "strings": {
         "hint": "Pilih satu titik di graf untuk melihat detailnya.",
@@ -3064,16 +3065,56 @@
         "topics_h": "Topik",
         "people_h": "Rekan penulis",
         "papers_h": "Publikasi",
-        "top_h": "Paling sering berkolaborasi"
+        "top_h": "Paling sering berkolaborasi",
+        "method": "Metode",
+        "methods_h": "Metode",
+        "shown": "{n} dari {all} publikasi",
+        "none": "Tidak ada publikasi yang cocok dengan filter ini.",
+        "top_m": "Metode yang paling sering dipakai",
+        "m_venue": "Terbit di",
+        "m_vol": "Volume",
+        "m_no": "Nomor",
+        "m_pages": "Halaman",
+        "m_pub": "Penerbit",
+        "m_index": "Indeks",
+        "m_type": "Jenis",
+        "pdf": "PDF",
+        "cite": "Kutip",
+        "copy": "Salin",
+        "copied": "Tersalin ✓",
+        "save": "Unduh .bib",
+        "cite_err": "BibTeX untuk publikasi ini belum tersedia.",
+        "close": "Tutup",
+        "cite_one": "1 sitasi"
       },
       "see_topic": "Lihat topik ini di graf publikasi →",
-      "banner": "Lihat hubungan antara publikasi, topik, dan rekan penulis saya."
+      "banner": "Lihat hubungan antara publikasi, topik, dan rekan penulis saya.",
+      "show_methods": "Metode",
+      "full": "Layar penuh",
+      "exit_full": "Tutup",
+      "kind_l": "Jenis publikasi",
+      "index_l": "Indeks",
+      "from_l": "Dari tahun",
+      "to_l": "Sampai tahun",
+      "f_index": "Semua indeks",
+      "f_from": "Dari {y}",
+      "f_to": "Sampai {y}",
+      "f_clear": "Hapus filter",
+      "kinds": {
+        "all": "Semua jenis",
+        "journal": "Jurnal",
+        "conf": "Konferensi",
+        "service": "Pengabdian",
+        "preprint": "Preprint",
+        "thesis": "Tesis & skripsi"
+      },
+      "uses": "Metode: {names}"
     },
     "en": {
       "title": "Publication Graph",
       "meta_title": "Publication Graph — Muhammad Ariful Furqon",
-      "description": "An interactive graph of Muhammad Ariful Furqon's publications: explore how papers, research topics and co-authors connect since 2016.",
-      "lead": "Each of my publications is linked to its topics and co-authors. Select a point to see its connections, or search for a title or name below.",
+      "description": "An interactive graph of Muhammad Ariful Furqon's publications: explore how papers, research topics, methods and co-authors connect since 2016.",
+      "lead": "Each of my publications is linked to its topics, methods and co-authors. Select a point to see its connections, or search for a title, method or name below.",
       "home_link": "Explore the publications as a graph →",
       "stats_h": "Summary",
       "stats": [
@@ -3083,21 +3124,22 @@
         "years of publication"
       ],
       "graph_h": "Interactive graph",
-      "aria": "A graph linking publications to topics and co-authors. The same content is available as a list below.",
-      "search": "Search titles, topics or names",
-      "show_people": "Show co-authors",
+      "aria": "A graph linking publications to topics, methods and co-authors. The same content is available as a list below.",
+      "search": "Search titles, methods, names",
+      "show_people": "Co-authors",
       "zoom_in": "Zoom in",
       "zoom_out": "Zoom out",
       "reset": "Reset",
       "legend": [
         "Topic",
         "Publication (larger means more citations)",
+        "Method",
         "Co-author"
       ],
-      "tips": "The number inside a topic is its number of publications. Drag a point to move it. To zoom, use the + button or Ctrl + scroll.",
+      "tips": "The number inside a topic is its number of publications. On a phone, pinch with two fingers or double-tap to zoom. On a computer, use the + button or Ctrl + scroll; points can also be dragged.",
       "noscript": "This graph needs JavaScript. The full list is below.",
       "list_h": "Publications by topic",
-      "note": "Source: this site's BibTeX data, with citation counts from OpenAlex. Some publications have no complete author data yet, so their co-authors are not shown.",
+      "note": "Source: this site's BibTeX data, with citation counts from OpenAlex. Methods are taken from titles and abstracts; only methods used in two or more publications appear as points. Some publications have no complete author data yet, so their co-authors are not shown.",
       "with": "With {names}",
       "strings": {
         "hint": "Select a point in the graph to see its details.",
@@ -3112,16 +3154,56 @@
         "topics_h": "Topics",
         "people_h": "Co-authors",
         "papers_h": "Publications",
-        "top_h": "Most frequent co-authors"
+        "top_h": "Most frequent co-authors",
+        "method": "Method",
+        "methods_h": "Methods",
+        "shown": "{n} of {all} publications",
+        "none": "No publications match these filters.",
+        "top_m": "Most used methods",
+        "m_venue": "Published in",
+        "m_vol": "Volume",
+        "m_no": "Number",
+        "m_pages": "Pages",
+        "m_pub": "Publisher",
+        "m_index": "Index",
+        "m_type": "Type",
+        "pdf": "PDF",
+        "cite": "Cite",
+        "copy": "Copy",
+        "copied": "Copied ✓",
+        "save": "Download .bib",
+        "cite_err": "BibTeX for this publication is not available yet.",
+        "close": "Close",
+        "cite_one": "1 citation"
       },
       "see_topic": "See this topic in the publication graph →",
-      "banner": "See how my publications, topics and co-authors are connected."
+      "banner": "See how my publications, topics and co-authors are connected.",
+      "show_methods": "Methods",
+      "full": "Full screen",
+      "exit_full": "Close",
+      "kind_l": "Publication type",
+      "index_l": "Index",
+      "from_l": "From year",
+      "to_l": "To year",
+      "f_index": "Any index",
+      "f_from": "From {y}",
+      "f_to": "To {y}",
+      "f_clear": "Clear filters",
+      "kinds": {
+        "all": "All types",
+        "journal": "Journal",
+        "conf": "Conference",
+        "service": "Community service",
+        "preprint": "Preprint",
+        "thesis": "Theses"
+      },
+      "uses": "Methods: {names}"
     },
     "ja": {
       "title": "論文グラフ",
       "meta_title": "論文グラフ — Muhammad Ariful Furqon",
-      "description": "Muhammad Ariful Furqonの論文のインタラクティブグラフ。2016年以降の論文、研究テーマ、共著者のつながりをたどれます。",
-      "lead": "それぞれの論文を、研究テーマと共著者に結びつけたグラフです。点を選ぶとつながりが表示されます。下の検索欄から論文名や人名でも探せます。",
+      "description": "Muhammad Ariful Furqonの論文のインタラクティブグラフ。2016年以降の論文、研究テーマ、手法、共著者のつながりをたどれます。",
+      "lead": "それぞれの論文を、研究テーマ・手法・共著者に結びつけたグラフです。点を選ぶとつながりが表示されます。下の検索欄から論文名や手法、人名でも探せます。",
       "home_link": "論文をグラフで見る →",
       "stats_h": "概要",
       "stats": [
@@ -3131,21 +3213,22 @@
         "発表年"
       ],
       "graph_h": "インタラクティブグラフ",
-      "aria": "論文を研究テーマと共著者に結びつけたグラフ。同じ内容を下の一覧でも確認できます。",
-      "search": "論文名・テーマ・人名で検索",
-      "show_people": "共著者を表示",
+      "aria": "論文を研究テーマ・手法・共著者に結びつけたグラフ。同じ内容を下の一覧でも確認できます。",
+      "search": "論文名・手法・人名で検索",
+      "show_people": "共著者",
       "zoom_in": "拡大",
       "zoom_out": "縮小",
       "reset": "リセット",
       "legend": [
         "テーマ",
         "論文（大きいほど被引用数が多い）",
+        "手法",
         "共著者"
       ],
-      "tips": "テーマの中の数字は論文数です。点はドラッグで動かせます。拡大・縮小はボタンまたはCtrl＋スクロールで行えます。",
+      "tips": "テーマの中の数字は論文数です。スマートフォンでは2本指のピンチまたはダブルタップで拡大できます。パソコンではボタンまたはCtrl＋スクロールで拡大・縮小でき、点はドラッグで動かせます。",
       "noscript": "このグラフの表示にはJavaScriptが必要です。全論文の一覧は下にあります。",
       "list_h": "テーマ別の論文一覧",
-      "note": "出典：本サイトのBibTeXデータ、被引用数はOpenAlex。著者データが揃っていない論文では、共著者が表示されません。",
+      "note": "出典：本サイトのBibTeXデータ、被引用数はOpenAlex。手法は論文名と要旨からまとめたもので、2件以上の論文で使われた手法だけを点で示しています。著者データが揃っていない論文では、共著者が表示されません。",
       "with": "共著者：{names}",
       "strings": {
         "hint": "グラフの点を選ぶと詳細が表示されます。",
@@ -3160,10 +3243,448 @@
         "topics_h": "テーマ",
         "people_h": "共著者",
         "papers_h": "論文",
-        "top_h": "共著の多い研究者"
+        "top_h": "共著の多い研究者",
+        "method": "手法",
+        "methods_h": "手法",
+        "shown": "{all}件中{n}件",
+        "none": "条件に合う論文はありません。",
+        "top_m": "よく使う手法",
+        "m_venue": "掲載誌",
+        "m_vol": "巻",
+        "m_no": "号",
+        "m_pages": "ページ",
+        "m_pub": "出版者",
+        "m_index": "索引",
+        "m_type": "種類",
+        "pdf": "PDF",
+        "cite": "引用",
+        "copy": "コピー",
+        "copied": "コピーしました ✓",
+        "save": ".bibを保存",
+        "cite_err": "この論文のBibTeXはまだありません。",
+        "close": "閉じる",
+        "cite_one": "被引用数1"
       },
       "see_topic": "このテーマを論文グラフで見る →",
-      "banner": "論文・研究テーマ・共著者のつながりをご覧いただけます。"
-    }
+      "banner": "論文・研究テーマ・共著者のつながりをご覧いただけます。",
+      "show_methods": "手法",
+      "full": "全画面表示",
+      "exit_full": "閉じる",
+      "kind_l": "種類",
+      "index_l": "索引",
+      "from_l": "開始年",
+      "to_l": "終了年",
+      "f_index": "すべての索引",
+      "f_from": "{y}年から",
+      "f_to": "{y}年まで",
+      "f_clear": "絞り込みを解除",
+      "kinds": {
+        "all": "すべての種類",
+        "journal": "論文誌",
+        "conf": "国際会議・学会",
+        "service": "社会貢献",
+        "preprint": "プレプリント",
+        "thesis": "学位論文"
+      },
+      "uses": "手法：{names}"
+    },
+    "methods": [
+      {
+        "id": "Tinjauan literatur",
+        "en": "Literature review",
+        "ja": "文献レビュー",
+        "papers": [
+          "https://doi.org/10.2139/ssrn.7782600",
+          "https://doi.org/10.37595/mediainfo.v25i2.496",
+          "https://doi.org/10.35143/jkt.v8i1.5373",
+          "https://doi.org/10.30630/JOIV.5.3.479",
+          "https://doi.org/10.31937/TI.V12I2.1836",
+          "https://doi.org/10.1109/ICITISEE.2018.8720984",
+          "https://doi.org/10.5281/zenodo.21733734"
+        ]
+      },
+      {
+        "id": "Knowledge graph",
+        "en": "Knowledge graph",
+        "ja": "ナレッジグラフ",
+        "papers": [
+          "https://doi.org/10.2139/ssrn.7782600",
+          "https://doi.org/10.14710/jmasif.17.2.87838",
+          "https://doi.org/10.55043/jaast.v10i1.332",
+          "https://ijair.id/index.php/ijair/article/view/1022",
+          "https://doi.org/10.35143/jkt.v8i1.5373"
+        ]
+      },
+      {
+        "id": "GNN",
+        "en": "GNN",
+        "ja": "GNN",
+        "papers": [
+          "https://doi.org/10.14710/jmasif.17.2.87838",
+          "https://doi.org/10.11591/ijeecs.v42.i1.pp194-204",
+          "https://doi.org/10.1109/ICoMMS66553.2025.11200184"
+        ]
+      },
+      {
+        "id": "CNN",
+        "en": "CNN",
+        "ja": "CNN",
+        "papers": [
+          "https://doi.org/10.20944/preprints202609.1369.v1",
+          "https://doi.org/10.11591/ijeecs.v42.i1.pp194-204",
+          "https://doi.org/10.22146/jnteti.v14i2.19050"
+        ]
+      },
+      {
+        "id": "Jaringan saraf tiruan",
+        "en": "Artificial neural network",
+        "ja": "ニューラルネットワーク",
+        "papers": [
+          "https://doi.org/10.36805/5a61hr55",
+          "https://www.semanticscholar.org/paper/046281c7c1b69107fbdb523f202bbc2561b529ed",
+          "https://doi.org/10.24014/ijaidm.v6i2.23473"
+        ]
+      },
+      {
+        "id": "Fuzzy time series",
+        "en": "Fuzzy time series",
+        "ja": "ファジィ時系列",
+        "papers": [
+          "https://doi.org/10.20944/PREPRINTS202501.1769.V1",
+          "https://doi.org/10.34010/komputika.v13i2.12108",
+          "https://doi.org/10.34010/komputika.v12i2.10644"
+        ]
+      },
+      {
+        "id": "Pemulusan eksponensial",
+        "en": "Exponential smoothing",
+        "ja": "指数平滑法",
+        "papers": [
+          "https://doi.org/10.2991/978-94-6463-445-7_4",
+          "https://doi.org/10.24176/simet.v14i2.9549",
+          "https://doi.org/10.1109/ICOVET50258.2020.9229889"
+        ]
+      },
+      {
+        "id": "ARIMA",
+        "en": "ARIMA",
+        "ja": "ARIMA",
+        "papers": [
+          "https://doi.org/10.36805/5a61hr55",
+          "https://doi.org/10.1109/ICOVET50258.2020.9229889"
+        ]
+      },
+      {
+        "id": "Analisis sentimen",
+        "en": "Sentiment analysis",
+        "ja": "感情分析",
+        "papers": [
+          "https://www.semanticscholar.org/paper/4506384c47a66af20caa88277b9b20ccb2e849c9",
+          "https://doi.org/10.35970/jinita.v6i2.2400",
+          "https://doi.org/10.5614/SOSTEK.ITBJ.2018.17.2.1"
+        ]
+      },
+      {
+        "id": "Analisis data eksploratif",
+        "en": "Exploratory data analysis",
+        "ja": "探索的データ分析",
+        "papers": [
+          "https://doi.org/10.35143/jkt.v10i1.6307",
+          "https://doi.org/10.1051/e3sconf/202344802018",
+          "https://doi.org/10.48550/arxiv.2011.07679"
+        ]
+      },
+      {
+        "id": "Crawling data",
+        "en": "Data crawling",
+        "ja": "データ収集（クローリング）",
+        "papers": [
+          "https://doi.org/10.55981/jet.660",
+          "https://doi.org/10.5614/sostek.itbj.2021.20.1.5",
+          "https://doi.org/10.5614/SOSTEK.ITBJ.2018.17.2.1"
+        ]
+      },
+      {
+        "id": "Naive Bayes",
+        "en": "Naive Bayes",
+        "ja": "ナイーブベイズ",
+        "papers": [
+          "https://doi.org/10.35970/jinita.v6i2.2400",
+          "https://doi.org/10.22219/kinetik.v9i4.2038"
+        ]
+      },
+      {
+        "id": "SVM",
+        "en": "SVM",
+        "ja": "SVM",
+        "papers": [
+          "https://www.semanticscholar.org/paper/4506384c47a66af20caa88277b9b20ccb2e849c9",
+          "https://doi.org/10.22219/kinetik.v9i4.2038"
+        ]
+      },
+      {
+        "id": "Random forest",
+        "en": "Random forest",
+        "ja": "ランダムフォレスト",
+        "papers": [
+          "https://doi.org/10.31284/j.integer.2026.v11i1.7984",
+          "https://doi.org/10.22219/kinetik.v9i4.2038"
+        ]
+      },
+      {
+        "id": "Seleksi fitur",
+        "en": "Feature selection",
+        "ja": "特徴量選択",
+        "papers": [
+          "https://doi.org/10.31284/j.integer.2026.v11i1.7984",
+          "https://doi.org/10.22219/kinetik.v9i4.2038"
+        ]
+      },
+      {
+        "id": "TF-IDF",
+        "en": "TF-IDF",
+        "ja": "TF-IDF",
+        "papers": [
+          "https://doi.org/10.55981/jet.660",
+          "https://doi.org/10.35970/jinita.v6i2.2400"
+        ]
+      },
+      {
+        "id": "Sistem pakar",
+        "en": "Expert system",
+        "ja": "エキスパートシステム",
+        "papers": [
+          "https://doi.org/10.55043/jaast.v10i1.332",
+          "https://www.semanticscholar.org/paper/302211a4ff65d28382dd99a4b9963a6ed5bf997c"
+        ]
+      },
+      {
+        "id": "Semantic web",
+        "en": "Semantic web",
+        "ja": "セマンティックウェブ",
+        "papers": [
+          "https://doi.org/10.13140/RG.2.2.29186.71363",
+          "https://doi.org/10.1109/ICITISEE.2018.8720984"
+        ]
+      },
+      {
+        "id": "Bayesian network",
+        "en": "Bayesian network",
+        "ja": "ベイジアンネットワーク",
+        "papers": [
+          "https://doi.org/10.13140/RG.2.2.29186.71363",
+          "https://doi.org/10.1109/ICITISEE.2018.8720984"
+        ]
+      },
+      {
+        "id": "Finite state machine",
+        "en": "Finite state machine",
+        "ja": "有限状態機械",
+        "papers": [
+          "https://doi.org/10.21512/jggag.v10i3.12133",
+          "https://doi.org/10.21512/jggag.v9i1.10894"
+        ]
+      },
+      {
+        "id": "MetaPath2Vec",
+        "en": "MetaPath2Vec",
+        "ja": "MetaPath2Vec",
+        "papers": [
+          "https://doi.org/10.14710/jmasif.17.2.87838"
+        ]
+      },
+      {
+        "id": "GraphSAGE",
+        "en": "GraphSAGE",
+        "ja": "GraphSAGE",
+        "papers": [
+          "https://doi.org/10.14710/jmasif.17.2.87838"
+        ]
+      },
+      {
+        "id": "LSTM",
+        "en": "LSTM",
+        "ja": "LSTM",
+        "papers": [
+          "https://doi.org/10.55043/jaast.v10i1.332"
+        ]
+      },
+      {
+        "id": "IndoBERT",
+        "en": "IndoBERT",
+        "ja": "IndoBERT",
+        "papers": [
+          "https://doi.org/10.55981/jet.660"
+        ]
+      },
+      {
+        "id": "Extreme learning machine",
+        "en": "Extreme learning machine",
+        "ja": "エクストリームラーニングマシン",
+        "papers": [
+          "https://doi.org/10.31284/p.snestik.2025.7066"
+        ]
+      },
+      {
+        "id": "Monte Carlo dropout",
+        "en": "Monte Carlo dropout",
+        "ja": "モンテカルロ・ドロップアウト",
+        "papers": [
+          "https://doi.org/10.1109/ICoMMS66553.2025.11200184"
+        ]
+      },
+      {
+        "id": "Rule-based",
+        "en": "Rule-based",
+        "ja": "ルールベース",
+        "papers": [
+          "https://www.semanticscholar.org/paper/4506384c47a66af20caa88277b9b20ccb2e849c9"
+        ]
+      },
+      {
+        "id": "Lexicon-based",
+        "en": "Lexicon-based",
+        "ja": "辞書ベース",
+        "papers": [
+          "https://www.semanticscholar.org/paper/4506384c47a66af20caa88277b9b20ccb2e849c9"
+        ]
+      },
+      {
+        "id": "Forward chaining",
+        "en": "Forward chaining",
+        "ja": "前向き推論",
+        "papers": [
+          "https://www.semanticscholar.org/paper/302211a4ff65d28382dd99a4b9963a6ed5bf997c"
+        ]
+      },
+      {
+        "id": "Certainty factor",
+        "en": "Certainty factor",
+        "ja": "確信度（Certainty Factor）",
+        "papers": [
+          "https://www.semanticscholar.org/paper/302211a4ff65d28382dd99a4b9963a6ed5bf997c"
+        ]
+      },
+      {
+        "id": "SURF",
+        "en": "SURF",
+        "ja": "SURF",
+        "papers": [
+          "https://www.semanticscholar.org/paper/046281c7c1b69107fbdb523f202bbc2561b529ed"
+        ]
+      },
+      {
+        "id": "N-gram",
+        "en": "N-gram",
+        "ja": "N-gram",
+        "papers": [
+          "https://doi.org/10.35970/jinita.v6i2.2400"
+        ]
+      },
+      {
+        "id": "Ant colony optimization",
+        "en": "Ant colony optimization",
+        "ja": "蟻コロニー最適化",
+        "papers": [
+          "https://doi.org/10.22219/kinetik.v9i4.2038"
+        ]
+      },
+      {
+        "id": "Gradient boosting",
+        "en": "Gradient boosting",
+        "ja": "勾配ブースティング",
+        "papers": [
+          "https://doi.org/10.22219/kinetik.v9i4.2038"
+        ]
+      },
+      {
+        "id": "Decision tree",
+        "en": "Decision tree",
+        "ja": "決定木",
+        "papers": [
+          "https://doi.org/10.22219/kinetik.v9i4.2038"
+        ]
+      },
+      {
+        "id": "Weighted moving average",
+        "en": "Weighted moving average",
+        "ja": "加重移動平均",
+        "papers": [
+          "https://doi.org/10.35143/jkt.v9i1.5834"
+        ]
+      },
+      {
+        "id": "Simple additive weighting",
+        "en": "Simple additive weighting",
+        "ja": "単純加重和法（SAW）",
+        "papers": [
+          "https://doi.org/10.35143/jkt.v9i2.6159"
+        ]
+      },
+      {
+        "id": "Multimedia development life cycle",
+        "en": "Multimedia development life cycle",
+        "ja": "マルチメディア開発ライフサイクル",
+        "papers": [
+          "https://doi.org/10.24821/jags.v12i1.13952"
+        ]
+      },
+      {
+        "id": "Game development life cycle",
+        "en": "Game development life cycle",
+        "ja": "ゲーム開発ライフサイクル",
+        "papers": [
+          "https://doi.org/10.21512/jggag.v10i3.12133"
+        ]
+      },
+      {
+        "id": "Basis data graf",
+        "en": "Graph database",
+        "ja": "グラフデータベース",
+        "papers": [
+          "https://doi.org/10.38027/iccaua2021139n7"
+        ]
+      },
+      {
+        "id": "Analisis bibliometrik",
+        "en": "Bibliometric analysis",
+        "ja": "計量書誌学的分析",
+        "papers": [
+          "https://doi.org/10.35143/jkt.v8i1.5373"
+        ]
+      },
+      {
+        "id": "FMEA",
+        "en": "FMEA",
+        "ja": "FMEA",
+        "papers": [
+          "https://scholar.google.com/scholar?q=The%20FMEA%20Traditional%20Modifications%20%28FMEA%20Improvement%29%20in%20IT%20Risk%20Assessment"
+        ]
+      },
+      {
+        "id": "Extended use case",
+        "en": "Extended use case",
+        "ja": "拡張ユースケース",
+        "papers": [
+          "https://doi.org/10.5281/zenodo.21733734"
+        ]
+      },
+      {
+        "id": "Model DeLone & McLean",
+        "en": "DeLone & McLean model",
+        "ja": "DeLone & McLeanモデル",
+        "papers": [
+          "https://doi.org/10.1109/ITIS50118.2020.9321002"
+        ]
+      },
+      {
+        "id": "Survei web",
+        "en": "Web survey",
+        "ja": "Webサイト調査",
+        "papers": [
+          "https://doi.org/10.24089/j.sisfo.2018.05.003"
+        ]
+      }
+    ]
   }
 }

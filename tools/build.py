@@ -469,7 +469,18 @@ GRAPH_MAIN = """      <p class="topic-back"><a href="{back_href}">{back}</a></p>
           <div class="graph-tools">
             <input type="search" id="graph-search" list="graph-names" placeholder="{search}" aria-label="{search}" autocomplete="off" />
             <datalist id="graph-names"></datalist>
-            <label><input type="checkbox" id="graph-people" checked /> {show_people}</label>
+            <span class="graph-switches">
+              <label><input type="checkbox" id="graph-methods" checked /> {show_methods}</label>
+              <label><input type="checkbox" id="graph-people" checked /> {show_people}</label>
+            </span>
+            <div class="graph-filters">
+              <select id="graph-kind" aria-label="{kind_l}">{kind_options}</select>
+              <select id="graph-index" aria-label="{index_l}"><option value="">{f_index}</option><option value="scopus">Scopus</option><option value="sinta">SINTA</option></select>
+              <select id="graph-from" aria-label="{from_l}">{from_options}</select>
+              <select id="graph-to" aria-label="{to_l}">{to_options}</select>
+              <button type="button" id="graph-clear" hidden>{f_clear}</button>
+              <span class="graph-shown" id="graph-shown" role="status"></span>
+            </div>
           </div>
           <div class="graph-canvas">
             <ul class="graph-legend">
@@ -478,6 +489,7 @@ GRAPH_MAIN = """      <p class="topic-back"><a href="{back_href}">{back}</a></p>
             <div class="graph-stage">
               <svg role="img" aria-label="{aria}"></svg>
               <div class="graph-tip" hidden></div>
+              <button type="button" class="graph-full" id="graph-full" data-exit="{exit_full}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg><span>{full}</span></button>
               <span class="graph-zoom">
                 <button type="button" data-zoom="out" aria-label="{zoom_out}" title="{zoom_out}">−</button>
                 <button type="button" data-zoom="in" aria-label="{zoom_in}" title="{zoom_in}">+</button>
@@ -782,6 +794,41 @@ def coauthors(pubs, aliases):
     return {link: [shown[k] for k in keys] for link, keys in found.items()}
 
 
+# The type of a publication, read from its venue; the same rules as pubKinds in script.js.
+PUB_KINDS = [
+    ("preprint", r"preprint|arxiv|ssrn|zenodo"),
+    ("thesis", r"skripsi|tesis|thesis|disertasi|dissertation"),
+    ("service", r"pengabdian|abdi|papuma|community serv|untuk masyarakat|jiter-pm"),
+    ("conf", r"conference|konferensi|proceeding|prosiding|seminar|symposium|tronshow|workshop"),
+]
+
+
+def graph_details(pubs):
+    """{publication link: type, index labels, volume, number, pages, publisher and DOI}, for the
+    graph's filters and side panel; empty values are left out."""
+    import update_bib
+    bibs, index = json.loads(read("bibtex.json")), json.loads(read("pubindex.json"))
+    found = {}
+    for link, _title, venue, year in pubs:
+        try:
+            fields = update_bib.parse_bibtex(bibs[link])[1] if link in bibs else {}
+        except ValueError:
+            fields = {}
+        info, labels = index.get(venue, {}), []
+        # A journal Scopus dropped only counts for papers up to its last covered year.
+        if info.get("scopus") and not (info.get("scopus_until") and year > info["scopus_until"]):
+            labels.append("Scopus" if info["scopus"] == "Scopus" else "Scopus " + info["scopus"])
+        if info.get("sinta"):
+            labels.append("SINTA %s" % info["sinta"])
+        item = {"k": next((k for k, rule in PUB_KINDS if re.search(rule, venue, re.I)), "journal"), "i": labels,
+                "vol": fields.get("volume"), "no": fields.get("number"),
+                "pp": (fields.get("pages") or "").replace("--", "–"),
+                "by": re.sub(r"[{}]", "", fields.get("publisher") or fields.get("school") or ""),
+                "doi": fields.get("doi")}
+        found[link] = {k: v for k, v in item.items() if v}
+    return found
+
+
 def build_graph(graph, index, topics, lang, base, langs, home_html, pubs, orcid):
     """The publication graph; graph.js draws it from the JSON in the page. The same
     publications follow as a plain list, for readers without the picture."""
@@ -800,6 +847,12 @@ def build_graph(graph, index, topics, lang, base, langs, home_html, pubs, orcid)
     people_of = coauthors(pubs, graph["aliases"])
     people = sorted({n for names in people_of.values() for n in names})
     at = {n: i for i, n in enumerate(people)}
+    for method in graph["methods"]:
+        topic_papers("graph/" + method["en"], method["papers"], pubs)  # also stops on an unknown link
+    # A method becomes a point when it connects papers; a method of one paper is only named.
+    methods = [m for m in graph["methods"] if len(m["papers"]) > 1]
+    lone = [m for m in graph["methods"] if len(m["papers"]) == 1]
+    details = graph_details(pubs)
 
     data = {
         "topics": [{"name": g[lang], **({"id": g["topic"], "url": "/" + topics[g["topic"]]["paths"][lang]}
@@ -807,14 +860,17 @@ def build_graph(graph, index, topics, lang, base, langs, home_html, pubs, orcid)
                    for g in graph["groups"]],
         "pubs": [{"t": title, "v": venue, "y": year, "u": link,
                   "g": [i for i, links in enumerate(members) if link in links],
-                  "a": [at[n] for n in people_of[link]]} for link, title, venue, year in pubs],
-        "people": people, "strings": t["strings"]}
+                  "a": [at[n] for n in people_of[link]],
+                  "m": [i for i, m in enumerate(methods) if link in m["papers"]],
+                  "x": [m[lang] for m in lone if link in m["papers"]],
+                  **details[link]} for link, title, venue, year in pubs],
+        "people": people, "methods": [m[lang] for m in methods], "kinds": t["kinds"], "strings": t["strings"]}
     years = [p[3] for p in pubs]
     numbers = [len(pubs), len(people), len(graph["groups"]), "%s–%s" % (min(years), max(years))]
     stats = "\n".join("          <li><strong>%s</strong><span>%s</span></li>" % (n, esc(label))
                       for n, label in zip(numbers, t["stats"]))
     legend = "\n".join('              <li><span class="graph-key key-%s"></span>%s</li>' % (kind, esc(text))
-                       for kind, text in zip(("topic", "pub", "person"), t["legend"]))
+                       for kind, text in zip(("topic", "pub", "method", "person"), t["legend"]))
     groups, mentions = [], []
     for group, links in zip(graph["groups"], members):
         rows = []
@@ -823,6 +879,10 @@ def build_graph(graph, index, topics, lang, base, langs, home_html, pubs, orcid)
             if people_of[link]:
                 item = item.replace("</li>", '<span class="topic-paper-meta">%s</span></li>' % esc(
                     t["with"].format(names=", ".join(people_of[link]))))
+            used = [m[lang] for m in graph["methods"] if link in m["papers"]]
+            if used:
+                item = item.replace("</li>", '<span class="topic-paper-meta">%s</span></li>' % esc(
+                    t["uses"].format(names=", ".join(used))))
             rows.append("    " + item)
         if rows:
             n = len(rows)
@@ -841,12 +901,20 @@ def build_graph(graph, index, topics, lang, base, langs, home_html, pubs, orcid)
             {"@type": "ListItem", "position": 2, "name": index[lang]["title"], "item": base + index["paths"][lang]},
             {"@type": "ListItem", "position": 3, "name": t["title"], "item": url}]},
     ]}
+    span = range(min(years), max(years) + 1)
+    options = lambda text, order, chosen: "".join('<option value="%d"%s>%s</option>' % (
+        y, " selected" if y == chosen else "", esc(text.format(y=y))) for y in order)
+    kinds_used = {d["k"] for d in details.values()}
     main = GRAPH_MAIN.format(
+        kind_options="".join('<option value="%s">%s</option>' % ("" if k == "all" else k, esc(name))
+                             for k, name in t["kinds"].items() if k == "all" or k in kinds_used),
+        from_options=options(t["f_from"], span, min(years)), to_options=options(t["f_to"], reversed(span), max(years)),
         back_href="/" + index["paths"][lang], back=esc(index[lang]["topic_back"]),
         illustration=topic_art("graph"), stats=stats, legend=legend, groups="\n".join(groups),
         data=json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"),
         version=hashlib.md5(read("graph.js").encode("utf-8")).hexdigest()[:8],
-        **{k: esc(t[k]) for k in ("title", "lead", "stats_h", "graph_h", "noscript", "search", "show_people",
+        **{k: esc(t[k]) for k in ("title", "lead", "stats_h", "graph_h", "noscript", "search", "show_people", "show_methods",
+                                  "full", "exit_full", "kind_l", "index_l", "from_l", "to_l", "f_index", "f_clear",
                                   "zoom_in", "zoom_out", "reset", "aria", "tips", "list_h", "note")})
     return topic_page("graph", t, graph["paths"], lang, base, langs, home_html, main, jsonld, index)
 
