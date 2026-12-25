@@ -424,8 +424,8 @@ if (themeToggle) {
 }
 
 // Card at the edge of the home page that points to the publication graph. It slides in once
-// the hero has been scrolled past, and steps aside while the page's own link to the graph or
-// the contact section is on screen. Closing it or opening the graph keeps
+// the hero has been scrolled past, stays put down the page, and steps aside only at the end,
+// where it would cover the contact section and footer. Closing it or opening the graph keeps
 // it away for the rest of the visit (until the tab is closed); the next visit shows it again.
 const GRAPH_PROMO = {
   id: ['Graf Publikasi', 'Lihat hubungan antara publikasi, topik, dan rekan penulis saya.', 'Buka graf', 'Tutup'],
@@ -471,7 +471,7 @@ if (graphLink && promoHero && 'IntersectionObserver' in window && !graphPromoSet
     entries.forEach((e) => (e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target)));
     card.classList.toggle('is-open', !onScreen.size);
   });
-  [promoHero, graphLink, document.getElementById('contact'), document.querySelector('footer')]
+  [promoHero, document.getElementById('contact'), document.querySelector('footer')]
     .forEach((el) => el && watcher.observe(el));
   shut.addEventListener('click', () => { settleGraphPromo(); watcher.disconnect(); card.remove(); });
 }
