@@ -116,27 +116,40 @@ p:last-child { margin-bottom: 0; }
 
 /* Card at the edge of the home page that points to the publication graph (script.js). */
 .graph-promo {
-  position: fixed; right: 20px; bottom: 20px; z-index: 90; width: 290px;
-  padding: 16px 18px 18px; border: 1px solid var(--line); border-radius: 14px;
-  background: var(--paper); box-shadow: var(--shadow); font-size: .95rem; line-height: 1.5;
-  visibility: hidden; opacity: 0; transform: translateX(24px);
-  transition: opacity .25s ease, transform .25s ease, visibility .25s;
+  position: fixed; right: 24px; bottom: 24px; z-index: 90; width: 300px; overflow: hidden;
+  border: 1px solid var(--line); border-radius: 18px; background: var(--paper);
+  box-shadow: 0 2px 6px rgba(16, 30, 40, .08), 0 18px 48px rgba(16, 30, 40, .2);
+  line-height: 1.5; visibility: hidden; opacity: 0; transform: translateY(28px) scale(.97);
+  transition: opacity .35s ease, transform .45s cubic-bezier(.2, .9, .3, 1.1), visibility .35s;
 }
 .graph-promo.is-open { visibility: visible; opacity: 1; transform: none; }
-.graph-promo svg { display: block; width: 104px; height: 56px; margin-bottom: 8px; color: var(--accent); }
-.graph-promo strong { display: block; padding-right: 20px; }
-.graph-promo p { margin: 2px 0 12px; color: var(--muted); }
+.graph-promo-art {
+  height: 124px;
+  background: radial-gradient(circle at 78% 18%, rgba(255, 255, 255, .2), transparent 55%), linear-gradient(130deg, var(--hero-from), var(--hero-to));
+}
+.graph-promo svg { display: block; width: 100%; height: 100%; }
+.graph-promo .edges { fill: none; stroke: #fff; stroke-width: 1.3; opacity: .45; }
+.graph-promo .halo { fill: #5ecfc4; opacity: .28; transform-box: fill-box; transform-origin: center; animation: graph-promo-pulse 3s ease-in-out infinite; }
+@keyframes graph-promo-pulse { 50% { transform: scale(1.3); opacity: .1; } }
+.graph-promo:not(.is-open) .halo { animation: none; }
+.graph-promo-body { padding: 16px 20px 20px; }
+.graph-promo strong { display: block; font-family: "Source Serif 4", Georgia, serif; font-size: 1.15rem; font-weight: 600; line-height: 1.3; }
+.graph-promo p { margin: 5px 0 14px; color: var(--muted); font-size: .92rem; }
+:root[lang="ja"] .graph-promo :is(strong, p) { word-break: auto-phrase; }
 .graph-promo a {
-  display: inline-block; padding: 6px 16px; border: none; border-radius: 999px;
-  background: var(--accent); color: var(--on-accent); font-weight: 600;
+  display: block; padding: 8px 16px; border: none; border-radius: 999px; text-align: center;
+  background: var(--accent); color: var(--on-accent); font-size: .95rem; font-weight: 600; white-space: nowrap;
 }
+.graph-promo a span { display: inline-block; margin-left: 6px; transition: transform .2s ease; }
 .graph-promo a:hover { background: var(--link-hover); color: var(--on-accent); }
+.graph-promo a:hover span { transform: translateX(4px); }
 .graph-promo button {
-  position: absolute; right: 8px; top: 8px; width: 32px; height: 32px; padding: 0;
-  border: none; border-radius: 50%; background: none; color: var(--ink);
-  font: inherit; font-size: 1.3rem; line-height: 1; cursor: pointer;
+  position: absolute; right: 10px; top: 10px; width: 30px; height: 30px; padding: 0;
+  border: none; border-radius: 50%; background: rgba(6, 30, 38, .5); color: #fff;
+  font: inherit; font-size: 1.2rem; line-height: 1; cursor: pointer;
 }
-.graph-promo button:hover { background: var(--line); }
+.graph-promo button:hover { background: rgba(6, 30, 38, .8); }
+.graph-promo button:focus-visible { outline-color: #fff; }
 /* Keyboard focus and jumps stop above the card instead of behind it. */
 html:has(.graph-promo.is-open) { scroll-padding-bottom: 90px; }
 
@@ -650,14 +663,18 @@ footer a { color: var(--muted); }
   .lang-offer span { display: none; }
   /* On a phone the card is one low row, so it covers little of the text. */
   .graph-promo {
-    left: 12px; right: 12px; bottom: 12px; width: auto; padding: 10px 48px 10px 14px;
-    display: flex; align-items: center; gap: 12px; transform: translateY(24px);
+    left: 12px; right: 12px; bottom: 12px; width: auto; padding: 9px 46px 9px 9px;
+    display: flex; align-items: center; gap: 12px; border-radius: 16px;
   }
-  .graph-promo svg { flex: none; width: 52px; height: 28px; margin: 0; }
-  .graph-promo strong { flex: 1; padding: 0; line-height: 1.3; }
+  .graph-promo-art { flex: none; width: 46px; height: 46px; border-radius: 11px; overflow: hidden; }
+  .graph-promo-body { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 0; }
+  .graph-promo strong { flex: 1; font-size: 1rem; line-height: 1.25; }
   .graph-promo p { display: none; }
-  .graph-promo a { flex: none; padding: 5px 14px; }
-  .graph-promo button { top: 50%; margin-top: -16px; }
+  .graph-promo a { flex: none; padding: 6px 14px; font-size: .9rem; }
+  .graph-promo a span { display: none; }
+  .graph-promo button { right: 8px; top: 50%; margin-top: -15px; background: none; color: var(--ink); }
+  .graph-promo button:hover { background: var(--line); }
+  .graph-promo button:focus-visible { outline-color: var(--link); }
   .page { padding: 24px 16px 36px; }
   .nav-inner { padding: 10px 16px 0; }
   .nav-links { flex-basis: calc(100% + 32px); margin: 0 -16px; padding: 2px 16px 8px; }
@@ -686,7 +703,7 @@ footer a { color: var(--muted); }
   .grant-list li { gap: 10px; }
   .course-grid { grid-template-columns: 1fr; }
 }
-@media (max-width: 360px) { .graph-promo svg { display: none; } }
+@media (max-width: 360px) { .graph-promo-art { display: none; } .graph-promo { padding-left: 16px; } }
 
 /* ---------------------------------------------------------------------------
    Print / "Save as PDF": the page doubles as the CV, so no separate PDF file

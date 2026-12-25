@@ -473,17 +473,18 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
 
 // Card at the edge of the home page that points to the publication graph. It slides in once
 // the hero has been scrolled past, and steps aside while the page's own link to the graph or
-// the contact section is on screen. Closing it or opening the graph is remembered.
+// the contact section is on screen. Closing it or opening the graph keeps
+// it away for the rest of the visit (until the tab is closed); the next visit shows it again.
 const GRAPH_PROMO = {
   id: ['Graf Publikasi', 'Lihat hubungan antara publikasi, topik, dan rekan penulis saya.', 'Buka graf', 'Tutup'],
   en: ['Publication Graph', 'See how my publications, topics and co-authors are connected.', 'Open the graph', 'Close'],
   ja: ['論文グラフ', '論文・研究テーマ・共著者のつながりをご覧いただけます。', 'グラフを見る', '閉じる'],
 };
 const graphPromoSettled = () => {
-  try { return localStorage.getItem('graph-promo-settled'); } catch (e) { return null; }
+  try { return sessionStorage.getItem('graph-promo-settled'); } catch (e) { return null; }
 };
 const settleGraphPromo = () => {
-  try { localStorage.setItem('graph-promo-settled', '1'); } catch (e) {}
+  try { sessionStorage.setItem('graph-promo-settled', '1'); } catch (e) {}
 };
 const graphLink = document.querySelector('[data-i18n="graph_link"]');
 if (graphLink) graphLink.addEventListener('click', settleGraphPromo);
@@ -494,16 +495,19 @@ if (graphLink && promoHero && 'IntersectionObserver' in window && !graphPromoSet
   card.className = 'graph-promo';
   card.setAttribute('aria-label', title);
   card.setAttribute('data-nosnippet', '');
-  card.innerHTML = '<svg viewBox="0 0 104 56" fill="currentColor" aria-hidden="true">'
-    + '<path d="M52 28 18 12M52 28 14 44M52 28 86 10M52 28 92 42M86 10 92 42" stroke="currentColor" stroke-width="1.5" opacity=".5"/>'
-    + '<circle cx="52" cy="28" r="10"/><circle cx="18" cy="12" r="6"/><circle cx="14" cy="44" r="5"/>'
-    + '<circle cx="86" cy="10" r="7"/><circle cx="92" cy="42" r="5"/></svg>'
-    + '<strong></strong><p></p><a></a><button type="button">×</button>';
+  card.innerHTML = '<div class="graph-promo-art"><svg viewBox="0 0 300 124" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
+    + '<path class="edges" d="M150 62 108 32M150 62 116 96M150 62 196 36M150 62 188 98M108 32 58 26M108 32 52 68M116 96 52 68M116 96 70 104M196 36 240 58M196 36 188 98M188 98 240 58M240 58 274 92M188 98 232 108"/>'
+    + '<circle class="halo" cx="150" cy="62" r="24"/><circle cx="150" cy="62" r="14" fill="#5ecfc4"/>'
+    + '<g fill="#fff"><circle cx="108" cy="32" r="7"/><circle cx="188" cy="98" r="8"/><circle cx="52" cy="68" r="6"/><circle cx="240" cy="58" r="8"/></g>'
+    + '<g fill="#ffcf70"><circle cx="116" cy="96" r="7"/><circle cx="196" cy="36" r="6"/><circle cx="274" cy="92" r="5"/></g>'
+    + '<g fill="#a5ebe3"><circle cx="58" cy="26" r="4"/><circle cx="70" cy="104" r="4"/><circle cx="232" cy="108" r="4"/></g></svg></div>'
+    + '<div class="graph-promo-body"><strong></strong><p></p><a></a></div><button type="button">×</button>';
   card.querySelector('strong').textContent = title;
   card.querySelector('p').textContent = text;
   const open = card.querySelector('a');
   open.href = graphLink.getAttribute('href');
   open.textContent = action;
+  open.insertAdjacentHTML('beforeend', '<span aria-hidden="true">→</span>');
   open.addEventListener('click', settleGraphPromo);
   const shut = card.querySelector('button');
   shut.title = close;
