@@ -33,7 +33,7 @@
     <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og/agriculture-ja.jpg" />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-sans-3-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-latin.woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css?v=64" />
+    <link rel="stylesheet" href="/style.css?v=65" />
     <script>
       (function () {
         var t = null;
@@ -212,6 +212,56 @@
         </button>
       </div>
     </nav>
+    <script>
+(() => {
+const LANG_OFFERS = {
+  id: ['Halaman ini tersedia dalam bahasa Indonesia.', 'Lihat dalam bahasa Indonesia', 'Tutup'],
+  en: ['This page is available in English.', 'View this page in English', 'Close'],
+  ja: ['このページは日本語でもご覧いただけます。', '日本語版を見る', '閉じる'],
+};
+const langLinks = document.querySelectorAll('.lang-toggle a[data-lang]');
+const languageSettled = () => {
+  try { return localStorage.getItem('lang-settled'); } catch (e) { return null; }
+};
+const settleLanguage = () => {
+  try { localStorage.setItem('lang-settled', '1'); } catch (e) {}
+};
+langLinks.forEach((a) => a.addEventListener('click', settleLanguage));
+
+const localLanguage = () => {
+  let zone = '';
+  try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  if (/^Asia\/(Jakarta|Pontianak|Makassar|Ujung_Pandang|Jayapura)$/.test(zone)) return 'id';
+  if (/^(Asia\/Tokyo|Japan)$/.test(zone)) return 'ja';
+  return /^(?!Etc\/)[A-Z]\w+\//.test(zone) ? 'en' : null;
+};
+const offered = localLanguage();
+const offerLink = Array.from(langLinks).find((a) => a.dataset.lang === offered);
+if (offerLink && offered !== document.documentElement.lang && !languageSettled()) {
+  const [text, action, close] = LANG_OFFERS[offered];
+  const bar = document.createElement('aside');
+  bar.className = 'lang-offer';
+  bar.lang = offered;
+  bar.setAttribute('aria-label', text);
+  bar.setAttribute('data-nosnippet', '');
+  const note = document.createElement('span');
+  note.textContent = text;
+  const go = document.createElement('a');
+  go.href = offerLink.getAttribute('href') + window.location.hash;
+  go.hreflang = offered;
+  go.textContent = action;
+  go.addEventListener('click', settleLanguage);
+  const shut = document.createElement('button');
+  shut.type = 'button';
+  shut.textContent = '×';
+  shut.title = close;
+  shut.setAttribute('aria-label', close);
+  shut.addEventListener('click', () => { settleLanguage(); bar.remove(); });
+  bar.append(note, go, shut);
+  document.querySelector('.site-nav').before(bar);
+}
+})();
+    </script>
     <main class="page topic-page" id="main">
       <p class="topic-back"><a href="/ja/research/">← 研究テーマ一覧</a></p>
       <header class="topic-hero">
@@ -277,10 +327,10 @@
           <section class="topic-card topic-chart" aria-labelledby="c1-heading">
             <h3 id="c1-heading">コメ収量予測の誤差（RMSE）</h3>
             <p class="topic-paper-meta">棒が短いほど誤差が小さいことを示します。</p>
-            <table aria-labelledby="c1-heading">
-              <tr><th scope="row">Agri-GNN</th><td><span class="bar-row"><span class="bar" style="width:54.2%"></span><span class="bar-value">0.314</span></span></td></tr>
-              <tr><th scope="row">線形回帰</th><td><span class="bar-row"><span class="bar bar-other" style="width:86.0%"></span><span class="bar-value">0.498</span></span></td></tr>
-              <tr><th scope="row">ARIMA</th><td><span class="bar-row"><span class="bar bar-other" style="width:100.0%"></span><span class="bar-value">0.579</span></span></td></tr>
+            <table role="table" aria-labelledby="c1-heading">
+              <tr role="row"><th scope="row" role="rowheader">Agri-GNN</th><td role="cell"><span class="bar-row"><span class="bar" style="width:54.2%"></span><span class="bar-value">0.314</span></span></td></tr>
+              <tr role="row"><th scope="row" role="rowheader">線形回帰</th><td role="cell"><span class="bar-row"><span class="bar bar-other" style="width:86.0%"></span><span class="bar-value">0.498</span></span></td></tr>
+              <tr role="row"><th scope="row" role="rowheader">ARIMA</th><td role="cell"><span class="bar-row"><span class="bar bar-other" style="width:100.0%"></span><span class="bar-value">0.579</span></span></td></tr>
             </table>
             <p class="topic-paper-meta topic-source">出典： <a href="https://doi.org/10.1109/ICoMMS66553.2025.11200184" target="_blank" rel="noreferrer">Indonesia Rice Yields Forecasting Using Agri-Graph Neural Network</a></p>
           </section>
@@ -347,6 +397,6 @@
     <footer>
       <div>© <span id="year"></span> Muhammad Ariful Furqon&nbsp;— ジェンベル大学 · JAIST</div>
     </footer>
-    <script src="/script.js?v=36"></script>
+    <script src="/script.js?v=37"></script>
   </body>
 </html>

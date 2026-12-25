@@ -61,7 +61,7 @@
 }
 /* Japanese headings and affiliations break between phrases, not inside a word. */
 :root[lang="ja"] :is(h1, h2, h3, .affil) { word-break: auto-phrase; text-wrap: balance; }
-:root[lang="ja"] :is(.plain-list, .topic-chart th) { word-break: auto-phrase; }
+:root[lang="ja"] :is(.plain-list, .topic-page) { word-break: auto-phrase; line-break: strict; }
 :root[data-theme="dark"] section h2 { color: var(--ink); }
 * { box-sizing: border-box; }
 /* Anchor jumps stop below the sticky navbar. script.js keeps --nav-h equal to
@@ -977,6 +977,7 @@ footer a { color: var(--muted); }
 .topic-card .topic-source { margin: auto 0 0; padding-top: 16px; }
 .topic-notes ul { margin: 8px 0 0; padding-left: 1.15em; list-style: disc; }
 .topic-notes li { margin: 0 0 10px; line-height: 1.6; }
+.topic-notes.is-wide ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 40px; }
 .topic-notes li::marker { color: var(--accent); }
 .topic-terms dl { margin: 8px 0 0; }
 .topic-terms.is-wide dl { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 36px; }
@@ -1026,6 +1027,8 @@ footer a { color: var(--muted); }
   border: 1px solid var(--line); border-radius: 18px; background: var(--paper); box-shadow: var(--shadow);
 }
 .is-ready .graph-body { display: grid; }
+/* Hold its place from the first paint, so the list below does not jump when graph.js is done. */
+@media (scripting: enabled) { .graph-body { display: grid; } }
 .graph-tools {
   grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
   gap: 10px 20px; padding: 14px 18px;
@@ -1163,6 +1166,7 @@ footer a { color: var(--muted); }
   .topic-grid { grid-template-columns: minmax(0, 1fr); }
   .topic-others { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .topic-steps { grid-auto-flow: row; }
+  .topic-notes.is-wide ul { display: block; }
   .topic-steps li { padding: 0 0 20px 50px; }
   .topic-steps li:last-child { padding-bottom: 0; }
   .topic-steps li:not(:last-child)::after { left: 16px; right: auto; top: 40px; bottom: 6px; width: 2px; height: auto; }
@@ -1181,6 +1185,11 @@ footer a { color: var(--muted); }
   .topic-card { padding: 20px; }
   .topic-steps { padding: 20px; }
   .topic-terms.is-wide dl { display: block; }
+  /* Labels above their bars: beside them there is no room for either. */
+  .topic-chart :is(table, tbody, tr, th, td) { display: block; }
+  .topic-chart th { width: auto; padding: 8px 0 3px; }
+  .topic-chart th span { display: inline; }
+  .topic-chart td { padding: 0 0 4px; }
   .topic-card > .topic-details { margin: 0 -20px -20px; padding: 12px 20px; }
   .topic-papers-card { padding: 4px 16px; }
   .topic-papers-card li { padding-left: 38px; }

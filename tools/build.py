@@ -361,6 +361,7 @@ TOPIC_PAGE = """<!doctype html>
         </button>
       </div>
     </nav>
+{lang_offer}
     <main class="page topic-page" id="main">
 {main}
     </main>
@@ -589,7 +590,7 @@ def topic_results(topic, lang, index, pubs):
         rows = []
         for j, (value, size, label) in enumerate(zip(chart["values"], sizes, text["labels"])):
             name, sub = label if isinstance(label, list) else (label, "")
-            rows.append('              <tr><th scope="row">%s%s</th><td><span class="bar-row"><span class="bar%s" style="width:%.1f%%">'
+            rows.append('              <tr role="row"><th scope="row" role="rowheader">%s%s</th><td role="cell"><span class="bar-row"><span class="bar%s" style="width:%.1f%%">'
                         '</span><span class="bar-value">%s%s</span></span></td></tr>' % (
                             esc(name), " <span>%s</span>" % esc(sub) if sub else "",
                             "" if j in chart["main"] else " bar-other", size / top * 100,
@@ -598,17 +599,17 @@ def topic_results(topic, lang, index, pubs):
         cells += 2 if wide else 1
         cards.append('          <section class="topic-card topic-chart%s" aria-labelledby="c%d-heading">\n'
                      '            <h3 id="c%d-heading">%s</h3>\n            <p class="topic-paper-meta">%s</p>\n'
-                     '            <table aria-labelledby="c%d-heading">\n%s\n            </table>\n%s          </section>' % (
+                     '            <table role="table" aria-labelledby="c%d-heading">\n%s\n            </table>\n%s          </section>' % (
                          " is-wide" if wide else "", i, i, esc(text["h"]), esc(text["note"]), i, "\n".join(rows),
                          '            <p class="topic-paper-meta topic-source">%s</p>\n' % source(chart["paper"])
                          if chart["paper"] else ""))
-    cards.append('          <section class="topic-card topic-notes" aria-labelledby="notes-heading">\n'
+    cards.append('          <section class="topic-card topic-notes%s" aria-labelledby="notes-heading">\n'
                  '            <h3 id="notes-heading">%s</h3>\n            <ul>\n%s\n            </ul>\n          </section>' % (
-                     esc(words["notes_h"]), "\n".join("              <li>%s</li>" % esc(n) for n in t["notes"])))
-    # The terms take the last cell, or the whole row when nothing stands beside them.
-    cards.append('          <section class="topic-card topic-terms%s" aria-labelledby="terms-heading">\n'
+                     " is-wide" if cells % 2 == 0 else "", esc(words["notes_h"]), "\n".join("              <li>%s</li>" % esc(n) for n in t["notes"])))
+    # The notes stand beside a chart, or take a row of their own after a full one; the terms always do.
+    cards.append('          <section class="topic-card topic-terms is-wide" aria-labelledby="terms-heading">\n'
                  '            <h3 id="terms-heading">%s</h3>\n            <dl>\n%s\n            </dl>\n          </section>' % (
-                     "" if cells % 2 == 0 else " is-wide", esc(words["terms_h"]),
+                     esc(words["terms_h"]),
                      "\n".join("              <div><dt>%s</dt><dd>%s</dd></div>" % (esc(x["t"]), esc(x["d"]))
                                for x in t["terms"])))
     return "\n".join(cards), source(topic["method_paper"])
@@ -646,7 +647,7 @@ def topic_page(key, t, paths, lang, base, langs, home_html, main, jsonld, index)
         path, ' class="is-current" aria-current="page"' if path == paths[lang] else "", esc(name))
         for name, path in cfg["menu"])
     return TOPIC_PAGE.format(
-        menu=menu, skip_link=esc(cfg["dict"]["skip_link"]), org=esc(cfg["dict"]["org_unej"]),
+        lang_offer=lang_offer(), menu=menu, skip_link=esc(cfg["dict"]["skip_link"]), org=esc(cfg["dict"]["org_unej"]),
         lang=lang, url=base + paths[lang], home="/" + cfg["path"], locale=cfg["locale"], favicon=favicon,
         hreflang=hreflang, meta_title=esc(t["meta_title"]), description=esc(t["description"]),
         og_image=og_image, og_image_alt=esc(index[lang]["og_alt"].format(title=t["title"])),
@@ -960,6 +961,13 @@ def sync_hero(html, words):
         topic_art("leaf"), rows))
 
 
+def lang_offer():
+    """lang-offer.js as an inline script. It has to run before the page is first painted, so it
+    cannot be a separate file; the comments stay in the source."""
+    code = "\n".join(line for line in read("lang-offer.js").splitlines() if not line.lstrip().startswith("//"))
+    return "    <script>\n%s\n    </script>" % code.strip()
+
+
 def sync_block(html, name, body):
     """Replace what stands between the comments "name: ..." and "/name" in index.html."""
     block = re.compile(r"(<!-- %s: [^>]*-->\n).*?( *<!-- /%s -->)" % (name, name), re.S)
@@ -999,6 +1007,7 @@ def main():
             cfg["dict"]["topic_%s_p" % key] = theme[lang]["p"]
     source = sync_topic_cards(source, home_topics)
     source = sync_hero(source, langs[SOURCE_LANG]["dict"])
+    source = sync_block(source, "language offer", lang_offer())
 
     singles = [("topic_index_link", index), ("graph_link", graph)]
     for name, page in singles:

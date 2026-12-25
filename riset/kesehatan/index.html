@@ -33,7 +33,7 @@
     <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og/health-id.jpg" />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-sans-3-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-latin.woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css?v=64" />
+    <link rel="stylesheet" href="/style.css?v=65" />
     <script>
       (function () {
         var t = null;
@@ -177,6 +177,56 @@
         </button>
       </div>
     </nav>
+    <script>
+(() => {
+const LANG_OFFERS = {
+  id: ['Halaman ini tersedia dalam bahasa Indonesia.', 'Lihat dalam bahasa Indonesia', 'Tutup'],
+  en: ['This page is available in English.', 'View this page in English', 'Close'],
+  ja: ['このページは日本語でもご覧いただけます。', '日本語版を見る', '閉じる'],
+};
+const langLinks = document.querySelectorAll('.lang-toggle a[data-lang]');
+const languageSettled = () => {
+  try { return localStorage.getItem('lang-settled'); } catch (e) { return null; }
+};
+const settleLanguage = () => {
+  try { localStorage.setItem('lang-settled', '1'); } catch (e) {}
+};
+langLinks.forEach((a) => a.addEventListener('click', settleLanguage));
+
+const localLanguage = () => {
+  let zone = '';
+  try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  if (/^Asia\/(Jakarta|Pontianak|Makassar|Ujung_Pandang|Jayapura)$/.test(zone)) return 'id';
+  if (/^(Asia\/Tokyo|Japan)$/.test(zone)) return 'ja';
+  return /^(?!Etc\/)[A-Z]\w+\//.test(zone) ? 'en' : null;
+};
+const offered = localLanguage();
+const offerLink = Array.from(langLinks).find((a) => a.dataset.lang === offered);
+if (offerLink && offered !== document.documentElement.lang && !languageSettled()) {
+  const [text, action, close] = LANG_OFFERS[offered];
+  const bar = document.createElement('aside');
+  bar.className = 'lang-offer';
+  bar.lang = offered;
+  bar.setAttribute('aria-label', text);
+  bar.setAttribute('data-nosnippet', '');
+  const note = document.createElement('span');
+  note.textContent = text;
+  const go = document.createElement('a');
+  go.href = offerLink.getAttribute('href') + window.location.hash;
+  go.hreflang = offered;
+  go.textContent = action;
+  go.addEventListener('click', settleLanguage);
+  const shut = document.createElement('button');
+  shut.type = 'button';
+  shut.textContent = '×';
+  shut.title = close;
+  shut.setAttribute('aria-label', close);
+  shut.addEventListener('click', () => { settleLanguage(); bar.remove(); });
+  bar.append(note, go, shut);
+  document.querySelector('.site-nav').before(bar);
+}
+})();
+    </script>
     <main class="page topic-page" id="main">
       <p class="topic-back"><a href="/riset/">← Semua topik riset</a></p>
       <header class="topic-hero">
@@ -241,11 +291,11 @@
           <section class="topic-card topic-chart" aria-labelledby="c1-heading">
             <h3 id="c1-heading">Hasil model kanker payudara terbaik</h3>
             <p class="topic-paper-meta">Random forest dengan 20 fitur. Skala 0–100%.</p>
-            <table aria-labelledby="c1-heading">
-              <tr><th scope="row">Akurasi <span>semua tebakan yang benar</span></th><td><span class="bar-row"><span class="bar" style="width:97.4%"></span><span class="bar-value">97,37%</span></span></td></tr>
-              <tr><th scope="row">Presisi <span>tebakan positif yang benar</span></th><td><span class="bar-row"><span class="bar" style="width:95.8%"></span><span class="bar-value">95,83%</span></span></td></tr>
-              <tr><th scope="row">Recall <span>kasus positif yang ditemukan</span></th><td><span class="bar-row"><span class="bar" style="width:97.9%"></span><span class="bar-value">97,87%</span></span></td></tr>
-              <tr><th scope="row">F1-score <span>gabungan presisi dan recall</span></th><td><span class="bar-row"><span class="bar" style="width:96.8%"></span><span class="bar-value">96,84%</span></span></td></tr>
+            <table role="table" aria-labelledby="c1-heading">
+              <tr role="row"><th scope="row" role="rowheader">Akurasi <span>semua tebakan yang benar</span></th><td role="cell"><span class="bar-row"><span class="bar" style="width:97.4%"></span><span class="bar-value">97,37%</span></span></td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Presisi <span>tebakan positif yang benar</span></th><td role="cell"><span class="bar-row"><span class="bar" style="width:95.8%"></span><span class="bar-value">95,83%</span></span></td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Recall <span>kasus positif yang ditemukan</span></th><td role="cell"><span class="bar-row"><span class="bar" style="width:97.9%"></span><span class="bar-value">97,87%</span></span></td></tr>
+              <tr role="row"><th scope="row" role="rowheader">F1-score <span>gabungan presisi dan recall</span></th><td role="cell"><span class="bar-row"><span class="bar" style="width:96.8%"></span><span class="bar-value">96,84%</span></span></td></tr>
             </table>
             <p class="topic-paper-meta topic-source">Sumber: <a href="https://doi.org/10.31284/j.integer.2026.v11i1.7984" target="_blank" rel="noreferrer">Perbandingan Seleksi Fitur Sequential, Chi-Square, dan Embedded Pada Klasifikasi Penyakit Kanker Payudara Menggunakan Algoritma Random Forest</a></p>
           </section>
@@ -307,6 +357,6 @@
     <footer>
       <div>© <span id="year"></span> Muhammad Ariful Furqon&nbsp;— Universitas Jember · JAIST</div>
     </footer>
-    <script src="/script.js?v=36"></script>
+    <script src="/script.js?v=37"></script>
   </body>
 </html>

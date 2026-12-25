@@ -33,7 +33,7 @@
     <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og/forecasting-en.jpg" />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-sans-3-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-latin.woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css?v=64" />
+    <link rel="stylesheet" href="/style.css?v=65" />
     <script>
       (function () {
         var t = null;
@@ -201,6 +201,56 @@
         </button>
       </div>
     </nav>
+    <script>
+(() => {
+const LANG_OFFERS = {
+  id: ['Halaman ini tersedia dalam bahasa Indonesia.', 'Lihat dalam bahasa Indonesia', 'Tutup'],
+  en: ['This page is available in English.', 'View this page in English', 'Close'],
+  ja: ['このページは日本語でもご覧いただけます。', '日本語版を見る', '閉じる'],
+};
+const langLinks = document.querySelectorAll('.lang-toggle a[data-lang]');
+const languageSettled = () => {
+  try { return localStorage.getItem('lang-settled'); } catch (e) { return null; }
+};
+const settleLanguage = () => {
+  try { localStorage.setItem('lang-settled', '1'); } catch (e) {}
+};
+langLinks.forEach((a) => a.addEventListener('click', settleLanguage));
+
+const localLanguage = () => {
+  let zone = '';
+  try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  if (/^Asia\/(Jakarta|Pontianak|Makassar|Ujung_Pandang|Jayapura)$/.test(zone)) return 'id';
+  if (/^(Asia\/Tokyo|Japan)$/.test(zone)) return 'ja';
+  return /^(?!Etc\/)[A-Z]\w+\//.test(zone) ? 'en' : null;
+};
+const offered = localLanguage();
+const offerLink = Array.from(langLinks).find((a) => a.dataset.lang === offered);
+if (offerLink && offered !== document.documentElement.lang && !languageSettled()) {
+  const [text, action, close] = LANG_OFFERS[offered];
+  const bar = document.createElement('aside');
+  bar.className = 'lang-offer';
+  bar.lang = offered;
+  bar.setAttribute('aria-label', text);
+  bar.setAttribute('data-nosnippet', '');
+  const note = document.createElement('span');
+  note.textContent = text;
+  const go = document.createElement('a');
+  go.href = offerLink.getAttribute('href') + window.location.hash;
+  go.hreflang = offered;
+  go.textContent = action;
+  go.addEventListener('click', settleLanguage);
+  const shut = document.createElement('button');
+  shut.type = 'button';
+  shut.textContent = '×';
+  shut.title = close;
+  shut.setAttribute('aria-label', close);
+  shut.addEventListener('click', () => { settleLanguage(); bar.remove(); });
+  bar.append(note, go, shut);
+  document.querySelector('.site-nav').before(bar);
+}
+})();
+    </script>
     <main class="page topic-page" id="main">
       <p class="topic-back"><a href="/en/research/">← All research topics</a></p>
       <header class="topic-hero">
@@ -266,28 +316,28 @@
           <section class="topic-card topic-chart is-wide" aria-labelledby="c1-heading">
             <h3 id="c1-heading">Forecasting error across the studies (MAPE)</h3>
             <p class="topic-paper-meta">The shorter the bar, the smaller the error. The data differ, so this is not a ranking of methods.</p>
-            <table aria-labelledby="c1-heading">
-              <tr><th scope="row">KOTEM coffee <span>ARIMA-NN</span></th><td><span class="bar-row"><span class="bar" style="width:6.9%"></span><span class="bar-value">1.0%</span></span></td></tr>
-              <tr><th scope="row">Arabica Specialty <span>Extreme Learning Machine</span></th><td><span class="bar-row"><span class="bar" style="width:12.7%"></span><span class="bar-value">1.845%</span></span></td></tr>
-              <tr><th scope="row">Bulk cooking oil <span>Chen fuzzy time series</span></th><td><span class="bar-row"><span class="bar" style="width:32.8%"></span><span class="bar-value">4.77%</span></span></td></tr>
-              <tr><th scope="row">Green chili <span>Lee fuzzy time series</span></th><td><span class="bar-row"><span class="bar" style="width:46.2%"></span><span class="bar-value">6.72%</span></span></td></tr>
-              <tr><th scope="row">Kawah Ijen visitors, without 2020 <span>Holt-Winters</span></th><td><span class="bar-row"><span class="bar" style="width:61.8%"></span><span class="bar-value">9%</span></span></td></tr>
-              <tr><th scope="row">Indonesian inflation <span>Cheng fuzzy time series</span></th><td><span class="bar-row"><span class="bar" style="width:65.5%"></span><span class="bar-value">9.54%</span></span></td></tr>
-              <tr><th scope="row">White T-shirts <span>weighted moving average</span></th><td><span class="bar-row"><span class="bar" style="width:68.3%"></span><span class="bar-value">9.95%</span></span></td></tr>
-              <tr><th scope="row">Black T-shirts <span>weighted moving average</span></th><td><span class="bar-row"><span class="bar" style="width:68.5%"></span><span class="bar-value">9.97%</span></span></td></tr>
-              <tr><th scope="row">Arabica Wine <span>Extreme Learning Machine</span></th><td><span class="bar-row"><span class="bar" style="width:71.2%"></span><span class="bar-value">10.373%</span></span></td></tr>
-              <tr><th scope="row">Drugs, category 1 <span>exponential smoothing</span></th><td><span class="bar-row"><span class="bar" style="width:82.2%"></span><span class="bar-value">11.97%</span></span></td></tr>
-              <tr><th scope="row">Red chili <span>Lee fuzzy time series</span></th><td><span class="bar-row"><span class="bar" style="width:89.9%"></span><span class="bar-value">13.09%</span></span></td></tr>
-              <tr><th scope="row">Drugs, category 3 <span>exponential smoothing</span></th><td><span class="bar-row"><span class="bar" style="width:95.7%"></span><span class="bar-value">13.94%</span></span></td></tr>
-              <tr><th scope="row">Drugs, category 2 <span>exponential smoothing</span></th><td><span class="bar-row"><span class="bar" style="width:100.0%"></span><span class="bar-value">14.56%</span></span></td></tr>
+            <table role="table" aria-labelledby="c1-heading">
+              <tr role="row"><th scope="row" role="rowheader">KOTEM coffee <span>ARIMA-NN</span></th><td role="cell"><span class="bar-row"><span class="bar" style="width:6.9%"></span><span class="bar-value">1.0%</span></span></td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Arabica Specialty <span>Extreme Learning Machine</span></th><td role="cell"><span class="bar-row"><span class="bar" style="width:12.7%"></span><span class="bar-value">1.845%</span></span></td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Bulk cooking oil <span>Chen fuzzy time series</span></th><td role="cell"><span class="bar-row"><span class="bar" style="width:32.8%"></span><span class="bar-value">4.77%</span></span></td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Green chili <span>Lee fuzzy time series</span></th><td role="cell"><span class="bar-row"><span class="bar" style="width:46.2%"></span><span class="bar-value">6.72%</span></span></td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Kawah Ijen visitors, without 2020 <span>Holt-Winters</span></th><td role="cell"><span class="bar-row"><span class="bar" style="width:61.8%"></span><span class="bar-value">9%</span></span></td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Indonesian inflation <span>Cheng fuzzy time series</span></th><td role="cell"><span class="bar-row"><span class="bar" style="width:65.5%"></span><span class="bar-value">9.54%</span></span></td></tr>
+              <tr role="row"><th scope="row" role="rowheader">White T-shirts <span>weighted moving average</span></th><td role="cell"><span class="bar-row"><span class="bar" style="width:68.3%"></span><span class="bar-value">9.95%</span></span></td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Black T-shirts <span>weighted moving average</span></th><td role="cell"><span class="bar-row"><span class="bar" style="width:68.5%"></span><span class="bar-value">9.97%</span></span></td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Arabica Wine <span>Extreme Learning Machine</span></th><td role="cell"><span class="bar-row"><span class="bar" style="width:71.2%"></span><span class="bar-value">10.373%</span></span></td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Drugs, category 1 <span>exponential smoothing</span></th><td role="cell"><span class="bar-row"><span class="bar" style="width:82.2%"></span><span class="bar-value">11.97%</span></span></td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Red chili <span>Lee fuzzy time series</span></th><td role="cell"><span class="bar-row"><span class="bar" style="width:89.9%"></span><span class="bar-value">13.09%</span></span></td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Drugs, category 3 <span>exponential smoothing</span></th><td role="cell"><span class="bar-row"><span class="bar" style="width:95.7%"></span><span class="bar-value">13.94%</span></span></td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Drugs, category 2 <span>exponential smoothing</span></th><td role="cell"><span class="bar-row"><span class="bar" style="width:100.0%"></span><span class="bar-value">14.56%</span></span></td></tr>
             </table>
           </section>
           <section class="topic-card topic-chart" aria-labelledby="c2-heading">
             <h3 id="c2-heading">The effect of 2020 on the Kawah Ijen forecast</h3>
             <p class="topic-paper-meta">MAPE of the same method, with and without the 2020 data.</p>
-            <table aria-labelledby="c2-heading">
-              <tr><th scope="row">Without 2020</th><td><span class="bar-row"><span class="bar" style="width:4.3%"></span><span class="bar-value">9%</span></span></td></tr>
-              <tr><th scope="row">With 2020</th><td><span class="bar-row"><span class="bar bar-other" style="width:100.0%"></span><span class="bar-value">209%</span></span></td></tr>
+            <table role="table" aria-labelledby="c2-heading">
+              <tr role="row"><th scope="row" role="rowheader">Without 2020</th><td role="cell"><span class="bar-row"><span class="bar" style="width:4.3%"></span><span class="bar-value">9%</span></span></td></tr>
+              <tr role="row"><th scope="row" role="rowheader">With 2020</th><td role="cell"><span class="bar-row"><span class="bar bar-other" style="width:100.0%"></span><span class="bar-value">209%</span></span></td></tr>
             </table>
             <p class="topic-paper-meta topic-source">Source: <a href="https://doi.org/10.24176/simet.v14i2.9549" target="_blank" rel="noreferrer">Implementasi Metode Holt-Winters Multiplicative pada Sistem Peramalan Pengunjung Objek Wisata Kawah Ijen Kabupaten Bondowoso</a></p>
           </section>
@@ -353,6 +403,6 @@
     <footer>
       <div>© <span id="year"></span> Muhammad Ariful Furqon&nbsp;— University of Jember · JAIST</div>
     </footer>
-    <script src="/script.js?v=36"></script>
+    <script src="/script.js?v=37"></script>
   </body>
 </html>

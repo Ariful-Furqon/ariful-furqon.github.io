@@ -33,7 +33,7 @@
     <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og/graph-learning-ja.jpg" />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-sans-3-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-latin.woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css?v=64" />
+    <link rel="stylesheet" href="/style.css?v=65" />
     <script>
       (function () {
         var t = null;
@@ -176,6 +176,56 @@
         </button>
       </div>
     </nav>
+    <script>
+(() => {
+const LANG_OFFERS = {
+  id: ['Halaman ini tersedia dalam bahasa Indonesia.', 'Lihat dalam bahasa Indonesia', 'Tutup'],
+  en: ['This page is available in English.', 'View this page in English', 'Close'],
+  ja: ['このページは日本語でもご覧いただけます。', '日本語版を見る', '閉じる'],
+};
+const langLinks = document.querySelectorAll('.lang-toggle a[data-lang]');
+const languageSettled = () => {
+  try { return localStorage.getItem('lang-settled'); } catch (e) { return null; }
+};
+const settleLanguage = () => {
+  try { localStorage.setItem('lang-settled', '1'); } catch (e) {}
+};
+langLinks.forEach((a) => a.addEventListener('click', settleLanguage));
+
+const localLanguage = () => {
+  let zone = '';
+  try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  if (/^Asia\/(Jakarta|Pontianak|Makassar|Ujung_Pandang|Jayapura)$/.test(zone)) return 'id';
+  if (/^(Asia\/Tokyo|Japan)$/.test(zone)) return 'ja';
+  return /^(?!Etc\/)[A-Z]\w+\//.test(zone) ? 'en' : null;
+};
+const offered = localLanguage();
+const offerLink = Array.from(langLinks).find((a) => a.dataset.lang === offered);
+if (offerLink && offered !== document.documentElement.lang && !languageSettled()) {
+  const [text, action, close] = LANG_OFFERS[offered];
+  const bar = document.createElement('aside');
+  bar.className = 'lang-offer';
+  bar.lang = offered;
+  bar.setAttribute('aria-label', text);
+  bar.setAttribute('data-nosnippet', '');
+  const note = document.createElement('span');
+  note.textContent = text;
+  const go = document.createElement('a');
+  go.href = offerLink.getAttribute('href') + window.location.hash;
+  go.hreflang = offered;
+  go.textContent = action;
+  go.addEventListener('click', settleLanguage);
+  const shut = document.createElement('button');
+  shut.type = 'button';
+  shut.textContent = '×';
+  shut.title = close;
+  shut.setAttribute('aria-label', close);
+  shut.addEventListener('click', () => { settleLanguage(); bar.remove(); });
+  bar.append(note, go, shut);
+  document.querySelector('.site-nav').before(bar);
+}
+})();
+    </script>
     <main class="page topic-page" id="main">
       <p class="topic-back"><a href="/ja/research/">← 研究テーマ一覧</a></p>
       <header class="topic-hero">
@@ -242,23 +292,23 @@
           <section class="topic-card topic-chart" aria-labelledby="c1-heading">
             <h3 id="c1-heading">モデルの大きさ（パラメータ数）</h3>
             <p class="topic-paper-meta">性能は同等ですが、LSTMのモデルは約4倍の大きさです。</p>
-            <table aria-labelledby="c1-heading">
-              <tr><th scope="row">sum集約</th><td><span class="bar-row"><span class="bar" style="width:25.9%"></span><span class="bar-value">46,528</span></span></td></tr>
-              <tr><th scope="row">LSTM集約</th><td><span class="bar-row"><span class="bar bar-other" style="width:100.0%"></span><span class="bar-value">179,648</span></span></td></tr>
+            <table role="table" aria-labelledby="c1-heading">
+              <tr role="row"><th scope="row" role="rowheader">sum集約</th><td role="cell"><span class="bar-row"><span class="bar" style="width:25.9%"></span><span class="bar-value">46,528</span></span></td></tr>
+              <tr role="row"><th scope="row" role="rowheader">LSTM集約</th><td role="cell"><span class="bar-row"><span class="bar bar-other" style="width:100.0%"></span><span class="bar-value">179,648</span></span></td></tr>
             </table>
             <p class="topic-paper-meta topic-source">出典： <a href="https://doi.org/10.14710/jmasif.17.2.87838" target="_blank" rel="noreferrer">An Empirical Evaluation of MetaPath2Vec Initialization and GraphSAGE Aggregation for Link Prediction in Sparse Bipartite Knowledge Graphs</a></p>
           </section>
           <section class="topic-card topic-chart" aria-labelledby="c2-heading">
             <h3 id="c2-heading">マルチモーダル手法の報告内容</h3>
             <p class="topic-paper-meta">サーベイ対象の手法数。</p>
-            <table aria-labelledby="c2-heading">
-              <tr><th scope="row">対象とした全手法</th><td><span class="bar-row"><span class="bar" style="width:100.0%"></span><span class="bar-value">194</span></span></td></tr>
-              <tr><th scope="row">計算コストを報告</th><td><span class="bar-row"><span class="bar bar-other" style="width:36.1%"></span><span class="bar-value">70</span></span></td></tr>
-              <tr><th scope="row">劣化したモダリティで検証</th><td><span class="bar-row"><span class="bar bar-other" style="width:20.6%"></span><span class="bar-value">40</span></span></td></tr>
+            <table role="table" aria-labelledby="c2-heading">
+              <tr role="row"><th scope="row" role="rowheader">対象とした全手法</th><td role="cell"><span class="bar-row"><span class="bar" style="width:100.0%"></span><span class="bar-value">194</span></span></td></tr>
+              <tr role="row"><th scope="row" role="rowheader">計算コストを報告</th><td role="cell"><span class="bar-row"><span class="bar bar-other" style="width:36.1%"></span><span class="bar-value">70</span></span></td></tr>
+              <tr role="row"><th scope="row" role="rowheader">劣化したモダリティで検証</th><td role="cell"><span class="bar-row"><span class="bar bar-other" style="width:20.6%"></span><span class="bar-value">40</span></span></td></tr>
             </table>
             <p class="topic-paper-meta topic-source">出典： <a href="https://doi.org/10.2139/ssrn.7782600" target="_blank" rel="noreferrer">Multimodal Knowledge Representation in Knowledge Graphs: Methods, Challenges, and Future Directions</a></p>
           </section>
-          <section class="topic-card topic-notes" aria-labelledby="notes-heading">
+          <section class="topic-card topic-notes is-wide" aria-labelledby="notes-heading">
             <h3 id="notes-heading">補足と限界</h3>
             <ul>
               <li>学習データと検証データの性能差が最も大きかったのは、MetaPath2Vecとmean集約の組み合わせでした（0.431）。学習データへの過剰適合を示しています。</li>
@@ -266,7 +316,7 @@
               <li>マルチモーダルのサーベイで挙げた5つの課題は、モダリティの欠損、ノイズの多いモダリティ、モダリティの不均衡、意味の不整合、スケーラビリティです。</li>
             </ul>
           </section>
-          <section class="topic-card topic-terms" aria-labelledby="terms-heading">
+          <section class="topic-card topic-terms is-wide" aria-labelledby="terms-heading">
             <h3 id="terms-heading">用語</h3>
             <dl>
               <div><dt>リンク予測</dt><dd>グラフにまだ記録されていない関係を推測すること。例えば、薬草の別の効能を予測します。</dd></div>
@@ -315,6 +365,6 @@
     <footer>
       <div>© <span id="year"></span> Muhammad Ariful Furqon&nbsp;— ジェンベル大学 · JAIST</div>
     </footer>
-    <script src="/script.js?v=36"></script>
+    <script src="/script.js?v=37"></script>
   </body>
 </html>
