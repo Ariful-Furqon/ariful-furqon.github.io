@@ -355,6 +355,7 @@ TOPIC_PAGE = """<!doctype html>
         <div class="lang-toggle" role="group" aria-label="{language_label}">
           {switcher}
         </div>
+{cv_button}
         <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="{theme_label}" title="{theme_label}">
           <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
           <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-15 1.8 3h-3.6L12 2zm0 20-1.8-3h3.6L12 22zM2 12l3-1.8v3.6L2 12zm20 0-3 1.8v-3.6l3 1.8zM4.9 4.9l3.4.6-2.1 2.7-1.3-3.3zm14.2 14.2-3.4-.6 2.1-2.7 1.3 3.3zM19.1 4.9l-1.3 3.3-2.1-2.7 3.4-.6zM4.9 19.1l1.3-3.3 2.1 2.7-3.4.6z" /></svg>
@@ -678,6 +679,14 @@ def og_path(key, lang):
     return path
 
 
+def cv_button(home_html, lang, cfg):
+    """The home page's CV button, for the CV in the page's language."""
+    button = re.search(r'[ \t]*<a class="cv-print".*?</a>', home_html, re.S).group(0)
+    button = button.replace("CV-%s.pdf" % SOURCE_LANG, "CV-%s.pdf" % lang)
+    button = re.sub(r'(aria-label|title)="[^"]*"', lambda m: '%s="%s"' % (m.group(1), esc(cfg["meta"]["cv_label"])), button)
+    return translate_marked_text(button, cfg["dict"])
+
+
 def topic_page(key, t, paths, lang, base, langs, home_html, main, jsonld, index):
     """The shared page around a topic's <main>: head metadata, menu, footer."""
     cfg = langs[lang]
@@ -708,7 +717,8 @@ def topic_page(key, t, paths, lang, base, langs, home_html, main, jsonld, index)
         og_image=og_image, og_image_alt=esc(index[lang]["og_alt"].format(title=t["title"])),
         stylesheet="/" + stylesheet, script="/" + script, switcher=switcher,
         jsonld="      " + json.dumps(jsonld, ensure_ascii=False, indent=2).replace("\n", "\n      "),
-        nav_label=esc(cfg["meta"]["nav_label"]), home_label=esc(cfg["meta"]["home_label"]), language_label=esc(cfg["meta"]["language_label"]),
+        nav_label=esc(cfg["meta"]["nav_label"]), home_label=esc(cfg["meta"]["home_label"]),
+        cv_button=cv_button(home_html, lang, cfg), language_label=esc(cfg["meta"]["language_label"]),
         theme_label=esc(cfg["meta"]["theme_label"]), main=main)
 
 
