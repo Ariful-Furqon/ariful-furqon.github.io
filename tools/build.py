@@ -349,7 +349,7 @@ TOPIC_PAGE = """<!doctype html>
       <div class="nav-inner">
         <a class="nav-logo" href="{home}" aria-label="Muhammad Ariful Furqon">MAF</a>
         <ul class="nav-links">
-          <li><a href="{home}">Muhammad Ariful Furqon</a></li>
+          <li><a href="{home}">{home_label}</a></li>
 {menu}
         </ul>
         <div class="lang-toggle" role="group" aria-label="{language_label}">
@@ -710,7 +710,7 @@ def topic_page(key, t, paths, lang, base, langs, home_html, main, jsonld, index)
         og_image=og_image, og_image_alt=esc(index[lang]["og_alt"].format(title=t["title"])),
         stylesheet="/" + stylesheet, script="/" + script, switcher=switcher,
         jsonld="      " + json.dumps(jsonld, ensure_ascii=False, indent=2).replace("\n", "\n      "),
-        nav_label=esc(cfg["meta"]["nav_label"]), language_label=esc(cfg["meta"]["language_label"]),
+        nav_label=esc(cfg["meta"]["nav_label"]), home_label=esc(cfg["meta"]["home_label"]), language_label=esc(cfg["meta"]["language_label"]),
         theme_label=esc(cfg["meta"]["theme_label"]), main=main)
 
 

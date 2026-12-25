@@ -27,6 +27,7 @@
         "pub_toggle_show": "Tampilkan semua 57 publikasi ▾",
         "pub_toggle_hide": "Tampilkan lebih sedikit ▴",
         "nav_label": "Utama",
+        "home_label": "Beranda",
         "language_label": "Bahasa",
         "cv_label": "Unduh CV (PDF)",
         "sitemap_caption": "Muhammad Ariful Furqon — dosen Informatika Universitas Jember, mahasiswa doktoral di JAIST"
@@ -205,6 +206,7 @@
         "pub_toggle_show": "Show all 57 publications ▾",
         "pub_toggle_hide": "Show fewer ▴",
         "nav_label": "Main",
+        "home_label": "Home",
         "language_label": "Language",
         "cv_label": "Download CV (PDF)",
         "sitemap_caption": "Muhammad Ariful Furqon — informatics lecturer at the University of Jember, PhD student at JAIST"
@@ -383,6 +385,7 @@
         "pub_toggle_show": "全57件の論文を表示 ▾",
         "pub_toggle_hide": "表示を減らす ▴",
         "nav_label": "メイン",
+        "home_label": "ホーム",
         "language_label": "言語",
         "cv_label": "CV をダウンロード（PDF）",
         "sitemap_caption": "Muhammad Ariful Furqon — ジェンベル大学情報学科助教、JAIST博士課程在学中"
