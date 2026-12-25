@@ -33,7 +33,7 @@
     <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og/graph-learning-ja.jpg" />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-sans-3-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-latin.woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css?v=74" />
+    <link rel="stylesheet" href="/style.css?v=75" />
     <script>
       (function () {
         var t = null;
@@ -231,7 +231,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       <header class="topic-hero">
         <div class="topic-hero-text">
           <h1>知識表現とグラフ学習</h1>
-          <p class="topic-lead">知識をグラフとしてどう表現すべきか、そしてモデルの学習に本当に役立つものは何か。このテーマでは、手法のサーベイ、実験、特定分野のグラフモデリングに取り組んでいます。</p>
+          <p class="topic-lead">知識をどのようにグラフにまとめるべきか、モデルの学習に何が役立つのか。このテーマでは、サーベイ、実験、特定分野への応用に取り組んでいます。</p>
         </div>
         <svg class="topic-art" viewBox="0 0 260 200" aria-hidden="true">
           <g stroke="rgba(255,255,255,.45)" stroke-width="2" fill="none">
@@ -258,21 +258,20 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       <div class="topic-grid">
         <section class="topic-card" aria-labelledby="s1-heading">
           <h2 id="s1-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><circle cx="19" cy="17" r="1.8"/><path d="M8.3 6.4l7.2.4M7.3 8.2l3.6 7.6M16.9 9.2l-3.8 6.6M14.5 18l2.7-.7"/></svg></span>マルチモーダルな知識表現</h2>
-          <p>マルチモーダルナレッジグラフは、構造、テキスト、画像などの情報を統合します。このサーベイではPRISMAガイドラインに従い、手法を埋め込み、融合、アテンション、対照学習の4つのパラダイムに整理しました。</p>
-          <p>対象とした194手法のうち、モダリティを意図的に劣化させて性能を検証したものは40件、計算コストを報告したものは70件にとどまります。5つの未解決課題を分析し、4つの研究の方向性を示しました。</p>
+          <p>マルチモーダルナレッジグラフは、グラフの構造、テキスト、画像などを組み合わせたものです。このサーベイでは、手法を埋め込み、融合、アテンション、対照学習の4つに分類しました。</p>
+          <p>多くの手法は、質の低いデータでの検証を行っておらず、計算コストも報告していません。</p>
         </section>
         <section class="topic-card" aria-labelledby="s2-heading">
           <h2 id="s2-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-3M12 16V9M17 16V6"/><path d="M5 10l5-4 4 3 6-5"/></svg></span>疎なグラフにおけるリンク予測</h2>
-          <p>伝統的な薬用植物のグラフ（薬草99、効能111、関係488）を用いて、ランダム初期化とMetaPath2Vecを、GraphSAGEの4種類の集約関数で比較しました。平均逆順位（MRR）はランダム初期化のほうが高い結果でした（0.134対0.122）。</p>
-          <p>パラメータ数46,528のsum集約は、179,648のLSTM集約と同等の性能を示しました。小規模なグラフでは、複雑なモデルが必ずしも優れているわけではありません。</p>
+          <p>伝統的な薬用植物のグラフで、ランダムな初期表現とMetaPath2Vecを比較しました。ランダムのほうが良い結果となり、単純なモデルが約4倍の規模のモデルと同等の性能を示しました。</p>
         </section>
         <section class="topic-card" aria-labelledby="s3-heading">
           <h2 id="s3-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>医療分野のナレッジグラフ</h2>
-          <p>3つのデータベースから収集した3年間の論文867件を計量書誌学的に分析し、医療分野におけるナレッジグラフモデリングの動向を可視化して、研究テーマを提案しました。</p>
+          <p>この計量書誌分析では、医療分野におけるナレッジグラフの動向を整理し、今後の研究テーマを提案しました。</p>
         </section>
         <section class="topic-card" aria-labelledby="s4-heading">
           <h2 id="s4-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M6 9.5V19h12V9.5M3 19h18M10 19v-5h4v5"/></svg></span>マレー建築のグラフ化</h2>
-          <p>マレー建築のデジタル保存を支援するため、BIMソフトウェアから出力したIFC（Industry Foundation Classes）データを解析し、メタデータと建物のオブジェクトをグラフデータベースとしてモデル化しました。</p>
+          <p>マレー建築のデジタル保存を支援するため、BIMソフトウェアの建物データ（IFC）をグラフデータベースに変換しました。</p>
         </section>
       </div>
       <section class="topic-method" aria-labelledby="method-heading">
@@ -311,9 +310,9 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
           <section class="topic-card topic-notes is-wide" aria-labelledby="notes-heading">
             <h3 id="notes-heading">補足と限界</h3>
             <ul>
-              <li>学習データと検証データの性能差が最も大きかったのは、MetaPath2Vecとmean集約の組み合わせでした（0.431）。学習データへの過剰適合を示しています。</li>
-              <li>6層のモデルでは、点どうしの表現がほぼ同じになりました（コサイン類似度0.975）。ただし、層を増やすほど性能が下がり続けたわけではありません。</li>
-              <li>マルチモーダルのサーベイで挙げた5つの課題は、モダリティの欠損、ノイズの多いモダリティ、モダリティの不均衡、意味の不整合、スケーラビリティです。</li>
+              <li>MetaPath2Vecとmean集約の組み合わせは、学習データに最も過剰適合しやすい結果でした。</li>
+              <li>6層のモデルでは各点の表現がほぼ同じになりましたが、層を増やすほど性能が下がり続けたわけではありません。</li>
+              <li>マルチモーダルのサーベイで挙げた課題は、データの欠損、ノイズ、データの種類の偏り、意味の不整合、スケーラビリティの5つです。</li>
             </ul>
           </section>
           <section class="topic-card topic-terms is-wide" aria-labelledby="terms-heading">
@@ -330,12 +329,50 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       <section aria-labelledby="papers-heading">
         <h2 id="papers-heading">関連論文</h2>
         <ol class="topic-papers topic-papers-card">
-          <li><a href="https://doi.org/10.2139/ssrn.7782600" target="_blank" rel="noreferrer">Multimodal Knowledge Representation in Knowledge Graphs: Methods, Challenges, and Future Directions</a><span class="topic-paper-meta">SSRN Preprint, 2026</span></li>
-          <li><a href="https://doi.org/10.14710/jmasif.17.2.87838" target="_blank" rel="noreferrer">An Empirical Evaluation of MetaPath2Vec Initialization and GraphSAGE Aggregation for Link Prediction in Sparse Bipartite Knowledge Graphs</a><span class="topic-paper-meta">Jurnal Masyarakat Informatika, 2026</span></li>
-          <li><a href="https://doi.org/10.35143/jkt.v8i1.5373" target="_blank" rel="noreferrer">Knowledge Graph Modeling in Healthcare: A Bibliometric Analysis</a><span class="topic-paper-meta">Jurnal Komputer Terapan, 2022</span></li>
-          <li><a href="https://doi.org/10.38027/iccaua2021139n7" target="_blank" rel="noreferrer">Graph Database Modelling on Malay Architecture IFC Data</a><span class="topic-paper-meta">4th International Conference of Contemporary Affairs in Architecture and Urbanism (ICCAUA-2021), 2021</span></li>
+          <li><a href="https://doi.org/10.2139/ssrn.7782600" target="_blank" rel="noreferrer">Multimodal Knowledge Representation in Knowledge Graphs: Methods, Challenges, and Future Directions</a><span class="topic-paper-meta">SSRN Preprint, 2026</span><span class="paper-acts"></span></li>
+          <li><a href="https://doi.org/10.14710/jmasif.17.2.87838" target="_blank" rel="noreferrer">An Empirical Evaluation of MetaPath2Vec Initialization and GraphSAGE Aggregation for Link Prediction in Sparse Bipartite Knowledge Graphs</a><span class="topic-paper-meta">Jurnal Masyarakat Informatika, 2026</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 3</span></span></li>
+          <li><a href="https://doi.org/10.35143/jkt.v8i1.5373" target="_blank" rel="noreferrer">Knowledge Graph Modeling in Healthcare: A Bibliometric Analysis</a><span class="topic-paper-meta">Jurnal Komputer Terapan, 2022</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 4</span></span></li>
+          <li><a href="https://doi.org/10.38027/iccaua2021139n7" target="_blank" rel="noreferrer">Graph Database Modelling on Malay Architecture IFC Data</a><span class="topic-paper-meta">4th International Conference of Contemporary Affairs in Architecture and Urbanism (ICCAUA-2021), 2021</span><span class="paper-acts"></span></li>
         </ol>
       </section>
+      <section aria-labelledby="records-heading">
+        <h2 id="records-heading">研究助成と知的財産</h2>
+        <div class="topic-grid">
+          <div class="topic-card topic-records">
+            <h3>研究助成</h3>
+            <ul class="grant-list">
+              <li><span class="item-title">農業ビッグデータ管理のためのグラフ検索拡張生成（Graph RAG）質問応答システム</span><span class="year">2026</span></li>
+              <li><span class="item-title">グラフベースモデルを用いた機械学習の農業データ分類への応用</span><span class="year">2025</span></li>
+              <li><span class="item-title">植物病害虫を同定するための知識グラフの設計と構築</span><span class="year">2022</span></li>
+            </ul>
+          </div>
+          <div class="topic-card topic-records">
+            <h3>知的財産</h3>
+            <ul class="grant-list">
+              <li><span class="item-title">VSD知識グラフのプロトタイプ – Neo4j Aura上のGraphRAG</span><span class="year">2026</span></li>
+              <li><span class="item-title">イネ病害虫のディープ知識グラフ</span><span class="year">2023</span></li>
+              <li><span class="item-title">植物病害虫診断のための知識グラフ</span><span class="year">2022</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+        <dialog class="cite-dialog" id="cite-dialog" aria-labelledby="cite-title">
+          <h3 id="cite-title" data-i18n="cite_title">この論文を引用 (BibTeX)</h3>
+          <pre class="cite-bib" id="cite-bib" tabindex="0"></pre>
+          <div class="cite-actions">
+            <button type="button" class="chip chip-primary" id="cite-copy"><span data-i18n="cite_copy">コピー</span></button>
+            <a class="chip" id="cite-download" href="#" download="citation.bib"><span data-i18n="cite_download">.bib をダウンロード</span></a>
+            <button type="button" class="chip" id="cite-close"><span data-i18n="cite_close">閉じる</span></button>
+          </div>
+          <span hidden id="cite-btn-tpl" data-i18n="cite_btn">引用</span>
+          <span hidden id="cites-tpl" data-i18n="cites_label">被引用 {n}</span>
+          <span hidden id="cites-one-tpl" data-i18n="cites_one">被引用 1</span>
+          <span hidden id="cites-title-tpl" data-i18n="cites_title">OpenAlex による被引用数（毎週更新）</span>
+          <span hidden id="pdf-btn-tpl" data-i18n="pdf_btn">PDF</span>
+          <span hidden id="pdf-title-tpl" data-i18n="pdf_title">PDF をダウンロード（オープンアクセス）</span>
+          <span hidden id="cite-copied-tpl" data-i18n="cite_copied">コピーしました ✓</span>
+          <span hidden id="cite-error-tpl" data-i18n="cite_error">この論文の BibTeX はまだありません。</span>
+        </dialog>
       <div class="graph-banner">
         <div>
           <h2>論文グラフ</h2>
@@ -365,6 +402,6 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
     <footer>
       <div>© <span id="year"></span> Muhammad&nbsp;Ariful&nbsp;Furqon&nbsp;— ジェンベル大学 · JAIST</div>
     </footer>
-    <script src="/script.js?v=38"></script>
+    <script src="/script.js?v=39"></script>
   </body>
 </html>

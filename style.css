@@ -580,15 +580,15 @@ li:last-child { margin-bottom: 0; }
   border-radius: 999px; vertical-align: 1px;
   font-variant-numeric: tabular-nums; cursor: help;
 }
-.pub-list li > a.pdf-btn, .pub-selected-list li > a.pdf-btn {
+.pub-list li > a.pdf-btn, .pub-selected-list li > a.pdf-btn, .paper-acts a.pdf-btn {
   display: inline-block; margin-right: 5px; padding: 0 10px;
   font-size: .74rem; font-weight: 600; line-height: 24px;
   color: var(--link); border: 1px solid var(--line); border-radius: 999px;
   vertical-align: 1px; text-decoration: none;
   transition: background .15s ease, border-color .15s ease, color .15s ease;
 }
-.pub-list li > a.pdf-btn:hover, .pub-selected-list li > a.pdf-btn:hover,
-.pub-list li > a.pdf-btn:focus-visible, .pub-selected-list li > a.pdf-btn:focus-visible {
+.pub-list li > a.pdf-btn:hover, .pub-selected-list li > a.pdf-btn:hover, .paper-acts a.pdf-btn:hover,
+.pub-list li > a.pdf-btn:focus-visible, .pub-selected-list li > a.pdf-btn:focus-visible, .paper-acts a.pdf-btn:focus-visible {
   background: var(--accent); border-color: var(--accent); color: var(--on-accent);
 }
 
@@ -979,9 +979,34 @@ html:not([data-theme]) :is(#theme-toggle, #pub-toggle) { display: none; }
   width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft); color: var(--accent);
   font-size: .8rem; font-weight: 700;
 }
-.topic-papers-card a { font-weight: 600; color: var(--ink); border-color: transparent; }
-.topic-papers-card a::after { content: "\00a0↗"; font-weight: 400; color: var(--muted); }
-.topic-papers-card a:hover { color: var(--link); border-color: var(--link); }
+.topic-papers-card li > a { font-weight: 600; color: var(--ink); border-color: transparent; }
+.topic-papers-card li > a::after { content: "\00a0↗"; font-weight: 400; color: var(--muted); }
+.topic-papers-card li > a:hover { color: var(--link); border-color: var(--link); }
+/* Index, citations, PDF and Cite. The height is kept before script.js fills the row. */
+.paper-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 26px; margin-top: 6px; }
+.paper-acts > * { margin: 0 !important; }
+/* Grants and IP records that belong to the topic. */
+.topic-records .grant-list { margin: 10px 0 0; padding: 0; list-style: none; border: 0; background: none; box-shadow: none; }
+.topic-records > .grant-list:first-child { margin-top: 0; }
+.topic-records .grant-list li { margin: 0; padding: 10px 0; line-height: 1.5; }
+.topic-records .grant-list li + li { border-top: 1px solid var(--line); }
+.topic-records .grant-list li::before { content: none; }
+.topic-records .grant-list li:last-child { padding-bottom: 0; }
+/* All topics: the main focus has the first row, then two cards, then three. */
+.topic-index { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.topic-index .topic-card { grid-column: span 2; }
+.topic-index .topic-card:nth-child(2), .topic-index .topic-card:nth-child(3) { grid-column: span 3; }
+.topic-index .topic-card.is-main { grid-column: 1 / -1; border-color: var(--accent); }
+.topic-index .is-main h2 { font-size: 1.5rem; }
+.topic-index .is-main > p { max-width: 70ch; }
+.topic-index .is-main > .topic-focus {
+  align-self: flex-start; margin: 0 0 14px; padding: 3px 12px; border-radius: 999px; background: var(--accent); color: var(--on-accent);
+  font-size: .82rem; font-weight: 700; line-height: 1.6;
+}
+.topic-figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 24px; margin: 8px 0 20px; padding: 0; list-style: none; }
+.topic-figures li { margin: 0; padding-left: 14px; border-left: 3px solid var(--accent-soft); }
+.topic-figures strong { display: block; font-family: "Source Serif 4", "Serif Stand-in", Georgia, serif; font-size: 1.5rem; line-height: 1.2; color: var(--accent); }
+.topic-figures span { display: block; margin-top: 2px; font-size: .88rem; line-height: 1.4; color: var(--muted); }
 /* One study step by step. */
 .topic-steps {
   counter-reset: step; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0 22px;
@@ -1283,6 +1308,8 @@ html:not([data-theme]) :is(#theme-toggle, #pub-toggle) { display: none; }
 @media (max-width: 860px) {
   .topic-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .topic-grid { grid-template-columns: minmax(0, 1fr); }
+  .topic-index .topic-card.topic-card { grid-column: 1; }
+  .topic-figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .topic-others { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .topic-steps { grid-auto-flow: row; }
   .topic-notes.is-wide ul { display: block; }
@@ -1364,7 +1391,7 @@ html:not([data-theme]) :is(#theme-toggle, #pub-toggle) { display: none; }
   .topic-papers-card { padding: 0; border: none; }
   .topic-papers-card li { padding: 6px 0 6px 28px; break-inside: avoid; }
   .topic-papers-card li::before { top: 6px; width: auto; height: auto; background: none; }
-  .topic-papers-card a::after { content: none; }
+  .topic-papers-card li > a::after { content: none; }
   .topic-others { display: block; }
   .topic-others a { display: inline; padding: 0; border: none; font-weight: 400; }
   .graph-group { border: none; break-inside: avoid; }

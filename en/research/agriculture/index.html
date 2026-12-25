@@ -33,7 +33,7 @@
     <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og/agriculture-en.jpg" />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-sans-3-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-latin.woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css?v=74" />
+    <link rel="stylesheet" href="/style.css?v=75" />
     <script>
       (function () {
         var t = null;
@@ -267,7 +267,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       <header class="topic-hero">
         <div class="topic-hero-text">
           <h1>Knowledge Graphs and AI for Agriculture</h1>
-          <p class="topic-lead">My research asks how knowledge graphs and graph neural networks (GNNs) can help Indonesian farmers: diagnosing crop pests and diseases, forecasting harvests, and bringing these tools to the field.</p>
+          <p class="topic-lead">My research uses knowledge graphs and graph neural networks (GNNs) to help Indonesian farmers identify crop pests and diseases and forecast harvests.</p>
         </div>
         <svg class="topic-art" viewBox="0 0 260 200" aria-hidden="true">
           <g stroke="rgba(255,255,255,.45)" stroke-width="2" fill="none">
@@ -294,20 +294,22 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       <div class="topic-grid">
         <section class="topic-card" aria-labelledby="s1-heading">
           <h2 id="s1-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z"/><path d="M5 19l8-8"/></svg></span>Diagnosing crop pests and diseases</h2>
-          <p>I built a knowledge graph of rice pests and diseases (2023) and developed it into RiceDKG, an expert system that combines the knowledge graph with an LSTM network to diagnose from symptom patterns. RiceDKG diagnosed 21 of 25 test cases correctly (84% accuracy) against expert judgement.</p>
-          <p>For cocoa, a hybrid CNN–GNN framework recognises vascular streak dieback (VSD) from 1,000 leaf photographs taken in plantations in Jember Regency, reaching 95.2% validation accuracy and an AUC of about 0.94. For bananas, an expert system based on forward chaining and certainty factors covers 10 pests and diseases with 37 symptoms.</p>
+          <p>For rice, I built a knowledge graph of pests and diseases and developed it into RiceDKG. This expert system uses an LSTM network to diagnose diseases from symptom patterns.</p>
+          <p>For cocoa, a CNN combined with a GNN recognises vascular streak dieback (VSD) from leaf photographs. For bananas, a rule-based expert system covers 10 pests and diseases with 37 symptoms.</p>
         </section>
         <section class="topic-card" aria-labelledby="s2-heading">
           <h2 id="s2-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-3M12 16V9M17 16V6"/><path d="M5 10l5-4 4 3 6-5"/></svg></span>Forecasting harvests</h2>
-          <p>Agri-GNN represents Indonesia's annual rice yields as a temporal graph and estimates its own uncertainty with Monte Carlo dropout. It reached an RMSE of 0.314, better than linear regression (0.498) and ARIMA (0.579). A systematic review of 20 studies (2015–2025) shows deep and hybrid models increasingly dominating crop-yield prediction from remote-sensing data.</p>
+          <p>Agri-GNN forecasts Indonesia's annual rice yields by treating the data as a graph. It also estimates how certain each forecast is.</p>
+          <p>A review of 20 studies shows that deep learning and hybrid models are used more and more to predict crop yields from remote-sensing data.</p>
         </section>
         <section class="topic-card" aria-labelledby="s3-heading">
           <h2 id="s3-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><circle cx="19" cy="17" r="1.8"/><path d="M8.3 6.4l7.2.4M7.3 8.2l3.6 7.6M16.9 9.2l-3.8 6.6M14.5 18l2.7-.7"/></svg></span>Graph learning on small knowledge graphs</h2>
-          <p>Domain knowledge graphs are usually small and sparse. On a graph of traditional herbal medicine (99 herbs, 111 indications, 488 links) I showed that richer initialisation, more complex aggregators and deeper models do not automatically do better. I am also studying multimodal knowledge representation in knowledge graphs (2026).</p>
+          <p>Knowledge graphs for a specific field are usually small, with few links. On a graph of medicinal plants, I found that a more complex model does not always do better.</p>
+          <p>I am also studying multimodal knowledge graphs.</p>
         </section>
         <section class="topic-card" aria-labelledby="s4-heading">
           <h2 id="s4-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.3"/><path d="M15.8 14.2c2.4-.3 4.3 1.2 4.7 4.3"/></svg></span>From research to the field</h2>
-          <p>In a community-service programme in Sukorejo village, Jember Regency, I developed the GermasTani smart-farming app and mentored farmers for six months. The programme formed a Digital Farmers Group and raised the farmers' digital literacy, older farmers included.</p>
+          <p>In Sukorejo village, Jember, I developed the GermasTani app and mentored farmers. The programme led to a Digital Farmers Group and improved the farmers' digital literacy, older farmers included.</p>
         </section>
       </div>
       <section class="topic-method" aria-labelledby="method-heading">
@@ -337,9 +339,9 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
           <section class="topic-card topic-notes" aria-labelledby="notes-heading">
             <h3 id="notes-heading">Notes and limits</h3>
             <ul>
-              <li>RiceDKG has been tested on only 25 cases, so its 84% accuracy still needs confirming on more data.</li>
-              <li>For VSD, precision and recall are balanced across healthy and infected leaves.</li>
-              <li>With GermasTani, farmers can record cultivation schedules and costs, read about prices and techniques, and message extension officers. When it was studied in 2023, the app was still a prototype.</li>
+              <li>RiceDKG has been tested on only 25 cases, so its accuracy needs confirming on more data.</li>
+              <li>Precision and recall for VSD are balanced across healthy and infected leaves.</li>
+              <li>When it was studied in 2023, GermasTani was still a prototype.</li>
             </ul>
           </section>
           <section class="topic-card topic-terms is-wide" aria-labelledby="terms-heading">
@@ -356,18 +358,65 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       <section aria-labelledby="papers-heading">
         <h2 id="papers-heading">Related publications</h2>
         <ol class="topic-papers topic-papers-card">
-          <li><a href="https://doi.org/10.55043/jaast.v10i1.332" target="_blank" rel="noreferrer">Rice Deep Knowledge Graph-Based Expert System: An Intelligent Solution for Identifying Rice Pests and Diseases</a><span class="topic-paper-meta">Journal of Applied Agricultural Science and Technology, 2026</span></li>
-          <li><a href="https://doi.org/10.11591/ijeecs.v42.i1.pp194-204" target="_blank" rel="noreferrer">A Graph Neural Network Framework for Vascular Streak Dieback Recognition</a><span class="topic-paper-meta">Indonesian Journal of Electrical Engineering and Computer Science (IJEECS), 2026</span></li>
-          <li><a href="https://doi.org/10.37595/mediainfo.v25i2.496" target="_blank" rel="noreferrer">Systematic Literature Review: Machine Learning and Deep Learning Approaches for Crop Yield Prediction Using Remote Sensing Data</a><span class="topic-paper-meta">Media Informatika, 2026</span></li>
-          <li><a href="https://doi.org/10.14710/jmasif.17.2.87838" target="_blank" rel="noreferrer">An Empirical Evaluation of MetaPath2Vec Initialization and GraphSAGE Aggregation for Link Prediction in Sparse Bipartite Knowledge Graphs</a><span class="topic-paper-meta">Jurnal Masyarakat Informatika, 2026</span></li>
-          <li><a href="https://doi.org/10.2139/ssrn.7782600" target="_blank" rel="noreferrer">Multimodal Knowledge Representation in Knowledge Graphs: Methods, Challenges, and Future Directions</a><span class="topic-paper-meta">SSRN Preprint, 2026</span></li>
-          <li><a href="https://doi.org/10.1109/ICoMMS66553.2025.11200184" target="_blank" rel="noreferrer">Indonesia Rice Yields Forecasting Using Agri-Graph Neural Network</a><span class="topic-paper-meta">9th International Conference on Man-Machine Systems, 2025</span></li>
-          <li><a href="https://doi.org/10.35143/jiter-pm.v3i4.6839" target="_blank" rel="noreferrer">Pendampingan Petani Melalui Aplikasi Smart Farming &quot;GermasTani&quot; di Desa Sukorejo Kabupaten Jember</a><span class="topic-paper-meta">JITER-PM, 2025</span></li>
-          <li><a href="https://www.semanticscholar.org/paper/302211a4ff65d28382dd99a4b9963a6ed5bf997c" target="_blank" rel="noreferrer">Banana Pest And Disease Expert System Using Forward Chaining and Certainty Factor</a><span class="topic-paper-meta">Journal of Research in Artificial Intelligence for Systems and Applications (RAISA), 2025</span></li>
-          <li><a href="http://article.sapub.org/10.5923.j.ijaf.20231301.02.html" target="_blank" rel="noreferrer">Communication Effectiveness Model for Farmer Behavior Changes in Utilizing Information Technology</a><span class="topic-paper-meta">International Journal of Agriculture and Forestry, 2023</span></li>
-          <li><a href="https://ijair.id/index.php/ijair/article/view/1022" target="_blank" rel="noreferrer">Knowledge Graph Construction for Rice Pests and Diseases</a><span class="topic-paper-meta">International Journal of Artificial Intelligence Research, 2023</span></li>
+          <li><a href="https://doi.org/10.55043/jaast.v10i1.332" target="_blank" rel="noreferrer">Rice Deep Knowledge Graph-Based Expert System: An Intelligent Solution for Identifying Rice Pests and Diseases</a><span class="topic-paper-meta">Journal of Applied Agricultural Science and Technology, 2026</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 2</span></span></li>
+          <li><a href="https://doi.org/10.11591/ijeecs.v42.i1.pp194-204" target="_blank" rel="noreferrer">A Graph Neural Network Framework for Vascular Streak Dieback Recognition</a><span class="topic-paper-meta">Indonesian Journal of Electrical Engineering and Computer Science (IJEECS), 2026</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 1</span></span></li>
+          <li><a href="https://doi.org/10.37595/mediainfo.v25i2.496" target="_blank" rel="noreferrer">Systematic Literature Review: Machine Learning and Deep Learning Approaches for Crop Yield Prediction Using Remote Sensing Data</a><span class="topic-paper-meta">Media Informatika, 2026</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 4</span></span></li>
+          <li><a href="https://doi.org/10.14710/jmasif.17.2.87838" target="_blank" rel="noreferrer">An Empirical Evaluation of MetaPath2Vec Initialization and GraphSAGE Aggregation for Link Prediction in Sparse Bipartite Knowledge Graphs</a><span class="topic-paper-meta">Jurnal Masyarakat Informatika, 2026</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 3</span></span></li>
+          <li><a href="https://doi.org/10.2139/ssrn.7782600" target="_blank" rel="noreferrer">Multimodal Knowledge Representation in Knowledge Graphs: Methods, Challenges, and Future Directions</a><span class="topic-paper-meta">SSRN Preprint, 2026</span><span class="paper-acts"></span></li>
+          <li><a href="https://doi.org/10.1109/ICoMMS66553.2025.11200184" target="_blank" rel="noreferrer">Indonesia Rice Yields Forecasting Using Agri-Graph Neural Network</a><span class="topic-paper-meta">9th International Conference on Man-Machine Systems, 2025</span><span class="paper-acts"><span class="idx-badge idx-scopus">Scopus</span></span></li>
+          <li><a href="https://doi.org/10.35143/jiter-pm.v3i4.6839" target="_blank" rel="noreferrer">Pendampingan Petani Melalui Aplikasi Smart Farming &quot;GermasTani&quot; di Desa Sukorejo Kabupaten Jember</a><span class="topic-paper-meta">JITER-PM, 2025</span><span class="paper-acts"></span></li>
+          <li><a href="https://www.semanticscholar.org/paper/302211a4ff65d28382dd99a4b9963a6ed5bf997c" target="_blank" rel="noreferrer">Banana Pest And Disease Expert System Using Forward Chaining and Certainty Factor</a><span class="topic-paper-meta">Journal of Research in Artificial Intelligence for Systems and Applications (RAISA), 2025</span><span class="paper-acts"></span></li>
+          <li><a href="http://article.sapub.org/10.5923.j.ijaf.20231301.02.html" target="_blank" rel="noreferrer">Communication Effectiveness Model for Farmer Behavior Changes in Utilizing Information Technology</a><span class="topic-paper-meta">International Journal of Agriculture and Forestry, 2023</span><span class="paper-acts"></span></li>
+          <li><a href="https://ijair.id/index.php/ijair/article/view/1022" target="_blank" rel="noreferrer">Knowledge Graph Construction for Rice Pests and Diseases</a><span class="topic-paper-meta">International Journal of Artificial Intelligence Research, 2023</span><span class="paper-acts"></span></li>
         </ol>
       </section>
+      <section aria-labelledby="records-heading">
+        <h2 id="records-heading">Grants and intellectual property</h2>
+        <div class="topic-grid">
+          <div class="topic-card topic-records">
+            <h3>Research Grants</h3>
+            <ul class="grant-list">
+              <li><span class="item-title">Development of an Expert System Based on a Hybrid GNN-CNN Architecture for Early Detection of Vascular Streak Dieback (VSD) in Cocoa Plants</span><span class="year">2026</span></li>
+              <li><span class="item-title">Graph Retrieval-Augmented Generation Question Answering System for Agricultural Big Data Management</span><span class="year">2026</span></li>
+              <li><span class="item-title">Electronic Nose Signal Analysis for Classifying Coffee Varieties Blended with Areca Nut Based on Aroma Characteristics</span><span class="year">2026</span></li>
+              <li><span class="item-title">The Application of Machine Learning with Graph-Based Models for Agricultural Data Classification</span><span class="year">2025</span></li>
+              <li><span class="item-title">A Deep Knowledge Graph-Based Expert System for Diagnosing Rice Pests and Diseases</span><span class="year">2024</span></li>
+              <li><span class="item-title">Deep Knowledge Graph for Rice Disease Diagnosis and Prediction</span><span class="year">2023</span></li>
+              <li><span class="item-title">Applying Information Technology to Realize Smart Farming Based on Local Potential in Sukorejo Village, Bangsalsari District, Jember Regency</span><span class="year">2022</span></li>
+              <li><span class="item-title">Design and Construction of a Knowledge Graph for Identifying Plant Pests and Diseases</span><span class="year">2022</span></li>
+            </ul>
+          </div>
+          <div class="topic-card topic-records">
+            <h3>Intellectual Property</h3>
+            <ul class="grant-list">
+              <li><span class="item-title">VSD Knowledge Graph Prototype – GraphRAG on Neo4j Aura</span><span class="year">2026</span></li>
+              <li><span class="item-title">Knowledge System Application for Sustainable Agriculture</span><span class="year">2026</span></li>
+              <li><span class="item-title">Rice Yield Prediction Model Using Agri-GNN in Indonesia</span><span class="year">2025</span></li>
+              <li><span class="item-title">eXperTani 1.0</span><span class="year">2024</span></li>
+              <li><span class="item-title">Deep Knowledge Graph of Rice Pests and Diseases</span><span class="year">2023</span></li>
+              <li><span class="item-title">Knowledge Graph for Plant Pest and Disease Diagnosis</span><span class="year">2022</span></li>
+              <li><span class="item-title">Germas Tani / Applying Information Technology to Realize Smart Farming Based on Local Potential in Sukorejo Village, Bangsalsari District, Jember Regency</span><span class="year">2022</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+        <dialog class="cite-dialog" id="cite-dialog" aria-labelledby="cite-title">
+          <h3 id="cite-title" data-i18n="cite_title">Cite this publication (BibTeX)</h3>
+          <pre class="cite-bib" id="cite-bib" tabindex="0"></pre>
+          <div class="cite-actions">
+            <button type="button" class="chip chip-primary" id="cite-copy"><span data-i18n="cite_copy">Copy</span></button>
+            <a class="chip" id="cite-download" href="#" download="citation.bib"><span data-i18n="cite_download">Download .bib</span></a>
+            <button type="button" class="chip" id="cite-close"><span data-i18n="cite_close">Close</span></button>
+          </div>
+          <span hidden id="cite-btn-tpl" data-i18n="cite_btn">Cite</span>
+          <span hidden id="cites-tpl" data-i18n="cites_label">{n} citations</span>
+          <span hidden id="cites-one-tpl" data-i18n="cites_one">1 citation</span>
+          <span hidden id="cites-title-tpl" data-i18n="cites_title">Citation count from OpenAlex, updated weekly</span>
+          <span hidden id="pdf-btn-tpl" data-i18n="pdf_btn">PDF</span>
+          <span hidden id="pdf-title-tpl" data-i18n="pdf_title">Download the PDF (open access)</span>
+          <span hidden id="cite-copied-tpl" data-i18n="cite_copied">Copied ✓</span>
+          <span hidden id="cite-error-tpl" data-i18n="cite_error">BibTeX for this publication is not available yet.</span>
+        </dialog>
       <div class="graph-banner">
         <div>
           <h2>Publication Graph</h2>
@@ -397,6 +446,6 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
     <footer>
       <div>© <span id="year"></span> Muhammad&nbsp;Ariful&nbsp;Furqon&nbsp;— University of Jember · JAIST</div>
     </footer>
-    <script src="/script.js?v=38"></script>
+    <script src="/script.js?v=39"></script>
   </body>
 </html>

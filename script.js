@@ -83,18 +83,22 @@ pubItems.forEach((li, i) => {
 
 // The paper's title (its link text), used to tell its buttons apart.
 const pubTitleOf = (li) => li.querySelector('a').textContent.trim();
+// On a research topic page the papers have a row for these buttons under the venue.
+const topicItems = [...document.querySelectorAll('.topic-papers-card > li')];
+const actsOf = (li) => li.querySelector('.paper-acts') || li;
 
 // "Cite" button on every paper (the selected copies below inherit it). The
 // BibTeX lives in /bibtex.json, keyed by the paper's link, made by
 // tools/update_bib.py; it is fetched on the first click only.
 const citeDialog = document.getElementById('cite-dialog');
-if (citeDialog && pubItems.length && typeof citeDialog.showModal === 'function') {
+if (citeDialog && (pubItems.length || topicItems.length) && typeof citeDialog.showModal === 'function') {
   const label = document.getElementById('cite-btn-tpl').textContent;
-  pubItems.forEach((li) => {
-    li.insertAdjacentHTML('beforeend', ' <button type="button" class="cite-btn"></button>');
-    li.lastElementChild.textContent = label;
+  [...pubItems, ...topicItems].forEach((li) => {
+    const row = actsOf(li);
+    row.insertAdjacentHTML('beforeend', ' <button type="button" class="cite-btn"></button>');
+    row.lastElementChild.textContent = label;
     // Every button reads "Cite"; name the paper too so screen readers can tell them apart.
-    li.lastElementChild.setAttribute('aria-label', label + ': ' + pubTitleOf(li));
+    row.lastElementChild.setAttribute('aria-label', label + ': ' + pubTitleOf(li));
   });
 
   const bibBox = document.getElementById('cite-bib');
@@ -111,7 +115,7 @@ if (citeDialog && pubItems.length && typeof citeDialog.showModal === 'function')
   document.addEventListener('click', async (e) => {
     const btn = e.target.closest('.cite-btn');
     if (!btn) return;
-    const link = btn.parentElement.querySelector('a').getAttribute('href');
+    const link = btn.closest('li').querySelector('a').getAttribute('href');
     const bib = (await loadBibs())[link];
     bibBox.textContent = bib || document.getElementById('cite-error-tpl').textContent;
     copyBtn.hidden = download.hidden = !bib;
@@ -167,20 +171,21 @@ if (pubSelected && pubItems.length) {
 // weekly by tools/update_cites.py from OpenAlex). Added to the full list and to
 // the selected copies; a paper without data simply gets neither.
 const tplText = (id) => (document.getElementById(id) || {}).textContent || '';
-if (pubItems.length && document.getElementById('cites-tpl')) {
+if ((pubItems.length || topicItems.length) && document.getElementById('cites-tpl')) {
   fetch('/pubmeta.json').then((r) => (r.ok ? r.json() : {})).then((meta) => {
     const citesLabel = tplText('cites-tpl');
     const citesOne = tplText('cites-one-tpl');
     const citesTitle = tplText('cites-title-tpl');
     const pdfLabel = tplText('pdf-btn-tpl');
     const pdfTitle = tplText('pdf-title-tpl');
-    document.querySelectorAll('#pub-list .pub-list li, #pub-selected li').forEach((li) => {
+    document.querySelectorAll('#pub-list .pub-list li, #pub-selected li, .topic-papers-card > li').forEach((li) => {
       const info = meta[li.querySelector('a').getAttribute('href')];
       if (!info) return;
       const before = li.querySelector('.cite-btn'); // badges go before "Cite"
       const add = (el) => {
-        li.insertBefore(el, before);
-        li.insertBefore(document.createTextNode(' '), el);
+        const row = actsOf(li);
+        row.insertBefore(el, before);
+        row.insertBefore(document.createTextNode(' '), el);
       };
       if (info.cites > 0) {
         const badge = document.createElement('span');

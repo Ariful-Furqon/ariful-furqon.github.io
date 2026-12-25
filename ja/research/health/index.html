@@ -33,7 +33,7 @@
     <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og/health-ja.jpg" />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-sans-3-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-latin.woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css?v=74" />
+    <link rel="stylesheet" href="/style.css?v=75" />
     <script>
       (function () {
         var t = null;
@@ -259,19 +259,19 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       <div class="topic-grid">
         <section class="topic-card" aria-labelledby="s1-heading">
           <h2 id="s1-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.5v5.5c0 4.3-2.9 7.5-7 9-4.1-1.5-7-4.7-7-9V6z"/><path d="M9 12l2.2 2.2L15.2 10"/></svg></span>乳がんの分類</h2>
-          <p>569件のデータからなるWisconsin Breast Cancerデータセットで、3つの特徴選択手法（逐次選択、カイ二乗、埋め込み型）を比較しました。最も良い結果は、逐次特徴選択で選んだ20の特徴を用いたランダムフォレストで、正解率97.37%、再現率97.87%でした。</p>
+          <p>Wisconsin Breast Cancerデータセットで、特徴を選ぶ3つの方法を比較しました。最も良かったのは、逐次特徴選択とランダムフォレストの組み合わせです。</p>
         </section>
         <section class="topic-card" aria-labelledby="s2-heading">
           <h2 id="s2-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>脳卒中のリスク要因</h2>
-          <p>脳卒中予測データセットの探索的データ分析により、脳卒中と年齢、高血圧、心疾患、平均血糖値との間に有意な関係を確認しました。BMIとの関係はより弱いものでした。</p>
+          <p>脳卒中は、年齢、高血圧、心疾患、平均血糖値と有意に関係していました。BMIとの関係はより弱いものでした。</p>
         </section>
         <section class="topic-card" aria-labelledby="s3-heading">
           <h2 id="s3-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><circle cx="19" cy="17" r="1.8"/><path d="M8.3 6.4l7.2.4M7.3 8.2l3.6 7.6M16.9 9.2l-3.8 6.6M14.5 18l2.7-.7"/></svg></span>心不全の意思決定支援</h2>
-          <p>系統的文献レビュー（2018年）で、オントロジー、SWRL、ベイジアンネットワークなど、心不全の意思決定支援に使われるセマンティック手法を整理しました。修士論文（2019年）ではこのテーマを発展させ、Semantic Bayesian Networkによるうっ血性心不全の予測に取り組みました。</p>
+          <p>文献レビュー（2018年）で、心不全の意思決定を支援するセマンティック手法を整理しました。修士論文（2019年）ではこれを発展させ、Semantic Bayesian Networkでうっ血性心不全を予測しました。</p>
         </section>
         <section class="topic-card" aria-labelledby="s4-heading">
           <h2 id="s4-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-3M12 16V9M17 16V6"/><path d="M5 10l5-4 4 3 6-5"/></svg></span>COVID-19の「ニューノーマル」への準備状況</h2>
-          <p>2020年に統計分析と予測を行い、インドネシアがニューノーマル期に移行する準備ができているかを評価しました。新規感染者数は1か月で2倍以上に増え、予測を上回る速さだったため、政策の見直しを提言しました。</p>
+          <p>2020年の研究で、インドネシアがニューノーマル期に移行する準備ができているかを評価しました。新規感染者数は予測より速く増えたため、政策の見直しを提言しました。</p>
         </section>
       </div>
       <section class="topic-method" aria-labelledby="method-heading">
@@ -303,8 +303,8 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
             <h3 id="notes-heading">補足と限界</h3>
             <ul>
               <li>乳がんのモデルは公開データセットで評価したものです。研究成果であり、診断ツールではありません。</li>
-              <li>脳卒中の分析が示すのは要因間の関連であり、因果関係の証明ではありません。</li>
-              <li>2018年のレビューによると、心不全の予測には主に患者情報、症状、血液検査、心電図が使われています。</li>
+              <li>脳卒中の分析が示すのは要因間の関連であり、因果関係ではありません。</li>
+              <li>心不全の予測には、主に患者情報、症状、血液検査、心電図が使われています（2018年のレビュー）。</li>
             </ul>
           </section>
           <section class="topic-card topic-terms is-wide" aria-labelledby="terms-heading">
@@ -321,13 +321,40 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       <section aria-labelledby="papers-heading">
         <h2 id="papers-heading">関連論文</h2>
         <ol class="topic-papers topic-papers-card">
-          <li><a href="https://doi.org/10.31284/j.integer.2026.v11i1.7984" target="_blank" rel="noreferrer">Perbandingan Seleksi Fitur Sequential, Chi-Square, dan Embedded Pada Klasifikasi Penyakit Kanker Payudara Menggunakan Algoritma Random Forest</a><span class="topic-paper-meta">INTEGER: Journal of Information Technology, 2026</span></li>
-          <li><a href="https://doi.org/10.35143/jkt.v10i1.6307" target="_blank" rel="noreferrer">Critical Exploratory Data Analysis on Stroke Prediction Dataset</a><span class="topic-paper-meta">Jurnal Komputer Terapan, 2024</span></li>
-          <li><a href="https://doi.org/10.48550/arxiv.2011.07679" target="_blank" rel="noreferrer">Critical Data Analysis of COVID-19 Spreading in Indonesia to Measure the Readiness of New-Normal Policy</a><span class="topic-paper-meta">arXiv preprint, 2020</span></li>
-          <li><a href="https://doi.org/10.13140/RG.2.2.29186.71363" target="_blank" rel="noreferrer">Sistem Pendukung Keputusan dalam Biomedis: Prediksi Gagal Jantung Kongestif Menggunakan Semantic Bayesian Network</a><span class="topic-paper-meta">Tesis, Institut Teknologi Sepuluh Nopember, 2019</span></li>
-          <li><a href="https://doi.org/10.1109/ICITISEE.2018.8720984" target="_blank" rel="noreferrer">Heart Failure Decision Support System Using Semantic Web Approach</a><span class="topic-paper-meta">2018 3rd International Conference on Information Technology, Information Systems and Electrical Engineering, 2018</span></li>
+          <li><a href="https://doi.org/10.31284/j.integer.2026.v11i1.7984" target="_blank" rel="noreferrer">Perbandingan Seleksi Fitur Sequential, Chi-Square, dan Embedded Pada Klasifikasi Penyakit Kanker Payudara Menggunakan Algoritma Random Forest</a><span class="topic-paper-meta">INTEGER: Journal of Information Technology, 2026</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 4</span></span></li>
+          <li><a href="https://doi.org/10.35143/jkt.v10i1.6307" target="_blank" rel="noreferrer">Critical Exploratory Data Analysis on Stroke Prediction Dataset</a><span class="topic-paper-meta">Jurnal Komputer Terapan, 2024</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 4</span></span></li>
+          <li><a href="https://doi.org/10.48550/arxiv.2011.07679" target="_blank" rel="noreferrer">Critical Data Analysis of COVID-19 Spreading in Indonesia to Measure the Readiness of New-Normal Policy</a><span class="topic-paper-meta">arXiv preprint, 2020</span><span class="paper-acts"></span></li>
+          <li><a href="https://doi.org/10.13140/RG.2.2.29186.71363" target="_blank" rel="noreferrer">Sistem Pendukung Keputusan dalam Biomedis: Prediksi Gagal Jantung Kongestif Menggunakan Semantic Bayesian Network</a><span class="topic-paper-meta">Tesis, Institut Teknologi Sepuluh Nopember, 2019</span><span class="paper-acts"></span></li>
+          <li><a href="https://doi.org/10.1109/ICITISEE.2018.8720984" target="_blank" rel="noreferrer">Heart Failure Decision Support System Using Semantic Web Approach</a><span class="topic-paper-meta">2018 3rd International Conference on Information Technology, Information Systems and Electrical Engineering, 2018</span><span class="paper-acts"><span class="idx-badge idx-scopus">Scopus</span></span></li>
         </ol>
       </section>
+      <section aria-labelledby="records-heading">
+        <h2 id="records-heading">研究助成</h2>
+        <div class="topic-grid">
+          <div class="topic-card topic-records">
+            <ul class="grant-list">
+              <li><span class="item-title">ニューノーマル政策への準備状況を測るための、インドネシアにおけるCOVID-19感染拡大の批判的データ分析</span><span class="year">2021</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+        <dialog class="cite-dialog" id="cite-dialog" aria-labelledby="cite-title">
+          <h3 id="cite-title" data-i18n="cite_title">この論文を引用 (BibTeX)</h3>
+          <pre class="cite-bib" id="cite-bib" tabindex="0"></pre>
+          <div class="cite-actions">
+            <button type="button" class="chip chip-primary" id="cite-copy"><span data-i18n="cite_copy">コピー</span></button>
+            <a class="chip" id="cite-download" href="#" download="citation.bib"><span data-i18n="cite_download">.bib をダウンロード</span></a>
+            <button type="button" class="chip" id="cite-close"><span data-i18n="cite_close">閉じる</span></button>
+          </div>
+          <span hidden id="cite-btn-tpl" data-i18n="cite_btn">引用</span>
+          <span hidden id="cites-tpl" data-i18n="cites_label">被引用 {n}</span>
+          <span hidden id="cites-one-tpl" data-i18n="cites_one">被引用 1</span>
+          <span hidden id="cites-title-tpl" data-i18n="cites_title">OpenAlex による被引用数（毎週更新）</span>
+          <span hidden id="pdf-btn-tpl" data-i18n="pdf_btn">PDF</span>
+          <span hidden id="pdf-title-tpl" data-i18n="pdf_title">PDF をダウンロード（オープンアクセス）</span>
+          <span hidden id="cite-copied-tpl" data-i18n="cite_copied">コピーしました ✓</span>
+          <span hidden id="cite-error-tpl" data-i18n="cite_error">この論文の BibTeX はまだありません。</span>
+        </dialog>
       <div class="graph-banner">
         <div>
           <h2>論文グラフ</h2>
@@ -357,6 +384,6 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
     <footer>
       <div>© <span id="year"></span> Muhammad&nbsp;Ariful&nbsp;Furqon&nbsp;— ジェンベル大学 · JAIST</div>
     </footer>
-    <script src="/script.js?v=38"></script>
+    <script src="/script.js?v=39"></script>
   </body>
 </html>

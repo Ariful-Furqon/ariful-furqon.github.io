@@ -33,7 +33,7 @@
     <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og/agriculture-ja.jpg" />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-sans-3-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-latin.woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css?v=74" />
+    <link rel="stylesheet" href="/style.css?v=75" />
     <script>
       (function () {
         var t = null;
@@ -267,7 +267,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       <header class="topic-hero">
         <div class="topic-hero-text">
           <h1>農業のためのナレッジグラフとAI</h1>
-          <p class="topic-lead">私の研究は、ナレッジグラフとグラフニューラルネットワーク（GNN）がインドネシアの農家をどう支援できるかを探るものです。作物の病害虫の診断、収穫量の予測、そしてこれらの技術を現場に届けることに取り組んでいます。</p>
+          <p class="topic-lead">ナレッジグラフとグラフニューラルネットワーク（GNN）を使って、インドネシアの農家による病害虫の識別と収穫量の予測を支援する研究です。</p>
         </div>
         <svg class="topic-art" viewBox="0 0 260 200" aria-hidden="true">
           <g stroke="rgba(255,255,255,.45)" stroke-width="2" fill="none">
@@ -294,20 +294,22 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       <div class="topic-grid">
         <section class="topic-card" aria-labelledby="s1-heading">
           <h2 id="s1-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z"/><path d="M5 19l8-8"/></svg></span>作物の病害虫の診断</h2>
-          <p>イネの病害虫に関するナレッジグラフを構築し（2023年）、それをナレッジグラフとLSTMを組み合わせて症状パターンから診断するエキスパートシステム「RiceDKG」へと発展させました。RiceDKGは、専門家の判断と比較して25件のテストケースのうち21件を正しく診断しました（正解率84%）。</p>
-          <p>カカオについては、ジェンベル県の農園で撮影した1,000枚の葉の写真から、CNNとGNNを組み合わせたハイブリッド手法でVSD（vascular streak dieback）を識別し、検証精度95.2%、AUC約0.94を達成しました。バナナについては、前向き推論（forward chaining）と確信度（certainty factor）に基づくエキスパートシステムで、10種類の病害虫と37の症状を扱っています。</p>
+          <p>イネについては、病害虫のナレッジグラフを作り、それを「RiceDKG」へと発展させました。LSTMを使い、症状のパターンから病気を診断するエキスパートシステムです。</p>
+          <p>カカオについては、CNNとGNNを組み合わせ、葉の写真からVSD（vascular streak dieback）を識別します。バナナについては、ルールベースのエキスパートシステムで10種類の病害虫と37の症状を扱っています。</p>
         </section>
         <section class="topic-card" aria-labelledby="s2-heading">
           <h2 id="s2-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-3M12 16V9M17 16V6"/><path d="M5 10l5-4 4 3 6-5"/></svg></span>収穫量の予測</h2>
-          <p>Agri-GNNは、インドネシアの年間コメ収量を時系列グラフとして表現し、モンテカルロ・ドロップアウトで予測の不確実性も推定します。RMSEは0.314で、線形回帰（0.498）やARIMA（0.579）を上回りました。また、20件の研究（2015〜2025年）を対象とした系統的レビューでは、リモートセンシングデータを用いた収量予測で深層学習モデルとハイブリッドモデルが主流になりつつあることを示しました。</p>
+          <p>Agri-GNNは、データをグラフとして扱い、インドネシアの年間コメ収量を予測します。予測の不確実性も推定します。</p>
+          <p>20件の研究を対象としたレビューでは、リモートセンシングデータを用いた収量予測で、深層学習とハイブリッドモデルの利用が増えていることを示しました。</p>
         </section>
         <section class="topic-card" aria-labelledby="s3-heading">
           <h2 id="s3-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><circle cx="19" cy="17" r="1.8"/><path d="M8.3 6.4l7.2.4M7.3 8.2l3.6 7.6M16.9 9.2l-3.8 6.6M14.5 18l2.7-.7"/></svg></span>小規模ナレッジグラフにおけるグラフ学習</h2>
-          <p>特定分野のナレッジグラフは一般に小規模で疎です。伝統的な薬用植物のグラフ（薬草99、効能111、関係488）を用いて、より豊かな初期化、より複雑な集約関数、より深いモデルが必ずしも良い結果につながらないことを示しました。現在は、ナレッジグラフにおけるマルチモーダルな知識表現についても研究しています（2026年）。</p>
+          <p>特定分野のナレッジグラフは、たいてい小規模でつながりも少なめです。薬用植物のグラフでは、複雑なモデルが必ずしも良い結果を出すわけではないことがわかりました。</p>
+          <p>現在は、マルチモーダルナレッジグラフも研究しています。</p>
         </section>
         <section class="topic-card" aria-labelledby="s4-heading">
           <h2 id="s4-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.3"/><path d="M15.8 14.2c2.4-.3 4.3 1.2 4.7 4.3"/></svg></span>研究から現場へ</h2>
-          <p>ジェンベル県スコレジョ村での地域貢献活動として、スマート農業アプリ「GermasTani」を開発し、6か月間にわたって農家を支援しました。この活動を通じて「デジタル農家グループ」が結成され、高齢の農家を含め、農家のデジタルリテラシーが向上しました。</p>
+          <p>ジェンベル県スコレジョ村で、アプリ「GermasTani」を開発し、農家を支援しました。この活動から「デジタル農家グループ」が生まれ、高齢の農家も含めてデジタルリテラシーが向上しました。</p>
         </section>
       </div>
       <section class="topic-method" aria-labelledby="method-heading">
@@ -337,9 +339,9 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
           <section class="topic-card topic-notes" aria-labelledby="notes-heading">
             <h3 id="notes-heading">補足と限界</h3>
             <ul>
-              <li>RiceDKGの評価は25件にとどまるため、正解率84%はより多くのデータで確かめる必要があります。</li>
-              <li>VSDの識別では、健康な葉と感染した葉の両方で適合率と再現率のバランスが取れています。</li>
-              <li>GermasTaniでは、栽培の予定や費用の記録、価格や栽培技術の情報の閲覧、普及員へのメッセージ送信ができます。2023年の調査時点では、まだ試作段階でした。</li>
+              <li>RiceDKGの評価は25件だけなので、より多くのデータで精度を確かめる必要があります。</li>
+              <li>VSDの識別では、健康な葉でも感染した葉でも、適合率と再現率のバランスが取れています。</li>
+              <li>2023年の調査時点では、GermasTaniはまだ試作段階でした。</li>
             </ul>
           </section>
           <section class="topic-card topic-terms is-wide" aria-labelledby="terms-heading">
@@ -356,18 +358,65 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       <section aria-labelledby="papers-heading">
         <h2 id="papers-heading">関連論文</h2>
         <ol class="topic-papers topic-papers-card">
-          <li><a href="https://doi.org/10.55043/jaast.v10i1.332" target="_blank" rel="noreferrer">Rice Deep Knowledge Graph-Based Expert System: An Intelligent Solution for Identifying Rice Pests and Diseases</a><span class="topic-paper-meta">Journal of Applied Agricultural Science and Technology, 2026</span></li>
-          <li><a href="https://doi.org/10.11591/ijeecs.v42.i1.pp194-204" target="_blank" rel="noreferrer">A Graph Neural Network Framework for Vascular Streak Dieback Recognition</a><span class="topic-paper-meta">Indonesian Journal of Electrical Engineering and Computer Science (IJEECS), 2026</span></li>
-          <li><a href="https://doi.org/10.37595/mediainfo.v25i2.496" target="_blank" rel="noreferrer">Systematic Literature Review: Machine Learning and Deep Learning Approaches for Crop Yield Prediction Using Remote Sensing Data</a><span class="topic-paper-meta">Media Informatika, 2026</span></li>
-          <li><a href="https://doi.org/10.14710/jmasif.17.2.87838" target="_blank" rel="noreferrer">An Empirical Evaluation of MetaPath2Vec Initialization and GraphSAGE Aggregation for Link Prediction in Sparse Bipartite Knowledge Graphs</a><span class="topic-paper-meta">Jurnal Masyarakat Informatika, 2026</span></li>
-          <li><a href="https://doi.org/10.2139/ssrn.7782600" target="_blank" rel="noreferrer">Multimodal Knowledge Representation in Knowledge Graphs: Methods, Challenges, and Future Directions</a><span class="topic-paper-meta">SSRN Preprint, 2026</span></li>
-          <li><a href="https://doi.org/10.1109/ICoMMS66553.2025.11200184" target="_blank" rel="noreferrer">Indonesia Rice Yields Forecasting Using Agri-Graph Neural Network</a><span class="topic-paper-meta">9th International Conference on Man-Machine Systems, 2025</span></li>
-          <li><a href="https://doi.org/10.35143/jiter-pm.v3i4.6839" target="_blank" rel="noreferrer">Pendampingan Petani Melalui Aplikasi Smart Farming &quot;GermasTani&quot; di Desa Sukorejo Kabupaten Jember</a><span class="topic-paper-meta">JITER-PM, 2025</span></li>
-          <li><a href="https://www.semanticscholar.org/paper/302211a4ff65d28382dd99a4b9963a6ed5bf997c" target="_blank" rel="noreferrer">Banana Pest And Disease Expert System Using Forward Chaining and Certainty Factor</a><span class="topic-paper-meta">Journal of Research in Artificial Intelligence for Systems and Applications (RAISA), 2025</span></li>
-          <li><a href="http://article.sapub.org/10.5923.j.ijaf.20231301.02.html" target="_blank" rel="noreferrer">Communication Effectiveness Model for Farmer Behavior Changes in Utilizing Information Technology</a><span class="topic-paper-meta">International Journal of Agriculture and Forestry, 2023</span></li>
-          <li><a href="https://ijair.id/index.php/ijair/article/view/1022" target="_blank" rel="noreferrer">Knowledge Graph Construction for Rice Pests and Diseases</a><span class="topic-paper-meta">International Journal of Artificial Intelligence Research, 2023</span></li>
+          <li><a href="https://doi.org/10.55043/jaast.v10i1.332" target="_blank" rel="noreferrer">Rice Deep Knowledge Graph-Based Expert System: An Intelligent Solution for Identifying Rice Pests and Diseases</a><span class="topic-paper-meta">Journal of Applied Agricultural Science and Technology, 2026</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 2</span></span></li>
+          <li><a href="https://doi.org/10.11591/ijeecs.v42.i1.pp194-204" target="_blank" rel="noreferrer">A Graph Neural Network Framework for Vascular Streak Dieback Recognition</a><span class="topic-paper-meta">Indonesian Journal of Electrical Engineering and Computer Science (IJEECS), 2026</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 1</span></span></li>
+          <li><a href="https://doi.org/10.37595/mediainfo.v25i2.496" target="_blank" rel="noreferrer">Systematic Literature Review: Machine Learning and Deep Learning Approaches for Crop Yield Prediction Using Remote Sensing Data</a><span class="topic-paper-meta">Media Informatika, 2026</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 4</span></span></li>
+          <li><a href="https://doi.org/10.14710/jmasif.17.2.87838" target="_blank" rel="noreferrer">An Empirical Evaluation of MetaPath2Vec Initialization and GraphSAGE Aggregation for Link Prediction in Sparse Bipartite Knowledge Graphs</a><span class="topic-paper-meta">Jurnal Masyarakat Informatika, 2026</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 3</span></span></li>
+          <li><a href="https://doi.org/10.2139/ssrn.7782600" target="_blank" rel="noreferrer">Multimodal Knowledge Representation in Knowledge Graphs: Methods, Challenges, and Future Directions</a><span class="topic-paper-meta">SSRN Preprint, 2026</span><span class="paper-acts"></span></li>
+          <li><a href="https://doi.org/10.1109/ICoMMS66553.2025.11200184" target="_blank" rel="noreferrer">Indonesia Rice Yields Forecasting Using Agri-Graph Neural Network</a><span class="topic-paper-meta">9th International Conference on Man-Machine Systems, 2025</span><span class="paper-acts"><span class="idx-badge idx-scopus">Scopus</span></span></li>
+          <li><a href="https://doi.org/10.35143/jiter-pm.v3i4.6839" target="_blank" rel="noreferrer">Pendampingan Petani Melalui Aplikasi Smart Farming &quot;GermasTani&quot; di Desa Sukorejo Kabupaten Jember</a><span class="topic-paper-meta">JITER-PM, 2025</span><span class="paper-acts"></span></li>
+          <li><a href="https://www.semanticscholar.org/paper/302211a4ff65d28382dd99a4b9963a6ed5bf997c" target="_blank" rel="noreferrer">Banana Pest And Disease Expert System Using Forward Chaining and Certainty Factor</a><span class="topic-paper-meta">Journal of Research in Artificial Intelligence for Systems and Applications (RAISA), 2025</span><span class="paper-acts"></span></li>
+          <li><a href="http://article.sapub.org/10.5923.j.ijaf.20231301.02.html" target="_blank" rel="noreferrer">Communication Effectiveness Model for Farmer Behavior Changes in Utilizing Information Technology</a><span class="topic-paper-meta">International Journal of Agriculture and Forestry, 2023</span><span class="paper-acts"></span></li>
+          <li><a href="https://ijair.id/index.php/ijair/article/view/1022" target="_blank" rel="noreferrer">Knowledge Graph Construction for Rice Pests and Diseases</a><span class="topic-paper-meta">International Journal of Artificial Intelligence Research, 2023</span><span class="paper-acts"></span></li>
         </ol>
       </section>
+      <section aria-labelledby="records-heading">
+        <h2 id="records-heading">研究助成と知的財産</h2>
+        <div class="topic-grid">
+          <div class="topic-card topic-records">
+            <h3>研究助成</h3>
+            <ul class="grant-list">
+              <li><span class="item-title">カカオのVascular Streak Dieback（VSD）早期検出のための、ハイブリッドGNN-CNNアーキテクチャに基づくエキスパートシステムの開発</span><span class="year">2026</span></li>
+              <li><span class="item-title">農業ビッグデータ管理のためのグラフ検索拡張生成（Graph RAG）質問応答システム</span><span class="year">2026</span></li>
+              <li><span class="item-title">香り特性に基づく、ビンロウジを混合したコーヒー品種分類のための電子鼻信号解析</span><span class="year">2026</span></li>
+              <li><span class="item-title">グラフベースモデルを用いた機械学習の農業データ分類への応用</span><span class="year">2025</span></li>
+              <li><span class="item-title">ディープ知識グラフに基づくイネ病害虫診断エキスパートシステム</span><span class="year">2024</span></li>
+              <li><span class="item-title">イネ病害の診断と予測のためのディープ知識グラフ</span><span class="year">2023</span></li>
+              <li><span class="item-title">ジェンベル県バンサルサリ郡スコレジョ村における、地域資源を活かしたスマート農業実現のための情報技術の応用</span><span class="year">2022</span></li>
+              <li><span class="item-title">植物病害虫を同定するための知識グラフの設計と構築</span><span class="year">2022</span></li>
+            </ul>
+          </div>
+          <div class="topic-card topic-records">
+            <h3>知的財産</h3>
+            <ul class="grant-list">
+              <li><span class="item-title">VSD知識グラフのプロトタイプ – Neo4j Aura上のGraphRAG</span><span class="year">2026</span></li>
+              <li><span class="item-title">持続可能な農業のための知識システムアプリケーション</span><span class="year">2026</span></li>
+              <li><span class="item-title">Agri-GNNを用いたインドネシアにおけるイネ収量予測モデル</span><span class="year">2025</span></li>
+              <li><span class="item-title">eXperTani 1.0</span><span class="year">2024</span></li>
+              <li><span class="item-title">イネ病害虫のディープ知識グラフ</span><span class="year">2023</span></li>
+              <li><span class="item-title">植物病害虫診断のための知識グラフ</span><span class="year">2022</span></li>
+              <li><span class="item-title">Germas Tani／ジェンベル県バンサルサリ郡スコレジョ村における、地域資源を活かしたスマート農業実現のための情報技術の応用</span><span class="year">2022</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+        <dialog class="cite-dialog" id="cite-dialog" aria-labelledby="cite-title">
+          <h3 id="cite-title" data-i18n="cite_title">この論文を引用 (BibTeX)</h3>
+          <pre class="cite-bib" id="cite-bib" tabindex="0"></pre>
+          <div class="cite-actions">
+            <button type="button" class="chip chip-primary" id="cite-copy"><span data-i18n="cite_copy">コピー</span></button>
+            <a class="chip" id="cite-download" href="#" download="citation.bib"><span data-i18n="cite_download">.bib をダウンロード</span></a>
+            <button type="button" class="chip" id="cite-close"><span data-i18n="cite_close">閉じる</span></button>
+          </div>
+          <span hidden id="cite-btn-tpl" data-i18n="cite_btn">引用</span>
+          <span hidden id="cites-tpl" data-i18n="cites_label">被引用 {n}</span>
+          <span hidden id="cites-one-tpl" data-i18n="cites_one">被引用 1</span>
+          <span hidden id="cites-title-tpl" data-i18n="cites_title">OpenAlex による被引用数（毎週更新）</span>
+          <span hidden id="pdf-btn-tpl" data-i18n="pdf_btn">PDF</span>
+          <span hidden id="pdf-title-tpl" data-i18n="pdf_title">PDF をダウンロード（オープンアクセス）</span>
+          <span hidden id="cite-copied-tpl" data-i18n="cite_copied">コピーしました ✓</span>
+          <span hidden id="cite-error-tpl" data-i18n="cite_error">この論文の BibTeX はまだありません。</span>
+        </dialog>
       <div class="graph-banner">
         <div>
           <h2>論文グラフ</h2>
@@ -397,6 +446,6 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
     <footer>
       <div>© <span id="year"></span> Muhammad&nbsp;Ariful&nbsp;Furqon&nbsp;— ジェンベル大学 · JAIST</div>
     </footer>
-    <script src="/script.js?v=38"></script>
+    <script src="/script.js?v=39"></script>
   </body>
 </html>

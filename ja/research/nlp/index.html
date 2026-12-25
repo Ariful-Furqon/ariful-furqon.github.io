@@ -33,7 +33,7 @@
     <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og/nlp-ja.jpg" />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-sans-3-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-latin.woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css?v=74" />
+    <link rel="stylesheet" href="/style.css?v=75" />
     <script>
       (function () {
         var t = null;
@@ -238,7 +238,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       <header class="topic-hero">
         <div class="topic-hero-text">
           <h1>自然言語処理</h1>
-          <p class="topic-lead">ニュース、ツイート、アプリのレビュー、歌詞など、主にインドネシア語のテキストを対象とした自然言語処理の研究です。</p>
+          <p class="topic-lead">ニュース、ツイート、アプリのレビュー、歌詞など、主にインドネシア語のテキストを扱う研究です。</p>
         </div>
         <svg class="topic-art" viewBox="0 0 260 200" aria-hidden="true">
           <g stroke="rgba(255,255,255,.45)" stroke-width="2" fill="none">
@@ -265,21 +265,21 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       <div class="topic-grid">
         <section class="topic-card" aria-labelledby="s1-heading">
           <h2 id="s1-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.5v5.5c0 4.3-2.9 7.5-7 9-4.1-1.5-7-4.7-7-9V6z"/><path d="M9 12l2.2 2.2L15.2 10"/></svg></span>インドネシア語のフェイクニュース検出</h2>
-          <p>12,151件の記事（正しいニュース5,276件、フェイクニュース6,875件）で1D-CNNを学習させました。10分割交差検証での平均正解率は97.74%で、CNN-BiLSTM、GRU、ナイーブベイズ、SVMなどの比較手法を上回りました。</p>
-          <p>ME-Net（プレプリント、2026年）は、CNNと、接辞や情報源を示す表現など13の言語的特徴を組み合わせたモデルです。予備的な結果では少ないデータでも効率よく学習できましたが、性能が飽和したベンチマークでの正解率は単純な結合と同等でした。本格的な実証研究は今後の課題です。</p>
+          <p>1D-CNNを学習させ、正しいニュースとフェイクニュースを見分けます。CNN-BiLSTM、GRU、ナイーブベイズ、SVMなどの比較手法より高い正解率でした。</p>
+          <p>次のモデルME-Net（プレプリント）は、接辞などの言語的特徴を加えたものです。予備的な結果では少ない学習データで済みましたが、正解率は単純な特徴の結合と同等でした。</p>
         </section>
         <section class="topic-card" aria-labelledby="s2-heading">
           <h2 id="s2-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M8 9h8M8 12.5h5"/></svg></span>感情分析</h2>
-          <p>ルールベース、辞書ベース、SVMを組み合わせた手法で、ChatGPTに関するインドネシア語のツイート1,728件を分析し、正解率86.3%を達成しました。全体として肯定的な傾向が見られました。</p>
-          <p>ジェンベル大学のアプリ「Sister for Student」のレビュー1,097件では、TF-IDFを用いたガウシアンナイーブベイズの正解率は68%でした。</p>
+          <p>ChatGPTに関するツイートを、ルール、辞書、SVMを組み合わせて分析しました。全体として肯定的な傾向が見られました。</p>
+          <p>ジェンベル大学のアプリ「Sister for Student」のレビューは、ガウシアンナイーブベイズで分析し、正解率は68%でした。</p>
         </section>
         <section class="topic-card" aria-labelledby="s3-heading">
           <h2 id="s3-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="17.5" r="2.5"/><circle cx="17" cy="15.5" r="2.5"/><path d="M9.5 17.5V6.5l10-2v11"/></svg></span>歌詞に基づく音楽推薦</h2>
-          <p>TF-IDFとIndoBERTを用いて、インドネシア語の楽曲8,944曲の中からテーマの近い曲を推薦するシステムです。Precision@kは0.7965〜0.8371でした。</p>
+          <p>TF-IDFとIndoBERTを使い、歌詞からテーマの近い曲を探すシステムです。Precision@kは0.7965〜0.8371でした。</p>
         </section>
         <section class="topic-card" aria-labelledby="s4-heading">
           <h2 id="s4-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.3"/><path d="M15.8 14.2c2.4-.3 4.3 1.2 4.7 4.3"/></svg></span>論文執筆ガイドの仮想アシスタント</h2>
-          <p>人工ニューラルネットワークに基づくチャットボットが、学生に学位論文の技術的な執筆要領を案内します。モデルの評価では正解率99.49%、F1スコア91%でした。</p>
+          <p>学位論文の執筆要領を学生に案内するチャットボットです。モデルの評価では、正解率99.49%、F1スコア91%でした。</p>
         </section>
       </div>
       <section class="topic-method" aria-labelledby="method-heading">
@@ -319,8 +319,8 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
           <section class="topic-card topic-notes is-wide" aria-labelledby="notes-heading">
             <h3 id="notes-heading">補足と限界</h3>
             <ul>
-              <li>ME-Netが通常のCNNに追加するパラメータは10万（2.4%）だけで、判断がどの程度テキスト自体に基づいているかも示せます。</li>
-              <li>Sisterアプリの否定的なレビューでは、「hp」（携帯電話）や「absen」（出欠）といった語が頻出します。</li>
+              <li>ME-Netが通常のCNNに追加するパラメータは2.4%だけです。</li>
+              <li>Sisterアプリの否定的なレビューには、「hp」（携帯電話）や「absen」（出欠）がよく出てきます。</li>
               <li>データもタスクも異なるため、研究間で正解率を直接比べることはできません。</li>
             </ul>
           </section>
@@ -338,14 +338,41 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       <section aria-labelledby="papers-heading">
         <h2 id="papers-heading">関連論文</h2>
         <ol class="topic-papers topic-papers-card">
-          <li><a href="https://doi.org/10.20944/preprints202609.1369.v1" target="_blank" rel="noreferrer">ME-Net: A Morpho-Evidential Gated Dual-Stream Network for Indonesian Hoax Detection</a><span class="topic-paper-meta">Preprints, 2026</span></li>
-          <li><a href="https://doi.org/10.55981/jet.660" target="_blank" rel="noreferrer">Implementation of Bidirectional Encoder Representations from Transformers in a Content-based Music Recommendation System for Digital Music Platform Users</a><span class="topic-paper-meta">Jurnal Elektronika dan Telekomunikasi, 2025</span></li>
-          <li><a href="https://www.semanticscholar.org/paper/4506384c47a66af20caa88277b9b20ccb2e849c9" target="_blank" rel="noreferrer">Combining Rule Based, Lexicon Based and Support Vector Machine for Improve Accuracy in Sentiment Analysis of ChatGPT Usage</a><span class="topic-paper-meta">Journal of Research in Artificial Intelligence for Systems and Applications (RAISA), 2025</span></li>
-          <li><a href="https://doi.org/10.22146/jnteti.v14i2.19050" target="_blank" rel="noreferrer">Deteksi Berita Hoaks Berbahasa Indonesia Menggunakan One-Dimensional Convolutional Neural Network</a><span class="topic-paper-meta">Jurnal Nasional Teknik Elektro dan Teknologi Informasi, 2025</span></li>
-          <li><a href="https://doi.org/10.35970/jinita.v6i2.2400" target="_blank" rel="noreferrer">Sentiment Analysis of Universitas Jember Sister for Student Application Using Gaussian Naive Bayes and N-Gram</a><span class="topic-paper-meta">Journal of Innovation Information Technology and Application (JINITA), 2024</span></li>
-          <li><a href="https://doi.org/10.24014/ijaidm.v6i2.23473" target="_blank" rel="noreferrer">Virtual Assistant for Thesis Technical Guide Using Artificial Neural Network</a><span class="topic-paper-meta">Indonesian Journal of Artificial Intelligence and Data Mining, 2023</span></li>
+          <li><a href="https://doi.org/10.20944/preprints202609.1369.v1" target="_blank" rel="noreferrer">ME-Net: A Morpho-Evidential Gated Dual-Stream Network for Indonesian Hoax Detection</a><span class="topic-paper-meta">Preprints, 2026</span><span class="paper-acts"></span></li>
+          <li><a href="https://doi.org/10.55981/jet.660" target="_blank" rel="noreferrer">Implementation of Bidirectional Encoder Representations from Transformers in a Content-based Music Recommendation System for Digital Music Platform Users</a><span class="topic-paper-meta">Jurnal Elektronika dan Telekomunikasi, 2025</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 1</span></span></li>
+          <li><a href="https://www.semanticscholar.org/paper/4506384c47a66af20caa88277b9b20ccb2e849c9" target="_blank" rel="noreferrer">Combining Rule Based, Lexicon Based and Support Vector Machine for Improve Accuracy in Sentiment Analysis of ChatGPT Usage</a><span class="topic-paper-meta">Journal of Research in Artificial Intelligence for Systems and Applications (RAISA), 2025</span><span class="paper-acts"></span></li>
+          <li><a href="https://doi.org/10.22146/jnteti.v14i2.19050" target="_blank" rel="noreferrer">Deteksi Berita Hoaks Berbahasa Indonesia Menggunakan One-Dimensional Convolutional Neural Network</a><span class="topic-paper-meta">Jurnal Nasional Teknik Elektro dan Teknologi Informasi, 2025</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 2</span></span></li>
+          <li><a href="https://doi.org/10.35970/jinita.v6i2.2400" target="_blank" rel="noreferrer">Sentiment Analysis of Universitas Jember Sister for Student Application Using Gaussian Naive Bayes and N-Gram</a><span class="topic-paper-meta">Journal of Innovation Information Technology and Application (JINITA), 2024</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 2</span></span></li>
+          <li><a href="https://doi.org/10.24014/ijaidm.v6i2.23473" target="_blank" rel="noreferrer">Virtual Assistant for Thesis Technical Guide Using Artificial Neural Network</a><span class="topic-paper-meta">Indonesian Journal of Artificial Intelligence and Data Mining, 2023</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 3</span></span></li>
         </ol>
       </section>
+      <section aria-labelledby="records-heading">
+        <h2 id="records-heading">知的財産</h2>
+        <div class="topic-grid">
+          <div class="topic-card topic-records">
+            <ul class="grant-list">
+              <li><span class="item-title">1次元畳み込みニューラルネットワーク（1D-CNN）モデルを用いたAndroid向けフェイクニュース検出システム</span><span class="year">2025</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+        <dialog class="cite-dialog" id="cite-dialog" aria-labelledby="cite-title">
+          <h3 id="cite-title" data-i18n="cite_title">この論文を引用 (BibTeX)</h3>
+          <pre class="cite-bib" id="cite-bib" tabindex="0"></pre>
+          <div class="cite-actions">
+            <button type="button" class="chip chip-primary" id="cite-copy"><span data-i18n="cite_copy">コピー</span></button>
+            <a class="chip" id="cite-download" href="#" download="citation.bib"><span data-i18n="cite_download">.bib をダウンロード</span></a>
+            <button type="button" class="chip" id="cite-close"><span data-i18n="cite_close">閉じる</span></button>
+          </div>
+          <span hidden id="cite-btn-tpl" data-i18n="cite_btn">引用</span>
+          <span hidden id="cites-tpl" data-i18n="cites_label">被引用 {n}</span>
+          <span hidden id="cites-one-tpl" data-i18n="cites_one">被引用 1</span>
+          <span hidden id="cites-title-tpl" data-i18n="cites_title">OpenAlex による被引用数（毎週更新）</span>
+          <span hidden id="pdf-btn-tpl" data-i18n="pdf_btn">PDF</span>
+          <span hidden id="pdf-title-tpl" data-i18n="pdf_title">PDF をダウンロード（オープンアクセス）</span>
+          <span hidden id="cite-copied-tpl" data-i18n="cite_copied">コピーしました ✓</span>
+          <span hidden id="cite-error-tpl" data-i18n="cite_error">この論文の BibTeX はまだありません。</span>
+        </dialog>
       <div class="graph-banner">
         <div>
           <h2>論文グラフ</h2>
@@ -375,6 +402,6 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
     <footer>
       <div>© <span id="year"></span> Muhammad&nbsp;Ariful&nbsp;Furqon&nbsp;— ジェンベル大学 · JAIST</div>
     </footer>
-    <script src="/script.js?v=38"></script>
+    <script src="/script.js?v=39"></script>
   </body>
 </html>

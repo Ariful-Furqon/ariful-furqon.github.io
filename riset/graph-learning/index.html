@@ -33,7 +33,7 @@
     <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og/graph-learning-id.jpg" />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-sans-3-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-latin.woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css?v=74" />
+    <link rel="stylesheet" href="/style.css?v=75" />
     <script>
       (function () {
         var t = null;
@@ -231,7 +231,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       <header class="topic-hero">
         <div class="topic-hero-text">
           <h1>Representasi Pengetahuan dan Graph Learning</h1>
-          <p class="topic-lead">Bagaimana pengetahuan sebaiknya direpresentasikan dalam bentuk graf, dan apa yang benar-benar membantu model belajar dari graf itu? Topik ini mencakup survei metode, eksperimen, dan pemodelan graf untuk domain tertentu.</p>
+          <p class="topic-lead">Bagaimana sebaiknya pengetahuan disusun menjadi graf, dan apa yang membantu model belajar darinya? Topik ini mencakup survei, eksperimen, dan penerapan di bidang tertentu.</p>
         </div>
         <svg class="topic-art" viewBox="0 0 260 200" aria-hidden="true">
           <g stroke="rgba(255,255,255,.45)" stroke-width="2" fill="none">
@@ -258,21 +258,20 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       <div class="topic-grid">
         <section class="topic-card" aria-labelledby="s1-heading">
           <h2 id="s1-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><circle cx="19" cy="17" r="1.8"/><path d="M8.3 6.4l7.2.4M7.3 8.2l3.6 7.6M16.9 9.2l-3.8 6.6M14.5 18l2.7-.7"/></svg></span>Representasi pengetahuan multimodal</h2>
-          <p>Knowledge graph multimodal menggabungkan informasi struktur, teks, gambar, dan sumber lain. Survei ini mengikuti pedoman PRISMA dan mengelompokkan metodenya ke dalam empat paradigma: embedding, fusi, attention, dan contrastive learning.</p>
-          <p>Dari 194 metode yang disintesis, hanya 40 yang menguji kinerja saat modalitas sengaja diturunkan kualitasnya, dan 70 yang melaporkan biaya komputasi. Survei ini membahas lima tantangan terbuka dan empat arah riset.</p>
+          <p>Knowledge graph multimodal menggabungkan struktur graf, teks, gambar, dan sumber lain. Survei ini mengelompokkan metodenya menjadi empat: embedding, fusi, attention, dan contrastive learning.</p>
+          <p>Sebagian besar metode belum diuji dengan data berkualitas rendah dan tidak melaporkan biaya komputasinya.</p>
         </section>
         <section class="topic-card" aria-labelledby="s2-heading">
           <h2 id="s2-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-3M12 16V9M17 16V6"/><path d="M5 10l5-4 4 3 6-5"/></svg></span>Prediksi relasi pada graf yang jarang</h2>
-          <p>Studi ini membandingkan inisialisasi acak dan MetaPath2Vec dengan empat aggregator GraphSAGE pada graf tanaman obat tradisional (99 herbal, 111 indikasi, 488 relasi). Inisialisasi acak mencapai mean reciprocal rank lebih tinggi daripada MetaPath2Vec (0,134 berbanding 0,122).</p>
-          <p>Aggregator sum dengan 46.528 parameter setara dengan LSTM yang memakai 179.648 parameter. Artinya, model yang lebih kompleks tidak otomatis lebih baik pada graf kecil.</p>
+          <p>Studi ini membandingkan representasi awal acak dengan MetaPath2Vec pada graf tanaman obat tradisional. Representasi acak ternyata memberi hasil lebih baik, dan model sederhana setara dengan model yang hampir empat kali lebih besar.</p>
         </section>
         <section class="topic-card" aria-labelledby="s3-heading">
           <h2 id="s3-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>Knowledge graph di bidang kesehatan</h2>
-          <p>Analisis bibliometrik terhadap 867 artikel dari tiga basis data, terbit dalam rentang tiga tahun, memetakan tren pemodelan knowledge graph di bidang kesehatan dan menghasilkan rekomendasi topik penelitian.</p>
+          <p>Analisis bibliometrik ini memetakan tren knowledge graph di bidang kesehatan dan menyarankan topik penelitian berikutnya.</p>
         </section>
         <section class="topic-card" aria-labelledby="s4-heading">
           <h2 id="s4-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M6 9.5V19h12V9.5M3 19h18M10 19v-5h4v5"/></svg></span>Graf untuk arsitektur Melayu</h2>
-          <p>Untuk mendukung pelestarian digital arsitektur Melayu, data Industry Foundation Classes (IFC) dari perangkat lunak BIM diurai lalu dimodelkan sebagai basis data graf, baik metadata maupun objek bangunannya.</p>
+          <p>Untuk mendukung pelestarian digital arsitektur Melayu, data bangunan (IFC) dari perangkat lunak BIM diubah menjadi basis data graf.</p>
         </section>
       </div>
       <section class="topic-method" aria-labelledby="method-heading">
@@ -311,9 +310,9 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
           <section class="topic-card topic-notes is-wide" aria-labelledby="notes-heading">
             <h3 id="notes-heading">Catatan dan batasan</h3>
             <ul>
-              <li>Selisih kinerja antara data latih dan validasi paling besar pada MetaPath2Vec dengan aggregator mean (0,431), tanda model terlalu menghafal data latih.</li>
-              <li>Pada model enam lapis, representasi antartitik menjadi hampir sama (kemiripan kosinus 0,975). Namun, kinerjanya tidak selalu turun seiring bertambahnya lapisan.</li>
-              <li>Lima tantangan dalam survei multimodal: modalitas yang hilang, modalitas yang bising, ketidakseimbangan modalitas, ketidakkonsistenan makna, dan skalabilitas.</li>
+              <li>MetaPath2Vec dengan aggregator mean paling cenderung menghafal data latih.</li>
+              <li>Pada model enam lapis, representasi tiap titik menjadi hampir sama, tetapi kinerjanya tidak terus turun seiring bertambahnya lapisan.</li>
+              <li>Survei multimodal menemukan lima tantangan: data yang hilang, data yang bising, porsi jenis data yang timpang, makna yang tidak konsisten, dan skalabilitas.</li>
             </ul>
           </section>
           <section class="topic-card topic-terms is-wide" aria-labelledby="terms-heading">
@@ -330,12 +329,50 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       <section aria-labelledby="papers-heading">
         <h2 id="papers-heading">Publikasi terkait</h2>
         <ol class="topic-papers topic-papers-card">
-          <li><a href="https://doi.org/10.2139/ssrn.7782600" target="_blank" rel="noreferrer">Multimodal Knowledge Representation in Knowledge Graphs: Methods, Challenges, and Future Directions</a><span class="topic-paper-meta">SSRN Preprint, 2026</span></li>
-          <li><a href="https://doi.org/10.14710/jmasif.17.2.87838" target="_blank" rel="noreferrer">An Empirical Evaluation of MetaPath2Vec Initialization and GraphSAGE Aggregation for Link Prediction in Sparse Bipartite Knowledge Graphs</a><span class="topic-paper-meta">Jurnal Masyarakat Informatika, 2026</span></li>
-          <li><a href="https://doi.org/10.35143/jkt.v8i1.5373" target="_blank" rel="noreferrer">Knowledge Graph Modeling in Healthcare: A Bibliometric Analysis</a><span class="topic-paper-meta">Jurnal Komputer Terapan, 2022</span></li>
-          <li><a href="https://doi.org/10.38027/iccaua2021139n7" target="_blank" rel="noreferrer">Graph Database Modelling on Malay Architecture IFC Data</a><span class="topic-paper-meta">4th International Conference of Contemporary Affairs in Architecture and Urbanism (ICCAUA-2021), 2021</span></li>
+          <li><a href="https://doi.org/10.2139/ssrn.7782600" target="_blank" rel="noreferrer">Multimodal Knowledge Representation in Knowledge Graphs: Methods, Challenges, and Future Directions</a><span class="topic-paper-meta">SSRN Preprint, 2026</span><span class="paper-acts"></span></li>
+          <li><a href="https://doi.org/10.14710/jmasif.17.2.87838" target="_blank" rel="noreferrer">An Empirical Evaluation of MetaPath2Vec Initialization and GraphSAGE Aggregation for Link Prediction in Sparse Bipartite Knowledge Graphs</a><span class="topic-paper-meta">Jurnal Masyarakat Informatika, 2026</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 3</span></span></li>
+          <li><a href="https://doi.org/10.35143/jkt.v8i1.5373" target="_blank" rel="noreferrer">Knowledge Graph Modeling in Healthcare: A Bibliometric Analysis</a><span class="topic-paper-meta">Jurnal Komputer Terapan, 2022</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 4</span></span></li>
+          <li><a href="https://doi.org/10.38027/iccaua2021139n7" target="_blank" rel="noreferrer">Graph Database Modelling on Malay Architecture IFC Data</a><span class="topic-paper-meta">4th International Conference of Contemporary Affairs in Architecture and Urbanism (ICCAUA-2021), 2021</span><span class="paper-acts"></span></li>
         </ol>
       </section>
+      <section aria-labelledby="records-heading">
+        <h2 id="records-heading">Hibah dan kekayaan intelektual</h2>
+        <div class="topic-grid">
+          <div class="topic-card topic-records">
+            <h3>Hibah Penelitian</h3>
+            <ul class="grant-list">
+              <li><span class="item-title">Graph Retrieval-Augmented Generation Question Answering System for Agricultural Big Data Management</span><span class="year">2026</span></li>
+              <li><span class="item-title">The Application of Machine Learning with Graph-Based Models for Agricultural Data Classification</span><span class="year">2025</span></li>
+              <li><span class="item-title">Desain dan Konstruksi Graf Pengetahuan untuk Mengidentifikasi Hama dan Penyakit Tanaman</span><span class="year">2022</span></li>
+            </ul>
+          </div>
+          <div class="topic-card topic-records">
+            <h3>Kekayaan Intelektual</h3>
+            <ul class="grant-list">
+              <li><span class="item-title">Prototipe VSD Knowledge Graph – GraphRAG on Neo4j Aura</span><span class="year">2026</span></li>
+              <li><span class="item-title">Deep Knowledge Graph Hama Dan Penyakit Padi</span><span class="year">2023</span></li>
+              <li><span class="item-title">Graf Pengetahuan Diagnosis Hama dan Penyakit Tanaman</span><span class="year">2022</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+        <dialog class="cite-dialog" id="cite-dialog" aria-labelledby="cite-title">
+          <h3 id="cite-title" data-i18n="cite_title">Kutip publikasi ini (BibTeX)</h3>
+          <pre class="cite-bib" id="cite-bib" tabindex="0"></pre>
+          <div class="cite-actions">
+            <button type="button" class="chip chip-primary" id="cite-copy"><span data-i18n="cite_copy">Salin</span></button>
+            <a class="chip" id="cite-download" href="#" download="citation.bib"><span data-i18n="cite_download">Unduh .bib</span></a>
+            <button type="button" class="chip" id="cite-close"><span data-i18n="cite_close">Tutup</span></button>
+          </div>
+          <span hidden id="cite-btn-tpl" data-i18n="cite_btn">Kutip</span>
+          <span hidden id="cites-tpl" data-i18n="cites_label">{n} sitasi</span>
+          <span hidden id="cites-one-tpl" data-i18n="cites_one">1 sitasi</span>
+          <span hidden id="cites-title-tpl" data-i18n="cites_title">Jumlah sitasi menurut OpenAlex, diperbarui tiap minggu</span>
+          <span hidden id="pdf-btn-tpl" data-i18n="pdf_btn">PDF</span>
+          <span hidden id="pdf-title-tpl" data-i18n="pdf_title">Unduh PDF (akses terbuka)</span>
+          <span hidden id="cite-copied-tpl" data-i18n="cite_copied">Tersalin ✓</span>
+          <span hidden id="cite-error-tpl" data-i18n="cite_error">BibTeX untuk publikasi ini belum tersedia.</span>
+        </dialog>
       <div class="graph-banner">
         <div>
           <h2>Graf Publikasi</h2>
@@ -365,6 +402,6 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
     <footer>
       <div>© <span id="year"></span> Muhammad&nbsp;Ariful&nbsp;Furqon&nbsp;— Universitas Jember · JAIST</div>
     </footer>
-    <script src="/script.js?v=38"></script>
+    <script src="/script.js?v=39"></script>
   </body>
 </html>

@@ -33,7 +33,7 @@
     <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og/index-ja.jpg" />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-sans-3-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-latin.woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css?v=74" />
+    <link rel="stylesheet" href="/style.css?v=75" />
     <script>
       (function () {
         var t = null;
@@ -451,7 +451,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       <header class="topic-hero">
         <div class="topic-hero-text">
           <h1>研究テーマ</h1>
-          <p class="topic-lead">研究の中心は、ナレッジグラフとその農業への応用です。このページでは、そのほかに取り組んでいるテーマも、関連論文とあわせて紹介します。</p>
+          <p class="topic-lead">研究の中心は、ナレッジグラフとその農業への応用です。そのほかのテーマもこのページで紹介しています。</p>
         </div>
         <svg class="topic-art" viewBox="0 0 260 200" aria-hidden="true">
           <g stroke="rgba(255,255,255,.45)" stroke-width="2" fill="none">
@@ -466,10 +466,17 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
           <g fill="rgba(255,255,255,.3)"><circle cx="245" cy="170" r="5"/><circle cx="100" cy="20" r="4"/><circle cx="12" cy="40" r="4"/></g>
         </svg>
       </header>
-      <div class="topic-grid">
-        <section class="topic-card" aria-labelledby="t1-heading">
+      <div class="topic-grid topic-index">
+        <section class="topic-card is-main" aria-labelledby="t1-heading">
+          <p class="topic-focus">主な研究</p>
           <h2 id="t1-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z"/><path d="M5 19l8-8"/></svg></span><a href="/ja/research/agriculture/">農業のためのナレッジグラフとAI</a></h2>
           <p>イネ・カカオ・バナナの病害虫診断、収穫量の予測、そしてジェンベルの農家とともに進める現場での活用。</p>
+          <ul class="topic-figures">
+            <li><strong>84%</strong><span>RiceDKGの診断正解率（25件中21件）</span></li>
+            <li><strong>95.2%</strong><span>カカオVSD識別の検証精度</span></li>
+            <li><strong>0.314</strong><span>Agri-GNNによるコメ収量予測のRMSE</span></li>
+            <li><strong>6か月</strong><span>GermasTaniによる農家支援</span></li>
+          </ul>
           <p class="topic-more"><a href="/ja/research/agriculture/" aria-label="詳しく見る: 農業のためのナレッジグラフとAI">詳しく見る →</a></p>
           <details class="topic-details">
             <summary>論文10件</summary>
@@ -585,6 +592,6 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
     <footer>
       <div>© <span id="year"></span> Muhammad&nbsp;Ariful&nbsp;Furqon&nbsp;— ジェンベル大学 · JAIST</div>
     </footer>
-    <script src="/script.js?v=38"></script>
+    <script src="/script.js?v=39"></script>
   </body>
 </html>

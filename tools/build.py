@@ -412,6 +412,7 @@ TOPIC_MAIN = """      <p class="topic-back"><a href="{back_href}">{back}</a></p>
 {papers}
         </ol>
       </section>
+{records}{cite_dialog}
       <div class="graph-banner">
         <div>
           <h2>{graph_title}</h2>
@@ -435,7 +436,7 @@ TOPIC_INDEX_MAIN = """      <p class="topic-back"><a href="{home}">{back}</a></p
         </div>
 {illustration}
       </header>
-      <div class="topic-grid">
+      <div class="topic-grid topic-index">
 {themes}
       </div>
       <div class="graph-banner">
@@ -577,6 +578,38 @@ def topic_papers(key, links, pubs):
     return papers, mentions
 
 
+def topic_records(topic, lang, dictionary, index, home_html):
+    """The grants and IP records listed under "records" in topics.json, by their keys in
+    i18n.json; titles come from there and years from the lists on the home page."""
+    lists = []
+    for name, heading in (("grants", "h_grants"), ("ip", "h_patents")):
+        rows = []
+        for key in topic.get("records", {}).get(name, []):
+            row = re.search(r'<li>(?:(?!</li>).)*data-i18n="%s"(?:(?!</li>).)*<span class="year">(\d{4})</span></li>' % re.escape(key),
+                            home_html, re.S)
+            if not row or key not in dictionary:
+                sys.exit("build: topics.json lists a record that is not on the home page: %s" % key)
+            rows.append((int(row.group(1)), '              <li><span class="item-title">%s</span><span class="year">%s</span></li>'
+                         % (esc(dictionary[key].rstrip(".。")), row.group(1))))
+        if rows:
+            rows.sort(key=lambda r: -r[0])
+            lists.append((esc(dictionary[heading]), "\n".join(r[1] for r in rows)))
+    if not lists:
+        return ""
+    # One kind only: the section is named after it and needs no heading inside the card.
+    cards = "\n".join('          <div class="topic-card topic-records">\n%s            <ul class="grant-list">\n%s\n            </ul>\n          </div>'
+                      % ("            <h3>%s</h3>\n" % name if len(lists) > 1 else "", rows) for name, rows in lists)
+    return ('      <section aria-labelledby="records-heading">\n        <h2 id="records-heading">%s</h2>\n'
+            '        <div class="topic-grid">\n%s\n        </div>\n      </section>\n'
+            % (esc(index[lang]["records_h"]) if len(lists) > 1 else lists[0][0], cards))
+
+
+def cite_dialog(home_html, dictionary):
+    """The home page's BibTeX window with its label templates, in the page's language."""
+    block = re.search(r'[ \t]*<dialog class="cite-dialog".*?</dialog>', home_html, re.S).group(0)
+    return translate_marked_text(block, dictionary)
+
+
 def number(text, lang):
     """A number written the English way in topics.json, in the page's own style."""
     return text.translate(str.maketrans(".,", ",.")) if lang == "id" else text
@@ -686,6 +719,12 @@ def build_topic(key, topics, lang, base, langs, home_html, pubs, orcid, index, g
                        for x in t["stats"])
 
     papers, mentions = topic_papers(key, topic["papers"], pubs)
+    # Indexing labels are written here; script.js adds citations, PDF and Cite to the same row,
+    # because the citation counts change weekly without a rebuild.
+    details = graph_details(pubs)
+    papers = [item.replace("</li>", '<span class="paper-acts">%s</span></li>' % " ".join(
+        '<span class="idx-badge idx-%s">%s</span>' % (label.split()[0].lower(), esc(label))
+        for label in details[link].get("i", []))) for item, link in zip(papers, topic["papers"])]
 
     jsonld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": t["title"],
@@ -716,6 +755,7 @@ def build_topic(key, topics, lang, base, langs, home_html, pubs, orcid, index, g
         back_href="/" + index["paths"][lang], back=esc(index[lang]["topic_back"]),
         title=esc(t["title"]), lead=esc(t["lead"]), papers_h=esc(t["papers_h"]),
         sections="\n".join(sections), papers="\n".join(papers),
+        records=topic_records(topic, lang, cfg["dict"], index, home_html), cite_dialog=cite_dialog(home_html, cfg["dict"]),
         stats=stats, stats_h=esc(t["stats_h"]), illustration=topic_art(topic["icon"]))
     return topic_page(key, t, topic["paths"], lang, base, langs, home_html, main, jsonld, index)
 
@@ -736,13 +776,20 @@ def build_topic_index(index, topics, lang, base, langs, home_html, pubs, orcid, 
                 "name": theme[lang]["h"], "description": theme[lang]["p"]}
         part["mentions"] = mentions
         parts.append(part)
-        themes.append('        <section class="topic-card" aria-labelledby="t%d-heading">\n'
+        # The first topic is the main focus: a card of its own row, with its key figures.
+        focus = figures = ""
+        if i == 1:
+            focus = '          <p class="topic-focus">%s</p>\n' % esc(t["focus"])
+            figures = '          <ul class="topic-figures">\n%s\n          </ul>\n' % "\n".join(
+                "            <li><strong>%s</strong><span>%s</span></li>" % (esc(x["n"]), esc(x["label"]))
+                for x in topic[lang]["stats"])
+        themes.append('        <section class="topic-card%s" aria-labelledby="t%d-heading">\n%s'
                       '          <h2 id="t%d-heading"><span class="topic-icon">%s</span><a href="/%s">%s</a></h2>\n'
-                      '          <p>%s</p>\n%s'
+                      '          <p>%s</p>\n%s%s'
                       '          <details class="topic-details">\n            <summary>%s</summary>\n'
                       '            <ol class="topic-papers">\n%s\n            </ol>\n          </details>\n'
-                      "        </section>" % (i, i, TOPIC_ICONS[topic["icon"]], href, esc(theme[lang]["h"]),
-                                              esc(theme[lang]["p"]), more, esc(count),
+                      "        </section>" % (" is-main" if i == 1 else "", i, focus, i, TOPIC_ICONS[topic["icon"]], href,
+                                              esc(theme[lang]["h"]), esc(theme[lang]["p"]), figures, more, esc(count),
                                               "\n".join("    " + p for p in papers)))
 
     jsonld = {"@context": "https://schema.org", "@graph": [

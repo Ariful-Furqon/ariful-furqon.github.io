@@ -33,7 +33,7 @@
     <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og/forecasting-en.jpg" />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-sans-3-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-latin.woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css?v=74" />
+    <link rel="stylesheet" href="/style.css?v=75" />
     <script>
       (function () {
         var t = null;
@@ -256,7 +256,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       <header class="topic-hero">
         <div class="topic-hero-text">
           <h1>Time-Series Forecasting</h1>
-          <p class="topic-lead">This research applies forecasting methods to practical needs, from the stock of small businesses in Bondowoso to food prices and national inflation.</p>
+          <p class="topic-lead">This research applies forecasting to practical needs, from the stock of small businesses in Bondowoso to food prices and national inflation.</p>
         </div>
         <svg class="topic-art" viewBox="0 0 260 200" aria-hidden="true">
           <g stroke="rgba(255,255,255,.45)" stroke-width="2" fill="none">
@@ -283,20 +283,20 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       <div class="topic-grid">
         <section class="topic-card" aria-labelledby="s1-heading">
           <h2 id="s1-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M9 3.5v2.5M12.5 3.5v2.5"/></svg></span>Sales and stock for businesses</h2>
-          <p>For the coffee producer KOTEM Bondowoso, a hybrid of ARIMA and a neural network reached a MAPE of 1.0%, better than ARIMA alone (1.3%). At the Tjap Daoen café, an Extreme Learning Machine reached 1.845% for Arabica Specialty and 10.373% for Arabica Wine.</p>
-          <p>Simpler methods were tested too: single exponential smoothing for three categories of drugs at a pharmacy (MAPE 11.97–14.56%), and a weighted moving average for screen-printed T-shirt stock (MAPE below 10%).</p>
+          <p>For the coffee producer KOTEM Bondowoso, ARIMA combined with a neural network was more accurate than ARIMA alone. Coffee sales at the Tjap Daoen café were forecast with an Extreme Learning Machine.</p>
+          <p>Simpler methods were used for drug sales at a pharmacy and for screen-printed T-shirt stock.</p>
         </section>
         <section class="topic-card" aria-labelledby="s2-heading">
           <h2 id="s2-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-3M12 16V9M17 16V6"/><path d="M5 10l5-4 4 3 6-5"/></svg></span>Food prices and inflation</h2>
-          <p>Three variants of fuzzy time series were applied to economic data: Lee's model for bird's-eye chili prices in East Java (MAPE 13.09% for red and 6.72% for green chilies), Chen's for bulk cooking-oil prices (4.77%), and Cheng's for Indonesian inflation (9.54%).</p>
+          <p>Fuzzy time series were used to forecast bird's-eye chili prices in East Java (Lee's model), bulk cooking-oil prices (Chen's model) and Indonesian inflation (Cheng's model).</p>
         </section>
         <section class="topic-card" aria-labelledby="s3-heading">
           <h2 id="s3-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.3"/><path d="M15.8 14.2c2.4-.3 4.3 1.2 4.7 4.3"/></svg></span>Visitors to Kawah Ijen</h2>
-          <p>Multiplicative Holt-Winters forecast visitor numbers at the Kawah Ijen crater with a MAPE of 9% when 2020 was left out. With 2020 included, the MAPE jumped to 209%, which shows how sensitive the method is to unusual data.</p>
+          <p>Visitor numbers at the Kawah Ijen crater were forecast with the Holt-Winters method. The forecast was fairly close without the 2020 data, but far off with it.</p>
         </section>
         <section class="topic-card" aria-labelledby="s4-heading">
           <h2 id="s4-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>Tuberculosis cases</h2>
-          <p>SARIMA was compared with additive and multiplicative Holt-Winters for forecasting tuberculosis cases. Multiplicative Holt-Winters gave the lowest error, with an RMSE of 124.60.</p>
+          <p>Three models were compared for forecasting tuberculosis cases. Multiplicative Holt-Winters gave the smallest error (RMSE 124.60).</p>
         </section>
       </div>
       <section class="topic-method" aria-labelledby="method-heading">
@@ -344,9 +344,9 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
           <section class="topic-card topic-notes" aria-labelledby="notes-heading">
             <h3 id="notes-heading">Notes and limits</h3>
             <ul>
-              <li>Several of these studies regard a MAPE below 10% as very good or highly accurate.</li>
-              <li>A simple method is sometimes enough: for T-shirt stock, a weighted moving average kept the MAPE below 10%.</li>
-              <li>Unusual data should be checked before forecasting, as the 2020 figures for Kawah Ijen show.</li>
+              <li>Several of these studies regard a MAPE below 10% as very good.</li>
+              <li>A simple method is sometimes enough, as with the T-shirt stock.</li>
+              <li>Unusual data should be checked before forecasting, such as the 2020 figures for Kawah Ijen.</li>
             </ul>
           </section>
           <section class="topic-card topic-terms is-wide" aria-labelledby="terms-heading">
@@ -363,17 +363,44 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       <section aria-labelledby="papers-heading">
         <h2 id="papers-heading">Related publications</h2>
         <ol class="topic-papers topic-papers-card">
-          <li><a href="https://doi.org/10.36805/5a61hr55" target="_blank" rel="noreferrer">Arabica Coffee Sales Forecasting Using ARIMA Neural Network (Case Study: KOTEM Bondowoso)</a><span class="topic-paper-meta">Buana Information Technology and Computer Sciences (BIT and CS), 2026</span></li>
-          <li><a href="https://doi.org/10.31284/p.snestik.2025.7066" target="_blank" rel="noreferrer">Prediksi Penjualan Kopi Bubuk Menggunakan Extreme Learning Machine (Studi Kasus: Kafe Tjap Daoen Bondowoso)</a><span class="topic-paper-meta">Seminar Nasional Teknik Elektro, Sistem Informasi, dan Teknik Informatika, 2025</span></li>
-          <li><a href="https://doi.org/10.20944/PREPRINTS202501.1769.V1" target="_blank" rel="noreferrer">Forecasting the Average Bulk Cooking Oil Prices in Indonesia Using the Chen Fuzzy Time Series Method</a><span class="topic-paper-meta">Preprints, 2025</span></li>
-          <li><a href="https://doi.org/10.34010/komputika.v13i2.12108" target="_blank" rel="noreferrer">Penerapan Metode Fuzzy Time Series Cheng Pada Peramalan Inflasi di Indonesia</a><span class="topic-paper-meta">Komputika: Jurnal Sistem Komputer, 2024</span></li>
-          <li><a href="https://doi.org/10.2991/978-94-6463-445-7_4" target="_blank" rel="noreferrer">Drug Sales Forecasting Using Single Exponential Smoothing (Case Study: NDM Pharmacy)</a><span class="topic-paper-meta">2nd International Conference on Neural Networks and Machine Learning, 2024</span></li>
-          <li><a href="https://doi.org/10.24176/simet.v14i2.9549" target="_blank" rel="noreferrer">Implementasi Metode Holt-Winters Multiplicative pada Sistem Peramalan Pengunjung Objek Wisata Kawah Ijen Kabupaten Bondowoso</a><span class="topic-paper-meta">Simetris: Jurnal Teknik Mesin, Elektro dan Ilmu Komputer, 2023</span></li>
-          <li><a href="https://doi.org/10.34010/komputika.v12i2.10644" target="_blank" rel="noreferrer">Prediksi Harga Cabai Rawit di Provinsi Jawa Timur Menggunakan Metode Fuzzy Time Series Model Lee</a><span class="topic-paper-meta">Komputika: Jurnal Sistem Komputer, 2023</span></li>
-          <li><a href="https://doi.org/10.35143/jkt.v9i1.5834" target="_blank" rel="noreferrer">Sistem Peramalan Stok Kaos Sablon dengan Weight Moving Average</a><span class="topic-paper-meta">Jurnal Komputer Terapan, 2023</span></li>
-          <li><a href="https://doi.org/10.1109/ICOVET50258.2020.9229889" target="_blank" rel="noreferrer">SARIMA and Holt-Winters Seasonal Methods for Time Series Forecasting in Tuberculosis Case</a><span class="topic-paper-meta">2020 4th International Conference on Vocational Education and Training, 2020</span></li>
+          <li><a href="https://doi.org/10.36805/5a61hr55" target="_blank" rel="noreferrer">Arabica Coffee Sales Forecasting Using ARIMA Neural Network (Case Study: KOTEM Bondowoso)</a><span class="topic-paper-meta">Buana Information Technology and Computer Sciences (BIT and CS), 2026</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 4</span></span></li>
+          <li><a href="https://doi.org/10.31284/p.snestik.2025.7066" target="_blank" rel="noreferrer">Prediksi Penjualan Kopi Bubuk Menggunakan Extreme Learning Machine (Studi Kasus: Kafe Tjap Daoen Bondowoso)</a><span class="topic-paper-meta">Seminar Nasional Teknik Elektro, Sistem Informasi, dan Teknik Informatika, 2025</span><span class="paper-acts"></span></li>
+          <li><a href="https://doi.org/10.20944/PREPRINTS202501.1769.V1" target="_blank" rel="noreferrer">Forecasting the Average Bulk Cooking Oil Prices in Indonesia Using the Chen Fuzzy Time Series Method</a><span class="topic-paper-meta">Preprints, 2025</span><span class="paper-acts"></span></li>
+          <li><a href="https://doi.org/10.34010/komputika.v13i2.12108" target="_blank" rel="noreferrer">Penerapan Metode Fuzzy Time Series Cheng Pada Peramalan Inflasi di Indonesia</a><span class="topic-paper-meta">Komputika: Jurnal Sistem Komputer, 2024</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 4</span></span></li>
+          <li><a href="https://doi.org/10.2991/978-94-6463-445-7_4" target="_blank" rel="noreferrer">Drug Sales Forecasting Using Single Exponential Smoothing (Case Study: NDM Pharmacy)</a><span class="topic-paper-meta">2nd International Conference on Neural Networks and Machine Learning, 2024</span><span class="paper-acts"></span></li>
+          <li><a href="https://doi.org/10.24176/simet.v14i2.9549" target="_blank" rel="noreferrer">Implementasi Metode Holt-Winters Multiplicative pada Sistem Peramalan Pengunjung Objek Wisata Kawah Ijen Kabupaten Bondowoso</a><span class="topic-paper-meta">Simetris: Jurnal Teknik Mesin, Elektro dan Ilmu Komputer, 2023</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 3</span></span></li>
+          <li><a href="https://doi.org/10.34010/komputika.v12i2.10644" target="_blank" rel="noreferrer">Prediksi Harga Cabai Rawit di Provinsi Jawa Timur Menggunakan Metode Fuzzy Time Series Model Lee</a><span class="topic-paper-meta">Komputika: Jurnal Sistem Komputer, 2023</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 4</span></span></li>
+          <li><a href="https://doi.org/10.35143/jkt.v9i1.5834" target="_blank" rel="noreferrer">Sistem Peramalan Stok Kaos Sablon dengan Weight Moving Average</a><span class="topic-paper-meta">Jurnal Komputer Terapan, 2023</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 4</span></span></li>
+          <li><a href="https://doi.org/10.1109/ICOVET50258.2020.9229889" target="_blank" rel="noreferrer">SARIMA and Holt-Winters Seasonal Methods for Time Series Forecasting in Tuberculosis Case</a><span class="topic-paper-meta">2020 4th International Conference on Vocational Education and Training, 2020</span><span class="paper-acts"><span class="idx-badge idx-scopus">Scopus</span></span></li>
         </ol>
       </section>
+      <section aria-labelledby="records-heading">
+        <h2 id="records-heading">Intellectual Property</h2>
+        <div class="topic-grid">
+          <div class="topic-card topic-records">
+            <ul class="grant-list">
+              <li><span class="item-title">Web-Based Rupiah Exchange Rate Prediction System Using Long Short-Term Memory</span><span class="year">2025</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+        <dialog class="cite-dialog" id="cite-dialog" aria-labelledby="cite-title">
+          <h3 id="cite-title" data-i18n="cite_title">Cite this publication (BibTeX)</h3>
+          <pre class="cite-bib" id="cite-bib" tabindex="0"></pre>
+          <div class="cite-actions">
+            <button type="button" class="chip chip-primary" id="cite-copy"><span data-i18n="cite_copy">Copy</span></button>
+            <a class="chip" id="cite-download" href="#" download="citation.bib"><span data-i18n="cite_download">Download .bib</span></a>
+            <button type="button" class="chip" id="cite-close"><span data-i18n="cite_close">Close</span></button>
+          </div>
+          <span hidden id="cite-btn-tpl" data-i18n="cite_btn">Cite</span>
+          <span hidden id="cites-tpl" data-i18n="cites_label">{n} citations</span>
+          <span hidden id="cites-one-tpl" data-i18n="cites_one">1 citation</span>
+          <span hidden id="cites-title-tpl" data-i18n="cites_title">Citation count from OpenAlex, updated weekly</span>
+          <span hidden id="pdf-btn-tpl" data-i18n="pdf_btn">PDF</span>
+          <span hidden id="pdf-title-tpl" data-i18n="pdf_title">Download the PDF (open access)</span>
+          <span hidden id="cite-copied-tpl" data-i18n="cite_copied">Copied ✓</span>
+          <span hidden id="cite-error-tpl" data-i18n="cite_error">BibTeX for this publication is not available yet.</span>
+        </dialog>
       <div class="graph-banner">
         <div>
           <h2>Publication Graph</h2>
@@ -403,6 +430,6 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
     <footer>
       <div>© <span id="year"></span> Muhammad&nbsp;Ariful&nbsp;Furqon&nbsp;— University of Jember · JAIST</div>
     </footer>
-    <script src="/script.js?v=38"></script>
+    <script src="/script.js?v=39"></script>
   </body>
 </html>

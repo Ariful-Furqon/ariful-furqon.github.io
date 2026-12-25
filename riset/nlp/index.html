@@ -33,7 +33,7 @@
     <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og/nlp-id.jpg" />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-sans-3-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-latin.woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css?v=74" />
+    <link rel="stylesheet" href="/style.css?v=75" />
     <script>
       (function () {
         var t = null;
@@ -238,7 +238,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       <header class="topic-hero">
         <div class="topic-hero-text">
           <h1>Natural Language Processing</h1>
-          <p class="topic-lead">Sebagian besar riset NLP ini mengolah teks berbahasa Indonesia: berita, cuitan, ulasan aplikasi, dan lirik lagu.</p>
+          <p class="topic-lead">Riset ini terutama mengolah teks berbahasa Indonesia, seperti berita, cuitan, ulasan aplikasi, dan lirik lagu.</p>
         </div>
         <svg class="topic-art" viewBox="0 0 260 200" aria-hidden="true">
           <g stroke="rgba(255,255,255,.45)" stroke-width="2" fill="none">
@@ -265,21 +265,21 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       <div class="topic-grid">
         <section class="topic-card" aria-labelledby="s1-heading">
           <h2 id="s1-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.5v5.5c0 4.3-2.9 7.5-7 9-4.1-1.5-7-4.7-7-9V6z"/><path d="M9 12l2.2 2.2L15.2 10"/></svg></span>Deteksi hoaks berbahasa Indonesia</h2>
-          <p>Model 1D-CNN dilatih dengan 12.151 artikel (5.276 berita valid dan 6.875 hoaks). Dengan 10-fold cross-validation, akurasi rata-ratanya 97,74%, lebih baik daripada metode pembanding seperti CNN-BiLSTM, GRU, naïve Bayes, dan SVM.</p>
-          <p>ME-Net (preprint, 2026) menggabungkan CNN dengan 13 fitur linguistik, seperti imbuhan dan penanda sumber informasi. Temuan awal menunjukkan model ini lebih hemat data latih, tetapi pada benchmark yang sudah jenuh akurasinya setara dengan penggabungan fitur biasa. Studi empiris lengkapnya masih menjadi pekerjaan lanjutan.</p>
+          <p>Model 1D-CNN dilatih untuk membedakan berita valid dan hoaks. Akurasinya lebih tinggi daripada metode pembanding seperti CNN-BiLSTM, GRU, naïve Bayes, dan SVM.</p>
+          <p>Model berikutnya, ME-Net (preprint), menambahkan ciri bahasa seperti imbuhan. Temuan awal menunjukkan model ini lebih hemat data latih, tetapi akurasinya setara dengan penggabungan fitur biasa.</p>
         </section>
         <section class="topic-card" aria-labelledby="s2-heading">
           <h2 id="s2-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M8 9h8M8 12.5h5"/></svg></span>Analisis sentimen</h2>
-          <p>Gabungan metode berbasis aturan, leksikon, dan SVM mencapai akurasi 86,3% pada 1.728 cuitan berbahasa Indonesia tentang ChatGPT, yang sentimennya cenderung positif.</p>
-          <p>Untuk 1.097 ulasan aplikasi Sister for Student Universitas Jember, Gaussian Naive Bayes dengan TF-IDF mencapai akurasi 68%.</p>
+          <p>Cuitan tentang ChatGPT dianalisis dengan gabungan aturan, leksikon, dan SVM. Sentimennya cenderung positif.</p>
+          <p>Ulasan aplikasi Sister for Student Universitas Jember dianalisis dengan Gaussian Naive Bayes, dengan akurasi 68%.</p>
         </section>
         <section class="topic-card" aria-labelledby="s3-heading">
           <h2 id="s3-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="17.5" r="2.5"/><circle cx="17" cy="15.5" r="2.5"/><path d="M9.5 17.5V6.5l10-2v11"/></svg></span>Rekomendasi musik dari lirik</h2>
-          <p>Sistem ini memakai TF-IDF dan IndoBERT untuk menemukan lagu dengan tema serupa dari 8.944 lagu berbahasa Indonesia. Precision@k-nya berkisar antara 0,7965 dan 0,8371.</p>
+          <p>Sistem ini menggunakan TF-IDF dan IndoBERT untuk mencari lagu dengan tema serupa berdasarkan liriknya. Precision@k-nya antara 0,7965 dan 0,8371.</p>
         </section>
         <section class="topic-card" aria-labelledby="s4-heading">
           <h2 id="s4-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.3"/><path d="M15.8 14.2c2.4-.3 4.3 1.2 4.7 4.3"/></svg></span>Asisten virtual panduan skripsi</h2>
-          <p>Chatbot berbasis jaringan saraf tiruan membantu mahasiswa memahami petunjuk teknis skripsi, dengan akurasi 99,49% dan F1-score 91% pada pengujian model.</p>
+          <p>Chatbot ini membantu mahasiswa memahami petunjuk teknis skripsi. Pada pengujian model, akurasinya 99,49% dan F1-score-nya 91%.</p>
         </section>
       </div>
       <section class="topic-method" aria-labelledby="method-heading">
@@ -319,9 +319,9 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
           <section class="topic-card topic-notes is-wide" aria-labelledby="notes-heading">
             <h3 id="notes-heading">Catatan dan batasan</h3>
             <ul>
-              <li>ME-Net hanya menambah 0,10 juta parameter (2,4%) pada CNN biasa, dan dapat menunjukkan seberapa besar keputusannya bertumpu pada teks.</li>
-              <li>Dalam ulasan negatif aplikasi Sister, kata seperti &quot;hp&quot; dan &quot;absen&quot; sering muncul.</li>
-              <li>Akurasi antarpenelitian tidak dapat dibandingkan langsung karena data dan tugasnya berbeda.</li>
+              <li>ME-Net hanya menambah 2,4% parameter pada CNN biasa.</li>
+              <li>Kata &quot;hp&quot; dan &quot;absen&quot; sering muncul dalam ulasan negatif aplikasi Sister.</li>
+              <li>Akurasi antarpenelitian tidak bisa dibandingkan langsung karena data dan tugasnya berbeda.</li>
             </ul>
           </section>
           <section class="topic-card topic-terms is-wide" aria-labelledby="terms-heading">
@@ -338,14 +338,41 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       <section aria-labelledby="papers-heading">
         <h2 id="papers-heading">Publikasi terkait</h2>
         <ol class="topic-papers topic-papers-card">
-          <li><a href="https://doi.org/10.20944/preprints202609.1369.v1" target="_blank" rel="noreferrer">ME-Net: A Morpho-Evidential Gated Dual-Stream Network for Indonesian Hoax Detection</a><span class="topic-paper-meta">Preprints, 2026</span></li>
-          <li><a href="https://doi.org/10.55981/jet.660" target="_blank" rel="noreferrer">Implementation of Bidirectional Encoder Representations from Transformers in a Content-based Music Recommendation System for Digital Music Platform Users</a><span class="topic-paper-meta">Jurnal Elektronika dan Telekomunikasi, 2025</span></li>
-          <li><a href="https://www.semanticscholar.org/paper/4506384c47a66af20caa88277b9b20ccb2e849c9" target="_blank" rel="noreferrer">Combining Rule Based, Lexicon Based and Support Vector Machine for Improve Accuracy in Sentiment Analysis of ChatGPT Usage</a><span class="topic-paper-meta">Journal of Research in Artificial Intelligence for Systems and Applications (RAISA), 2025</span></li>
-          <li><a href="https://doi.org/10.22146/jnteti.v14i2.19050" target="_blank" rel="noreferrer">Deteksi Berita Hoaks Berbahasa Indonesia Menggunakan One-Dimensional Convolutional Neural Network</a><span class="topic-paper-meta">Jurnal Nasional Teknik Elektro dan Teknologi Informasi, 2025</span></li>
-          <li><a href="https://doi.org/10.35970/jinita.v6i2.2400" target="_blank" rel="noreferrer">Sentiment Analysis of Universitas Jember Sister for Student Application Using Gaussian Naive Bayes and N-Gram</a><span class="topic-paper-meta">Journal of Innovation Information Technology and Application (JINITA), 2024</span></li>
-          <li><a href="https://doi.org/10.24014/ijaidm.v6i2.23473" target="_blank" rel="noreferrer">Virtual Assistant for Thesis Technical Guide Using Artificial Neural Network</a><span class="topic-paper-meta">Indonesian Journal of Artificial Intelligence and Data Mining, 2023</span></li>
+          <li><a href="https://doi.org/10.20944/preprints202609.1369.v1" target="_blank" rel="noreferrer">ME-Net: A Morpho-Evidential Gated Dual-Stream Network for Indonesian Hoax Detection</a><span class="topic-paper-meta">Preprints, 2026</span><span class="paper-acts"></span></li>
+          <li><a href="https://doi.org/10.55981/jet.660" target="_blank" rel="noreferrer">Implementation of Bidirectional Encoder Representations from Transformers in a Content-based Music Recommendation System for Digital Music Platform Users</a><span class="topic-paper-meta">Jurnal Elektronika dan Telekomunikasi, 2025</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 1</span></span></li>
+          <li><a href="https://www.semanticscholar.org/paper/4506384c47a66af20caa88277b9b20ccb2e849c9" target="_blank" rel="noreferrer">Combining Rule Based, Lexicon Based and Support Vector Machine for Improve Accuracy in Sentiment Analysis of ChatGPT Usage</a><span class="topic-paper-meta">Journal of Research in Artificial Intelligence for Systems and Applications (RAISA), 2025</span><span class="paper-acts"></span></li>
+          <li><a href="https://doi.org/10.22146/jnteti.v14i2.19050" target="_blank" rel="noreferrer">Deteksi Berita Hoaks Berbahasa Indonesia Menggunakan One-Dimensional Convolutional Neural Network</a><span class="topic-paper-meta">Jurnal Nasional Teknik Elektro dan Teknologi Informasi, 2025</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 2</span></span></li>
+          <li><a href="https://doi.org/10.35970/jinita.v6i2.2400" target="_blank" rel="noreferrer">Sentiment Analysis of Universitas Jember Sister for Student Application Using Gaussian Naive Bayes and N-Gram</a><span class="topic-paper-meta">Journal of Innovation Information Technology and Application (JINITA), 2024</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 2</span></span></li>
+          <li><a href="https://doi.org/10.24014/ijaidm.v6i2.23473" target="_blank" rel="noreferrer">Virtual Assistant for Thesis Technical Guide Using Artificial Neural Network</a><span class="topic-paper-meta">Indonesian Journal of Artificial Intelligence and Data Mining, 2023</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 3</span></span></li>
         </ol>
       </section>
+      <section aria-labelledby="records-heading">
+        <h2 id="records-heading">Kekayaan Intelektual</h2>
+        <div class="topic-grid">
+          <div class="topic-card topic-records">
+            <ul class="grant-list">
+              <li><span class="item-title">Sistem Deteksi Berita Hoaks Berbasis Android Menggunakan Model One Dimensional Convolutional Neural Network (1D-CNN) Berbasis Android</span><span class="year">2025</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+        <dialog class="cite-dialog" id="cite-dialog" aria-labelledby="cite-title">
+          <h3 id="cite-title" data-i18n="cite_title">Kutip publikasi ini (BibTeX)</h3>
+          <pre class="cite-bib" id="cite-bib" tabindex="0"></pre>
+          <div class="cite-actions">
+            <button type="button" class="chip chip-primary" id="cite-copy"><span data-i18n="cite_copy">Salin</span></button>
+            <a class="chip" id="cite-download" href="#" download="citation.bib"><span data-i18n="cite_download">Unduh .bib</span></a>
+            <button type="button" class="chip" id="cite-close"><span data-i18n="cite_close">Tutup</span></button>
+          </div>
+          <span hidden id="cite-btn-tpl" data-i18n="cite_btn">Kutip</span>
+          <span hidden id="cites-tpl" data-i18n="cites_label">{n} sitasi</span>
+          <span hidden id="cites-one-tpl" data-i18n="cites_one">1 sitasi</span>
+          <span hidden id="cites-title-tpl" data-i18n="cites_title">Jumlah sitasi menurut OpenAlex, diperbarui tiap minggu</span>
+          <span hidden id="pdf-btn-tpl" data-i18n="pdf_btn">PDF</span>
+          <span hidden id="pdf-title-tpl" data-i18n="pdf_title">Unduh PDF (akses terbuka)</span>
+          <span hidden id="cite-copied-tpl" data-i18n="cite_copied">Tersalin ✓</span>
+          <span hidden id="cite-error-tpl" data-i18n="cite_error">BibTeX untuk publikasi ini belum tersedia.</span>
+        </dialog>
       <div class="graph-banner">
         <div>
           <h2>Graf Publikasi</h2>
@@ -375,6 +402,6 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
     <footer>
       <div>© <span id="year"></span> Muhammad&nbsp;Ariful&nbsp;Furqon&nbsp;— Universitas Jember · JAIST</div>
     </footer>
-    <script src="/script.js?v=38"></script>
+    <script src="/script.js?v=39"></script>
   </body>
 </html>
