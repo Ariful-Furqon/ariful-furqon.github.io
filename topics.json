@@ -1,5 +1,5 @@
 {
-  "_comment": "Research topic pages, built by tools/build.py into one page per language. Text is plain (no HTML); papers are links exactly as they appear in index.html's publication list, newest first. about: topics with their Wikidata items, for the page's JSON-LD. Each section has an icon (a key of TOPIC_ICONS in tools/build.py); stats are the key numbers shown under the title. index.themes also gives the topic cards on the home page. \"index\" is the list of all topics (/riset/): each theme names its topic, and takes its papers from it. \"graph\" is the publication graph: each group is a topic page (\"topic\"), extra papers, or both; the \"rest\" group takes every publication no other group lists. aliases joins spellings of one co-author.",
+  "_comment": "Research topic pages, built by tools/build.py into one page per language. Text is plain (no HTML); papers are links exactly as they appear in index.html's publication list, newest first. about: topics with their Wikidata items, for the page's JSON-LD. Each section has an icon (a key of TOPIC_ICONS in tools/build.py); stats are the key numbers shown under the title. method describes one study step by step (method_paper is its link). charts are bars: values, unit, max and paper (its link, or null when the bars come from several papers) are shared, the words are per language, main lists the bars in the strong colour. notes and terms close the page. index.themes also gives the topic cards on the home page. \"index\" is the list of all topics (/riset/): each theme names its topic, and takes its papers from it. \"graph\" is the publication graph: each group is a topic page (\"topic\"), extra papers, or both; the \"rest\" group takes every publication no other group lists. aliases joins spellings of one co-author.",
   "index": {
     "paths": {
       "id": "riset/",
@@ -17,7 +17,14 @@
       "more": "Baca selengkapnya →",
       "count": "{n} publikasi",
       "count_one": "1 publikasi",
-      "others_h": "Topik lain"
+      "others_h": "Topik lain",
+      "method_h": "Cara kerjanya",
+      "results_h": "Hasil dan penjelasan",
+      "source": "Sumber:",
+      "notes_h": "Catatan dan batasan",
+      "terms_h": "Istilah",
+      "og_alt": "Kartu pratinjau halaman {title}, Muhammad Ariful Furqon",
+      "og_lead": "Knowledge graph, AI untuk pertanian dan kesehatan, NLP bahasa Indonesia, peramalan, dan game."
     },
     "en": {
       "title": "Research Topics",
@@ -30,7 +37,14 @@
       "more": "Read more →",
       "count": "{n} publications",
       "count_one": "1 publication",
-      "others_h": "Other topics"
+      "others_h": "Other topics",
+      "method_h": "How it works",
+      "results_h": "Results and explanations",
+      "source": "Source:",
+      "notes_h": "Notes and limits",
+      "terms_h": "Terms",
+      "og_alt": "Preview card for the page {title}, Muhammad Ariful Furqon",
+      "og_lead": "Knowledge graphs, AI for agriculture and health, Indonesian NLP, forecasting, and games."
     },
     "ja": {
       "title": "研究テーマ",
@@ -43,7 +57,14 @@
       "more": "詳しく見る →",
       "count": "論文{n}件",
       "count_one": "論文1件",
-      "others_h": "ほかのテーマ"
+      "others_h": "ほかのテーマ",
+      "method_h": "研究の進め方",
+      "results_h": "結果と解説",
+      "source": "出典：",
+      "notes_h": "補足と限界",
+      "terms_h": "用語",
+      "og_alt": "「{title}」のページのプレビュー画像（Muhammad Ariful Furqon）",
+      "og_lead": "ナレッジグラフ、農業・医療のためのAI、インドネシア語の自然言語処理、時系列予測、ゲーム開発。"
     },
     "themes": [
       {
@@ -238,7 +259,66 @@
           "label": "pendampingan petani dengan GermasTani"
         }
       ],
-      "stats_h": "Angka kunci"
+      "stats_h": "Angka kunci",
+      "method": {
+        "h": "mengenali penyakit VSD dari foto daun kakao",
+        "steps": [
+          {
+            "h": "Foto daun",
+            "p": "1.000 foto diambil langsung di perkebunan kakao Kabupaten Jember, sesuai kondisi lapangan."
+          },
+          {
+            "h": "CNN membaca ciri lokal",
+            "p": "Jaringan CNN mengenali pola kecil di permukaan daun, misalnya bercak."
+          },
+          {
+            "h": "Ciri disusun menjadi graf",
+            "p": "Bagian-bagian daun dihubungkan sehingga letak dan kaitannya ikut terwakili."
+          },
+          {
+            "h": "GNN membaca pola menyeluruh",
+            "p": "Lewat message passing, GNN menangkap gejala yang tersebar, seperti gangguan pada tulang daun."
+          },
+          {
+            "h": "Keputusan",
+            "p": "Daun dikelompokkan sebagai sehat atau terinfeksi VSD."
+          }
+        ]
+      },
+      "charts": [
+        {
+          "h": "Galat peramalan hasil padi (RMSE)",
+          "note": "Makin pendek batangnya, makin kecil galatnya.",
+          "labels": [
+            "Agri-GNN",
+            "Regresi linear",
+            "ARIMA"
+          ]
+        }
+      ],
+      "notes": [
+        "RiceDKG baru diuji pada 25 kasus, jadi akurasi 84% masih perlu dibuktikan dengan data yang lebih besar.",
+        "Pada deteksi VSD, presisi dan recall seimbang untuk daun sehat maupun daun terinfeksi.",
+        "Dengan GermasTani, petani dapat mencatat jadwal dan biaya budi daya, membaca informasi harga dan teknik budi daya, serta mengirim pesan ke penyuluh. Saat diteliti pada 2023, aplikasinya masih berupa prototipe."
+      ],
+      "terms": [
+        {
+          "t": "Knowledge graph",
+          "d": "Pengetahuan yang disimpan sebagai jaringan: titik mewakili hal (misalnya hama atau gejala), garis mewakili hubungannya."
+        },
+        {
+          "t": "Graph neural network (GNN)",
+          "d": "Jaringan saraf yang belajar dari titik beserta hubungan di sekitarnya, bukan dari tiap data secara terpisah."
+        },
+        {
+          "t": "Vascular streak dieback (VSD)",
+          "d": "Penyakit kakao yang merusak di Asia Tenggara. Gejala awalnya sering samar dan tersebar di permukaan daun."
+        },
+        {
+          "t": "RMSE",
+          "d": "Ukuran rata-rata besar kesalahan ramalan. Makin kecil nilainya, makin baik."
+        }
+      ]
     },
     "en": {
       "title": "Knowledge Graphs and AI for Agriculture",
@@ -295,7 +375,66 @@
           "label": "mentoring farmers with GermasTani"
         }
       ],
-      "stats_h": "Key results"
+      "stats_h": "Key results",
+      "method": {
+        "h": "recognising VSD in photographs of cocoa leaves",
+        "steps": [
+          {
+            "h": "Leaf photographs",
+            "p": "1,000 photographs were taken in cocoa plantations in Jember Regency, under real field conditions."
+          },
+          {
+            "h": "A CNN reads local features",
+            "p": "The convolutional network picks up small patterns on the leaf surface, such as lesions."
+          },
+          {
+            "h": "Features become a graph",
+            "p": "Parts of the leaf are linked, so their arrangement is represented too."
+          },
+          {
+            "h": "A GNN reads the wider pattern",
+            "p": "Through message passing, the GNN captures symptoms spread across the leaf, such as disrupted veins."
+          },
+          {
+            "h": "Decision",
+            "p": "The leaf is classified as healthy or infected with VSD."
+          }
+        ]
+      },
+      "charts": [
+        {
+          "h": "Rice-yield forecasting error (RMSE)",
+          "note": "The shorter the bar, the smaller the error.",
+          "labels": [
+            "Agri-GNN",
+            "Linear regression",
+            "ARIMA"
+          ]
+        }
+      ],
+      "notes": [
+        "RiceDKG has been tested on only 25 cases, so its 84% accuracy still needs confirming on more data.",
+        "For VSD, precision and recall are balanced across healthy and infected leaves.",
+        "With GermasTani, farmers can record cultivation schedules and costs, read about prices and techniques, and message extension officers. When it was studied in 2023, the app was still a prototype."
+      ],
+      "terms": [
+        {
+          "t": "Knowledge graph",
+          "d": "Knowledge stored as a network: points stand for things (a pest or a symptom, say) and lines for how they are related."
+        },
+        {
+          "t": "Graph neural network (GNN)",
+          "d": "A neural network that learns from points together with their surrounding links, not from each item on its own."
+        },
+        {
+          "t": "Vascular streak dieback (VSD)",
+          "d": "A destructive cocoa disease in Southeast Asia. Its early symptoms are often faint and spread over the leaf."
+        },
+        {
+          "t": "RMSE",
+          "d": "A measure of the typical size of forecasting errors. Lower is better."
+        }
+      ]
     },
     "ja": {
       "title": "農業のためのナレッジグラフとAI",
@@ -352,8 +491,81 @@
           "label": "GermasTaniによる農家支援"
         }
       ],
-      "stats_h": "主な成果"
-    }
+      "stats_h": "主な成果",
+      "method": {
+        "h": "カカオの葉の写真からVSDを識別する",
+        "steps": [
+          {
+            "h": "葉の写真",
+            "p": "ジェンベル県のカカオ農園で、実際の栽培環境のまま1,000枚を撮影しました。"
+          },
+          {
+            "h": "CNNで局所的な特徴を抽出",
+            "p": "CNNが、病斑など葉の表面の細かなパターンを捉えます。"
+          },
+          {
+            "h": "特徴をグラフに変換",
+            "p": "葉の各部分を結びつけ、位置関係も表現します。"
+          },
+          {
+            "h": "GNNで全体のパターンを把握",
+            "p": "メッセージパッシングにより、葉脈の乱れなど葉全体に広がる症状を捉えます。"
+          },
+          {
+            "h": "判定",
+            "p": "健康な葉か、VSDに感染した葉かを分類します。"
+          }
+        ]
+      },
+      "charts": [
+        {
+          "h": "コメ収量予測の誤差（RMSE）",
+          "note": "棒が短いほど誤差が小さいことを示します。",
+          "labels": [
+            "Agri-GNN",
+            "線形回帰",
+            "ARIMA"
+          ]
+        }
+      ],
+      "notes": [
+        "RiceDKGの評価は25件にとどまるため、正解率84%はより多くのデータで確かめる必要があります。",
+        "VSDの識別では、健康な葉と感染した葉の両方で適合率と再現率のバランスが取れています。",
+        "GermasTaniでは、栽培の予定や費用の記録、価格や栽培技術の情報の閲覧、普及員へのメッセージ送信ができます。2023年の調査時点では、まだ試作段階でした。"
+      ],
+      "terms": [
+        {
+          "t": "ナレッジグラフ",
+          "d": "知識をネットワークとして表したもの。点は病害虫や症状などの対象を、線はその関係を表します。"
+        },
+        {
+          "t": "グラフニューラルネットワーク（GNN）",
+          "d": "個々のデータだけでなく、点とその周囲のつながりから学習するニューラルネットワーク。"
+        },
+        {
+          "t": "VSD（vascular streak dieback）",
+          "d": "東南アジアで大きな被害をもたらすカカオの病気。初期症状は目立ちにくく、葉全体に散らばって現れます。"
+        },
+        {
+          "t": "RMSE",
+          "d": "予測誤差の平均的な大きさを示す指標。小さいほど良い結果です。"
+        }
+      ]
+    },
+    "method_paper": "https://doi.org/10.11591/ijeecs.v42.i1.pp194-204",
+    "charts": [
+      {
+        "paper": "https://doi.org/10.1109/ICoMMS66553.2025.11200184",
+        "values": [
+          "0.314",
+          "0.498",
+          "0.579"
+        ],
+        "main": [
+          0
+        ]
+      }
+    ]
   },
   "graph_learning": {
     "icon": "graph",
@@ -450,6 +662,73 @@
           "n": "488",
           "label": "relasi dalam graf tanaman obat"
         }
+      ],
+      "method": {
+        "h": "memprediksi khasiat tanaman obat",
+        "steps": [
+          {
+            "h": "Graf",
+            "p": "99 herbal dan 111 indikasi terapi dihubungkan oleh 488 relasi."
+          },
+          {
+            "h": "Pembagian data",
+            "p": "Relasi dibagi 70% untuk pelatihan, 15% untuk validasi, dan 15% untuk pengujian."
+          },
+          {
+            "h": "Inisialisasi",
+            "p": "Representasi awal tiap titik dibuat acak atau dengan MetaPath2Vec."
+          },
+          {
+            "h": "Agregasi",
+            "p": "GraphSAGE merangkum tetangga tiap titik dengan empat cara: mean, sum, max-pooling, dan LSTM."
+          },
+          {
+            "h": "Penilaian",
+            "p": "DistMult menilai pasangan herbal dan indikasi. Tiap konfigurasi diulang dengan lima seed."
+          }
+        ]
+      },
+      "charts": [
+        {
+          "h": "Ukuran model (jumlah parameter)",
+          "note": "Kinerja keduanya setara, padahal model LSTM hampir empat kali lebih besar.",
+          "labels": [
+            "Aggregator sum",
+            "Aggregator LSTM"
+          ]
+        },
+        {
+          "h": "Apa yang dilaporkan metode multimodal",
+          "note": "Jumlah metode dalam survei.",
+          "labels": [
+            "Semua metode yang disintesis",
+            "Melaporkan biaya komputasi",
+            "Menguji modalitas yang diturunkan kualitasnya"
+          ]
+        }
+      ],
+      "notes": [
+        "Selisih kinerja antara data latih dan validasi paling besar pada MetaPath2Vec dengan aggregator mean (0,431), tanda model terlalu menghafal data latih.",
+        "Pada model enam lapis, representasi antartitik menjadi hampir sama (kemiripan kosinus 0,975). Namun, kinerjanya tidak selalu turun seiring bertambahnya lapisan.",
+        "Lima tantangan dalam survei multimodal: modalitas yang hilang, modalitas yang bising, ketidakseimbangan modalitas, ketidakkonsistenan makna, dan skalabilitas."
+      ],
+      "terms": [
+        {
+          "t": "Prediksi relasi (link prediction)",
+          "d": "Menebak hubungan yang belum tercatat di dalam graf, misalnya khasiat lain dari suatu tanaman obat."
+        },
+        {
+          "t": "Mean reciprocal rank (MRR)",
+          "d": "Nilai 0 sampai 1 yang menunjukkan seberapa tinggi jawaban benar muncul di daftar tebakan. Makin besar, makin baik."
+        },
+        {
+          "t": "Modalitas",
+          "d": "Jenis data, seperti teks, gambar, atau struktur graf. Multimodal berarti memakai beberapa jenis sekaligus."
+        },
+        {
+          "t": "Oversmoothing",
+          "d": "Keadaan saat model graf yang terlalu dalam membuat semua titik tampak serupa."
+        }
       ]
     },
     "en": {
@@ -507,6 +786,73 @@
         {
           "n": "488",
           "label": "links in the herbal-medicine graph"
+        }
+      ],
+      "method": {
+        "h": "predicting what medicinal herbs are used for",
+        "steps": [
+          {
+            "h": "The graph",
+            "p": "99 herbs and 111 therapeutic indications are joined by 488 links."
+          },
+          {
+            "h": "Splitting the data",
+            "p": "70% of the links are for training, 15% for validation and 15% for testing."
+          },
+          {
+            "h": "Initialisation",
+            "p": "Each point starts from a random representation or one learned by MetaPath2Vec."
+          },
+          {
+            "h": "Aggregation",
+            "p": "GraphSAGE summarises the neighbours of each point in four ways: mean, sum, max-pooling and LSTM."
+          },
+          {
+            "h": "Scoring",
+            "p": "DistMult scores each herb–indication pair. Every configuration is repeated with five seeds."
+          }
+        ]
+      },
+      "charts": [
+        {
+          "h": "Model size (number of parameters)",
+          "note": "The two performed comparably, although the LSTM model is almost four times larger.",
+          "labels": [
+            "Sum aggregator",
+            "LSTM aggregator"
+          ]
+        },
+        {
+          "h": "What multimodal methods report",
+          "note": "Number of methods in the survey.",
+          "labels": [
+            "All methods synthesised",
+            "Report computational cost",
+            "Test degraded modalities"
+          ]
+        }
+      ],
+      "notes": [
+        "The gap between training and validation was largest for MetaPath2Vec with mean aggregation (0.431), a sign of memorising the training data.",
+        "In six-layer models, the representations of different points became almost identical (cosine similarity 0.975), although performance did not fall steadily with depth.",
+        "The five challenges in the multimodal survey: missing modalities, noisy modalities, modality imbalance, semantic inconsistency and scalability."
+      ],
+      "terms": [
+        {
+          "t": "Link prediction",
+          "d": "Guessing relations not yet recorded in a graph, such as another use of a medicinal herb."
+        },
+        {
+          "t": "Mean reciprocal rank (MRR)",
+          "d": "A score from 0 to 1 showing how high the right answer appears in the list of guesses. Higher is better."
+        },
+        {
+          "t": "Modality",
+          "d": "A kind of data, such as text, images or graph structure. Multimodal means using several kinds together."
+        },
+        {
+          "t": "Oversmoothing",
+          "d": "What happens when a graph model is so deep that all points start to look alike."
         }
       ]
     },
@@ -566,8 +912,99 @@
           "n": "488",
           "label": "薬用植物グラフの関係数"
         }
+      ],
+      "method": {
+        "h": "薬用植物の効能を予測する",
+        "steps": [
+          {
+            "h": "グラフ",
+            "p": "薬草99種と効能111種が、488の関係で結ばれています。"
+          },
+          {
+            "h": "データの分割",
+            "p": "関係の70%を学習、15%を検証、15%をテストに使います。"
+          },
+          {
+            "h": "初期化",
+            "p": "各点の初期表現を、ランダムに、またはMetaPath2Vecで作ります。"
+          },
+          {
+            "h": "集約",
+            "p": "GraphSAGEが、mean、sum、max-pooling、LSTMの4通りで隣接する点の情報をまとめます。"
+          },
+          {
+            "h": "評価",
+            "p": "DistMultで薬草と効能の組にスコアをつけます。各構成を5つのシードで繰り返します。"
+          }
+        ]
+      },
+      "charts": [
+        {
+          "h": "モデルの大きさ（パラメータ数）",
+          "note": "性能は同等ですが、LSTMのモデルは約4倍の大きさです。",
+          "labels": [
+            "sum集約",
+            "LSTM集約"
+          ]
+        },
+        {
+          "h": "マルチモーダル手法の報告内容",
+          "note": "サーベイ対象の手法数。",
+          "labels": [
+            "対象とした全手法",
+            "計算コストを報告",
+            "劣化したモダリティで検証"
+          ]
+        }
+      ],
+      "notes": [
+        "学習データと検証データの性能差が最も大きかったのは、MetaPath2Vecとmean集約の組み合わせでした（0.431）。学習データへの過剰適合を示しています。",
+        "6層のモデルでは、点どうしの表現がほぼ同じになりました（コサイン類似度0.975）。ただし、層を増やすほど性能が下がり続けたわけではありません。",
+        "マルチモーダルのサーベイで挙げた5つの課題は、モダリティの欠損、ノイズの多いモダリティ、モダリティの不均衡、意味の不整合、スケーラビリティです。"
+      ],
+      "terms": [
+        {
+          "t": "リンク予測",
+          "d": "グラフにまだ記録されていない関係を推測すること。例えば、薬草の別の効能を予測します。"
+        },
+        {
+          "t": "平均逆順位（MRR）",
+          "d": "正解が予測リストのどれだけ上位にあるかを0から1で示す指標。大きいほど良い結果です。"
+        },
+        {
+          "t": "モダリティ",
+          "d": "テキスト、画像、グラフ構造などデータの種類。マルチモーダルは複数の種類を組み合わせることです。"
+        },
+        {
+          "t": "過平滑化（oversmoothing）",
+          "d": "グラフのモデルを深くしすぎると、すべての点の表現が似通ってしまう現象。"
+        }
       ]
-    }
+    },
+    "method_paper": "https://doi.org/10.14710/jmasif.17.2.87838",
+    "charts": [
+      {
+        "paper": "https://doi.org/10.14710/jmasif.17.2.87838",
+        "values": [
+          "46,528",
+          "179,648"
+        ],
+        "main": [
+          0
+        ]
+      },
+      {
+        "paper": "https://doi.org/10.2139/ssrn.7782600",
+        "values": [
+          "194",
+          "70",
+          "40"
+        ],
+        "main": [
+          0
+        ]
+      }
+    ]
   },
   "nlp": {
     "icon": "text",
@@ -662,6 +1099,75 @@
           "n": "8.944",
           "label": "lagu Indonesia dalam sistem rekomendasi"
         }
+      ],
+      "method": {
+        "h": "mendeteksi berita hoaks dengan 1D-CNN",
+        "steps": [
+          {
+            "h": "Kumpulkan berita",
+            "p": "12.151 artikel dari sumber tepercaya dan platform antihoaks."
+          },
+          {
+            "h": "Bersihkan teks",
+            "p": "Huruf diseragamkan, lalu tanda baca, angka, dan kata umum (stopword) dihapus."
+          },
+          {
+            "h": "Ubah menjadi angka",
+            "p": "Teks dipecah menjadi token dan disamakan panjangnya."
+          },
+          {
+            "h": "Latih model",
+            "p": "Lapisan konvolusi mencari pola urutan kata, dan dropout mengurangi risiko overfitting."
+          },
+          {
+            "h": "Uji",
+            "p": "10-fold cross-validation: sepuluh kali latih dan uji dengan pembagian data yang bergantian."
+          }
+        ]
+      },
+      "charts": [
+        {
+          "h": "Sentimen cuitan tentang ChatGPT",
+          "note": "Jumlah cuitan berbahasa Indonesia, dari total 1.728.",
+          "labels": [
+            "Positif",
+            "Netral",
+            "Negatif"
+          ]
+        },
+        {
+          "h": "Data di balik penelitian ini",
+          "note": "Jumlah teks yang diolah di tiap penelitian.",
+          "labels": [
+            "Artikel berita (hoaks)",
+            "Lirik lagu (musik)",
+            "Cuitan (ChatGPT)",
+            "Ulasan aplikasi (Sister)"
+          ]
+        }
+      ],
+      "notes": [
+        "ME-Net hanya menambah 0,10 juta parameter (2,4%) pada CNN biasa, dan dapat menunjukkan seberapa besar keputusannya bertumpu pada teks.",
+        "Dalam ulasan negatif aplikasi Sister, kata seperti \"hp\" dan \"absen\" sering muncul.",
+        "Akurasi antarpenelitian tidak dapat dibandingkan langsung karena data dan tugasnya berbeda."
+      ],
+      "terms": [
+        {
+          "t": "1D-CNN",
+          "d": "Jaringan saraf yang menggeser \"jendela\" kecil di sepanjang teks untuk menemukan pola urutan kata."
+        },
+        {
+          "t": "IndoBERT",
+          "d": "Model bahasa yang dilatih dengan teks bahasa Indonesia dan memahami kata menurut konteksnya."
+        },
+        {
+          "t": "TF-IDF",
+          "d": "Pembobotan yang menonjolkan kata yang sering muncul di satu teks, tetapi jarang di teks lain."
+        },
+        {
+          "t": "Precision@k",
+          "d": "Bagian dari k rekomendasi teratas yang memang relevan."
+        }
       ]
     },
     "en": {
@@ -719,6 +1225,75 @@
         {
           "n": "8,944",
           "label": "Indonesian songs in the recommender"
+        }
+      ],
+      "method": {
+        "h": "detecting hoax news with a 1D-CNN",
+        "steps": [
+          {
+            "h": "Collect news",
+            "p": "12,151 articles from trusted sources and anti-hoax platforms."
+          },
+          {
+            "h": "Clean the text",
+            "p": "Letters are lower-cased, and punctuation, digits and stopwords are removed."
+          },
+          {
+            "h": "Turn it into numbers",
+            "p": "The text is split into tokens and padded to equal length."
+          },
+          {
+            "h": "Train the model",
+            "p": "Convolution layers look for patterns in word sequences, and dropout lowers the risk of overfitting."
+          },
+          {
+            "h": "Test",
+            "p": "10-fold cross-validation: ten rounds of training and testing on rotating splits of the data."
+          }
+        ]
+      },
+      "charts": [
+        {
+          "h": "Sentiment of tweets about ChatGPT",
+          "note": "Number of Indonesian tweets, out of 1,728.",
+          "labels": [
+            "Positive",
+            "Neutral",
+            "Negative"
+          ]
+        },
+        {
+          "h": "The data behind these studies",
+          "note": "Number of texts processed in each study.",
+          "labels": [
+            "News articles (hoaxes)",
+            "Song lyrics (music)",
+            "Tweets (ChatGPT)",
+            "App reviews (Sister)"
+          ]
+        }
+      ],
+      "notes": [
+        "ME-Net adds only 0.10 million parameters (2.4%) to a plain CNN, and can show how much a decision relies on the text itself.",
+        "In negative reviews of the Sister app, words such as \"hp\" (phone) and \"absen\" (attendance) are frequent.",
+        "Accuracy cannot be compared directly between these studies, because the data and tasks differ."
+      ],
+      "terms": [
+        {
+          "t": "1D-CNN",
+          "d": "A neural network that slides a small window along the text to find patterns in word order."
+        },
+        {
+          "t": "IndoBERT",
+          "d": "A language model trained on Indonesian text that reads words in context."
+        },
+        {
+          "t": "TF-IDF",
+          "d": "A weighting that highlights words frequent in one text but rare in the others."
+        },
+        {
+          "t": "Precision@k",
+          "d": "The share of the top k recommendations that are actually relevant."
         }
       ]
     },
@@ -778,8 +1353,108 @@
           "n": "8,944",
           "label": "音楽推薦の対象楽曲数"
         }
+      ],
+      "method": {
+        "h": "1D-CNNでフェイクニュースを検出する",
+        "steps": [
+          {
+            "h": "ニュースの収集",
+            "p": "信頼できる情報源とフェイクニュース対策サイトから12,151件の記事を集めます。"
+          },
+          {
+            "h": "テキストの前処理",
+            "p": "文字を小文字に統一し、句読点、数字、ストップワードを取り除きます。"
+          },
+          {
+            "h": "数値への変換",
+            "p": "テキストをトークンに分割し、長さをそろえます。"
+          },
+          {
+            "h": "モデルの学習",
+            "p": "畳み込み層が単語の並びのパターンを捉え、ドロップアウトが過学習を抑えます。"
+          },
+          {
+            "h": "評価",
+            "p": "10分割交差検証により、データの分け方を変えながら学習とテストを10回繰り返します。"
+          }
+        ]
+      },
+      "charts": [
+        {
+          "h": "ChatGPTに関するツイートの感情",
+          "note": "インドネシア語のツイート数（全1,728件）。",
+          "labels": [
+            "肯定的",
+            "中立",
+            "否定的"
+          ]
+        },
+        {
+          "h": "研究で扱ったデータ",
+          "note": "各研究で処理したテキストの数。",
+          "labels": [
+            "ニュース記事（フェイクニュース）",
+            "歌詞（音楽推薦）",
+            "ツイート（ChatGPT）",
+            "アプリのレビュー（Sister）"
+          ]
+        }
+      ],
+      "notes": [
+        "ME-Netが通常のCNNに追加するパラメータは10万（2.4%）だけで、判断がどの程度テキスト自体に基づいているかも示せます。",
+        "Sisterアプリの否定的なレビューでは、「hp」（携帯電話）や「absen」（出欠）といった語が頻出します。",
+        "データもタスクも異なるため、研究間で正解率を直接比べることはできません。"
+      ],
+      "terms": [
+        {
+          "t": "1D-CNN",
+          "d": "小さな窓をテキストに沿って動かし、単語の並びのパターンを見つけるニューラルネットワーク。"
+        },
+        {
+          "t": "IndoBERT",
+          "d": "インドネシア語のテキストで学習し、文脈に応じて単語を捉える言語モデル。"
+        },
+        {
+          "t": "TF-IDF",
+          "d": "あるテキストに多く、ほかのテキストには少ない単語を重視する重みづけ。"
+        },
+        {
+          "t": "Precision@k",
+          "d": "上位k件の推薦のうち、実際に関連のあるものの割合。"
+        }
       ]
-    }
+    },
+    "method_paper": "https://doi.org/10.22146/jnteti.v14i2.19050",
+    "charts": [
+      {
+        "paper": "https://www.semanticscholar.org/paper/4506384c47a66af20caa88277b9b20ccb2e849c9",
+        "values": [
+          "739",
+          "604",
+          "385"
+        ],
+        "main": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "paper": null,
+        "values": [
+          "12,151",
+          "8,944",
+          "1,728",
+          "1,097"
+        ],
+        "main": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    ]
   },
   "forecasting": {
     "icon": "chart",
@@ -876,6 +1551,122 @@
           "n": "9%",
           "label": "MAPE pengunjung Kawah Ijen (tanpa data 2020)"
         }
+      ],
+      "method": {
+        "h": "membandingkan metode untuk kasus tuberkulosis",
+        "steps": [
+          {
+            "h": "Siapkan data",
+            "p": "Data kasus disusun menurut waktu."
+          },
+          {
+            "h": "Latih",
+            "p": "70% data dipakai untuk membangun model SARIMA, Holt-Winters aditif, dan Holt-Winters multiplicative."
+          },
+          {
+            "h": "Uji",
+            "p": "30% data lainnya dibandingkan dengan hasil ramalan tiap model."
+          },
+          {
+            "h": "Pilih",
+            "p": "Model dengan RMSE dan MAPE terkecil yang dipilih, yaitu Holt-Winters multiplicative."
+          },
+          {
+            "h": "Ramalkan",
+            "p": "Model terpilih dipakai untuk memperkirakan jumlah kasus berikutnya."
+          }
+        ]
+      },
+      "charts": [
+        {
+          "h": "Galat peramalan di semua penelitian (MAPE)",
+          "note": "Makin pendek batangnya, makin kecil galatnya. Datanya berbeda-beda, jadi urutan ini bukan peringkat metode.",
+          "labels": [
+            [
+              "Kopi KOTEM",
+              "ARIMA-NN"
+            ],
+            [
+              "Arabica Specialty",
+              "Extreme Learning Machine"
+            ],
+            [
+              "Minyak goreng curah",
+              "fuzzy time series Chen"
+            ],
+            [
+              "Cabai rawit hijau",
+              "fuzzy time series Lee"
+            ],
+            [
+              "Pengunjung Kawah Ijen, tanpa 2020",
+              "Holt-Winters"
+            ],
+            [
+              "Inflasi Indonesia",
+              "fuzzy time series Cheng"
+            ],
+            [
+              "Kaos putih",
+              "weighted moving average"
+            ],
+            [
+              "Kaos hitam",
+              "weighted moving average"
+            ],
+            [
+              "Arabica Wine",
+              "Extreme Learning Machine"
+            ],
+            [
+              "Obat, kategori 1",
+              "exponential smoothing"
+            ],
+            [
+              "Cabai rawit merah",
+              "fuzzy time series Lee"
+            ],
+            [
+              "Obat, kategori 3",
+              "exponential smoothing"
+            ],
+            [
+              "Obat, kategori 2",
+              "exponential smoothing"
+            ]
+          ]
+        },
+        {
+          "h": "Pengaruh data 2020 pada ramalan Kawah Ijen",
+          "note": "MAPE dengan metode yang sama, dengan dan tanpa data tahun 2020.",
+          "labels": [
+            "Tanpa data 2020",
+            "Dengan data 2020"
+          ]
+        }
+      ],
+      "notes": [
+        "Beberapa penelitian di atas menyebut MAPE di bawah 10% sebagai sangat baik atau sangat akurat.",
+        "Metode sederhana kadang sudah cukup. Untuk stok kaos, weighted moving average menghasilkan MAPE di bawah 10%.",
+        "Data yang tidak biasa perlu diperiksa sebelum meramal, seperti terlihat pada data 2020 di Kawah Ijen."
+      ],
+      "terms": [
+        {
+          "t": "MAPE",
+          "d": "Rata-rata kesalahan ramalan dalam persen dari nilai sebenarnya. MAPE 5% berarti ramalan rata-rata meleset 5%."
+        },
+        {
+          "t": "ARIMA",
+          "d": "Metode yang meramal dari nilai dan kesalahan sebelumnya. SARIMA menambahkan pola musiman."
+        },
+        {
+          "t": "Holt-Winters",
+          "d": "Metode yang memperhalus data sambil mengikuti tren dan musimnya."
+        },
+        {
+          "t": "Fuzzy time series",
+          "d": "Metode yang mengelompokkan nilai ke dalam rentang, lalu meramal dari pola perpindahan antarrentang."
+        }
       ]
     },
     "en": {
@@ -932,6 +1723,122 @@
         {
           "n": "9%",
           "label": "MAPE for Kawah Ijen visitors (without 2020)"
+        }
+      ],
+      "method": {
+        "h": "comparing methods for tuberculosis cases",
+        "steps": [
+          {
+            "h": "Prepare the data",
+            "p": "The case counts are arranged in time order."
+          },
+          {
+            "h": "Train",
+            "p": "70% of the data is used to build the SARIMA, additive Holt-Winters and multiplicative Holt-Winters models."
+          },
+          {
+            "h": "Test",
+            "p": "The remaining 30% is compared with what each model forecast."
+          },
+          {
+            "h": "Choose",
+            "p": "The model with the lowest RMSE and MAPE is chosen: multiplicative Holt-Winters."
+          },
+          {
+            "h": "Forecast",
+            "p": "The chosen model estimates the number of cases to come."
+          }
+        ]
+      },
+      "charts": [
+        {
+          "h": "Forecasting error across the studies (MAPE)",
+          "note": "The shorter the bar, the smaller the error. The data differ, so this is not a ranking of methods.",
+          "labels": [
+            [
+              "KOTEM coffee",
+              "ARIMA-NN"
+            ],
+            [
+              "Arabica Specialty",
+              "Extreme Learning Machine"
+            ],
+            [
+              "Bulk cooking oil",
+              "Chen fuzzy time series"
+            ],
+            [
+              "Green chili",
+              "Lee fuzzy time series"
+            ],
+            [
+              "Kawah Ijen visitors, without 2020",
+              "Holt-Winters"
+            ],
+            [
+              "Indonesian inflation",
+              "Cheng fuzzy time series"
+            ],
+            [
+              "White T-shirts",
+              "weighted moving average"
+            ],
+            [
+              "Black T-shirts",
+              "weighted moving average"
+            ],
+            [
+              "Arabica Wine",
+              "Extreme Learning Machine"
+            ],
+            [
+              "Drugs, category 1",
+              "exponential smoothing"
+            ],
+            [
+              "Red chili",
+              "Lee fuzzy time series"
+            ],
+            [
+              "Drugs, category 3",
+              "exponential smoothing"
+            ],
+            [
+              "Drugs, category 2",
+              "exponential smoothing"
+            ]
+          ]
+        },
+        {
+          "h": "The effect of 2020 on the Kawah Ijen forecast",
+          "note": "MAPE of the same method, with and without the 2020 data.",
+          "labels": [
+            "Without 2020",
+            "With 2020"
+          ]
+        }
+      ],
+      "notes": [
+        "Several of these studies regard a MAPE below 10% as very good or highly accurate.",
+        "A simple method is sometimes enough: for T-shirt stock, a weighted moving average kept the MAPE below 10%.",
+        "Unusual data should be checked before forecasting, as the 2020 figures for Kawah Ijen show."
+      ],
+      "terms": [
+        {
+          "t": "MAPE",
+          "d": "The average forecasting error as a percentage of the true value. A MAPE of 5% means forecasts are off by 5% on average."
+        },
+        {
+          "t": "ARIMA",
+          "d": "A method that forecasts from past values and past errors. SARIMA adds seasonal patterns."
+        },
+        {
+          "t": "Holt-Winters",
+          "d": "A method that smooths the data while following its trend and seasons."
+        },
+        {
+          "t": "Fuzzy time series",
+          "d": "A method that groups values into ranges and forecasts from how the data move between them."
         }
       ]
     },
@@ -990,8 +1897,173 @@
           "n": "9%",
           "label": "イジェン火口の観光客数予測のMAPE（2020年を除く）"
         }
+      ],
+      "method": {
+        "h": "結核の症例数で手法を比較する",
+        "steps": [
+          {
+            "h": "データの準備",
+            "p": "症例数を時系列に整理します。"
+          },
+          {
+            "h": "学習",
+            "p": "データの70%で、SARIMA、加法型Holt-Winters、乗法型Holt-Wintersのモデルを作ります。"
+          },
+          {
+            "h": "テスト",
+            "p": "残りの30%を各モデルの予測と比べます。"
+          },
+          {
+            "h": "選択",
+            "p": "RMSEとMAPEが最も小さいモデル、すなわち乗法型Holt-Wintersを選びます。"
+          },
+          {
+            "h": "予測",
+            "p": "選んだモデルで今後の症例数を推定します。"
+          }
+        ]
+      },
+      "charts": [
+        {
+          "h": "各研究の予測誤差（MAPE）",
+          "note": "棒が短いほど誤差が小さいことを示します。データが異なるため、手法の優劣を示す順位ではありません。",
+          "labels": [
+            [
+              "KOTEMのコーヒー",
+              "ARIMA-NN"
+            ],
+            [
+              "Arabica Specialty",
+              "Extreme Learning Machine"
+            ],
+            [
+              "量り売り食用油",
+              "Chenのファジィ時系列"
+            ],
+            [
+              "青唐辛子",
+              "Leeのファジィ時系列"
+            ],
+            [
+              "イジェン火口の観光客（2020年を除く）",
+              "Holt-Winters法"
+            ],
+            [
+              "インドネシアのインフレ率",
+              "Chengのファジィ時系列"
+            ],
+            [
+              "白Tシャツ",
+              "加重移動平均"
+            ],
+            [
+              "黒Tシャツ",
+              "加重移動平均"
+            ],
+            [
+              "Arabica Wine",
+              "Extreme Learning Machine"
+            ],
+            [
+              "医薬品 分類1",
+              "指数平滑法"
+            ],
+            [
+              "赤唐辛子",
+              "Leeのファジィ時系列"
+            ],
+            [
+              "医薬品 分類3",
+              "指数平滑法"
+            ],
+            [
+              "医薬品 分類2",
+              "指数平滑法"
+            ]
+          ]
+        },
+        {
+          "h": "イジェン火口の予測における2020年の影響",
+          "note": "同じ手法で、2020年のデータを含む場合と除いた場合のMAPE。",
+          "labels": [
+            "2020年を除く",
+            "2020年を含む"
+          ]
+        }
+      ],
+      "notes": [
+        "これらの研究のいくつかでは、MAPEが10%未満であれば非常に良好、または非常に高精度とみなしています。",
+        "単純な手法で十分な場合もあります。Tシャツの在庫では、加重移動平均でMAPEが10%未満に収まりました。",
+        "イジェン火口の2020年の例が示すように、予測の前に例外的なデータを確認する必要があります。"
+      ],
+      "terms": [
+        {
+          "t": "MAPE",
+          "d": "予測誤差の平均を、実際の値に対する割合で示したもの。MAPE 5%なら、予測は平均して5%ずれています。"
+        },
+        {
+          "t": "ARIMA",
+          "d": "過去の値と過去の誤差から予測する手法。SARIMAは季節性も考慮します。"
+        },
+        {
+          "t": "Holt-Winters法",
+          "d": "トレンドと季節性を追いながらデータを平滑化する手法。"
+        },
+        {
+          "t": "ファジィ時系列",
+          "d": "値をいくつかの範囲に分け、範囲間の移り変わりのパターンから予測する手法。"
+        }
       ]
-    }
+    },
+    "method_paper": "https://doi.org/10.1109/ICOVET50258.2020.9229889",
+    "charts": [
+      {
+        "paper": null,
+        "unit": "%",
+        "wide": true,
+        "main": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "values": [
+          "1.0",
+          "1.845",
+          "4.77",
+          "6.72",
+          "9",
+          "9.54",
+          "9.95",
+          "9.97",
+          "10.373",
+          "11.97",
+          "13.09",
+          "13.94",
+          "14.56"
+        ]
+      },
+      {
+        "paper": "https://doi.org/10.24176/simet.v14i2.9549",
+        "unit": "%",
+        "values": [
+          "9",
+          "209"
+        ],
+        "main": [
+          0
+        ]
+      }
+    ]
   },
   "health": {
     "icon": "pulse",
@@ -1083,6 +2155,78 @@
           "n": ">2×",
           "label": "kenaikan kasus baru COVID-19 dalam sebulan (2020)"
         }
+      ],
+      "method": {
+        "h": "mengklasifikasikan kanker payudara",
+        "steps": [
+          {
+            "h": "Data",
+            "p": "Dataset Wisconsin Breast Cancer: 569 data dengan 30 atribut."
+          },
+          {
+            "h": "Pilih fitur",
+            "p": "Atribut yang paling berguna dipilih dengan tiga cara: sequential, chi-square, dan embedded."
+          },
+          {
+            "h": "Atur model",
+            "p": "Grid search mencari pengaturan random forest yang terbaik."
+          },
+          {
+            "h": "Uji",
+            "p": "Dua puluh skema pengujian memadukan pembagian data, cross-validation, dan grid search."
+          },
+          {
+            "h": "Bandingkan",
+            "p": "Skema terbaik memakai 20 fitur hasil sequential feature selection."
+          }
+        ]
+      },
+      "charts": [
+        {
+          "h": "Hasil model kanker payudara terbaik",
+          "note": "Random forest dengan 20 fitur. Skala 0–100%.",
+          "labels": [
+            [
+              "Akurasi",
+              "semua tebakan yang benar"
+            ],
+            [
+              "Presisi",
+              "tebakan positif yang benar"
+            ],
+            [
+              "Recall",
+              "kasus positif yang ditemukan"
+            ],
+            [
+              "F1-score",
+              "gabungan presisi dan recall"
+            ]
+          ]
+        }
+      ],
+      "notes": [
+        "Model kanker payudara diuji pada dataset publik. Ini hasil penelitian, bukan alat diagnosis.",
+        "Analisis data stroke menunjukkan hubungan antarfaktor, bukan bukti sebab-akibat.",
+        "Menurut tinjauan 2018, prediksi gagal jantung biasanya memakai data pasien, gejala, tes darah, dan EKG."
+      ],
+      "terms": [
+        {
+          "t": "Random forest",
+          "d": "Gabungan banyak pohon keputusan; hasil akhirnya diambil dari suara terbanyak."
+        },
+        {
+          "t": "Seleksi fitur",
+          "d": "Memilih atribut yang paling berguna agar model lebih sederhana dan tidak terganggu data yang kurang relevan."
+        },
+        {
+          "t": "Ontologi",
+          "d": "Daftar konsep beserta hubungannya yang ditulis agar dapat dipahami komputer."
+        },
+        {
+          "t": "Bayesian network",
+          "d": "Jaringan yang menghitung peluang suatu kejadian dari gejala atau faktor yang diketahui."
+        }
       ]
     },
     "en": {
@@ -1138,6 +2282,78 @@
         {
           "n": ">2×",
           "label": "rise in new COVID-19 cases in a month (2020)"
+        }
+      ],
+      "method": {
+        "h": "classifying breast cancer",
+        "steps": [
+          {
+            "h": "Data",
+            "p": "The Wisconsin Breast Cancer dataset: 569 records with 30 attributes."
+          },
+          {
+            "h": "Select features",
+            "p": "The most useful attributes are chosen in three ways: sequential, chi-square and embedded."
+          },
+          {
+            "h": "Tune the model",
+            "p": "Grid search looks for the best settings for the random forest."
+          },
+          {
+            "h": "Test",
+            "p": "Twenty testing schemes combine data splits, cross-validation and grid search."
+          },
+          {
+            "h": "Compare",
+            "p": "The best scheme uses 20 features chosen by sequential feature selection."
+          }
+        ]
+      },
+      "charts": [
+        {
+          "h": "Results of the best breast-cancer model",
+          "note": "Random forest with 20 features. Scale 0–100%.",
+          "labels": [
+            [
+              "Accuracy",
+              "all predictions that are right"
+            ],
+            [
+              "Precision",
+              "positive predictions that are right"
+            ],
+            [
+              "Recall",
+              "positive cases that are found"
+            ],
+            [
+              "F1-score",
+              "precision and recall combined"
+            ]
+          ]
+        }
+      ],
+      "notes": [
+        "The breast-cancer model was tested on a public dataset. It is a research result, not a diagnostic tool.",
+        "The stroke analysis shows how factors are related, not that one causes the other.",
+        "According to the 2018 review, heart-failure prediction typically uses patient information, symptoms, blood tests and ECG."
+      ],
+      "terms": [
+        {
+          "t": "Random forest",
+          "d": "Many decision trees combined; the final answer is the majority vote."
+        },
+        {
+          "t": "Feature selection",
+          "d": "Choosing the most useful attributes, so the model is simpler and less distracted by irrelevant data."
+        },
+        {
+          "t": "Ontology",
+          "d": "A set of concepts and their relations, written so that a computer can use it."
+        },
+        {
+          "t": "Bayesian network",
+          "d": "A network that works out how likely an event is from known symptoms or factors."
         }
       ]
     },
@@ -1195,8 +2411,100 @@
           "n": ">2×",
           "label": "1か月間のCOVID-19新規感染者の増加（2020年）"
         }
+      ],
+      "method": {
+        "h": "乳がんを分類する",
+        "steps": [
+          {
+            "h": "データ",
+            "p": "Wisconsin Breast Cancerデータセットの569件、30属性を使います。"
+          },
+          {
+            "h": "特徴の選択",
+            "p": "逐次選択、カイ二乗、埋め込み型の3つの方法で、有用な属性を選びます。"
+          },
+          {
+            "h": "モデルの調整",
+            "p": "グリッドサーチで、ランダムフォレストの最適な設定を探します。"
+          },
+          {
+            "h": "テスト",
+            "p": "データ分割、交差検証、グリッドサーチを組み合わせた20通りの方法で評価します。"
+          },
+          {
+            "h": "比較",
+            "p": "最も良かったのは、逐次特徴選択で選んだ20の特徴を使う方法でした。"
+          }
+        ]
+      },
+      "charts": [
+        {
+          "h": "最も良かった乳がん分類モデルの結果",
+          "note": "20の特徴を用いたランダムフォレスト。目盛りは0〜100%。",
+          "labels": [
+            [
+              "正解率",
+              "全予測のうち正しいもの"
+            ],
+            [
+              "適合率",
+              "陽性の予測のうち正しいもの"
+            ],
+            [
+              "再現率",
+              "陽性例のうち見つけたもの"
+            ],
+            [
+              "F1スコア",
+              "適合率と再現率の調和平均"
+            ]
+          ]
+        }
+      ],
+      "notes": [
+        "乳がんのモデルは公開データセットで評価したものです。研究成果であり、診断ツールではありません。",
+        "脳卒中の分析が示すのは要因間の関連であり、因果関係の証明ではありません。",
+        "2018年のレビューによると、心不全の予測には主に患者情報、症状、血液検査、心電図が使われています。"
+      ],
+      "terms": [
+        {
+          "t": "ランダムフォレスト",
+          "d": "多数の決定木を組み合わせ、多数決で結論を出す手法。"
+        },
+        {
+          "t": "特徴選択",
+          "d": "有用な属性を選び、モデルを簡潔にして無関係なデータの影響を減らすこと。"
+        },
+        {
+          "t": "オントロジー",
+          "d": "概念とその関係を、コンピュータが扱える形で記述したもの。"
+        },
+        {
+          "t": "ベイジアンネットワーク",
+          "d": "わかっている症状や要因から、ある事象が起こる確率を計算するネットワーク。"
+        }
       ]
-    }
+    },
+    "method_paper": "https://doi.org/10.31284/j.integer.2026.v11i1.7984",
+    "charts": [
+      {
+        "paper": "https://doi.org/10.31284/j.integer.2026.v11i1.7984",
+        "unit": "%",
+        "max": 100,
+        "values": [
+          "97.37",
+          "95.83",
+          "97.87",
+          "96.84"
+        ],
+        "main": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    ]
   },
   "games": {
     "icon": "game",
@@ -1283,6 +2591,70 @@
           "n": "2016",
           "label": "awal riset game edukasi saya"
         }
+      ],
+      "method": {
+        "h": "membuat Vocab. Me dalam enam tahap",
+        "steps": [
+          {
+            "h": "Konsep",
+            "p": "Menetapkan tujuan dan pemainnya: siswa kelas 4 SD yang belajar kosakata bahasa Inggris."
+          },
+          {
+            "h": "Desain",
+            "p": "Merancang alur dan tampilan game."
+          },
+          {
+            "h": "Pengumpulan materi",
+            "p": "Menyiapkan bahan untuk isi game."
+          },
+          {
+            "h": "Perakitan",
+            "p": "Menggabungkan semua bahan menjadi game Android."
+          },
+          {
+            "h": "Pengujian",
+            "p": "Siswa mencoba game, lalu diukur dengan User Acceptance Test, pretest, dan posttest."
+          },
+          {
+            "h": "Distribusi",
+            "p": "Membagikan game kepada penggunanya."
+          }
+        ]
+      },
+      "charts": [
+        {
+          "h": "Penilaian siswa terhadap Vocab. Me",
+          "note": "User Acceptance Test. Skala 0–100%.",
+          "labels": [
+            "Kepuasan",
+            "Kepercayaan diri",
+            "Relevansi",
+            "Daya tarik"
+          ]
+        }
+      ],
+      "notes": [
+        "Vocab. Me diuji pada siswa kelas 4 di satu sekolah, jadi hasilnya belum tentu sama di sekolah lain.",
+        "Game pemrograman flowchart baru melewati pengujian alpha. Pengalaman pemain belum diukur.",
+        "Status NPC dalam simulasi kepemimpinan mengikuti lima tingkat: position, permission, production, people development, dan pinnacle."
+      ],
+      "terms": [
+        {
+          "t": "Finite state machine (FSM)",
+          "d": "Aturan yang menempatkan karakter dalam satu keadaan (misalnya diam atau bergerak) dan menentukan kapan keadaan itu berganti."
+        },
+        {
+          "t": "NPC",
+          "d": "Karakter dalam game yang dikendalikan komputer, bukan pemain."
+        },
+        {
+          "t": "Pengujian alpha dan beta",
+          "d": "Alpha dilakukan oleh pengembang, beta dilakukan bersama calon pengguna."
+        },
+        {
+          "t": "Pretest dan posttest",
+          "d": "Tes yang sama tujuannya sebelum dan sesudah belajar, untuk melihat peningkatan hasil."
+        }
       ]
     },
     "en": {
@@ -1338,6 +2710,70 @@
         {
           "n": "2016",
           "label": "the start of my educational-game research"
+        }
+      ],
+      "method": {
+        "h": "making Vocab. Me in six stages",
+        "steps": [
+          {
+            "h": "Concept",
+            "p": "Setting the goal and the players: fourth-grade pupils learning English vocabulary."
+          },
+          {
+            "h": "Design",
+            "p": "Planning the flow and look of the game."
+          },
+          {
+            "h": "Collecting material",
+            "p": "Preparing the content for the game."
+          },
+          {
+            "h": "Assembly",
+            "p": "Putting everything together as an Android game."
+          },
+          {
+            "h": "Testing",
+            "p": "Pupils try the game, measured with a User Acceptance Test, a pretest and a posttest."
+          },
+          {
+            "h": "Distribution",
+            "p": "Sharing the game with its users."
+          }
+        ]
+      },
+      "charts": [
+        {
+          "h": "How pupils rated Vocab. Me",
+          "note": "User Acceptance Test. Scale 0–100%.",
+          "labels": [
+            "Satisfaction",
+            "Confidence",
+            "Relevance",
+            "Attractiveness"
+          ]
+        }
+      ],
+      "notes": [
+        "Vocab. Me was tested with fourth-graders at one school, so results elsewhere may differ.",
+        "The flowchart programming game has only been through alpha testing. The players’ experience has not been measured.",
+        "NPC status in the leadership simulation follows five levels: position, permission, production, people development and pinnacle."
+      ],
+      "terms": [
+        {
+          "t": "Finite state machine (FSM)",
+          "d": "Rules that keep a character in one state (idle or moving, say) and decide when that state changes."
+        },
+        {
+          "t": "NPC",
+          "d": "A character in the game controlled by the computer, not by a player."
+        },
+        {
+          "t": "Alpha and beta testing",
+          "d": "Alpha testing is done by the developers, beta testing with prospective users."
+        },
+        {
+          "t": "Pretest and posttest",
+          "d": "Comparable tests before and after learning, to see how much results improve."
         }
       ]
     },
@@ -1395,8 +2831,92 @@
           "n": "2016",
           "label": "教育ゲーム研究を始めた年"
         }
+      ],
+      "method": {
+        "h": "Vocab. Meを6段階で開発する",
+        "steps": [
+          {
+            "h": "コンセプト",
+            "p": "目的と対象を決めます。対象は英単語を学ぶ小学4年生です。"
+          },
+          {
+            "h": "デザイン",
+            "p": "ゲームの流れと画面を設計します。"
+          },
+          {
+            "h": "素材の収集",
+            "p": "ゲームに使う素材を準備します。"
+          },
+          {
+            "h": "組み立て",
+            "p": "すべての素材をAndroidゲームとしてまとめます。"
+          },
+          {
+            "h": "テスト",
+            "p": "児童がゲームを試し、ユーザー受け入れテストと事前・事後テストで評価します。"
+          },
+          {
+            "h": "配布",
+            "p": "完成したゲームを利用者に届けます。"
+          }
+        ]
+      },
+      "charts": [
+        {
+          "h": "児童によるVocab. Meの評価",
+          "note": "ユーザー受け入れテスト。目盛りは0〜100%。",
+          "labels": [
+            "満足感",
+            "自信",
+            "関連性",
+            "魅力"
+          ]
+        }
+      ],
+      "notes": [
+        "Vocab. Meは1つの小学校の4年生で評価したため、ほかの学校でも同じ結果になるとは限りません。",
+        "フローチャートのゲームはアルファテストまでの段階で、プレイヤーの体験はまだ評価していません。",
+        "リーダーシップ・シミュレーションのNPCのステータスは、position、permission、production、people development、pinnacleの5段階に従います。"
+      ],
+      "terms": [
+        {
+          "t": "有限状態機械（FSM）",
+          "d": "キャラクターを「待機」や「移動」など1つの状態に置き、いつ切り替わるかを定める規則。"
+        },
+        {
+          "t": "NPC",
+          "d": "プレイヤーではなくコンピュータが操作するゲーム内のキャラクター。"
+        },
+        {
+          "t": "アルファテストとベータテスト",
+          "d": "アルファテストは開発者が、ベータテストは想定利用者とともに行います。"
+        },
+        {
+          "t": "事前テストと事後テスト",
+          "d": "学習の前後に行い、成績の伸びを確かめるテスト。"
+        }
       ]
-    }
+    },
+    "method_paper": "https://doi.org/10.24821/jags.v12i1.13952",
+    "charts": [
+      {
+        "paper": "https://doi.org/10.24821/jags.v12i1.13952",
+        "unit": "%",
+        "max": 100,
+        "values": [
+          "98",
+          "97",
+          "96",
+          "94"
+        ],
+        "main": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    ]
   },
   "graph": {
     "paths": {

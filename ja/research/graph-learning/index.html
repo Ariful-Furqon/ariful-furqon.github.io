@@ -23,17 +23,17 @@
     <meta property="og:title" content="知識表現とグラフ学習 — Muhammad Ariful Furqon" />
     <meta property="og:description" content="マルチモーダルな知識表現、小規模で疎なナレッジグラフにおけるリンク予測、医療とマレー建築を対象としたグラフモデリングの研究。" />
     <meta property="og:url" content="https://ariful-furqon.github.io/ja/research/graph-learning/" />
-    <meta property="og:image" content="https://ariful-furqon.github.io/img/og-card.jpg" />
+    <meta property="og:image" content="https://ariful-furqon.github.io/img/og/graph-learning-ja.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Muhammad Ariful Furqon のプロフィールカード" />
+    <meta property="og:image:alt" content="「知識表現とグラフ学習」のページのプレビュー画像（Muhammad Ariful Furqon）" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="知識表現とグラフ学習 — Muhammad Ariful Furqon" />
     <meta name="twitter:description" content="マルチモーダルな知識表現、小規模で疎なナレッジグラフにおけるリンク予測、医療とマレー建築を対象としたグラフモデリングの研究。" />
-    <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og-card.jpg" />
+    <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og/graph-learning-ja.jpg" />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-sans-3-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-latin.woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css?v=63" />
+    <link rel="stylesheet" href="/style.css?v=64" />
     <script>
       (function () {
         var t = null;
@@ -121,7 +121,13 @@
                 "url": "https://doi.org/10.38027/iccaua2021139n7",
                 "datePublished": "2021"
               }
-            ]
+            ],
+            "primaryImageOfPage": {
+              "@type": "ImageObject",
+              "url": "https://ariful-furqon.github.io/img/og/graph-learning-ja.jpg",
+              "width": 1200,
+              "height": 630
+            }
           },
           {
             "@type": "BreadcrumbList",
@@ -219,6 +225,58 @@
           <p>マレー建築のデジタル保存を支援するため、BIMソフトウェアから出力したIFC（Industry Foundation Classes）データを解析し、メタデータと建物のオブジェクトをグラフデータベースとしてモデル化しました。</p>
         </section>
       </div>
+      <section class="topic-method" aria-labelledby="method-heading">
+        <h2 id="method-heading">研究の進め方：薬用植物の効能を予測する</h2>
+        <ol class="topic-steps">
+          <li><h3>グラフ</h3><p>薬草99種と効能111種が、488の関係で結ばれています。</p></li>
+          <li><h3>データの分割</h3><p>関係の70%を学習、15%を検証、15%をテストに使います。</p></li>
+          <li><h3>初期化</h3><p>各点の初期表現を、ランダムに、またはMetaPath2Vecで作ります。</p></li>
+          <li><h3>集約</h3><p>GraphSAGEが、mean、sum、max-pooling、LSTMの4通りで隣接する点の情報をまとめます。</p></li>
+          <li><h3>評価</h3><p>DistMultで薬草と効能の組にスコアをつけます。各構成を5つのシードで繰り返します。</p></li>
+        </ol>
+        <p class="topic-paper-meta">出典： <a href="https://doi.org/10.14710/jmasif.17.2.87838" target="_blank" rel="noreferrer">An Empirical Evaluation of MetaPath2Vec Initialization and GraphSAGE Aggregation for Link Prediction in Sparse Bipartite Knowledge Graphs</a></p>
+      </section>
+      <section aria-labelledby="results-heading">
+        <h2 id="results-heading">結果と解説</h2>
+        <div class="topic-grid">
+          <section class="topic-card topic-chart" aria-labelledby="c1-heading">
+            <h3 id="c1-heading">モデルの大きさ（パラメータ数）</h3>
+            <p class="topic-paper-meta">性能は同等ですが、LSTMのモデルは約4倍の大きさです。</p>
+            <table aria-labelledby="c1-heading">
+              <tr><th scope="row">sum集約</th><td><span class="bar-row"><span class="bar" style="width:25.9%"></span><span class="bar-value">46,528</span></span></td></tr>
+              <tr><th scope="row">LSTM集約</th><td><span class="bar-row"><span class="bar bar-other" style="width:100.0%"></span><span class="bar-value">179,648</span></span></td></tr>
+            </table>
+            <p class="topic-paper-meta topic-source">出典： <a href="https://doi.org/10.14710/jmasif.17.2.87838" target="_blank" rel="noreferrer">An Empirical Evaluation of MetaPath2Vec Initialization and GraphSAGE Aggregation for Link Prediction in Sparse Bipartite Knowledge Graphs</a></p>
+          </section>
+          <section class="topic-card topic-chart" aria-labelledby="c2-heading">
+            <h3 id="c2-heading">マルチモーダル手法の報告内容</h3>
+            <p class="topic-paper-meta">サーベイ対象の手法数。</p>
+            <table aria-labelledby="c2-heading">
+              <tr><th scope="row">対象とした全手法</th><td><span class="bar-row"><span class="bar" style="width:100.0%"></span><span class="bar-value">194</span></span></td></tr>
+              <tr><th scope="row">計算コストを報告</th><td><span class="bar-row"><span class="bar bar-other" style="width:36.1%"></span><span class="bar-value">70</span></span></td></tr>
+              <tr><th scope="row">劣化したモダリティで検証</th><td><span class="bar-row"><span class="bar bar-other" style="width:20.6%"></span><span class="bar-value">40</span></span></td></tr>
+            </table>
+            <p class="topic-paper-meta topic-source">出典： <a href="https://doi.org/10.2139/ssrn.7782600" target="_blank" rel="noreferrer">Multimodal Knowledge Representation in Knowledge Graphs: Methods, Challenges, and Future Directions</a></p>
+          </section>
+          <section class="topic-card topic-notes" aria-labelledby="notes-heading">
+            <h3 id="notes-heading">補足と限界</h3>
+            <ul>
+              <li>学習データと検証データの性能差が最も大きかったのは、MetaPath2Vecとmean集約の組み合わせでした（0.431）。学習データへの過剰適合を示しています。</li>
+              <li>6層のモデルでは、点どうしの表現がほぼ同じになりました（コサイン類似度0.975）。ただし、層を増やすほど性能が下がり続けたわけではありません。</li>
+              <li>マルチモーダルのサーベイで挙げた5つの課題は、モダリティの欠損、ノイズの多いモダリティ、モダリティの不均衡、意味の不整合、スケーラビリティです。</li>
+            </ul>
+          </section>
+          <section class="topic-card topic-terms" aria-labelledby="terms-heading">
+            <h3 id="terms-heading">用語</h3>
+            <dl>
+              <div><dt>リンク予測</dt><dd>グラフにまだ記録されていない関係を推測すること。例えば、薬草の別の効能を予測します。</dd></div>
+              <div><dt>平均逆順位（MRR）</dt><dd>正解が予測リストのどれだけ上位にあるかを0から1で示す指標。大きいほど良い結果です。</dd></div>
+              <div><dt>モダリティ</dt><dd>テキスト、画像、グラフ構造などデータの種類。マルチモーダルは複数の種類を組み合わせることです。</dd></div>
+              <div><dt>過平滑化（oversmoothing）</dt><dd>グラフのモデルを深くしすぎると、すべての点の表現が似通ってしまう現象。</dd></div>
+            </dl>
+          </section>
+        </div>
+      </section>
       <section aria-labelledby="papers-heading">
         <h2 id="papers-heading">関連論文</h2>
         <ol class="topic-papers topic-papers-card">

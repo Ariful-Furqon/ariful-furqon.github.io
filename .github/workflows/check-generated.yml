@@ -31,6 +31,9 @@ jobs:
           fi
           echo "Generated files are up to date."
 
+      - name: Fail if a preview picture is stale
+        run: python tools/make_og.py --check
+
       - name: Fail if a CV PDF is stale
         run: python tools/make_cv.py --check
 

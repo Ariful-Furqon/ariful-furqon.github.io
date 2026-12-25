@@ -23,17 +23,17 @@
     <meta property="og:title" content="Peramalan Deret Waktu — Muhammad Ariful Furqon" />
     <meta property="og:description" content="Riset peramalan deret waktu untuk penjualan kopi dan obat, harga cabai dan minyak goreng, inflasi, wisata Kawah Ijen, dan kasus tuberkulosis." />
     <meta property="og:url" content="https://ariful-furqon.github.io/riset/peramalan/" />
-    <meta property="og:image" content="https://ariful-furqon.github.io/img/og-card.jpg" />
+    <meta property="og:image" content="https://ariful-furqon.github.io/img/og/forecasting-id.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Kartu profil Muhammad Ariful Furqon" />
+    <meta property="og:image:alt" content="Kartu pratinjau halaman Peramalan Deret Waktu, Muhammad Ariful Furqon" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Peramalan Deret Waktu — Muhammad Ariful Furqon" />
     <meta name="twitter:description" content="Riset peramalan deret waktu untuk penjualan kopi dan obat, harga cabai dan minyak goreng, inflasi, wisata Kawah Ijen, dan kasus tuberkulosis." />
-    <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og-card.jpg" />
+    <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og/forecasting-id.jpg" />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-sans-3-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-latin.woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css?v=63" />
+    <link rel="stylesheet" href="/style.css?v=64" />
     <script>
       (function () {
         var t = null;
@@ -146,7 +146,13 @@
                 "url": "https://doi.org/10.1109/ICOVET50258.2020.9229889",
                 "datePublished": "2020"
               }
-            ]
+            ],
+            "primaryImageOfPage": {
+              "@type": "ImageObject",
+              "url": "https://ariful-furqon.github.io/img/og/forecasting-id.jpg",
+              "width": 1200,
+              "height": 630
+            }
           },
           {
             "@type": "BreadcrumbList",
@@ -243,6 +249,67 @@
           <p>SARIMA dibandingkan dengan Holt-Winters aditif dan multiplicative untuk meramalkan kasus tuberkulosis. Holt-Winters multiplicative memberikan galat terendah, dengan RMSE 124,60.</p>
         </section>
       </div>
+      <section class="topic-method" aria-labelledby="method-heading">
+        <h2 id="method-heading">Cara kerjanya: membandingkan metode untuk kasus tuberkulosis</h2>
+        <ol class="topic-steps">
+          <li><h3>Siapkan data</h3><p>Data kasus disusun menurut waktu.</p></li>
+          <li><h3>Latih</h3><p>70% data dipakai untuk membangun model SARIMA, Holt-Winters aditif, dan Holt-Winters multiplicative.</p></li>
+          <li><h3>Uji</h3><p>30% data lainnya dibandingkan dengan hasil ramalan tiap model.</p></li>
+          <li><h3>Pilih</h3><p>Model dengan RMSE dan MAPE terkecil yang dipilih, yaitu Holt-Winters multiplicative.</p></li>
+          <li><h3>Ramalkan</h3><p>Model terpilih dipakai untuk memperkirakan jumlah kasus berikutnya.</p></li>
+        </ol>
+        <p class="topic-paper-meta">Sumber: <a href="https://doi.org/10.1109/ICOVET50258.2020.9229889" target="_blank" rel="noreferrer">SARIMA and Holt-Winters Seasonal Methods for Time Series Forecasting in Tuberculosis Case</a></p>
+      </section>
+      <section aria-labelledby="results-heading">
+        <h2 id="results-heading">Hasil dan penjelasan</h2>
+        <div class="topic-grid">
+          <section class="topic-card topic-chart is-wide" aria-labelledby="c1-heading">
+            <h3 id="c1-heading">Galat peramalan di semua penelitian (MAPE)</h3>
+            <p class="topic-paper-meta">Makin pendek batangnya, makin kecil galatnya. Datanya berbeda-beda, jadi urutan ini bukan peringkat metode.</p>
+            <table aria-labelledby="c1-heading">
+              <tr><th scope="row">Kopi KOTEM <span>ARIMA-NN</span></th><td><span class="bar-row"><span class="bar" style="width:6.9%"></span><span class="bar-value">1,0%</span></span></td></tr>
+              <tr><th scope="row">Arabica Specialty <span>Extreme Learning Machine</span></th><td><span class="bar-row"><span class="bar" style="width:12.7%"></span><span class="bar-value">1,845%</span></span></td></tr>
+              <tr><th scope="row">Minyak goreng curah <span>fuzzy time series Chen</span></th><td><span class="bar-row"><span class="bar" style="width:32.8%"></span><span class="bar-value">4,77%</span></span></td></tr>
+              <tr><th scope="row">Cabai rawit hijau <span>fuzzy time series Lee</span></th><td><span class="bar-row"><span class="bar" style="width:46.2%"></span><span class="bar-value">6,72%</span></span></td></tr>
+              <tr><th scope="row">Pengunjung Kawah Ijen, tanpa 2020 <span>Holt-Winters</span></th><td><span class="bar-row"><span class="bar" style="width:61.8%"></span><span class="bar-value">9%</span></span></td></tr>
+              <tr><th scope="row">Inflasi Indonesia <span>fuzzy time series Cheng</span></th><td><span class="bar-row"><span class="bar" style="width:65.5%"></span><span class="bar-value">9,54%</span></span></td></tr>
+              <tr><th scope="row">Kaos putih <span>weighted moving average</span></th><td><span class="bar-row"><span class="bar" style="width:68.3%"></span><span class="bar-value">9,95%</span></span></td></tr>
+              <tr><th scope="row">Kaos hitam <span>weighted moving average</span></th><td><span class="bar-row"><span class="bar" style="width:68.5%"></span><span class="bar-value">9,97%</span></span></td></tr>
+              <tr><th scope="row">Arabica Wine <span>Extreme Learning Machine</span></th><td><span class="bar-row"><span class="bar" style="width:71.2%"></span><span class="bar-value">10,373%</span></span></td></tr>
+              <tr><th scope="row">Obat, kategori 1 <span>exponential smoothing</span></th><td><span class="bar-row"><span class="bar" style="width:82.2%"></span><span class="bar-value">11,97%</span></span></td></tr>
+              <tr><th scope="row">Cabai rawit merah <span>fuzzy time series Lee</span></th><td><span class="bar-row"><span class="bar" style="width:89.9%"></span><span class="bar-value">13,09%</span></span></td></tr>
+              <tr><th scope="row">Obat, kategori 3 <span>exponential smoothing</span></th><td><span class="bar-row"><span class="bar" style="width:95.7%"></span><span class="bar-value">13,94%</span></span></td></tr>
+              <tr><th scope="row">Obat, kategori 2 <span>exponential smoothing</span></th><td><span class="bar-row"><span class="bar" style="width:100.0%"></span><span class="bar-value">14,56%</span></span></td></tr>
+            </table>
+          </section>
+          <section class="topic-card topic-chart" aria-labelledby="c2-heading">
+            <h3 id="c2-heading">Pengaruh data 2020 pada ramalan Kawah Ijen</h3>
+            <p class="topic-paper-meta">MAPE dengan metode yang sama, dengan dan tanpa data tahun 2020.</p>
+            <table aria-labelledby="c2-heading">
+              <tr><th scope="row">Tanpa data 2020</th><td><span class="bar-row"><span class="bar" style="width:4.3%"></span><span class="bar-value">9%</span></span></td></tr>
+              <tr><th scope="row">Dengan data 2020</th><td><span class="bar-row"><span class="bar bar-other" style="width:100.0%"></span><span class="bar-value">209%</span></span></td></tr>
+            </table>
+            <p class="topic-paper-meta topic-source">Sumber: <a href="https://doi.org/10.24176/simet.v14i2.9549" target="_blank" rel="noreferrer">Implementasi Metode Holt-Winters Multiplicative pada Sistem Peramalan Pengunjung Objek Wisata Kawah Ijen Kabupaten Bondowoso</a></p>
+          </section>
+          <section class="topic-card topic-notes" aria-labelledby="notes-heading">
+            <h3 id="notes-heading">Catatan dan batasan</h3>
+            <ul>
+              <li>Beberapa penelitian di atas menyebut MAPE di bawah 10% sebagai sangat baik atau sangat akurat.</li>
+              <li>Metode sederhana kadang sudah cukup. Untuk stok kaos, weighted moving average menghasilkan MAPE di bawah 10%.</li>
+              <li>Data yang tidak biasa perlu diperiksa sebelum meramal, seperti terlihat pada data 2020 di Kawah Ijen.</li>
+            </ul>
+          </section>
+          <section class="topic-card topic-terms is-wide" aria-labelledby="terms-heading">
+            <h3 id="terms-heading">Istilah</h3>
+            <dl>
+              <div><dt>MAPE</dt><dd>Rata-rata kesalahan ramalan dalam persen dari nilai sebenarnya. MAPE 5% berarti ramalan rata-rata meleset 5%.</dd></div>
+              <div><dt>ARIMA</dt><dd>Metode yang meramal dari nilai dan kesalahan sebelumnya. SARIMA menambahkan pola musiman.</dd></div>
+              <div><dt>Holt-Winters</dt><dd>Metode yang memperhalus data sambil mengikuti tren dan musimnya.</dd></div>
+              <div><dt>Fuzzy time series</dt><dd>Metode yang mengelompokkan nilai ke dalam rentang, lalu meramal dari pola perpindahan antarrentang.</dd></div>
+            </dl>
+          </section>
+        </div>
+      </section>
       <section aria-labelledby="papers-heading">
         <h2 id="papers-heading">Publikasi terkait</h2>
         <ol class="topic-papers topic-papers-card">

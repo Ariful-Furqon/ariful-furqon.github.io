@@ -23,17 +23,17 @@
     <meta property="og:title" content="Representasi Pengetahuan dan Graph Learning — Muhammad Ariful Furqon" />
     <meta property="og:description" content="Riset representasi pengetahuan multimodal, prediksi relasi pada knowledge graph kecil dan jarang, serta pemodelan graf untuk kesehatan dan arsitektur Melayu." />
     <meta property="og:url" content="https://ariful-furqon.github.io/riset/graph-learning/" />
-    <meta property="og:image" content="https://ariful-furqon.github.io/img/og-card.jpg" />
+    <meta property="og:image" content="https://ariful-furqon.github.io/img/og/graph-learning-id.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Kartu profil Muhammad Ariful Furqon" />
+    <meta property="og:image:alt" content="Kartu pratinjau halaman Representasi Pengetahuan dan Graph Learning, Muhammad Ariful Furqon" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Representasi Pengetahuan dan Graph Learning — Muhammad Ariful Furqon" />
     <meta name="twitter:description" content="Riset representasi pengetahuan multimodal, prediksi relasi pada knowledge graph kecil dan jarang, serta pemodelan graf untuk kesehatan dan arsitektur Melayu." />
-    <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og-card.jpg" />
+    <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og/graph-learning-id.jpg" />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-sans-3-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-latin.woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css?v=63" />
+    <link rel="stylesheet" href="/style.css?v=64" />
     <script>
       (function () {
         var t = null;
@@ -121,7 +121,13 @@
                 "url": "https://doi.org/10.38027/iccaua2021139n7",
                 "datePublished": "2021"
               }
-            ]
+            ],
+            "primaryImageOfPage": {
+              "@type": "ImageObject",
+              "url": "https://ariful-furqon.github.io/img/og/graph-learning-id.jpg",
+              "width": 1200,
+              "height": 630
+            }
           },
           {
             "@type": "BreadcrumbList",
@@ -219,6 +225,58 @@
           <p>Untuk mendukung pelestarian digital arsitektur Melayu, data Industry Foundation Classes (IFC) dari perangkat lunak BIM diurai lalu dimodelkan sebagai basis data graf, baik metadata maupun objek bangunannya.</p>
         </section>
       </div>
+      <section class="topic-method" aria-labelledby="method-heading">
+        <h2 id="method-heading">Cara kerjanya: memprediksi khasiat tanaman obat</h2>
+        <ol class="topic-steps">
+          <li><h3>Graf</h3><p>99 herbal dan 111 indikasi terapi dihubungkan oleh 488 relasi.</p></li>
+          <li><h3>Pembagian data</h3><p>Relasi dibagi 70% untuk pelatihan, 15% untuk validasi, dan 15% untuk pengujian.</p></li>
+          <li><h3>Inisialisasi</h3><p>Representasi awal tiap titik dibuat acak atau dengan MetaPath2Vec.</p></li>
+          <li><h3>Agregasi</h3><p>GraphSAGE merangkum tetangga tiap titik dengan empat cara: mean, sum, max-pooling, dan LSTM.</p></li>
+          <li><h3>Penilaian</h3><p>DistMult menilai pasangan herbal dan indikasi. Tiap konfigurasi diulang dengan lima seed.</p></li>
+        </ol>
+        <p class="topic-paper-meta">Sumber: <a href="https://doi.org/10.14710/jmasif.17.2.87838" target="_blank" rel="noreferrer">An Empirical Evaluation of MetaPath2Vec Initialization and GraphSAGE Aggregation for Link Prediction in Sparse Bipartite Knowledge Graphs</a></p>
+      </section>
+      <section aria-labelledby="results-heading">
+        <h2 id="results-heading">Hasil dan penjelasan</h2>
+        <div class="topic-grid">
+          <section class="topic-card topic-chart" aria-labelledby="c1-heading">
+            <h3 id="c1-heading">Ukuran model (jumlah parameter)</h3>
+            <p class="topic-paper-meta">Kinerja keduanya setara, padahal model LSTM hampir empat kali lebih besar.</p>
+            <table aria-labelledby="c1-heading">
+              <tr><th scope="row">Aggregator sum</th><td><span class="bar-row"><span class="bar" style="width:25.9%"></span><span class="bar-value">46.528</span></span></td></tr>
+              <tr><th scope="row">Aggregator LSTM</th><td><span class="bar-row"><span class="bar bar-other" style="width:100.0%"></span><span class="bar-value">179.648</span></span></td></tr>
+            </table>
+            <p class="topic-paper-meta topic-source">Sumber: <a href="https://doi.org/10.14710/jmasif.17.2.87838" target="_blank" rel="noreferrer">An Empirical Evaluation of MetaPath2Vec Initialization and GraphSAGE Aggregation for Link Prediction in Sparse Bipartite Knowledge Graphs</a></p>
+          </section>
+          <section class="topic-card topic-chart" aria-labelledby="c2-heading">
+            <h3 id="c2-heading">Apa yang dilaporkan metode multimodal</h3>
+            <p class="topic-paper-meta">Jumlah metode dalam survei.</p>
+            <table aria-labelledby="c2-heading">
+              <tr><th scope="row">Semua metode yang disintesis</th><td><span class="bar-row"><span class="bar" style="width:100.0%"></span><span class="bar-value">194</span></span></td></tr>
+              <tr><th scope="row">Melaporkan biaya komputasi</th><td><span class="bar-row"><span class="bar bar-other" style="width:36.1%"></span><span class="bar-value">70</span></span></td></tr>
+              <tr><th scope="row">Menguji modalitas yang diturunkan kualitasnya</th><td><span class="bar-row"><span class="bar bar-other" style="width:20.6%"></span><span class="bar-value">40</span></span></td></tr>
+            </table>
+            <p class="topic-paper-meta topic-source">Sumber: <a href="https://doi.org/10.2139/ssrn.7782600" target="_blank" rel="noreferrer">Multimodal Knowledge Representation in Knowledge Graphs: Methods, Challenges, and Future Directions</a></p>
+          </section>
+          <section class="topic-card topic-notes" aria-labelledby="notes-heading">
+            <h3 id="notes-heading">Catatan dan batasan</h3>
+            <ul>
+              <li>Selisih kinerja antara data latih dan validasi paling besar pada MetaPath2Vec dengan aggregator mean (0,431), tanda model terlalu menghafal data latih.</li>
+              <li>Pada model enam lapis, representasi antartitik menjadi hampir sama (kemiripan kosinus 0,975). Namun, kinerjanya tidak selalu turun seiring bertambahnya lapisan.</li>
+              <li>Lima tantangan dalam survei multimodal: modalitas yang hilang, modalitas yang bising, ketidakseimbangan modalitas, ketidakkonsistenan makna, dan skalabilitas.</li>
+            </ul>
+          </section>
+          <section class="topic-card topic-terms" aria-labelledby="terms-heading">
+            <h3 id="terms-heading">Istilah</h3>
+            <dl>
+              <div><dt>Prediksi relasi (link prediction)</dt><dd>Menebak hubungan yang belum tercatat di dalam graf, misalnya khasiat lain dari suatu tanaman obat.</dd></div>
+              <div><dt>Mean reciprocal rank (MRR)</dt><dd>Nilai 0 sampai 1 yang menunjukkan seberapa tinggi jawaban benar muncul di daftar tebakan. Makin besar, makin baik.</dd></div>
+              <div><dt>Modalitas</dt><dd>Jenis data, seperti teks, gambar, atau struktur graf. Multimodal berarti memakai beberapa jenis sekaligus.</dd></div>
+              <div><dt>Oversmoothing</dt><dd>Keadaan saat model graf yang terlalu dalam membuat semua titik tampak serupa.</dd></div>
+            </dl>
+          </section>
+        </div>
+      </section>
       <section aria-labelledby="papers-heading">
         <h2 id="papers-heading">Publikasi terkait</h2>
         <ol class="topic-papers topic-papers-card">

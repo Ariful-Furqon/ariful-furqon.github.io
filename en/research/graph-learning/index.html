@@ -23,17 +23,17 @@
     <meta property="og:title" content="Knowledge Representation and Graph Learning — Muhammad Ariful Furqon" />
     <meta property="og:description" content="Research on multimodal knowledge representation, link prediction in small, sparse knowledge graphs, and graph models for healthcare and Malay architecture." />
     <meta property="og:url" content="https://ariful-furqon.github.io/en/research/graph-learning/" />
-    <meta property="og:image" content="https://ariful-furqon.github.io/img/og-card.jpg" />
+    <meta property="og:image" content="https://ariful-furqon.github.io/img/og/graph-learning-en.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Profile card of Muhammad Ariful Furqon" />
+    <meta property="og:image:alt" content="Preview card for the page Knowledge Representation and Graph Learning, Muhammad Ariful Furqon" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Knowledge Representation and Graph Learning — Muhammad Ariful Furqon" />
     <meta name="twitter:description" content="Research on multimodal knowledge representation, link prediction in small, sparse knowledge graphs, and graph models for healthcare and Malay architecture." />
-    <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og-card.jpg" />
+    <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og/graph-learning-en.jpg" />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-sans-3-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-latin.woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css?v=63" />
+    <link rel="stylesheet" href="/style.css?v=64" />
     <script>
       (function () {
         var t = null;
@@ -121,7 +121,13 @@
                 "url": "https://doi.org/10.38027/iccaua2021139n7",
                 "datePublished": "2021"
               }
-            ]
+            ],
+            "primaryImageOfPage": {
+              "@type": "ImageObject",
+              "url": "https://ariful-furqon.github.io/img/og/graph-learning-en.jpg",
+              "width": 1200,
+              "height": 630
+            }
           },
           {
             "@type": "BreadcrumbList",
@@ -219,6 +225,58 @@
           <p>To support the digital preservation of Malay architecture, Industry Foundation Classes (IFC) data from BIM software is parsed and modelled as a graph database, covering both the metadata and the building objects.</p>
         </section>
       </div>
+      <section class="topic-method" aria-labelledby="method-heading">
+        <h2 id="method-heading">How it works: predicting what medicinal herbs are used for</h2>
+        <ol class="topic-steps">
+          <li><h3>The graph</h3><p>99 herbs and 111 therapeutic indications are joined by 488 links.</p></li>
+          <li><h3>Splitting the data</h3><p>70% of the links are for training, 15% for validation and 15% for testing.</p></li>
+          <li><h3>Initialisation</h3><p>Each point starts from a random representation or one learned by MetaPath2Vec.</p></li>
+          <li><h3>Aggregation</h3><p>GraphSAGE summarises the neighbours of each point in four ways: mean, sum, max-pooling and LSTM.</p></li>
+          <li><h3>Scoring</h3><p>DistMult scores each herb–indication pair. Every configuration is repeated with five seeds.</p></li>
+        </ol>
+        <p class="topic-paper-meta">Source: <a href="https://doi.org/10.14710/jmasif.17.2.87838" target="_blank" rel="noreferrer">An Empirical Evaluation of MetaPath2Vec Initialization and GraphSAGE Aggregation for Link Prediction in Sparse Bipartite Knowledge Graphs</a></p>
+      </section>
+      <section aria-labelledby="results-heading">
+        <h2 id="results-heading">Results and explanations</h2>
+        <div class="topic-grid">
+          <section class="topic-card topic-chart" aria-labelledby="c1-heading">
+            <h3 id="c1-heading">Model size (number of parameters)</h3>
+            <p class="topic-paper-meta">The two performed comparably, although the LSTM model is almost four times larger.</p>
+            <table aria-labelledby="c1-heading">
+              <tr><th scope="row">Sum aggregator</th><td><span class="bar-row"><span class="bar" style="width:25.9%"></span><span class="bar-value">46,528</span></span></td></tr>
+              <tr><th scope="row">LSTM aggregator</th><td><span class="bar-row"><span class="bar bar-other" style="width:100.0%"></span><span class="bar-value">179,648</span></span></td></tr>
+            </table>
+            <p class="topic-paper-meta topic-source">Source: <a href="https://doi.org/10.14710/jmasif.17.2.87838" target="_blank" rel="noreferrer">An Empirical Evaluation of MetaPath2Vec Initialization and GraphSAGE Aggregation for Link Prediction in Sparse Bipartite Knowledge Graphs</a></p>
+          </section>
+          <section class="topic-card topic-chart" aria-labelledby="c2-heading">
+            <h3 id="c2-heading">What multimodal methods report</h3>
+            <p class="topic-paper-meta">Number of methods in the survey.</p>
+            <table aria-labelledby="c2-heading">
+              <tr><th scope="row">All methods synthesised</th><td><span class="bar-row"><span class="bar" style="width:100.0%"></span><span class="bar-value">194</span></span></td></tr>
+              <tr><th scope="row">Report computational cost</th><td><span class="bar-row"><span class="bar bar-other" style="width:36.1%"></span><span class="bar-value">70</span></span></td></tr>
+              <tr><th scope="row">Test degraded modalities</th><td><span class="bar-row"><span class="bar bar-other" style="width:20.6%"></span><span class="bar-value">40</span></span></td></tr>
+            </table>
+            <p class="topic-paper-meta topic-source">Source: <a href="https://doi.org/10.2139/ssrn.7782600" target="_blank" rel="noreferrer">Multimodal Knowledge Representation in Knowledge Graphs: Methods, Challenges, and Future Directions</a></p>
+          </section>
+          <section class="topic-card topic-notes" aria-labelledby="notes-heading">
+            <h3 id="notes-heading">Notes and limits</h3>
+            <ul>
+              <li>The gap between training and validation was largest for MetaPath2Vec with mean aggregation (0.431), a sign of memorising the training data.</li>
+              <li>In six-layer models, the representations of different points became almost identical (cosine similarity 0.975), although performance did not fall steadily with depth.</li>
+              <li>The five challenges in the multimodal survey: missing modalities, noisy modalities, modality imbalance, semantic inconsistency and scalability.</li>
+            </ul>
+          </section>
+          <section class="topic-card topic-terms" aria-labelledby="terms-heading">
+            <h3 id="terms-heading">Terms</h3>
+            <dl>
+              <div><dt>Link prediction</dt><dd>Guessing relations not yet recorded in a graph, such as another use of a medicinal herb.</dd></div>
+              <div><dt>Mean reciprocal rank (MRR)</dt><dd>A score from 0 to 1 showing how high the right answer appears in the list of guesses. Higher is better.</dd></div>
+              <div><dt>Modality</dt><dd>A kind of data, such as text, images or graph structure. Multimodal means using several kinds together.</dd></div>
+              <div><dt>Oversmoothing</dt><dd>What happens when a graph model is so deep that all points start to look alike.</dd></div>
+            </dl>
+          </section>
+        </div>
+      </section>
       <section aria-labelledby="papers-heading">
         <h2 id="papers-heading">Related publications</h2>
         <ol class="topic-papers topic-papers-card">

@@ -23,17 +23,17 @@
     <meta property="og:title" content="医療・健康のためのAIとデータ分析 — Muhammad Ariful Furqon" />
     <meta property="og:description" content="医療・健康のためのAIとデータ分析の研究：乳がんの分類、脳卒中のリスク要因、心不全の予測、COVID-19の感染拡大の分析。" />
     <meta property="og:url" content="https://ariful-furqon.github.io/ja/research/health/" />
-    <meta property="og:image" content="https://ariful-furqon.github.io/img/og-card.jpg" />
+    <meta property="og:image" content="https://ariful-furqon.github.io/img/og/health-ja.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Muhammad Ariful Furqon のプロフィールカード" />
+    <meta property="og:image:alt" content="「医療・健康のためのAIとデータ分析」のページのプレビュー画像（Muhammad Ariful Furqon）" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="医療・健康のためのAIとデータ分析 — Muhammad Ariful Furqon" />
     <meta name="twitter:description" content="医療・健康のためのAIとデータ分析の研究：乳がんの分類、脳卒中のリスク要因、心不全の予測、COVID-19の感染拡大の分析。" />
-    <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og-card.jpg" />
+    <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og/health-ja.jpg" />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-sans-3-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-latin.woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css?v=63" />
+    <link rel="stylesheet" href="/style.css?v=64" />
     <script>
       (function () {
         var t = null;
@@ -122,7 +122,13 @@
                 "url": "https://doi.org/10.1109/ICITISEE.2018.8720984",
                 "datePublished": "2018"
               }
-            ]
+            ],
+            "primaryImageOfPage": {
+              "@type": "ImageObject",
+              "url": "https://ariful-furqon.github.io/img/og/health-ja.jpg",
+              "width": 1200,
+              "height": 630
+            }
           },
           {
             "@type": "BreadcrumbList",
@@ -218,6 +224,50 @@
           <p>2020年に統計分析と予測を行い、インドネシアがニューノーマル期に移行する準備ができているかを評価しました。新規感染者数は1か月で2倍以上に増え、予測を上回る速さだったため、政策の見直しを提言しました。</p>
         </section>
       </div>
+      <section class="topic-method" aria-labelledby="method-heading">
+        <h2 id="method-heading">研究の進め方：乳がんを分類する</h2>
+        <ol class="topic-steps">
+          <li><h3>データ</h3><p>Wisconsin Breast Cancerデータセットの569件、30属性を使います。</p></li>
+          <li><h3>特徴の選択</h3><p>逐次選択、カイ二乗、埋め込み型の3つの方法で、有用な属性を選びます。</p></li>
+          <li><h3>モデルの調整</h3><p>グリッドサーチで、ランダムフォレストの最適な設定を探します。</p></li>
+          <li><h3>テスト</h3><p>データ分割、交差検証、グリッドサーチを組み合わせた20通りの方法で評価します。</p></li>
+          <li><h3>比較</h3><p>最も良かったのは、逐次特徴選択で選んだ20の特徴を使う方法でした。</p></li>
+        </ol>
+        <p class="topic-paper-meta">出典： <a href="https://doi.org/10.31284/j.integer.2026.v11i1.7984" target="_blank" rel="noreferrer">Perbandingan Seleksi Fitur Sequential, Chi-Square, dan Embedded Pada Klasifikasi Penyakit Kanker Payudara Menggunakan Algoritma Random Forest</a></p>
+      </section>
+      <section aria-labelledby="results-heading">
+        <h2 id="results-heading">結果と解説</h2>
+        <div class="topic-grid">
+          <section class="topic-card topic-chart" aria-labelledby="c1-heading">
+            <h3 id="c1-heading">最も良かった乳がん分類モデルの結果</h3>
+            <p class="topic-paper-meta">20の特徴を用いたランダムフォレスト。目盛りは0〜100%。</p>
+            <table aria-labelledby="c1-heading">
+              <tr><th scope="row">正解率 <span>全予測のうち正しいもの</span></th><td><span class="bar-row"><span class="bar" style="width:97.4%"></span><span class="bar-value">97.37%</span></span></td></tr>
+              <tr><th scope="row">適合率 <span>陽性の予測のうち正しいもの</span></th><td><span class="bar-row"><span class="bar" style="width:95.8%"></span><span class="bar-value">95.83%</span></span></td></tr>
+              <tr><th scope="row">再現率 <span>陽性例のうち見つけたもの</span></th><td><span class="bar-row"><span class="bar" style="width:97.9%"></span><span class="bar-value">97.87%</span></span></td></tr>
+              <tr><th scope="row">F1スコア <span>適合率と再現率の調和平均</span></th><td><span class="bar-row"><span class="bar" style="width:96.8%"></span><span class="bar-value">96.84%</span></span></td></tr>
+            </table>
+            <p class="topic-paper-meta topic-source">出典： <a href="https://doi.org/10.31284/j.integer.2026.v11i1.7984" target="_blank" rel="noreferrer">Perbandingan Seleksi Fitur Sequential, Chi-Square, dan Embedded Pada Klasifikasi Penyakit Kanker Payudara Menggunakan Algoritma Random Forest</a></p>
+          </section>
+          <section class="topic-card topic-notes" aria-labelledby="notes-heading">
+            <h3 id="notes-heading">補足と限界</h3>
+            <ul>
+              <li>乳がんのモデルは公開データセットで評価したものです。研究成果であり、診断ツールではありません。</li>
+              <li>脳卒中の分析が示すのは要因間の関連であり、因果関係の証明ではありません。</li>
+              <li>2018年のレビューによると、心不全の予測には主に患者情報、症状、血液検査、心電図が使われています。</li>
+            </ul>
+          </section>
+          <section class="topic-card topic-terms is-wide" aria-labelledby="terms-heading">
+            <h3 id="terms-heading">用語</h3>
+            <dl>
+              <div><dt>ランダムフォレスト</dt><dd>多数の決定木を組み合わせ、多数決で結論を出す手法。</dd></div>
+              <div><dt>特徴選択</dt><dd>有用な属性を選び、モデルを簡潔にして無関係なデータの影響を減らすこと。</dd></div>
+              <div><dt>オントロジー</dt><dd>概念とその関係を、コンピュータが扱える形で記述したもの。</dd></div>
+              <div><dt>ベイジアンネットワーク</dt><dd>わかっている症状や要因から、ある事象が起こる確率を計算するネットワーク。</dd></div>
+            </dl>
+          </section>
+        </div>
+      </section>
       <section aria-labelledby="papers-heading">
         <h2 id="papers-heading">関連論文</h2>
         <ol class="topic-papers topic-papers-card">

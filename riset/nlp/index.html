@@ -23,17 +23,17 @@
     <meta property="og:title" content="Pemrosesan Bahasa Alami (NLP) — Muhammad Ariful Furqon" />
     <meta property="og:description" content="Riset NLP bahasa Indonesia: deteksi berita hoaks dengan 1D-CNN dan ME-Net, analisis sentimen, rekomendasi musik dengan IndoBERT, dan chatbot panduan skripsi." />
     <meta property="og:url" content="https://ariful-furqon.github.io/riset/nlp/" />
-    <meta property="og:image" content="https://ariful-furqon.github.io/img/og-card.jpg" />
+    <meta property="og:image" content="https://ariful-furqon.github.io/img/og/nlp-id.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Kartu profil Muhammad Ariful Furqon" />
+    <meta property="og:image:alt" content="Kartu pratinjau halaman Natural Language Processing, Muhammad Ariful Furqon" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Pemrosesan Bahasa Alami (NLP) — Muhammad Ariful Furqon" />
     <meta name="twitter:description" content="Riset NLP bahasa Indonesia: deteksi berita hoaks dengan 1D-CNN dan ME-Net, analisis sentimen, rekomendasi musik dengan IndoBERT, dan chatbot panduan skripsi." />
-    <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og-card.jpg" />
+    <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og/nlp-id.jpg" />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-sans-3-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-latin.woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css?v=63" />
+    <link rel="stylesheet" href="/style.css?v=64" />
     <script>
       (function () {
         var t = null;
@@ -128,7 +128,13 @@
                 "url": "https://doi.org/10.24014/ijaidm.v6i2.23473",
                 "datePublished": "2023"
               }
-            ]
+            ],
+            "primaryImageOfPage": {
+              "@type": "ImageObject",
+              "url": "https://ariful-furqon.github.io/img/og/nlp-id.jpg",
+              "width": 1200,
+              "height": 630
+            }
           },
           {
             "@type": "BreadcrumbList",
@@ -226,6 +232,59 @@
           <p>Chatbot berbasis jaringan saraf tiruan membantu mahasiswa memahami petunjuk teknis skripsi, dengan akurasi 99,49% dan F1-score 91% pada pengujian model.</p>
         </section>
       </div>
+      <section class="topic-method" aria-labelledby="method-heading">
+        <h2 id="method-heading">Cara kerjanya: mendeteksi berita hoaks dengan 1D-CNN</h2>
+        <ol class="topic-steps">
+          <li><h3>Kumpulkan berita</h3><p>12.151 artikel dari sumber tepercaya dan platform antihoaks.</p></li>
+          <li><h3>Bersihkan teks</h3><p>Huruf diseragamkan, lalu tanda baca, angka, dan kata umum (stopword) dihapus.</p></li>
+          <li><h3>Ubah menjadi angka</h3><p>Teks dipecah menjadi token dan disamakan panjangnya.</p></li>
+          <li><h3>Latih model</h3><p>Lapisan konvolusi mencari pola urutan kata, dan dropout mengurangi risiko overfitting.</p></li>
+          <li><h3>Uji</h3><p>10-fold cross-validation: sepuluh kali latih dan uji dengan pembagian data yang bergantian.</p></li>
+        </ol>
+        <p class="topic-paper-meta">Sumber: <a href="https://doi.org/10.22146/jnteti.v14i2.19050" target="_blank" rel="noreferrer">Deteksi Berita Hoaks Berbahasa Indonesia Menggunakan One-Dimensional Convolutional Neural Network</a></p>
+      </section>
+      <section aria-labelledby="results-heading">
+        <h2 id="results-heading">Hasil dan penjelasan</h2>
+        <div class="topic-grid">
+          <section class="topic-card topic-chart" aria-labelledby="c1-heading">
+            <h3 id="c1-heading">Sentimen cuitan tentang ChatGPT</h3>
+            <p class="topic-paper-meta">Jumlah cuitan berbahasa Indonesia, dari total 1.728.</p>
+            <table aria-labelledby="c1-heading">
+              <tr><th scope="row">Positif</th><td><span class="bar-row"><span class="bar" style="width:100.0%"></span><span class="bar-value">739</span></span></td></tr>
+              <tr><th scope="row">Netral</th><td><span class="bar-row"><span class="bar" style="width:81.7%"></span><span class="bar-value">604</span></span></td></tr>
+              <tr><th scope="row">Negatif</th><td><span class="bar-row"><span class="bar" style="width:52.1%"></span><span class="bar-value">385</span></span></td></tr>
+            </table>
+            <p class="topic-paper-meta topic-source">Sumber: <a href="https://www.semanticscholar.org/paper/4506384c47a66af20caa88277b9b20ccb2e849c9" target="_blank" rel="noreferrer">Combining Rule Based, Lexicon Based and Support Vector Machine for Improve Accuracy in Sentiment Analysis of ChatGPT Usage</a></p>
+          </section>
+          <section class="topic-card topic-chart" aria-labelledby="c2-heading">
+            <h3 id="c2-heading">Data di balik penelitian ini</h3>
+            <p class="topic-paper-meta">Jumlah teks yang diolah di tiap penelitian.</p>
+            <table aria-labelledby="c2-heading">
+              <tr><th scope="row">Artikel berita (hoaks)</th><td><span class="bar-row"><span class="bar" style="width:100.0%"></span><span class="bar-value">12.151</span></span></td></tr>
+              <tr><th scope="row">Lirik lagu (musik)</th><td><span class="bar-row"><span class="bar" style="width:73.6%"></span><span class="bar-value">8.944</span></span></td></tr>
+              <tr><th scope="row">Cuitan (ChatGPT)</th><td><span class="bar-row"><span class="bar" style="width:14.2%"></span><span class="bar-value">1.728</span></span></td></tr>
+              <tr><th scope="row">Ulasan aplikasi (Sister)</th><td><span class="bar-row"><span class="bar" style="width:9.0%"></span><span class="bar-value">1.097</span></span></td></tr>
+            </table>
+          </section>
+          <section class="topic-card topic-notes" aria-labelledby="notes-heading">
+            <h3 id="notes-heading">Catatan dan batasan</h3>
+            <ul>
+              <li>ME-Net hanya menambah 0,10 juta parameter (2,4%) pada CNN biasa, dan dapat menunjukkan seberapa besar keputusannya bertumpu pada teks.</li>
+              <li>Dalam ulasan negatif aplikasi Sister, kata seperti &quot;hp&quot; dan &quot;absen&quot; sering muncul.</li>
+              <li>Akurasi antarpenelitian tidak dapat dibandingkan langsung karena data dan tugasnya berbeda.</li>
+            </ul>
+          </section>
+          <section class="topic-card topic-terms" aria-labelledby="terms-heading">
+            <h3 id="terms-heading">Istilah</h3>
+            <dl>
+              <div><dt>1D-CNN</dt><dd>Jaringan saraf yang menggeser &quot;jendela&quot; kecil di sepanjang teks untuk menemukan pola urutan kata.</dd></div>
+              <div><dt>IndoBERT</dt><dd>Model bahasa yang dilatih dengan teks bahasa Indonesia dan memahami kata menurut konteksnya.</dd></div>
+              <div><dt>TF-IDF</dt><dd>Pembobotan yang menonjolkan kata yang sering muncul di satu teks, tetapi jarang di teks lain.</dd></div>
+              <div><dt>Precision@k</dt><dd>Bagian dari k rekomendasi teratas yang memang relevan.</dd></div>
+            </dl>
+          </section>
+        </div>
+      </section>
       <section aria-labelledby="papers-heading">
         <h2 id="papers-heading">Publikasi terkait</h2>
         <ol class="topic-papers topic-papers-card">

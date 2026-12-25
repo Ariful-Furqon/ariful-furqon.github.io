@@ -23,17 +23,17 @@
     <meta property="og:title" content="Knowledge Graph dan AI untuk Pertanian — Muhammad Ariful Furqon" />
     <meta property="og:description" content="Riset knowledge graph dan graph neural network untuk diagnosis hama dan penyakit padi, kakao, dan pisang, serta peramalan hasil panen di Indonesia." />
     <meta property="og:url" content="https://ariful-furqon.github.io/riset/pertanian/" />
-    <meta property="og:image" content="https://ariful-furqon.github.io/img/og-card.jpg" />
+    <meta property="og:image" content="https://ariful-furqon.github.io/img/og/agriculture-id.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Kartu profil Muhammad Ariful Furqon" />
+    <meta property="og:image:alt" content="Kartu pratinjau halaman Knowledge Graph dan AI untuk Pertanian, Muhammad Ariful Furqon" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Knowledge Graph dan AI untuk Pertanian — Muhammad Ariful Furqon" />
     <meta name="twitter:description" content="Riset knowledge graph dan graph neural network untuk diagnosis hama dan penyakit padi, kakao, dan pisang, serta peramalan hasil panen di Indonesia." />
-    <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og-card.jpg" />
+    <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og/agriculture-id.jpg" />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-sans-3-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-latin.woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css?v=63" />
+    <link rel="stylesheet" href="/style.css?v=64" />
     <script>
       (function () {
         var t = null;
@@ -157,7 +157,13 @@
                 "url": "https://ijair.id/index.php/ijair/article/view/1022",
                 "datePublished": "2023"
               }
-            ]
+            ],
+            "primaryImageOfPage": {
+              "@type": "ImageObject",
+              "url": "https://ariful-furqon.github.io/img/og/agriculture-id.jpg",
+              "width": 1200,
+              "height": 630
+            }
           },
           {
             "@type": "BreadcrumbList",
@@ -254,6 +260,49 @@
           <p>Melalui pengabdian masyarakat di Desa Sukorejo, Kabupaten Jember, saya mengembangkan aplikasi smart farming GermasTani dan mendampingi petani selama enam bulan. Dari pendampingan itu terbentuk Kelompok Tani Digital, dan literasi digital petani meningkat, termasuk petani lanjut usia.</p>
         </section>
       </div>
+      <section class="topic-method" aria-labelledby="method-heading">
+        <h2 id="method-heading">Cara kerjanya: mengenali penyakit VSD dari foto daun kakao</h2>
+        <ol class="topic-steps">
+          <li><h3>Foto daun</h3><p>1.000 foto diambil langsung di perkebunan kakao Kabupaten Jember, sesuai kondisi lapangan.</p></li>
+          <li><h3>CNN membaca ciri lokal</h3><p>Jaringan CNN mengenali pola kecil di permukaan daun, misalnya bercak.</p></li>
+          <li><h3>Ciri disusun menjadi graf</h3><p>Bagian-bagian daun dihubungkan sehingga letak dan kaitannya ikut terwakili.</p></li>
+          <li><h3>GNN membaca pola menyeluruh</h3><p>Lewat message passing, GNN menangkap gejala yang tersebar, seperti gangguan pada tulang daun.</p></li>
+          <li><h3>Keputusan</h3><p>Daun dikelompokkan sebagai sehat atau terinfeksi VSD.</p></li>
+        </ol>
+        <p class="topic-paper-meta">Sumber: <a href="https://doi.org/10.11591/ijeecs.v42.i1.pp194-204" target="_blank" rel="noreferrer">A Graph Neural Network Framework for Vascular Streak Dieback Recognition</a></p>
+      </section>
+      <section aria-labelledby="results-heading">
+        <h2 id="results-heading">Hasil dan penjelasan</h2>
+        <div class="topic-grid">
+          <section class="topic-card topic-chart" aria-labelledby="c1-heading">
+            <h3 id="c1-heading">Galat peramalan hasil padi (RMSE)</h3>
+            <p class="topic-paper-meta">Makin pendek batangnya, makin kecil galatnya.</p>
+            <table aria-labelledby="c1-heading">
+              <tr><th scope="row">Agri-GNN</th><td><span class="bar-row"><span class="bar" style="width:54.2%"></span><span class="bar-value">0,314</span></span></td></tr>
+              <tr><th scope="row">Regresi linear</th><td><span class="bar-row"><span class="bar bar-other" style="width:86.0%"></span><span class="bar-value">0,498</span></span></td></tr>
+              <tr><th scope="row">ARIMA</th><td><span class="bar-row"><span class="bar bar-other" style="width:100.0%"></span><span class="bar-value">0,579</span></span></td></tr>
+            </table>
+            <p class="topic-paper-meta topic-source">Sumber: <a href="https://doi.org/10.1109/ICoMMS66553.2025.11200184" target="_blank" rel="noreferrer">Indonesia Rice Yields Forecasting Using Agri-Graph Neural Network</a></p>
+          </section>
+          <section class="topic-card topic-notes" aria-labelledby="notes-heading">
+            <h3 id="notes-heading">Catatan dan batasan</h3>
+            <ul>
+              <li>RiceDKG baru diuji pada 25 kasus, jadi akurasi 84% masih perlu dibuktikan dengan data yang lebih besar.</li>
+              <li>Pada deteksi VSD, presisi dan recall seimbang untuk daun sehat maupun daun terinfeksi.</li>
+              <li>Dengan GermasTani, petani dapat mencatat jadwal dan biaya budi daya, membaca informasi harga dan teknik budi daya, serta mengirim pesan ke penyuluh. Saat diteliti pada 2023, aplikasinya masih berupa prototipe.</li>
+            </ul>
+          </section>
+          <section class="topic-card topic-terms is-wide" aria-labelledby="terms-heading">
+            <h3 id="terms-heading">Istilah</h3>
+            <dl>
+              <div><dt>Knowledge graph</dt><dd>Pengetahuan yang disimpan sebagai jaringan: titik mewakili hal (misalnya hama atau gejala), garis mewakili hubungannya.</dd></div>
+              <div><dt>Graph neural network (GNN)</dt><dd>Jaringan saraf yang belajar dari titik beserta hubungan di sekitarnya, bukan dari tiap data secara terpisah.</dd></div>
+              <div><dt>Vascular streak dieback (VSD)</dt><dd>Penyakit kakao yang merusak di Asia Tenggara. Gejala awalnya sering samar dan tersebar di permukaan daun.</dd></div>
+              <div><dt>RMSE</dt><dd>Ukuran rata-rata besar kesalahan ramalan. Makin kecil nilainya, makin baik.</dd></div>
+            </dl>
+          </section>
+        </div>
+      </section>
       <section aria-labelledby="papers-heading">
         <h2 id="papers-heading">Publikasi terkait</h2>
         <ol class="topic-papers topic-papers-card">

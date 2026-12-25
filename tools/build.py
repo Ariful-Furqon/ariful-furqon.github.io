@@ -392,6 +392,19 @@ TOPIC_MAIN = """      <p class="topic-back"><a href="{back_href}">{back}</a></p>
       <div class="topic-grid">
 {sections}
       </div>
+      <section class="topic-method" aria-labelledby="method-heading">
+        <h2 id="method-heading">{method_h}</h2>
+        <ol class="topic-steps">
+{steps}
+        </ol>
+        <p class="topic-paper-meta">{method_source}</p>
+      </section>
+      <section aria-labelledby="results-heading">
+        <h2 id="results-heading">{results_h}</h2>
+        <div class="topic-grid">
+{results}
+        </div>
+      </section>
       <section aria-labelledby="papers-heading">
         <h2 id="papers-heading">{papers_h}</h2>
         <ol class="topic-papers topic-papers-card">
@@ -550,14 +563,75 @@ def topic_papers(key, links, pubs):
     return papers, mentions
 
 
-def topic_page(t, paths, lang, base, langs, home_html, main, jsonld):
+def number(text, lang):
+    """A number written the English way in topics.json, in the page's own style."""
+    return text.translate(str.maketrans(".,", ",.")) if lang == "id" else text
+
+
+def topic_results(topic, lang, index, pubs):
+    """The cards under "results": bar charts, notes with limits, and explained terms.
+
+    A chart is a table whose cells carry a bar, so it reads the same without the picture.
+    """
+    t, words = topic[lang], index[lang]
+    titles = {link: title for link, title, _venue, _year in pubs}
+
+    def source(link):
+        if link not in titles:
+            sys.exit("build: topics.json cites a paper that is not on the page: %s" % link)
+        return '%s <a href="%s" target="_blank" rel="noreferrer">%s</a>' % (
+            esc(words["source"]), esc(link), esc(titles[link]))
+
+    cards, cells = [], 0
+    for i, (chart, text) in enumerate(zip(topic["charts"], t["charts"]), 1):
+        sizes = [float(v.replace(",", "")) for v in chart["values"]]
+        top = chart.get("max") or max(sizes)
+        rows = []
+        for j, (value, size, label) in enumerate(zip(chart["values"], sizes, text["labels"])):
+            name, sub = label if isinstance(label, list) else (label, "")
+            rows.append('              <tr><th scope="row">%s%s</th><td><span class="bar-row"><span class="bar%s" style="width:%.1f%%">'
+                        '</span><span class="bar-value">%s%s</span></span></td></tr>' % (
+                            esc(name), " <span>%s</span>" % esc(sub) if sub else "",
+                            "" if j in chart["main"] else " bar-other", size / top * 100,
+                            number(value, lang), chart.get("unit", "")))
+        wide = chart.get("wide")
+        cells += 2 if wide else 1
+        cards.append('          <section class="topic-card topic-chart%s" aria-labelledby="c%d-heading">\n'
+                     '            <h3 id="c%d-heading">%s</h3>\n            <p class="topic-paper-meta">%s</p>\n'
+                     '            <table aria-labelledby="c%d-heading">\n%s\n            </table>\n%s          </section>' % (
+                         " is-wide" if wide else "", i, i, esc(text["h"]), esc(text["note"]), i, "\n".join(rows),
+                         '            <p class="topic-paper-meta topic-source">%s</p>\n' % source(chart["paper"])
+                         if chart["paper"] else ""))
+    cards.append('          <section class="topic-card topic-notes" aria-labelledby="notes-heading">\n'
+                 '            <h3 id="notes-heading">%s</h3>\n            <ul>\n%s\n            </ul>\n          </section>' % (
+                     esc(words["notes_h"]), "\n".join("              <li>%s</li>" % esc(n) for n in t["notes"])))
+    # The terms take the last cell, or the whole row when nothing stands beside them.
+    cards.append('          <section class="topic-card topic-terms%s" aria-labelledby="terms-heading">\n'
+                 '            <h3 id="terms-heading">%s</h3>\n            <dl>\n%s\n            </dl>\n          </section>' % (
+                     "" if cells % 2 == 0 else " is-wide", esc(words["terms_h"]),
+                     "\n".join("              <div><dt>%s</dt><dd>%s</dd></div>" % (esc(x["t"]), esc(x["d"]))
+                               for x in t["terms"])))
+    return "\n".join(cards), source(topic["method_paper"])
+
+
+def og_path(key, lang):
+    """The preview picture of a research page, made by tools/make_og.py."""
+    path = "img/og/%s-%s.jpg" % (key.replace("_", "-"), lang)
+    if not os.path.exists(os.path.join(ROOT, path)):
+        sys.exit("build: %s is missing; run 'python tools/make_og.py' first" % path)
+    return path
+
+
+def topic_page(key, t, paths, lang, base, langs, home_html, main, jsonld, index):
     """The shared page around a topic's <main>: head metadata, menu, footer."""
     cfg = langs[lang]
     head = re.search(r"<head>(.*?)</head>", home_html, re.S).group(1)
     favicon = re.search(r'<link rel="icon" type="image/svg\+xml" href="([^"]+)"', head).group(1)
     stylesheet = re.search(r'<link rel="stylesheet" href="([^"]+)"', head).group(1).lstrip("/")
     script = re.search(r'<script src="([^"]+)"></script>', home_html).group(1).lstrip("/")
-    og_image = re.search(r'<meta property="og:image" content="([^"]+)"', head).group(1)
+    og_image = base + og_path(key, lang)
+    jsonld["@graph"][0]["primaryImageOfPage"] = {
+        "@type": "ImageObject", "url": og_image, "width": 1200, "height": 630}
 
     hreflang = "\n".join('    <link rel="alternate" hreflang="%s" href="%s%s" />' % (code, base, p)
                          for code, p in paths.items())
@@ -575,7 +649,7 @@ def topic_page(t, paths, lang, base, langs, home_html, main, jsonld):
         menu=menu, skip_link=esc(cfg["dict"]["skip_link"]), org=esc(cfg["dict"]["org_unej"]),
         lang=lang, url=base + paths[lang], home="/" + cfg["path"], locale=cfg["locale"], favicon=favicon,
         hreflang=hreflang, meta_title=esc(t["meta_title"]), description=esc(t["description"]),
-        og_image=og_image, og_image_alt=esc(cfg["meta"]["og_image_alt"]),
+        og_image=og_image, og_image_alt=esc(index[lang]["og_alt"].format(title=t["title"])),
         stylesheet="/" + stylesheet, script="/" + script, switcher=switcher,
         jsonld="      " + json.dumps(jsonld, ensure_ascii=False, indent=2).replace("\n", "\n      "),
         nav_label=esc(cfg["meta"]["nav_label"]), language_label=esc(cfg["meta"]["language_label"]),
@@ -616,7 +690,12 @@ def build_topic(key, topics, lang, base, langs, home_html, pubs, orcid, index, g
                            other["paths"][lang], TOPIC_ICONS[other["icon"]], esc(other[lang]["title"]))
                        for k, other in ((theme["topic"], topics[theme["topic"]]) for theme in index["themes"])
                        if k != key)
+    steps = "\n".join("          <li><h3>%s</h3><p>%s</p></li>" % (esc(x["h"]), esc(x["p"])) for x in t["method"]["steps"])
+    results, method_source = topic_results(topic, lang, index, pubs)
+    words = index[lang]
     main = TOPIC_MAIN.format(
+        method_h=esc("%s%s%s" % (words["method_h"], "：" if lang == "ja" else ": ", t["method"]["h"])), steps=steps,
+        method_source=method_source, results_h=esc(words["results_h"]), results=results,
         graph_href="/%s#%s" % (graph["paths"][lang], key), see_topic=esc(graph[lang]["see_topic"]),
         graph_title=esc(graph[lang]["title"]), graph_text=esc(graph[lang]["banner"]), graph_art=GRAPH_BANNER_ART,
         others=others, others_h=esc(index[lang]["others_h"]),
@@ -624,7 +703,7 @@ def build_topic(key, topics, lang, base, langs, home_html, pubs, orcid, index, g
         title=esc(t["title"]), lead=esc(t["lead"]), papers_h=esc(t["papers_h"]),
         sections="\n".join(sections), papers="\n".join(papers),
         stats=stats, stats_h=esc(t["stats_h"]), illustration=topic_art(topic["icon"]))
-    return topic_page(t, topic["paths"], lang, base, langs, home_html, main, jsonld)
+    return topic_page(key, t, topic["paths"], lang, base, langs, home_html, main, jsonld, index)
 
 
 def build_topic_index(index, topics, lang, base, langs, home_html, pubs, orcid, graph):
@@ -666,7 +745,7 @@ def build_topic_index(index, topics, lang, base, langs, home_html, pubs, orcid, 
         illustration=topic_art("graph"), themes="\n".join(themes),
         graph_href="/" + graph["paths"][lang], graph_link=esc(graph[lang]["home_link"]),
         graph_title=esc(graph[lang]["title"]), graph_text=esc(graph[lang]["banner"]), graph_art=GRAPH_BANNER_ART)
-    return topic_page(t, index["paths"], lang, base, langs, home_html, main, jsonld)
+    return topic_page("index", t, index["paths"], lang, base, langs, home_html, main, jsonld, index)
 
 
 # --------------------------------------------------------------------------- publication graph
@@ -768,7 +847,7 @@ def build_graph(graph, index, topics, lang, base, langs, home_html, pubs, orcid)
         version=hashlib.md5(read("graph.js").encode("utf-8")).hexdigest()[:8],
         **{k: esc(t[k]) for k in ("title", "lead", "stats_h", "graph_h", "noscript", "search", "show_people",
                                   "zoom_in", "zoom_out", "reset", "aria", "tips", "list_h", "note")})
-    return topic_page(t, graph["paths"], lang, base, langs, home_html, main, jsonld)
+    return topic_page("graph", t, graph["paths"], lang, base, langs, home_html, main, jsonld, index)
 
 
 # --------------------------------------------------------------------------- publications JSON-LD

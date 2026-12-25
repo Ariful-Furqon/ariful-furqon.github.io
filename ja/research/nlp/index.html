@@ -23,17 +23,17 @@
     <meta property="og:title" content="自然言語処理 — Muhammad Ariful Furqon" />
     <meta property="og:description" content="インドネシア語の自然言語処理の研究：1D-CNNとME-Netによるフェイクニュース検出、感情分析、IndoBERTによる音楽推薦、論文執筆ガイドのチャットボット。" />
     <meta property="og:url" content="https://ariful-furqon.github.io/ja/research/nlp/" />
-    <meta property="og:image" content="https://ariful-furqon.github.io/img/og-card.jpg" />
+    <meta property="og:image" content="https://ariful-furqon.github.io/img/og/nlp-ja.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Muhammad Ariful Furqon のプロフィールカード" />
+    <meta property="og:image:alt" content="「自然言語処理」のページのプレビュー画像（Muhammad Ariful Furqon）" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="自然言語処理 — Muhammad Ariful Furqon" />
     <meta name="twitter:description" content="インドネシア語の自然言語処理の研究：1D-CNNとME-Netによるフェイクニュース検出、感情分析、IndoBERTによる音楽推薦、論文執筆ガイドのチャットボット。" />
-    <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og-card.jpg" />
+    <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og/nlp-ja.jpg" />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-sans-3-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-latin.woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css?v=63" />
+    <link rel="stylesheet" href="/style.css?v=64" />
     <script>
       (function () {
         var t = null;
@@ -128,7 +128,13 @@
                 "url": "https://doi.org/10.24014/ijaidm.v6i2.23473",
                 "datePublished": "2023"
               }
-            ]
+            ],
+            "primaryImageOfPage": {
+              "@type": "ImageObject",
+              "url": "https://ariful-furqon.github.io/img/og/nlp-ja.jpg",
+              "width": 1200,
+              "height": 630
+            }
           },
           {
             "@type": "BreadcrumbList",
@@ -226,6 +232,59 @@
           <p>人工ニューラルネットワークに基づくチャットボットが、学生に学位論文の技術的な執筆要領を案内します。モデルの評価では正解率99.49%、F1スコア91%でした。</p>
         </section>
       </div>
+      <section class="topic-method" aria-labelledby="method-heading">
+        <h2 id="method-heading">研究の進め方：1D-CNNでフェイクニュースを検出する</h2>
+        <ol class="topic-steps">
+          <li><h3>ニュースの収集</h3><p>信頼できる情報源とフェイクニュース対策サイトから12,151件の記事を集めます。</p></li>
+          <li><h3>テキストの前処理</h3><p>文字を小文字に統一し、句読点、数字、ストップワードを取り除きます。</p></li>
+          <li><h3>数値への変換</h3><p>テキストをトークンに分割し、長さをそろえます。</p></li>
+          <li><h3>モデルの学習</h3><p>畳み込み層が単語の並びのパターンを捉え、ドロップアウトが過学習を抑えます。</p></li>
+          <li><h3>評価</h3><p>10分割交差検証により、データの分け方を変えながら学習とテストを10回繰り返します。</p></li>
+        </ol>
+        <p class="topic-paper-meta">出典： <a href="https://doi.org/10.22146/jnteti.v14i2.19050" target="_blank" rel="noreferrer">Deteksi Berita Hoaks Berbahasa Indonesia Menggunakan One-Dimensional Convolutional Neural Network</a></p>
+      </section>
+      <section aria-labelledby="results-heading">
+        <h2 id="results-heading">結果と解説</h2>
+        <div class="topic-grid">
+          <section class="topic-card topic-chart" aria-labelledby="c1-heading">
+            <h3 id="c1-heading">ChatGPTに関するツイートの感情</h3>
+            <p class="topic-paper-meta">インドネシア語のツイート数（全1,728件）。</p>
+            <table aria-labelledby="c1-heading">
+              <tr><th scope="row">肯定的</th><td><span class="bar-row"><span class="bar" style="width:100.0%"></span><span class="bar-value">739</span></span></td></tr>
+              <tr><th scope="row">中立</th><td><span class="bar-row"><span class="bar" style="width:81.7%"></span><span class="bar-value">604</span></span></td></tr>
+              <tr><th scope="row">否定的</th><td><span class="bar-row"><span class="bar" style="width:52.1%"></span><span class="bar-value">385</span></span></td></tr>
+            </table>
+            <p class="topic-paper-meta topic-source">出典： <a href="https://www.semanticscholar.org/paper/4506384c47a66af20caa88277b9b20ccb2e849c9" target="_blank" rel="noreferrer">Combining Rule Based, Lexicon Based and Support Vector Machine for Improve Accuracy in Sentiment Analysis of ChatGPT Usage</a></p>
+          </section>
+          <section class="topic-card topic-chart" aria-labelledby="c2-heading">
+            <h3 id="c2-heading">研究で扱ったデータ</h3>
+            <p class="topic-paper-meta">各研究で処理したテキストの数。</p>
+            <table aria-labelledby="c2-heading">
+              <tr><th scope="row">ニュース記事（フェイクニュース）</th><td><span class="bar-row"><span class="bar" style="width:100.0%"></span><span class="bar-value">12,151</span></span></td></tr>
+              <tr><th scope="row">歌詞（音楽推薦）</th><td><span class="bar-row"><span class="bar" style="width:73.6%"></span><span class="bar-value">8,944</span></span></td></tr>
+              <tr><th scope="row">ツイート（ChatGPT）</th><td><span class="bar-row"><span class="bar" style="width:14.2%"></span><span class="bar-value">1,728</span></span></td></tr>
+              <tr><th scope="row">アプリのレビュー（Sister）</th><td><span class="bar-row"><span class="bar" style="width:9.0%"></span><span class="bar-value">1,097</span></span></td></tr>
+            </table>
+          </section>
+          <section class="topic-card topic-notes" aria-labelledby="notes-heading">
+            <h3 id="notes-heading">補足と限界</h3>
+            <ul>
+              <li>ME-Netが通常のCNNに追加するパラメータは10万（2.4%）だけで、判断がどの程度テキスト自体に基づいているかも示せます。</li>
+              <li>Sisterアプリの否定的なレビューでは、「hp」（携帯電話）や「absen」（出欠）といった語が頻出します。</li>
+              <li>データもタスクも異なるため、研究間で正解率を直接比べることはできません。</li>
+            </ul>
+          </section>
+          <section class="topic-card topic-terms" aria-labelledby="terms-heading">
+            <h3 id="terms-heading">用語</h3>
+            <dl>
+              <div><dt>1D-CNN</dt><dd>小さな窓をテキストに沿って動かし、単語の並びのパターンを見つけるニューラルネットワーク。</dd></div>
+              <div><dt>IndoBERT</dt><dd>インドネシア語のテキストで学習し、文脈に応じて単語を捉える言語モデル。</dd></div>
+              <div><dt>TF-IDF</dt><dd>あるテキストに多く、ほかのテキストには少ない単語を重視する重みづけ。</dd></div>
+              <div><dt>Precision@k</dt><dd>上位k件の推薦のうち、実際に関連のあるものの割合。</dd></div>
+            </dl>
+          </section>
+        </div>
+      </section>
       <section aria-labelledby="papers-heading">
         <h2 id="papers-heading">関連論文</h2>
         <ol class="topic-papers topic-papers-card">

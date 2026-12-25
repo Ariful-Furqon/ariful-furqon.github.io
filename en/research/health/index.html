@@ -23,17 +23,17 @@
     <meta property="og:title" content="AI and Data Analysis for Health — Muhammad Ariful Furqon" />
     <meta property="og:description" content="AI and data analysis for health: classifying breast cancer, stroke risk factors, heart-failure prediction, and the spread of COVID-19." />
     <meta property="og:url" content="https://ariful-furqon.github.io/en/research/health/" />
-    <meta property="og:image" content="https://ariful-furqon.github.io/img/og-card.jpg" />
+    <meta property="og:image" content="https://ariful-furqon.github.io/img/og/health-en.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Profile card of Muhammad Ariful Furqon" />
+    <meta property="og:image:alt" content="Preview card for the page AI and Data Analysis for Health, Muhammad Ariful Furqon" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="AI and Data Analysis for Health — Muhammad Ariful Furqon" />
     <meta name="twitter:description" content="AI and data analysis for health: classifying breast cancer, stroke risk factors, heart-failure prediction, and the spread of COVID-19." />
-    <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og-card.jpg" />
+    <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og/health-en.jpg" />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-sans-3-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-latin.woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css?v=63" />
+    <link rel="stylesheet" href="/style.css?v=64" />
     <script>
       (function () {
         var t = null;
@@ -122,7 +122,13 @@
                 "url": "https://doi.org/10.1109/ICITISEE.2018.8720984",
                 "datePublished": "2018"
               }
-            ]
+            ],
+            "primaryImageOfPage": {
+              "@type": "ImageObject",
+              "url": "https://ariful-furqon.github.io/img/og/health-en.jpg",
+              "width": 1200,
+              "height": 630
+            }
           },
           {
             "@type": "BreadcrumbList",
@@ -218,6 +224,50 @@
           <p>Statistical analysis and forecasting in 2020 measured how ready Indonesia was for its new-normal period. New confirmed cases more than doubled in a month, faster than predicted, so the study recommended that the policy be reviewed.</p>
         </section>
       </div>
+      <section class="topic-method" aria-labelledby="method-heading">
+        <h2 id="method-heading">How it works: classifying breast cancer</h2>
+        <ol class="topic-steps">
+          <li><h3>Data</h3><p>The Wisconsin Breast Cancer dataset: 569 records with 30 attributes.</p></li>
+          <li><h3>Select features</h3><p>The most useful attributes are chosen in three ways: sequential, chi-square and embedded.</p></li>
+          <li><h3>Tune the model</h3><p>Grid search looks for the best settings for the random forest.</p></li>
+          <li><h3>Test</h3><p>Twenty testing schemes combine data splits, cross-validation and grid search.</p></li>
+          <li><h3>Compare</h3><p>The best scheme uses 20 features chosen by sequential feature selection.</p></li>
+        </ol>
+        <p class="topic-paper-meta">Source: <a href="https://doi.org/10.31284/j.integer.2026.v11i1.7984" target="_blank" rel="noreferrer">Perbandingan Seleksi Fitur Sequential, Chi-Square, dan Embedded Pada Klasifikasi Penyakit Kanker Payudara Menggunakan Algoritma Random Forest</a></p>
+      </section>
+      <section aria-labelledby="results-heading">
+        <h2 id="results-heading">Results and explanations</h2>
+        <div class="topic-grid">
+          <section class="topic-card topic-chart" aria-labelledby="c1-heading">
+            <h3 id="c1-heading">Results of the best breast-cancer model</h3>
+            <p class="topic-paper-meta">Random forest with 20 features. Scale 0–100%.</p>
+            <table aria-labelledby="c1-heading">
+              <tr><th scope="row">Accuracy <span>all predictions that are right</span></th><td><span class="bar-row"><span class="bar" style="width:97.4%"></span><span class="bar-value">97.37%</span></span></td></tr>
+              <tr><th scope="row">Precision <span>positive predictions that are right</span></th><td><span class="bar-row"><span class="bar" style="width:95.8%"></span><span class="bar-value">95.83%</span></span></td></tr>
+              <tr><th scope="row">Recall <span>positive cases that are found</span></th><td><span class="bar-row"><span class="bar" style="width:97.9%"></span><span class="bar-value">97.87%</span></span></td></tr>
+              <tr><th scope="row">F1-score <span>precision and recall combined</span></th><td><span class="bar-row"><span class="bar" style="width:96.8%"></span><span class="bar-value">96.84%</span></span></td></tr>
+            </table>
+            <p class="topic-paper-meta topic-source">Source: <a href="https://doi.org/10.31284/j.integer.2026.v11i1.7984" target="_blank" rel="noreferrer">Perbandingan Seleksi Fitur Sequential, Chi-Square, dan Embedded Pada Klasifikasi Penyakit Kanker Payudara Menggunakan Algoritma Random Forest</a></p>
+          </section>
+          <section class="topic-card topic-notes" aria-labelledby="notes-heading">
+            <h3 id="notes-heading">Notes and limits</h3>
+            <ul>
+              <li>The breast-cancer model was tested on a public dataset. It is a research result, not a diagnostic tool.</li>
+              <li>The stroke analysis shows how factors are related, not that one causes the other.</li>
+              <li>According to the 2018 review, heart-failure prediction typically uses patient information, symptoms, blood tests and ECG.</li>
+            </ul>
+          </section>
+          <section class="topic-card topic-terms is-wide" aria-labelledby="terms-heading">
+            <h3 id="terms-heading">Terms</h3>
+            <dl>
+              <div><dt>Random forest</dt><dd>Many decision trees combined; the final answer is the majority vote.</dd></div>
+              <div><dt>Feature selection</dt><dd>Choosing the most useful attributes, so the model is simpler and less distracted by irrelevant data.</dd></div>
+              <div><dt>Ontology</dt><dd>A set of concepts and their relations, written so that a computer can use it.</dd></div>
+              <div><dt>Bayesian network</dt><dd>A network that works out how likely an event is from known symptoms or factors.</dd></div>
+            </dl>
+          </section>
+        </div>
+      </section>
       <section aria-labelledby="papers-heading">
         <h2 id="papers-heading">Related publications</h2>
         <ol class="topic-papers topic-papers-card">

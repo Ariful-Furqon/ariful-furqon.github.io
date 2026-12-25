@@ -23,17 +23,17 @@
     <meta property="og:title" content="農業のためのナレッジグラフとAI — Muhammad Ariful Furqon" />
     <meta property="og:description" content="イネ・カカオ・バナナの病害虫診断とインドネシアの収穫量予測のための、ナレッジグラフとグラフニューラルネットワークの研究。" />
     <meta property="og:url" content="https://ariful-furqon.github.io/ja/research/agriculture/" />
-    <meta property="og:image" content="https://ariful-furqon.github.io/img/og-card.jpg" />
+    <meta property="og:image" content="https://ariful-furqon.github.io/img/og/agriculture-ja.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Muhammad Ariful Furqon のプロフィールカード" />
+    <meta property="og:image:alt" content="「農業のためのナレッジグラフとAI」のページのプレビュー画像（Muhammad Ariful Furqon）" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="農業のためのナレッジグラフとAI — Muhammad Ariful Furqon" />
     <meta name="twitter:description" content="イネ・カカオ・バナナの病害虫診断とインドネシアの収穫量予測のための、ナレッジグラフとグラフニューラルネットワークの研究。" />
-    <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og-card.jpg" />
+    <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og/agriculture-ja.jpg" />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-sans-3-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-latin.woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css?v=63" />
+    <link rel="stylesheet" href="/style.css?v=64" />
     <script>
       (function () {
         var t = null;
@@ -157,7 +157,13 @@
                 "url": "https://ijair.id/index.php/ijair/article/view/1022",
                 "datePublished": "2023"
               }
-            ]
+            ],
+            "primaryImageOfPage": {
+              "@type": "ImageObject",
+              "url": "https://ariful-furqon.github.io/img/og/agriculture-ja.jpg",
+              "width": 1200,
+              "height": 630
+            }
           },
           {
             "@type": "BreadcrumbList",
@@ -254,6 +260,49 @@
           <p>ジェンベル県スコレジョ村での地域貢献活動として、スマート農業アプリ「GermasTani」を開発し、6か月間にわたって農家を支援しました。この活動を通じて「デジタル農家グループ」が結成され、高齢の農家を含め、農家のデジタルリテラシーが向上しました。</p>
         </section>
       </div>
+      <section class="topic-method" aria-labelledby="method-heading">
+        <h2 id="method-heading">研究の進め方：カカオの葉の写真からVSDを識別する</h2>
+        <ol class="topic-steps">
+          <li><h3>葉の写真</h3><p>ジェンベル県のカカオ農園で、実際の栽培環境のまま1,000枚を撮影しました。</p></li>
+          <li><h3>CNNで局所的な特徴を抽出</h3><p>CNNが、病斑など葉の表面の細かなパターンを捉えます。</p></li>
+          <li><h3>特徴をグラフに変換</h3><p>葉の各部分を結びつけ、位置関係も表現します。</p></li>
+          <li><h3>GNNで全体のパターンを把握</h3><p>メッセージパッシングにより、葉脈の乱れなど葉全体に広がる症状を捉えます。</p></li>
+          <li><h3>判定</h3><p>健康な葉か、VSDに感染した葉かを分類します。</p></li>
+        </ol>
+        <p class="topic-paper-meta">出典： <a href="https://doi.org/10.11591/ijeecs.v42.i1.pp194-204" target="_blank" rel="noreferrer">A Graph Neural Network Framework for Vascular Streak Dieback Recognition</a></p>
+      </section>
+      <section aria-labelledby="results-heading">
+        <h2 id="results-heading">結果と解説</h2>
+        <div class="topic-grid">
+          <section class="topic-card topic-chart" aria-labelledby="c1-heading">
+            <h3 id="c1-heading">コメ収量予測の誤差（RMSE）</h3>
+            <p class="topic-paper-meta">棒が短いほど誤差が小さいことを示します。</p>
+            <table aria-labelledby="c1-heading">
+              <tr><th scope="row">Agri-GNN</th><td><span class="bar-row"><span class="bar" style="width:54.2%"></span><span class="bar-value">0.314</span></span></td></tr>
+              <tr><th scope="row">線形回帰</th><td><span class="bar-row"><span class="bar bar-other" style="width:86.0%"></span><span class="bar-value">0.498</span></span></td></tr>
+              <tr><th scope="row">ARIMA</th><td><span class="bar-row"><span class="bar bar-other" style="width:100.0%"></span><span class="bar-value">0.579</span></span></td></tr>
+            </table>
+            <p class="topic-paper-meta topic-source">出典： <a href="https://doi.org/10.1109/ICoMMS66553.2025.11200184" target="_blank" rel="noreferrer">Indonesia Rice Yields Forecasting Using Agri-Graph Neural Network</a></p>
+          </section>
+          <section class="topic-card topic-notes" aria-labelledby="notes-heading">
+            <h3 id="notes-heading">補足と限界</h3>
+            <ul>
+              <li>RiceDKGの評価は25件にとどまるため、正解率84%はより多くのデータで確かめる必要があります。</li>
+              <li>VSDの識別では、健康な葉と感染した葉の両方で適合率と再現率のバランスが取れています。</li>
+              <li>GermasTaniでは、栽培の予定や費用の記録、価格や栽培技術の情報の閲覧、普及員へのメッセージ送信ができます。2023年の調査時点では、まだ試作段階でした。</li>
+            </ul>
+          </section>
+          <section class="topic-card topic-terms is-wide" aria-labelledby="terms-heading">
+            <h3 id="terms-heading">用語</h3>
+            <dl>
+              <div><dt>ナレッジグラフ</dt><dd>知識をネットワークとして表したもの。点は病害虫や症状などの対象を、線はその関係を表します。</dd></div>
+              <div><dt>グラフニューラルネットワーク（GNN）</dt><dd>個々のデータだけでなく、点とその周囲のつながりから学習するニューラルネットワーク。</dd></div>
+              <div><dt>VSD（vascular streak dieback）</dt><dd>東南アジアで大きな被害をもたらすカカオの病気。初期症状は目立ちにくく、葉全体に散らばって現れます。</dd></div>
+              <div><dt>RMSE</dt><dd>予測誤差の平均的な大きさを示す指標。小さいほど良い結果です。</dd></div>
+            </dl>
+          </section>
+        </div>
+      </section>
       <section aria-labelledby="papers-heading">
         <h2 id="papers-heading">関連論文</h2>
         <ol class="topic-papers topic-papers-card">

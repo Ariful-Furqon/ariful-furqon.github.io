@@ -23,17 +23,17 @@
     <meta property="og:title" content="Knowledge Graphs and AI for Agriculture — Muhammad Ariful Furqon" />
     <meta property="og:description" content="Research on knowledge graphs and graph neural networks for diagnosing rice, cocoa and banana pests and diseases and forecasting harvests in Indonesia." />
     <meta property="og:url" content="https://ariful-furqon.github.io/en/research/agriculture/" />
-    <meta property="og:image" content="https://ariful-furqon.github.io/img/og-card.jpg" />
+    <meta property="og:image" content="https://ariful-furqon.github.io/img/og/agriculture-en.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Profile card of Muhammad Ariful Furqon" />
+    <meta property="og:image:alt" content="Preview card for the page Knowledge Graphs and AI for Agriculture, Muhammad Ariful Furqon" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Knowledge Graphs and AI for Agriculture — Muhammad Ariful Furqon" />
     <meta name="twitter:description" content="Research on knowledge graphs and graph neural networks for diagnosing rice, cocoa and banana pests and diseases and forecasting harvests in Indonesia." />
-    <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og-card.jpg" />
+    <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og/agriculture-en.jpg" />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-sans-3-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-latin.woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css?v=63" />
+    <link rel="stylesheet" href="/style.css?v=64" />
     <script>
       (function () {
         var t = null;
@@ -157,7 +157,13 @@
                 "url": "https://ijair.id/index.php/ijair/article/view/1022",
                 "datePublished": "2023"
               }
-            ]
+            ],
+            "primaryImageOfPage": {
+              "@type": "ImageObject",
+              "url": "https://ariful-furqon.github.io/img/og/agriculture-en.jpg",
+              "width": 1200,
+              "height": 630
+            }
           },
           {
             "@type": "BreadcrumbList",
@@ -254,6 +260,49 @@
           <p>In a community-service programme in Sukorejo village, Jember Regency, I developed the GermasTani smart-farming app and mentored farmers for six months. The programme formed a Digital Farmers Group and raised the farmers' digital literacy, older farmers included.</p>
         </section>
       </div>
+      <section class="topic-method" aria-labelledby="method-heading">
+        <h2 id="method-heading">How it works: recognising VSD in photographs of cocoa leaves</h2>
+        <ol class="topic-steps">
+          <li><h3>Leaf photographs</h3><p>1,000 photographs were taken in cocoa plantations in Jember Regency, under real field conditions.</p></li>
+          <li><h3>A CNN reads local features</h3><p>The convolutional network picks up small patterns on the leaf surface, such as lesions.</p></li>
+          <li><h3>Features become a graph</h3><p>Parts of the leaf are linked, so their arrangement is represented too.</p></li>
+          <li><h3>A GNN reads the wider pattern</h3><p>Through message passing, the GNN captures symptoms spread across the leaf, such as disrupted veins.</p></li>
+          <li><h3>Decision</h3><p>The leaf is classified as healthy or infected with VSD.</p></li>
+        </ol>
+        <p class="topic-paper-meta">Source: <a href="https://doi.org/10.11591/ijeecs.v42.i1.pp194-204" target="_blank" rel="noreferrer">A Graph Neural Network Framework for Vascular Streak Dieback Recognition</a></p>
+      </section>
+      <section aria-labelledby="results-heading">
+        <h2 id="results-heading">Results and explanations</h2>
+        <div class="topic-grid">
+          <section class="topic-card topic-chart" aria-labelledby="c1-heading">
+            <h3 id="c1-heading">Rice-yield forecasting error (RMSE)</h3>
+            <p class="topic-paper-meta">The shorter the bar, the smaller the error.</p>
+            <table aria-labelledby="c1-heading">
+              <tr><th scope="row">Agri-GNN</th><td><span class="bar-row"><span class="bar" style="width:54.2%"></span><span class="bar-value">0.314</span></span></td></tr>
+              <tr><th scope="row">Linear regression</th><td><span class="bar-row"><span class="bar bar-other" style="width:86.0%"></span><span class="bar-value">0.498</span></span></td></tr>
+              <tr><th scope="row">ARIMA</th><td><span class="bar-row"><span class="bar bar-other" style="width:100.0%"></span><span class="bar-value">0.579</span></span></td></tr>
+            </table>
+            <p class="topic-paper-meta topic-source">Source: <a href="https://doi.org/10.1109/ICoMMS66553.2025.11200184" target="_blank" rel="noreferrer">Indonesia Rice Yields Forecasting Using Agri-Graph Neural Network</a></p>
+          </section>
+          <section class="topic-card topic-notes" aria-labelledby="notes-heading">
+            <h3 id="notes-heading">Notes and limits</h3>
+            <ul>
+              <li>RiceDKG has been tested on only 25 cases, so its 84% accuracy still needs confirming on more data.</li>
+              <li>For VSD, precision and recall are balanced across healthy and infected leaves.</li>
+              <li>With GermasTani, farmers can record cultivation schedules and costs, read about prices and techniques, and message extension officers. When it was studied in 2023, the app was still a prototype.</li>
+            </ul>
+          </section>
+          <section class="topic-card topic-terms is-wide" aria-labelledby="terms-heading">
+            <h3 id="terms-heading">Terms</h3>
+            <dl>
+              <div><dt>Knowledge graph</dt><dd>Knowledge stored as a network: points stand for things (a pest or a symptom, say) and lines for how they are related.</dd></div>
+              <div><dt>Graph neural network (GNN)</dt><dd>A neural network that learns from points together with their surrounding links, not from each item on its own.</dd></div>
+              <div><dt>Vascular streak dieback (VSD)</dt><dd>A destructive cocoa disease in Southeast Asia. Its early symptoms are often faint and spread over the leaf.</dd></div>
+              <div><dt>RMSE</dt><dd>A measure of the typical size of forecasting errors. Lower is better.</dd></div>
+            </dl>
+          </section>
+        </div>
+      </section>
       <section aria-labelledby="papers-heading">
         <h2 id="papers-heading">Related publications</h2>
         <ol class="topic-papers topic-papers-card">
