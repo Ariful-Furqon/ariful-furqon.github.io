@@ -470,3 +470,52 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
   bar.append(note, go, shut);
   document.querySelector('.site-nav').before(bar);
 }
+
+// Card at the edge of the home page that points to the publication graph. It slides in once
+// the hero has been scrolled past, and steps aside while the page's own link to the graph or
+// the contact section is on screen. Closing it or opening the graph is remembered.
+const GRAPH_PROMO = {
+  id: ['Graf Publikasi', 'Lihat hubungan antara publikasi, topik, dan rekan penulis saya.', 'Buka graf', 'Tutup'],
+  en: ['Publication Graph', 'See how my publications, topics and co-authors are connected.', 'Open the graph', 'Close'],
+  ja: ['論文グラフ', '論文・研究テーマ・共著者のつながりをご覧いただけます。', 'グラフを見る', '閉じる'],
+};
+const graphPromoSettled = () => {
+  try { return localStorage.getItem('graph-promo-settled'); } catch (e) { return null; }
+};
+const settleGraphPromo = () => {
+  try { localStorage.setItem('graph-promo-settled', '1'); } catch (e) {}
+};
+const graphLink = document.querySelector('[data-i18n="graph_link"]');
+if (graphLink) graphLink.addEventListener('click', settleGraphPromo);
+const promoHero = document.querySelector('.home-hero');
+if (graphLink && promoHero && 'IntersectionObserver' in window && !graphPromoSettled()) {
+  const [title, text, action, close] = GRAPH_PROMO[document.documentElement.lang] || GRAPH_PROMO.en;
+  const card = document.createElement('aside');
+  card.className = 'graph-promo';
+  card.setAttribute('aria-label', title);
+  card.setAttribute('data-nosnippet', '');
+  card.innerHTML = '<svg viewBox="0 0 104 56" fill="currentColor" aria-hidden="true">'
+    + '<path d="M52 28 18 12M52 28 14 44M52 28 86 10M52 28 92 42M86 10 92 42" stroke="currentColor" stroke-width="1.5" opacity=".5"/>'
+    + '<circle cx="52" cy="28" r="10"/><circle cx="18" cy="12" r="6"/><circle cx="14" cy="44" r="5"/>'
+    + '<circle cx="86" cy="10" r="7"/><circle cx="92" cy="42" r="5"/></svg>'
+    + '<strong></strong><p></p><a></a><button type="button">×</button>';
+  card.querySelector('strong').textContent = title;
+  card.querySelector('p').textContent = text;
+  const open = card.querySelector('a');
+  open.href = graphLink.getAttribute('href');
+  open.textContent = action;
+  open.addEventListener('click', settleGraphPromo);
+  const shut = card.querySelector('button');
+  shut.title = close;
+  shut.setAttribute('aria-label', close);
+  document.body.append(card);
+
+  const onScreen = new Set();
+  const watcher = new IntersectionObserver((entries) => {
+    entries.forEach((e) => (e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target)));
+    card.classList.toggle('is-open', !onScreen.size);
+  });
+  [promoHero, graphLink, document.getElementById('contact'), document.querySelector('footer')]
+    .forEach((el) => el && watcher.observe(el));
+  shut.addEventListener('click', () => { settleGraphPromo(); watcher.disconnect(); card.remove(); });
+}
