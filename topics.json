@@ -1546,7 +1546,8 @@
         "papers_h": "Publikasi",
         "top_h": "Paling sering berkolaborasi"
       },
-      "see_topic": "Lihat topik ini di graf publikasi →"
+      "see_topic": "Lihat topik ini di graf publikasi →",
+      "banner": "Lihat hubungan antara publikasi, topik, dan rekan penulis saya."
     },
     "en": {
       "title": "Publication Graph",
@@ -1593,7 +1594,8 @@
         "papers_h": "Publications",
         "top_h": "Most frequent co-authors"
       },
-      "see_topic": "See this topic in the publication graph →"
+      "see_topic": "See this topic in the publication graph →",
+      "banner": "See how my publications, topics and co-authors are connected."
     },
     "ja": {
       "title": "論文グラフ",
@@ -1640,7 +1642,8 @@
         "papers_h": "論文",
         "top_h": "共著の多い研究者"
       },
-      "see_topic": "このテーマを論文グラフで見る →"
+      "see_topic": "このテーマを論文グラフで見る →",
+      "banner": "論文・研究テーマ・共著者のつながりをご覧いただけます。"
     }
   }
 }

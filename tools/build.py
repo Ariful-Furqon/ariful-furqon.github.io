@@ -394,11 +394,18 @@ TOPIC_MAIN = """      <p class="topic-back"><a href="{back_href}">{back}</a></p>
       </div>
       <section aria-labelledby="papers-heading">
         <h2 id="papers-heading">{papers_h}</h2>
-        <ol class="topic-papers">
+        <ol class="topic-papers topic-papers-card">
 {papers}
         </ol>
-        <p class="topic-link"><a href="{graph_href}">{see_topic}</a></p>
       </section>
+      <div class="graph-banner">
+        <div>
+          <h2>{graph_title}</h2>
+          <p>{graph_text}</p>
+          <a href="{graph_href}">{see_topic}</a>
+        </div>
+{graph_art}
+      </div>
       <section aria-labelledby="others-heading">
         <h2 id="others-heading">{others_h}</h2>
         <ul class="topic-others">
@@ -417,7 +424,14 @@ TOPIC_INDEX_MAIN = """      <p class="topic-back"><a href="{home}">{back}</a></p
       <div class="topic-grid">
 {themes}
       </div>
-      <p class="topic-link"><a href="{graph_href}">{graph_link}</a></p>"""
+      <div class="graph-banner">
+        <div>
+          <h2>{graph_title}</h2>
+          <p>{graph_text}</p>
+          <a href="{graph_href}">{graph_link}</a>
+        </div>
+{graph_art}
+      </div>"""
 
 
 GRAPH_MAIN = """      <p class="topic-back"><a href="{back_href}">{back}</a></p>
@@ -499,6 +513,16 @@ TOPIC_ILLUSTRATION = """        <svg class="topic-art" viewBox="0 0 260 200" ari
           <g fill="#ffd27a"><circle cx="160" cy="175" r="13"/><circle cx="48" cy="150" r="14"/></g>
           <circle cx="30" cy="92" r="10" fill="#9fe3dc"/>
           <g fill="rgba(255,255,255,.3)"><circle cx="245" cy="170" r="5"/><circle cx="100" cy="20" r="4"/><circle cx="12" cy="40" r="4"/></g>
+        </svg>"""
+
+
+# The wider drawing on the banner that leads to the publication graph.
+GRAPH_BANNER_ART = """        <svg viewBox="0 0 300 124" aria-hidden="true">
+          <path d="M150 62 108 32M150 62 116 96M150 62 196 36M150 62 188 98M108 32 58 26M108 32 52 68M116 96 52 68M116 96 70 104M196 36 240 58M196 36 188 98M188 98 240 58M240 58 274 92M188 98 232 108" fill="none" stroke="#fff" stroke-width="1.3" opacity=".45"/>
+          <circle cx="150" cy="62" r="24" fill="#5ecfc4" opacity=".28"/><circle cx="150" cy="62" r="14" fill="#5ecfc4"/>
+          <g fill="#fff"><circle cx="108" cy="32" r="7"/><circle cx="188" cy="98" r="8"/><circle cx="52" cy="68" r="6"/><circle cx="240" cy="58" r="8"/></g>
+          <g fill="#ffcf70"><circle cx="116" cy="96" r="7"/><circle cx="196" cy="36" r="6"/><circle cx="274" cy="92" r="5"/></g>
+          <g fill="#a5ebe3"><circle cx="58" cy="26" r="4"/><circle cx="70" cy="104" r="4"/><circle cx="232" cy="108" r="4"/></g>
         </svg>"""
 
 
@@ -588,11 +612,13 @@ def build_topic(key, topics, lang, base, langs, home_html, pubs, orcid, index, g
             {"@type": "ListItem", "position": 2, "name": index[lang]["title"], "item": base + index["paths"][lang]},
             {"@type": "ListItem", "position": 3, "name": t["title"], "item": url}]},
     ]}
-    others = "\n".join('          <li><a href="/%s">%s</a></li>' % (other["paths"][lang], esc(other[lang]["title"]))
+    others = "\n".join('          <li><a href="/%s"><span class="topic-icon">%s</span>%s</a></li>' % (
+                           other["paths"][lang], TOPIC_ICONS[other["icon"]], esc(other[lang]["title"]))
                        for k, other in ((theme["topic"], topics[theme["topic"]]) for theme in index["themes"])
                        if k != key)
     main = TOPIC_MAIN.format(
         graph_href="/%s#%s" % (graph["paths"][lang], key), see_topic=esc(graph[lang]["see_topic"]),
+        graph_title=esc(graph[lang]["title"]), graph_text=esc(graph[lang]["banner"]), graph_art=GRAPH_BANNER_ART,
         others=others, others_h=esc(index[lang]["others_h"]),
         back_href="/" + index["paths"][lang], back=esc(index[lang]["topic_back"]),
         title=esc(t["title"]), lead=esc(t["lead"]), papers_h=esc(t["papers_h"]),
@@ -638,7 +664,8 @@ def build_topic_index(index, topics, lang, base, langs, home_html, pubs, orcid, 
     main = TOPIC_INDEX_MAIN.format(
         home="/" + langs[lang]["path"], back=esc(t["back"]), title=esc(t["title"]), lead=esc(t["lead"]),
         illustration=topic_art("graph"), themes="\n".join(themes),
-        graph_href="/" + graph["paths"][lang], graph_link=esc(graph[lang]["home_link"]))
+        graph_href="/" + graph["paths"][lang], graph_link=esc(graph[lang]["home_link"]),
+        graph_title=esc(graph[lang]["title"]), graph_text=esc(graph[lang]["banner"]), graph_art=GRAPH_BANNER_ART)
     return topic_page(t, index["paths"], lang, base, langs, home_html, main, jsonld)
 
 
