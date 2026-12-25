@@ -3047,6 +3047,12 @@
         "Metode",
         "Rekan penulis"
       ],
+      "legend_about": [
+        "Topik riset. Angka di dalamnya adalah jumlah publikasi.",
+        "Satu publikasi. Makin besar titiknya, makin banyak sitasinya.",
+        "Metode yang dipakai di dua publikasi atau lebih.",
+        "Penulis lain yang menulis publikasi bersama saya."
+      ],
       "tips": "Angka di dalam titik topik adalah jumlah publikasinya. Di ponsel, cubit dengan dua jari atau ketuk dua kali untuk memperbesar. Di komputer, pakai tombol + atau Ctrl + scroll; titik juga bisa diseret.",
       "noscript": "Graf ini memerlukan JavaScript. Daftar lengkapnya ada di bawah.",
       "list_h": "Daftar publikasi per topik",
@@ -3086,7 +3092,6 @@
         "cite_err": "BibTeX untuk publikasi ini belum tersedia.",
         "close": "Tutup",
         "cite_one": "1 sitasi",
-        "size_note": "Makin besar titiknya, makin banyak sitasinya.",
         "missing": "“{q}” tidak ditemukan."
       },
       "see_topic": "Lihat topik ini di graf publikasi →",
@@ -3137,6 +3142,12 @@
         "Method",
         "Co-author"
       ],
+      "legend_about": [
+        "A research topic. The number inside is its number of publications.",
+        "One publication. The larger the point, the more citations.",
+        "A method used in two or more publications.",
+        "Someone who has written a publication with me."
+      ],
       "tips": "The number inside a topic is its number of publications. On a phone, pinch with two fingers or double-tap to zoom. On a computer, use the + button or Ctrl + scroll; points can also be dragged.",
       "noscript": "This graph needs JavaScript. The full list is below.",
       "list_h": "Publications by topic",
@@ -3176,7 +3187,6 @@
         "cite_err": "BibTeX for this publication is not available yet.",
         "close": "Close",
         "cite_one": "1 citation",
-        "size_note": "The larger the point, the more citations.",
         "missing": "No match for “{q}”."
       },
       "see_topic": "See this topic in the publication graph →",
@@ -3227,6 +3237,12 @@
         "手法",
         "共著者"
       ],
+      "legend_about": [
+        "研究テーマです。中の数字は論文数です。",
+        "1つの点が1本の論文です。点が大きいほど被引用数が多い論文です。",
+        "2本以上の論文で使われた手法です。",
+        "私と一緒に論文を書いた共著者です。"
+      ],
       "tips": "テーマの中の数字は論文数です。スマートフォンでは2本指のピンチまたはダブルタップで拡大できます。パソコンではボタンまたはCtrl＋スクロールで拡大・縮小でき、点はドラッグで動かせます。",
       "noscript": "このグラフの表示にはJavaScriptが必要です。全論文の一覧は下にあります。",
       "list_h": "テーマ別の論文一覧",
@@ -3266,7 +3282,6 @@
         "cite_err": "この論文のBibTeXはまだありません。",
         "close": "閉じる",
         "cite_one": "被引用数1",
-        "size_note": "点が大きいほど被引用数が多い論文です。",
         "missing": "「{q}」は見つかりませんでした。"
       },
       "see_topic": "このテーマを論文グラフで見る →",

@@ -870,8 +870,9 @@ def build_graph(graph, index, topics, lang, base, langs, home_html, pubs, orcid)
     numbers = [len(pubs), len(people), len(graph["groups"]), "%s–%s" % (min(years), max(years))]
     stats = "\n".join("          <li><strong>%s</strong><span>%s</span></li>" % (n, esc(label))
                       for n, label in zip(numbers, t["stats"]))
-    legend = "\n".join('              <li><span class="graph-key key-%s"></span>%s</li>' % (kind, esc(text))
-                       for kind, text in zip(("topic", "pub", "method", "person"), t["legend"]))
+    legend = "\n".join('              <li><button type="button" aria-describedby="about-%s"><span class="graph-key key-%s"></span>%s</button>'
+                       '<span id="about-%s" hidden>%s</span></li>' % (kind, kind, esc(text), kind, esc(about))
+                       for kind, text, about in zip(("topic", "pub", "method", "person"), t["legend"], t["legend_about"]))
     groups, mentions = [], []
     for group, links in zip(graph["groups"], members):
         rows = []

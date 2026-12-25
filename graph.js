@@ -265,14 +265,14 @@
   }
 
   // ---- highlight and details
-    function paint() {
+  function paint() {
     const n = hovered || selected;
     const on = n ? new Set([n, ...n.near]) : null;
     // From a topic or a person, publications matter; from a publication, both its ends.
     svg.classList.toggle('is-focused', !!n);
     // The legend names only what is shown.
-    root.querySelector('.key-method').parentElement.hidden = !methodsOn.checked;
-    root.querySelector('.key-person').parentElement.hidden = !people.checked;
+    root.querySelector('.key-method').closest('li').hidden = !methodsOn.checked;
+    root.querySelector('.key-person').closest('li').hidden = !people.checked;
     nodes.forEach((q) => {
       const hidden = !visible(q);
       q.el.classList.toggle('is-off', hidden);
@@ -475,12 +475,31 @@
     if (!n) return;
     html('strong', n.name, tip);
     html('span', meta(n), tip);
-    if (n.kind === 'pub') html('span', S.size_note, tip, 'graph-note');
     const w = stage.clientWidth;
     tip.style.left = Math.max(8, Math.min(w - tip.offsetWidth - 8, n.sx - tip.offsetWidth / 2)) + 'px';
     const above = n.sy - n.r - tip.offsetHeight - 12;
     tip.style.top = (above > 4 ? above : n.sy + n.r + 12) + 'px';
   }
+  // Each legend entry explains its kind of point: on hover, keyboard focus or a tap.
+  const keys = [...root.querySelectorAll('.graph-legend button')];
+  function explain(key) {
+    tip.textContent = '';
+    tip.hidden = !key;
+    if (!key) return;
+    html('span', key.nextElementSibling.textContent, tip);
+    const x = key.getBoundingClientRect().left - stage.getBoundingClientRect().left;
+    tip.style.left = Math.max(8, Math.min(stage.clientWidth - tip.offsetWidth - 8, x - 6)) + 'px';
+    tip.style.top = '6px';
+  }
+  keys.forEach((key) => {
+    key.addEventListener('pointerenter', () => explain(key));
+    key.addEventListener('focus', () => explain(key));
+    key.addEventListener('click', () => explain(key));
+    key.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') explain(null); });
+    key.addEventListener('blur', () => explain(null));
+    key.addEventListener('keydown', (e) => { if (e.key === 'Escape') explain(null); });
+  });
+  document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.graph-legend, .graph-stage')) showTip(null); });
   function hover(n) {
     if (n === hovered) return;
     hovered = n; paint(); showTip(n);
