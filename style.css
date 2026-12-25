@@ -1091,6 +1091,15 @@ footer a { color: var(--muted); }
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23688a92' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.5 1.5 4.500 4.500 4.500-4.500'/%3E%3C/svg%3E");
   background-repeat: no-repeat; background-position: right 13px center; background-size: 11px;
 }
+/* The two years share one box, so they read as a single range. */
+.graph-years {
+  display: inline-flex; align-items: center; min-height: 36px; padding-left: 14px; color: var(--muted);
+  border: 1px solid var(--line); border-radius: 999px; background: var(--paper);
+}
+.graph-years select { min-height: 34px; padding: 4px 26px 4px 10px; border-color: transparent; background-color: transparent; background-position: right 10px center; }
+.graph-years:hover { border-color: var(--accent); }
+.graph-filters .graph-years select:hover { border-color: transparent; background-color: var(--accent-soft); }
+.graph-years option { color: var(--ink); background: var(--paper); }
 .graph-filters select:hover, .graph-filters button:hover { border-color: var(--accent); }
 .graph-filters button { color: var(--link); font-weight: 600; }
 .graph-filters [hidden] { display: none; }
@@ -1275,6 +1284,8 @@ footer a { color: var(--muted); }
   .graph-tools { gap: 10px 18px; padding: 12px 14px; }
   .graph-filters { display: grid; grid-template-columns: 1fr 1fr; }
   .graph-filters select { min-height: 42px; }
+  .graph-years { grid-column: 1 / -1; min-height: 42px; }
+  .graph-years select { flex: 1; min-height: 40px; }
   .graph-shown { grid-column: 1 / -1; order: 1; }
   .graph-zoom button, .graph-full { min-width: 46px; height: 46px; }
   .is-full .graph-filters { display: none; }

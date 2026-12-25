@@ -33,7 +33,7 @@
     <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og/graph-en.jpg" />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-sans-3-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-latin.woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css?v=68" />
+    <link rel="stylesheet" href="/style.css?v=69" />
     <script>
       (function () {
         var t = null;
@@ -555,8 +555,9 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
             <div class="graph-filters">
               <select id="graph-kind" aria-label="Publication type"><option value="">All types</option><option value="journal">Journal</option><option value="conf">Conference</option><option value="service">Community service</option><option value="preprint">Preprint</option><option value="thesis">Theses</option></select>
               <select id="graph-index" aria-label="Index"><option value="">Any index</option><option value="scopus">Scopus</option><option value="sinta">SINTA</option></select>
-              <select id="graph-from" aria-label="From year"><option value="2016" selected>From 2016</option><option value="2017">From 2017</option><option value="2018">From 2018</option><option value="2019">From 2019</option><option value="2020">From 2020</option><option value="2021">From 2021</option><option value="2022">From 2022</option><option value="2023">From 2023</option><option value="2024">From 2024</option><option value="2025">From 2025</option><option value="2026">From 2026</option></select>
-              <select id="graph-to" aria-label="To year"><option value="2026" selected>To 2026</option><option value="2025">To 2025</option><option value="2024">To 2024</option><option value="2023">To 2023</option><option value="2022">To 2022</option><option value="2021">To 2021</option><option value="2020">To 2020</option><option value="2019">To 2019</option><option value="2018">To 2018</option><option value="2017">To 2017</option><option value="2016">To 2016</option></select>
+              <span class="graph-years"><span aria-hidden="true">Years</span>
+                <select id="graph-from" aria-label="From year"><option value="2016" selected>2016</option><option value="2017">2017</option><option value="2018">2018</option><option value="2019">2019</option><option value="2020">2020</option><option value="2021">2021</option><option value="2022">2022</option><option value="2023">2023</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option></select><span aria-hidden="true">–</span><select id="graph-to" aria-label="To year"><option value="2026" selected>2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option><option value="2020">2020</option><option value="2019">2019</option><option value="2018">2018</option><option value="2017">2017</option><option value="2016">2016</option></select>
+              </span>
               <button type="button" id="graph-clear" hidden>Clear filters</button>
               <span class="graph-shown" id="graph-shown" role="status"></span>
             </div>

@@ -3098,8 +3098,6 @@
       "from_l": "Dari tahun",
       "to_l": "Sampai tahun",
       "f_index": "Semua indeks",
-      "f_from": "Dari {y}",
-      "f_to": "Sampai {y}",
       "f_clear": "Hapus filter",
       "kinds": {
         "all": "Semua jenis",
@@ -3109,7 +3107,8 @@
         "preprint": "Preprint",
         "thesis": "Tesis & skripsi"
       },
-      "uses": "Metode: {names}"
+      "uses": "Metode: {names}",
+      "f_years": "Tahun"
     },
     "en": {
       "title": "Publication Graph",
@@ -3188,8 +3187,6 @@
       "from_l": "From year",
       "to_l": "To year",
       "f_index": "Any index",
-      "f_from": "From {y}",
-      "f_to": "To {y}",
       "f_clear": "Clear filters",
       "kinds": {
         "all": "All types",
@@ -3199,7 +3196,8 @@
         "preprint": "Preprint",
         "thesis": "Theses"
       },
-      "uses": "Methods: {names}"
+      "uses": "Methods: {names}",
+      "f_years": "Years"
     },
     "ja": {
       "title": "論文グラフ",
@@ -3278,8 +3276,6 @@
       "from_l": "開始年",
       "to_l": "終了年",
       "f_index": "すべての索引",
-      "f_from": "{y}年から",
-      "f_to": "{y}年まで",
       "f_clear": "絞り込みを解除",
       "kinds": {
         "all": "すべての種類",
@@ -3289,7 +3285,8 @@
         "preprint": "プレプリント",
         "thesis": "学位論文"
       },
-      "uses": "手法：{names}"
+      "uses": "手法：{names}",
+      "f_years": "発表年"
     },
     "methods": [
       {

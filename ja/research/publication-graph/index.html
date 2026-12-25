@@ -33,7 +33,7 @@
     <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og/graph-ja.jpg" />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-sans-3-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-latin.woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css?v=68" />
+    <link rel="stylesheet" href="/style.css?v=69" />
     <script>
       (function () {
         var t = null;
@@ -555,8 +555,9 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
             <div class="graph-filters">
               <select id="graph-kind" aria-label="種類"><option value="">すべての種類</option><option value="journal">論文誌</option><option value="conf">国際会議・学会</option><option value="service">社会貢献</option><option value="preprint">プレプリント</option><option value="thesis">学位論文</option></select>
               <select id="graph-index" aria-label="索引"><option value="">すべての索引</option><option value="scopus">Scopus</option><option value="sinta">SINTA</option></select>
-              <select id="graph-from" aria-label="開始年"><option value="2016" selected>2016年から</option><option value="2017">2017年から</option><option value="2018">2018年から</option><option value="2019">2019年から</option><option value="2020">2020年から</option><option value="2021">2021年から</option><option value="2022">2022年から</option><option value="2023">2023年から</option><option value="2024">2024年から</option><option value="2025">2025年から</option><option value="2026">2026年から</option></select>
-              <select id="graph-to" aria-label="終了年"><option value="2026" selected>2026年まで</option><option value="2025">2025年まで</option><option value="2024">2024年まで</option><option value="2023">2023年まで</option><option value="2022">2022年まで</option><option value="2021">2021年まで</option><option value="2020">2020年まで</option><option value="2019">2019年まで</option><option value="2018">2018年まで</option><option value="2017">2017年まで</option><option value="2016">2016年まで</option></select>
+              <span class="graph-years"><span aria-hidden="true">発表年</span>
+                <select id="graph-from" aria-label="開始年"><option value="2016" selected>2016</option><option value="2017">2017</option><option value="2018">2018</option><option value="2019">2019</option><option value="2020">2020</option><option value="2021">2021</option><option value="2022">2022</option><option value="2023">2023</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option></select><span aria-hidden="true">–</span><select id="graph-to" aria-label="終了年"><option value="2026" selected>2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option><option value="2020">2020</option><option value="2019">2019</option><option value="2018">2018</option><option value="2017">2017</option><option value="2016">2016</option></select>
+              </span>
               <button type="button" id="graph-clear" hidden>絞り込みを解除</button>
               <span class="graph-shown" id="graph-shown" role="status"></span>
             </div>

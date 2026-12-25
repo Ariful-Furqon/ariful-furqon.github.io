@@ -33,7 +33,7 @@
     <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og/graph-id.jpg" />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-sans-3-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-latin.woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css?v=68" />
+    <link rel="stylesheet" href="/style.css?v=69" />
     <script>
       (function () {
         var t = null;
@@ -555,8 +555,9 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
             <div class="graph-filters">
               <select id="graph-kind" aria-label="Jenis publikasi"><option value="">Semua jenis</option><option value="journal">Jurnal</option><option value="conf">Konferensi</option><option value="service">Pengabdian</option><option value="preprint">Preprint</option><option value="thesis">Tesis &amp; skripsi</option></select>
               <select id="graph-index" aria-label="Indeks"><option value="">Semua indeks</option><option value="scopus">Scopus</option><option value="sinta">SINTA</option></select>
-              <select id="graph-from" aria-label="Dari tahun"><option value="2016" selected>Dari 2016</option><option value="2017">Dari 2017</option><option value="2018">Dari 2018</option><option value="2019">Dari 2019</option><option value="2020">Dari 2020</option><option value="2021">Dari 2021</option><option value="2022">Dari 2022</option><option value="2023">Dari 2023</option><option value="2024">Dari 2024</option><option value="2025">Dari 2025</option><option value="2026">Dari 2026</option></select>
-              <select id="graph-to" aria-label="Sampai tahun"><option value="2026" selected>Sampai 2026</option><option value="2025">Sampai 2025</option><option value="2024">Sampai 2024</option><option value="2023">Sampai 2023</option><option value="2022">Sampai 2022</option><option value="2021">Sampai 2021</option><option value="2020">Sampai 2020</option><option value="2019">Sampai 2019</option><option value="2018">Sampai 2018</option><option value="2017">Sampai 2017</option><option value="2016">Sampai 2016</option></select>
+              <span class="graph-years"><span aria-hidden="true">Tahun</span>
+                <select id="graph-from" aria-label="Dari tahun"><option value="2016" selected>2016</option><option value="2017">2017</option><option value="2018">2018</option><option value="2019">2019</option><option value="2020">2020</option><option value="2021">2021</option><option value="2022">2022</option><option value="2023">2023</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option></select><span aria-hidden="true">–</span><select id="graph-to" aria-label="Sampai tahun"><option value="2026" selected>2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option><option value="2020">2020</option><option value="2019">2019</option><option value="2018">2018</option><option value="2017">2017</option><option value="2016">2016</option></select>
+              </span>
               <button type="button" id="graph-clear" hidden>Hapus filter</button>
               <span class="graph-shown" id="graph-shown" role="status"></span>
             </div>

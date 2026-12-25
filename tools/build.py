@@ -476,8 +476,9 @@ GRAPH_MAIN = """      <p class="topic-back"><a href="{back_href}">{back}</a></p>
             <div class="graph-filters">
               <select id="graph-kind" aria-label="{kind_l}">{kind_options}</select>
               <select id="graph-index" aria-label="{index_l}"><option value="">{f_index}</option><option value="scopus">Scopus</option><option value="sinta">SINTA</option></select>
-              <select id="graph-from" aria-label="{from_l}">{from_options}</select>
-              <select id="graph-to" aria-label="{to_l}">{to_options}</select>
+              <span class="graph-years"><span aria-hidden="true">{f_years}</span>
+                <select id="graph-from" aria-label="{from_l}">{from_options}</select><span aria-hidden="true">–</span><select id="graph-to" aria-label="{to_l}">{to_options}</select>
+              </span>
               <button type="button" id="graph-clear" hidden>{f_clear}</button>
               <span class="graph-shown" id="graph-shown" role="status"></span>
             </div>
@@ -902,19 +903,19 @@ def build_graph(graph, index, topics, lang, base, langs, home_html, pubs, orcid)
             {"@type": "ListItem", "position": 3, "name": t["title"], "item": url}]},
     ]}
     span = range(min(years), max(years) + 1)
-    options = lambda text, order, chosen: "".join('<option value="%d"%s>%s</option>' % (
-        y, " selected" if y == chosen else "", esc(text.format(y=y))) for y in order)
+    options = lambda order, chosen: "".join('<option value="%d"%s>%d</option>' % (
+        y, " selected" if y == chosen else "", y) for y in order)
     kinds_used = {d["k"] for d in details.values()}
     main = GRAPH_MAIN.format(
         kind_options="".join('<option value="%s">%s</option>' % ("" if k == "all" else k, esc(name))
                              for k, name in t["kinds"].items() if k == "all" or k in kinds_used),
-        from_options=options(t["f_from"], span, min(years)), to_options=options(t["f_to"], reversed(span), max(years)),
+        from_options=options(span, min(years)), to_options=options(reversed(span), max(years)),
         back_href="/" + index["paths"][lang], back=esc(index[lang]["topic_back"]),
         illustration=topic_art("graph"), stats=stats, legend=legend, groups="\n".join(groups),
         data=json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"),
         version=hashlib.md5(read("graph.js").encode("utf-8")).hexdigest()[:8],
         **{k: esc(t[k]) for k in ("title", "lead", "stats_h", "graph_h", "noscript", "search", "show_people", "show_methods",
-                                  "full", "exit_full", "kind_l", "index_l", "from_l", "to_l", "f_index", "f_clear",
+                                  "full", "exit_full", "kind_l", "index_l", "from_l", "to_l", "f_index", "f_years", "f_clear",
                                   "zoom_in", "zoom_out", "reset", "aria", "tips", "list_h", "note")})
     return topic_page("graph", t, graph["paths"], lang, base, langs, home_html, main, jsonld, index)
 
