@@ -367,7 +367,7 @@ TOPIC_PAGE = """<!doctype html>
     </main>
 
     <footer>
-      <div>© <span id="year"></span> Muhammad Ariful Furqon&nbsp;— {org} · JAIST</div>
+      <div>© <span id="year"></span> Muhammad&nbsp;Ariful&nbsp;Furqon&nbsp;— {org} · JAIST</div>
     </footer>
     <script src="{script}"></script>
   </body>
