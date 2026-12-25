@@ -428,8 +428,7 @@ TOPIC_MAIN = """      <p class="topic-back"><a href="{back_href}">{back}</a></p>
         </ul>
       </section>"""
 
-TOPIC_INDEX_MAIN = """      <p class="topic-back"><a href="{home}">{back}</a></p>
-      <header class="topic-hero">
+TOPIC_INDEX_MAIN = """      <header class="topic-hero">
         <div class="topic-hero-text">
           <h1>{title}</h1>
           <p class="topic-lead">{lead}</p>
@@ -449,8 +448,7 @@ TOPIC_INDEX_MAIN = """      <p class="topic-back"><a href="{home}">{back}</a></p
       </div>"""
 
 
-GRAPH_MAIN = """      <p class="topic-back"><a href="{back_href}">{back}</a></p>
-      <header class="topic-hero">
+GRAPH_MAIN = """      <header class="topic-hero">
         <div class="topic-hero-text">
           <h1>{title}</h1>
           <p class="topic-lead">{lead}</p>
@@ -817,7 +815,7 @@ def build_topic_index(index, topics, lang, base, langs, home_html, pubs, orcid, 
             {"@type": "ListItem", "position": 2, "name": t["title"], "item": url}]},
     ]}
     main = TOPIC_INDEX_MAIN.format(
-        home="/" + langs[lang]["path"], back=esc(t["back"]), title=esc(t["title"]), lead=esc(t["lead"]),
+        title=esc(t["title"]), lead=esc(t["lead"]),
         illustration=topic_art("graph"), themes="\n".join(themes),
         graph_href="/" + graph["paths"][lang], graph_link=esc(graph[lang]["home_link"]),
         graph_title=esc(graph[lang]["title"]), graph_text=esc(graph[lang]["banner"]), graph_art=GRAPH_BANNER_ART)
@@ -975,7 +973,6 @@ def build_graph(graph, index, topics, lang, base, langs, home_html, pubs, orcid)
         kind_options="".join('<option value="%s">%s</option>' % ("" if k == "all" else k, esc(name))
                              for k, name in t["kinds"].items() if k == "all" or k in kinds_used),
         from_options=options(span, min(years)), to_options=options(reversed(span), max(years)),
-        back_href="/" + index["paths"][lang], back=esc(index[lang]["topic_back"]),
         illustration=topic_art("graph"), stats=stats, legend=legend, groups="\n".join(groups),
         data=json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"),
         version=hashlib.md5(read("graph.js").encode("utf-8")).hexdigest()[:8],
