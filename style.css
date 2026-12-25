@@ -75,7 +75,7 @@
 :root[lang="ja"] :is(.plain-list, .topic-page) { word-break: auto-phrase; line-break: strict; }
 @media screen {
   :root[lang="ja"] .page { line-break: strict; }
-  :root[lang="ja"] :is(#about, #contact) p { word-break: auto-phrase; }
+  :root[lang="ja"] :is(#about p, #contact p, .home-topics p, .grant-list .item-title) { word-break: auto-phrase; }
   :where(p, li, dd) { text-wrap: pretty; } /* no single word left on the last line */
 }
 :root[data-theme="dark"] section h2 { color: var(--ink); }
