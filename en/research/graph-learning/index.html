@@ -231,7 +231,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       <header class="topic-hero">
         <div class="topic-hero-text">
           <h1>Knowledge Representation and Graph Learning</h1>
-          <p class="topic-lead">How should knowledge be organised as a graph, and what helps a model learn from it? This topic covers a survey, experiments and applications in specific fields.</p>
+          <p class="topic-lead">This topic covers how knowledge is represented as graphs and how models are trained on them. It includes a survey of methods, experiments, and graph modelling in several domains.</p>
         </div>
         <svg class="topic-art" viewBox="0 0 260 200" aria-hidden="true">
           <g stroke="rgba(255,255,255,.45)" stroke-width="2" fill="none">
@@ -249,7 +249,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       <section aria-labelledby="stats-heading">
         <h2 id="stats-heading" class="visually-hidden">Key results</h2>
         <ul class="topic-stats">
-          <li><strong>194</strong><span>multimodal methods synthesised in the survey</span></li>
+          <li><strong>194</strong><span>multimodal methods reviewed in the survey</span></li>
           <li><strong>867</strong><span>articles in the healthcare bibliometric analysis</span></li>
           <li><strong>0.134</strong><span>MRR with random initialisation (MetaPath2Vec: 0.122)</span></li>
           <li><strong>488</strong><span>links in the herbal-medicine graph</span></li>
@@ -258,39 +258,39 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       <div class="topic-grid">
         <section class="topic-card" aria-labelledby="s1-heading">
           <h2 id="s1-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><circle cx="19" cy="17" r="1.8"/><path d="M8.3 6.4l7.2.4M7.3 8.2l3.6 7.6M16.9 9.2l-3.8 6.6M14.5 18l2.7-.7"/></svg></span>Multimodal knowledge representation</h2>
-          <p>Multimodal knowledge graphs combine graph structure, text, images and other sources. This survey sorts the methods into four groups: embedding, fusion, attention and contrastive learning.</p>
-          <p>Most methods have not been tested on low-quality data and do not report their computational cost.</p>
+          <p>Multimodal knowledge graphs combine graph structure with text, images and other data sources. This survey groups existing methods into four paradigms: embedding, fusion, attention and contrastive learning.</p>
+          <p>Most of the methods reviewed have not been tested under degraded modalities and do not report computational cost.</p>
         </section>
         <section class="topic-card" aria-labelledby="s2-heading">
-          <h2 id="s2-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-3M12 16V9M17 16V6"/><path d="M5 10l5-4 4 3 6-5"/></svg></span>Link prediction in sparse graphs</h2>
-          <p>This study compares random starting representations with MetaPath2Vec on a graph of traditional medicinal plants. Random ones did better, and a simple model matched one almost four times its size.</p>
+          <h2 id="s2-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-3M12 16V9M17 16V6"/><path d="M5 10l5-4 4 3 6-5"/></svg></span>Link prediction on sparse graphs</h2>
+          <p>Random initialisation and MetaPath2Vec were compared on a traditional medicinal plant graph using four GraphSAGE aggregators. Random initialisation gave a higher MRR, while the sum aggregator performed on par with LSTM using far fewer parameters.</p>
         </section>
         <section class="topic-card" aria-labelledby="s3-heading">
           <h2 id="s3-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>Knowledge graphs in healthcare</h2>
-          <p>This bibliometric analysis maps the trends in healthcare knowledge graphs and suggests topics for further research.</p>
+          <p>This bibliometric analysis maps research trends in healthcare knowledge graphs and recommends topics for future work.</p>
         </section>
         <section class="topic-card" aria-labelledby="s4-heading">
-          <h2 id="s4-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M6 9.5V19h12V9.5M3 19h18M10 19v-5h4v5"/></svg></span>Graphs for Malay architecture</h2>
-          <p>To support the digital preservation of Malay architecture, building data (IFC) from BIM software is turned into a graph database.</p>
+          <h2 id="s4-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M6 9.5V19h12V9.5M3 19h18M10 19v-5h4v5"/></svg></span>A graph database for Malay architecture</h2>
+          <p>Building data in the Industry Foundation Classes (IFC) format, exported from BIM software, was modelled as a graph database to support the digital preservation of Malay architecture.</p>
         </section>
       </div>
       <section class="topic-method" aria-labelledby="method-heading">
-        <h2 id="method-heading">How it works: predicting what medicinal herbs are used for</h2>
+        <h2 id="method-heading">Method: link prediction on a medicinal plant graph</h2>
         <ol class="topic-steps">
-          <li><h3>The graph</h3><p>99 herbs and 111 therapeutic indications are joined by 488 links.</p></li>
-          <li><h3>Splitting the data</h3><p>70% of the links are for training, 15% for validation and 15% for testing.</p></li>
-          <li><h3>Initialisation</h3><p>Each point starts from a random representation or one learned by MetaPath2Vec.</p></li>
-          <li><h3>Aggregation</h3><p>GraphSAGE summarises the neighbours of each point in four ways: mean, sum, max-pooling and LSTM.</p></li>
-          <li><h3>Scoring</h3><p>DistMult scores each herb–indication pair. Every configuration is repeated with five seeds.</p></li>
+          <li><h3>Data</h3><p>The graph contains 99 herbs and 111 therapeutic indications connected by 488 relations.</p></li>
+          <li><h3>Data split</h3><p>The relations are split into 70% training, 15% validation and 15% test data.</p></li>
+          <li><h3>Initialisation</h3><p>Node representations are initialised randomly or with MetaPath2Vec.</p></li>
+          <li><h3>Aggregation</h3><p>GraphSAGE is tested with four aggregators: mean, sum, max-pooling and LSTM.</p></li>
+          <li><h3>Evaluation</h3><p>Herb–indication pairs are scored with DistMult. Each configuration is run with five seeds.</p></li>
         </ol>
         <p class="topic-paper-meta">Source: <a href="https://doi.org/10.14710/jmasif.17.2.87838" target="_blank" rel="noreferrer">An Empirical Evaluation of MetaPath2Vec Initialization and GraphSAGE Aggregation for Link Prediction in Sparse Bipartite Knowledge Graphs</a></p>
       </section>
       <section aria-labelledby="results-heading">
-        <h2 id="results-heading">Results and explanations</h2>
+        <h2 id="results-heading">Results</h2>
         <div class="topic-grid">
           <section class="topic-card topic-chart" aria-labelledby="c1-heading">
-            <h3 id="c1-heading">Model size (number of parameters)</h3>
-            <p class="topic-paper-meta">The two performed comparably, although the LSTM model is almost four times larger.</p>
+            <h3 id="c1-heading">Number of model parameters</h3>
+            <p class="topic-paper-meta">The two aggregators performed comparably.</p>
             <table role="table" aria-labelledby="c1-heading">
               <tr role="row"><th scope="row" role="rowheader">Sum aggregator</th><td role="cell"><span class="bar-row"><span class="bar" style="width:25.9%"></span><span class="bar-value">46,528</span></span></td></tr>
               <tr role="row"><th scope="row" role="rowheader">LSTM aggregator</th><td role="cell"><span class="bar-row"><span class="bar bar-other" style="width:100.0%"></span><span class="bar-value">179,648</span></span></td></tr>
@@ -298,8 +298,8 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
             <p class="topic-paper-meta topic-source">Source: <a href="https://doi.org/10.14710/jmasif.17.2.87838" target="_blank" rel="noreferrer">An Empirical Evaluation of MetaPath2Vec Initialization and GraphSAGE Aggregation for Link Prediction in Sparse Bipartite Knowledge Graphs</a></p>
           </section>
           <section class="topic-card topic-chart" aria-labelledby="c2-heading">
-            <h3 id="c2-heading">What multimodal methods report</h3>
-            <p class="topic-paper-meta">Number of methods in the survey.</p>
+            <h3 id="c2-heading">Evaluation coverage of multimodal methods</h3>
+            <p class="topic-paper-meta">Number of methods reviewed in the survey.</p>
             <table role="table" aria-labelledby="c2-heading">
               <tr role="row"><th scope="row" role="rowheader">All methods synthesised</th><td role="cell"><span class="bar-row"><span class="bar" style="width:100.0%"></span><span class="bar-value">194</span></span></td></tr>
               <tr role="row"><th scope="row" role="rowheader">Report computational cost</th><td role="cell"><span class="bar-row"><span class="bar bar-other" style="width:36.1%"></span><span class="bar-value">70</span></span></td></tr>
@@ -308,20 +308,20 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
             <p class="topic-paper-meta topic-source">Source: <a href="https://doi.org/10.2139/ssrn.7782600" target="_blank" rel="noreferrer">Multimodal Knowledge Representation in Knowledge Graphs: Methods, Challenges, and Future Directions</a></p>
           </section>
           <section class="topic-card topic-notes is-wide" aria-labelledby="notes-heading">
-            <h3 id="notes-heading">Notes and limits</h3>
+            <h3 id="notes-heading">Notes</h3>
             <ul>
-              <li>MetaPath2Vec with mean aggregation was the most prone to memorising the training data.</li>
-              <li>In six-layer models, the points' representations became almost identical, but performance did not fall steadily with depth.</li>
-              <li>The multimodal survey found five challenges: missing data, noisy data, imbalance between data types, inconsistent meaning and scalability.</li>
+              <li>The largest gap between training and validation performance occurred with MetaPath2Vec and the mean aggregator, which indicates overfitting.</li>
+              <li>Oversmoothing was observed in the six-layer models, but adding layers did not always reduce performance.</li>
+              <li>The multimodal survey identifies five challenges: missing modalities, noise, modality imbalance, semantic inconsistency and scalability.</li>
             </ul>
           </section>
           <section class="topic-card topic-terms is-wide" aria-labelledby="terms-heading">
-            <h3 id="terms-heading">Terms</h3>
+            <h3 id="terms-heading">Glossary</h3>
             <dl>
-              <div><dt>Link prediction</dt><dd>Guessing relations not yet recorded in a graph, such as another use of a medicinal herb.</dd></div>
-              <div><dt>Mean reciprocal rank (MRR)</dt><dd>A score from 0 to 1 showing how high the right answer appears in the list of guesses. Higher is better.</dd></div>
-              <div><dt>Modality</dt><dd>A kind of data, such as text, images or graph structure. Multimodal means using several kinds together.</dd></div>
-              <div><dt>Oversmoothing</dt><dd>What happens when a graph model is so deep that all points start to look alike.</dd></div>
+              <div><dt>Link prediction</dt><dd>The task of predicting relations missing from a graph, such as another indication for a medicinal herb.</dd></div>
+              <div><dt>Mean reciprocal rank (MRR)</dt><dd>A ranking metric between 0 and 1. A higher value means the correct answer is ranked closer to the top.</dd></div>
+              <div><dt>Modality</dt><dd>A type of data, such as text, images or graph structure.</dd></div>
+              <div><dt>Oversmoothing</dt><dd>A condition in which node representations become increasingly similar because a GNN has too many layers.</dd></div>
             </dl>
           </section>
         </div>
@@ -336,7 +336,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
         </ol>
       </section>
       <section aria-labelledby="records-heading">
-        <h2 id="records-heading">Grants and intellectual property</h2>
+        <h2 id="records-heading">Related grants and intellectual property</h2>
         <div class="topic-grid">
           <div class="topic-card topic-records">
             <h3>Research Grants</h3>

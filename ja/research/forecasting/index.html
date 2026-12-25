@@ -256,7 +256,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       <header class="topic-hero">
         <div class="topic-hero-text">
           <h1>時系列予測</h1>
-          <p class="topic-lead">ボンドウォソの小規模事業者の在庫から、食品価格や国のインフレ率まで、実際のニーズに予測手法を応用する研究です。</p>
+          <p class="topic-lead">ボンドウォソの小規模事業者の売上から、インドネシアの食品価格やインフレ率まで、さまざまな事例に時系列予測の手法を適用しています。</p>
         </div>
         <svg class="topic-art" viewBox="0 0 260 200" aria-hidden="true">
           <g stroke="rgba(255,255,255,.45)" stroke-width="2" fill="none">
@@ -283,39 +283,39 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       <div class="topic-grid">
         <section class="topic-card" aria-labelledby="s1-heading">
           <h2 id="s1-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M9 3.5v2.5M12.5 3.5v2.5"/></svg></span>事業者の売上と在庫</h2>
-          <p>コーヒー生産者KOTEM Bondowosoでは、ARIMAとニューラルネットワークの組み合わせが、ARIMA単独より正確でした。カフェTjap Daoenのコーヒーの売上は、Extreme Learning Machineで予測しました。</p>
-          <p>薬局の医薬品の売上とプリントTシャツの在庫には、より単純な手法を用いました。</p>
+          <p>KOTEM Bondowosoのコーヒー売上の予測には、ARIMAとニューラルネットワークのハイブリッドモデルを用い、ARIMA単独よりも高い精度を得ました。カフェTjap Daoenのコーヒー粉の売上は、Extreme Learning Machineで予測しました。</p>
+          <p>ほかに、薬局の医薬品売上には単純指数平滑法を、プリントTシャツの在庫には加重移動平均を用いました。</p>
         </section>
         <section class="topic-card" aria-labelledby="s2-heading">
           <h2 id="s2-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-3M12 16V9M17 16V6"/><path d="M5 10l5-4 4 3 6-5"/></svg></span>食品価格とインフレ率</h2>
-          <p>ファジィ時系列を用いて、東ジャワ州の唐辛子価格（Leeモデル）、量り売り食用油の価格（Chenモデル）、インドネシアのインフレ率（Chengモデル）を予測しました。</p>
+          <p>ファジィ時系列を、東ジャワ州の唐辛子価格（Leeモデル）、量り売り食用油の価格（Chenモデル）、インドネシアのインフレ率（Chengモデル）の3つの事例に適用しました。</p>
         </section>
         <section class="topic-card" aria-labelledby="s3-heading">
           <h2 id="s3-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.3"/><path d="M15.8 14.2c2.4-.3 4.3 1.2 4.7 4.3"/></svg></span>イジェン火口の観光客数</h2>
-          <p>イジェン火口の観光客数をHolt-Winters法で予測しました。2020年のデータを除くと実際に近い予測になりましたが、含めると大きく外れました。</p>
+          <p>イジェン火口の観光客数を乗法型Holt-Winters法で予測しました。2020年のデータが結果に大きく影響したため、この年を含む場合と除いた場合の両方で予測を行いました。</p>
         </section>
         <section class="topic-card" aria-labelledby="s4-heading">
           <h2 id="s4-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>結核の症例数</h2>
-          <p>結核の症例数の予測で3つのモデルを比較しました。誤差が最も小さかったのは乗法型Holt-Winters法です（RMSE 124.60）。</p>
+          <p>結核の症例数の予測について、SARIMA、加法型Holt-Winters法、乗法型Holt-Winters法を比較しました。RMSEが最も小さかったのは乗法型で、124.60でした。</p>
         </section>
       </div>
       <section class="topic-method" aria-labelledby="method-heading">
-        <h2 id="method-heading">研究の進め方：結核の症例数で手法を比較する</h2>
+        <h2 id="method-heading">研究の手順：結核の症例数の予測</h2>
         <ol class="topic-steps">
-          <li><h3>データの準備</h3><p>症例数を時系列に整理します。</p></li>
-          <li><h3>学習</h3><p>データの70%で、SARIMA、加法型Holt-Winters、乗法型Holt-Wintersのモデルを作ります。</p></li>
-          <li><h3>テスト</h3><p>残りの30%を各モデルの予測と比べます。</p></li>
-          <li><h3>選択</h3><p>RMSEとMAPEが最も小さいモデル、すなわち乗法型Holt-Wintersを選びます。</p></li>
-          <li><h3>予測</h3><p>選んだモデルで今後の症例数を推定します。</p></li>
+          <li><h3>データの準備</h3><p>症例数を時系列データとして整理します。</p></li>
+          <li><h3>モデルの構築</h3><p>データの70%を用いて、SARIMA、加法型および乗法型のHolt-Wintersモデルを構築します。</p></li>
+          <li><h3>テスト</h3><p>残りの30%のデータと予測結果を比較します。</p></li>
+          <li><h3>モデルの選択</h3><p>RMSEとMAPEが最も小さい乗法型Holt-Wintersを選択しました。</p></li>
+          <li><h3>予測</h3><p>選択したモデルで、次の期間の症例数を予測します。</p></li>
         </ol>
         <p class="topic-paper-meta">出典： <a href="https://doi.org/10.1109/ICOVET50258.2020.9229889" target="_blank" rel="noreferrer">SARIMA and Holt-Winters Seasonal Methods for Time Series Forecasting in Tuberculosis Case</a></p>
       </section>
       <section aria-labelledby="results-heading">
-        <h2 id="results-heading">結果と解説</h2>
+        <h2 id="results-heading">研究結果</h2>
         <div class="topic-grid">
           <section class="topic-card topic-chart is-wide" aria-labelledby="c1-heading">
-            <h3 id="c1-heading">各研究の予測誤差（MAPE）</h3>
-            <p class="topic-paper-meta">棒が短いほど誤差が小さいことを示します。データが異なるため、手法の優劣を示す順位ではありません。</p>
+            <h3 id="c1-heading">各研究のMAPE</h3>
+            <p class="topic-paper-meta">値が小さいほど良い結果です。使用したデータが異なるため、直接の比較はできません。</p>
             <table role="table" aria-labelledby="c1-heading">
               <tr role="row"><th scope="row" role="rowheader">KOTEMのコーヒー <span>ARIMA-NN</span></th><td role="cell"><span class="bar-row"><span class="bar" style="width:6.9%"></span><span class="bar-value">1.0%</span></span></td></tr>
               <tr role="row"><th scope="row" role="rowheader">Arabica Specialty <span>Extreme Learning Machine</span></th><td role="cell"><span class="bar-row"><span class="bar" style="width:12.7%"></span><span class="bar-value">1.845%</span></span></td></tr>
@@ -333,8 +333,8 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
             </table>
           </section>
           <section class="topic-card topic-chart" aria-labelledby="c2-heading">
-            <h3 id="c2-heading">イジェン火口の予測における2020年の影響</h3>
-            <p class="topic-paper-meta">同じ手法で、2020年のデータを含む場合と除いた場合のMAPE。</p>
+            <h3 id="c2-heading">イジェン火口の予測における2020年のデータの影響</h3>
+            <p class="topic-paper-meta">同じ手法によるMAPE。</p>
             <table role="table" aria-labelledby="c2-heading">
               <tr role="row"><th scope="row" role="rowheader">2020年を除く</th><td role="cell"><span class="bar-row"><span class="bar" style="width:4.3%"></span><span class="bar-value">9%</span></span></td></tr>
               <tr role="row"><th scope="row" role="rowheader">2020年を含む</th><td role="cell"><span class="bar-row"><span class="bar bar-other" style="width:100.0%"></span><span class="bar-value">209%</span></span></td></tr>
@@ -342,20 +342,20 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
             <p class="topic-paper-meta topic-source">出典： <a href="https://doi.org/10.24176/simet.v14i2.9549" target="_blank" rel="noreferrer">Implementasi Metode Holt-Winters Multiplicative pada Sistem Peramalan Pengunjung Objek Wisata Kawah Ijen Kabupaten Bondowoso</a></p>
           </section>
           <section class="topic-card topic-notes" aria-labelledby="notes-heading">
-            <h3 id="notes-heading">補足と限界</h3>
+            <h3 id="notes-heading">補足</h3>
             <ul>
-              <li>これらの研究のいくつかでは、MAPEが10%未満であれば非常に良好とみなしています。</li>
-              <li>Tシャツの在庫のように、単純な手法で十分な場合もあります。</li>
-              <li>イジェン火口の2020年のような例外的なデータは、予測の前に確認が必要です。</li>
+              <li>これらの研究の一部では、MAPEが10%未満の場合を「非常に良好」と分類しています。</li>
+              <li>Tシャツの在庫では、加重移動平均のような単純な手法でもMAPEが10%未満になりました。</li>
+              <li>2020年の観光客数のような通常と異なるデータは、予測の前に確認する必要があります。</li>
             </ul>
           </section>
           <section class="topic-card topic-terms is-wide" aria-labelledby="terms-heading">
-            <h3 id="terms-heading">用語</h3>
+            <h3 id="terms-heading">用語集</h3>
             <dl>
-              <div><dt>MAPE</dt><dd>予測誤差の平均を、実際の値に対する割合で示したもの。MAPE 5%なら、予測は平均して5%ずれています。</dd></div>
-              <div><dt>ARIMA</dt><dd>過去の値と過去の誤差から予測する手法。SARIMAは季節性も考慮します。</dd></div>
-              <div><dt>Holt-Winters法</dt><dd>トレンドと季節性を追いながらデータを平滑化する手法。</dd></div>
-              <div><dt>ファジィ時系列</dt><dd>値をいくつかの範囲に分け、範囲間の移り変わりのパターンから予測する手法。</dd></div>
+              <div><dt>MAPE</dt><dd>平均絶対パーセント誤差。実際の値に対する予測誤差の割合の平均です。</dd></div>
+              <div><dt>ARIMA</dt><dd>過去の値と誤差に基づく予測手法。SARIMAは季節性のあるデータに対応した拡張です。</dd></div>
+              <div><dt>Holt-Winters法</dt><dd>トレンドと季節性を考慮した指数平滑法。</dd></div>
+              <div><dt>ファジィ時系列</dt><dd>データをファジィ集合に分け、集合間の推移パターンを用いて予測する手法。</dd></div>
             </dl>
           </section>
         </div>

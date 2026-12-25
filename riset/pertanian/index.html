@@ -267,7 +267,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       <header class="topic-hero">
         <div class="topic-hero-text">
           <h1>Knowledge Graph dan AI untuk Pertanian</h1>
-          <p class="topic-lead">Riset saya memanfaatkan knowledge graph dan graph neural network (GNN) untuk membantu petani Indonesia mengenali hama dan penyakit tanaman serta meramalkan hasil panen.</p>
+          <p class="topic-lead">Penelitian saya berfokus pada penerapan knowledge graph dan graph neural network (GNN) di bidang pertanian, terutama untuk diagnosis hama dan penyakit tanaman serta peramalan hasil panen di Indonesia.</p>
         </div>
         <svg class="topic-art" viewBox="0 0 260 200" aria-hidden="true">
           <g stroke="rgba(255,255,255,.45)" stroke-width="2" fill="none">
@@ -288,47 +288,47 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
           <li><strong>84%</strong><span>akurasi diagnosis RiceDKG (21 dari 25 kasus)</span></li>
           <li><strong>95,2%</strong><span>akurasi validasi deteksi VSD pada kakao</span></li>
           <li><strong>0,314</strong><span>RMSE peramalan hasil padi Agri-GNN</span></li>
-          <li><strong>6 bulan</strong><span>pendampingan petani dengan GermasTani</span></li>
+          <li><strong>6 bulan</strong><span>kegiatan pendampingan petani</span></li>
         </ul>
       </section>
       <div class="topic-grid">
         <section class="topic-card" aria-labelledby="s1-heading">
           <h2 id="s1-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z"/><path d="M5 19l8-8"/></svg></span>Diagnosis hama dan penyakit tanaman</h2>
-          <p>Untuk padi, saya menyusun knowledge graph hama dan penyakit, lalu mengembangkannya menjadi RiceDKG. Sistem pakar ini mendiagnosis penyakit dari pola gejala dengan bantuan LSTM.</p>
-          <p>Untuk kakao, gabungan CNN dan GNN mengenali penyakit vascular streak dieback (VSD) dari foto daun. Untuk pisang, sistem pakar berbasis aturan mencakup 10 hama dan penyakit dengan 37 gejala.</p>
+          <p>Penelitian pada tanaman padi dimulai dengan membangun knowledge graph hama dan penyakit, yang kemudian dikembangkan menjadi sistem pakar RiceDKG. Sistem ini menggunakan LSTM untuk mendiagnosis penyakit berdasarkan gejala yang muncul.</p>
+          <p>Pada tanaman kakao, saya menggabungkan CNN dan GNN untuk mendeteksi penyakit vascular streak dieback (VSD) dari citra daun. Untuk tanaman pisang, dikembangkan sistem pakar dengan metode forward chaining dan certainty factor yang mencakup 10 hama dan penyakit serta 37 gejala.</p>
         </section>
         <section class="topic-card" aria-labelledby="s2-heading">
           <h2 id="s2-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-3M12 16V9M17 16V6"/><path d="M5 10l5-4 4 3 6-5"/></svg></span>Peramalan hasil panen</h2>
-          <p>Agri-GNN meramalkan hasil padi tahunan Indonesia dengan mengolah datanya sebagai graf. Model ini juga memperkirakan seberapa pasti ramalannya.</p>
-          <p>Tinjauan terhadap 20 studi menunjukkan bahwa deep learning dan model hibrida makin banyak dipakai untuk memprediksi hasil panen dari data penginderaan jauh.</p>
+          <p>Agri-GNN adalah model berbasis graf untuk meramalkan hasil panen padi tahunan di Indonesia, lengkap dengan estimasi ketidakpastiannya.</p>
+          <p>Saya juga menulis tinjauan literatur sistematis terhadap 20 studi tentang prediksi hasil panen dengan data penginderaan jauh. Metode yang paling banyak berkembang adalah deep learning dan model hibrida.</p>
         </section>
         <section class="topic-card" aria-labelledby="s3-heading">
-          <h2 id="s3-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><circle cx="19" cy="17" r="1.8"/><path d="M8.3 6.4l7.2.4M7.3 8.2l3.6 7.6M16.9 9.2l-3.8 6.6M14.5 18l2.7-.7"/></svg></span>Graph learning pada knowledge graph kecil</h2>
-          <p>Knowledge graph untuk bidang khusus biasanya kecil dan hubungannya sedikit. Pada graf tanaman obat, saya menemukan bahwa model yang lebih rumit belum tentu memberi hasil lebih baik.</p>
-          <p>Saat ini saya juga meneliti knowledge graph multimodal.</p>
+          <h2 id="s3-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><circle cx="19" cy="17" r="1.8"/><path d="M8.3 6.4l7.2.4M7.3 8.2l3.6 7.6M16.9 9.2l-3.8 6.6M14.5 18l2.7-.7"/></svg></span>Graph learning pada knowledge graph berukuran kecil</h2>
+          <p>Knowledge graph pada domain tertentu umumnya berukuran kecil dan jarang (sparse). Hasil percobaan pada graf tanaman obat menunjukkan bahwa model yang lebih kompleks belum tentu memberikan kinerja yang lebih baik.</p>
+          <p>Saat ini saya juga meneliti representasi pengetahuan multimodal pada knowledge graph.</p>
         </section>
         <section class="topic-card" aria-labelledby="s4-heading">
-          <h2 id="s4-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.3"/><path d="M15.8 14.2c2.4-.3 4.3 1.2 4.7 4.3"/></svg></span>Dari riset ke petani</h2>
-          <p>Di Desa Sukorejo, Jember, saya mengembangkan aplikasi GermasTani dan mendampingi petani. Dari kegiatan ini terbentuk Kelompok Tani Digital, dan literasi digital petani meningkat, termasuk petani lanjut usia.</p>
+          <h2 id="s4-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.3"/><path d="M15.8 14.2c2.4-.3 4.3 1.2 4.7 4.3"/></svg></span>Pengabdian kepada petani</h2>
+          <p>Aplikasi GermasTani dikembangkan untuk petani di Desa Sukorejo, Kabupaten Jember, dan disertai kegiatan pendampingan. Kegiatan ini menghasilkan Kelompok Tani Digital serta meningkatkan literasi digital petani, termasuk petani lanjut usia.</p>
         </section>
       </div>
       <section class="topic-method" aria-labelledby="method-heading">
-        <h2 id="method-heading">Cara kerjanya: mengenali penyakit VSD dari foto daun kakao</h2>
+        <h2 id="method-heading">Tahapan penelitian: deteksi VSD dari citra daun kakao</h2>
         <ol class="topic-steps">
-          <li><h3>Foto daun</h3><p>1.000 foto diambil langsung di perkebunan kakao Kabupaten Jember, sesuai kondisi lapangan.</p></li>
-          <li><h3>CNN membaca ciri lokal</h3><p>Jaringan CNN mengenali pola kecil di permukaan daun, misalnya bercak.</p></li>
-          <li><h3>Ciri disusun menjadi graf</h3><p>Bagian-bagian daun dihubungkan sehingga letak dan kaitannya ikut terwakili.</p></li>
-          <li><h3>GNN membaca pola menyeluruh</h3><p>Lewat message passing, GNN menangkap gejala yang tersebar, seperti gangguan pada tulang daun.</p></li>
-          <li><h3>Keputusan</h3><p>Daun dikelompokkan sebagai sehat atau terinfeksi VSD.</p></li>
+          <li><h3>Pengambilan citra</h3><p>Sebanyak 1.000 citra daun diambil langsung di perkebunan kakao di Kabupaten Jember.</p></li>
+          <li><h3>Ekstraksi fitur</h3><p>CNN mengekstraksi fitur lokal pada permukaan daun, misalnya bercak.</p></li>
+          <li><h3>Pembentukan graf</h3><p>Fitur dari tiap bagian daun dihubungkan menjadi graf.</p></li>
+          <li><h3>Pemrosesan dengan GNN</h3><p>GNN mempelajari gejala yang tersebar di seluruh daun, misalnya gangguan pada tulang daun.</p></li>
+          <li><h3>Klasifikasi</h3><p>Daun diklasifikasikan sebagai sehat atau terinfeksi VSD.</p></li>
         </ol>
         <p class="topic-paper-meta">Sumber: <a href="https://doi.org/10.11591/ijeecs.v42.i1.pp194-204" target="_blank" rel="noreferrer">A Graph Neural Network Framework for Vascular Streak Dieback Recognition</a></p>
       </section>
       <section aria-labelledby="results-heading">
-        <h2 id="results-heading">Hasil dan penjelasan</h2>
+        <h2 id="results-heading">Hasil penelitian</h2>
         <div class="topic-grid">
           <section class="topic-card topic-chart" aria-labelledby="c1-heading">
-            <h3 id="c1-heading">Galat peramalan hasil padi (RMSE)</h3>
-            <p class="topic-paper-meta">Makin pendek batangnya, makin kecil galatnya.</p>
+            <h3 id="c1-heading">RMSE peramalan hasil panen padi</h3>
+            <p class="topic-paper-meta">Nilai RMSE yang lebih kecil menunjukkan hasil peramalan yang lebih baik.</p>
             <table role="table" aria-labelledby="c1-heading">
               <tr role="row"><th scope="row" role="rowheader">Agri-GNN</th><td role="cell"><span class="bar-row"><span class="bar" style="width:54.2%"></span><span class="bar-value">0,314</span></span></td></tr>
               <tr role="row"><th scope="row" role="rowheader">Regresi linear</th><td role="cell"><span class="bar-row"><span class="bar bar-other" style="width:86.0%"></span><span class="bar-value">0,498</span></span></td></tr>
@@ -337,20 +337,20 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
             <p class="topic-paper-meta topic-source">Sumber: <a href="https://doi.org/10.1109/ICoMMS66553.2025.11200184" target="_blank" rel="noreferrer">Indonesia Rice Yields Forecasting Using Agri-Graph Neural Network</a></p>
           </section>
           <section class="topic-card topic-notes" aria-labelledby="notes-heading">
-            <h3 id="notes-heading">Catatan dan batasan</h3>
+            <h3 id="notes-heading">Catatan</h3>
             <ul>
-              <li>RiceDKG baru diuji pada 25 kasus, jadi akurasinya perlu dibuktikan dengan data yang lebih banyak.</li>
-              <li>Presisi dan recall deteksi VSD seimbang untuk daun sehat dan daun terinfeksi.</li>
-              <li>Saat diteliti pada 2023, GermasTani masih berupa prototipe.</li>
+              <li>Pengujian RiceDKG masih terbatas pada 25 kasus sehingga perlu dilanjutkan dengan data yang lebih banyak.</li>
+              <li>Nilai presisi dan recall deteksi VSD seimbang antara kelas daun sehat dan daun terinfeksi.</li>
+              <li>GermasTani masih berupa prototipe ketika diteliti pada tahun 2023.</li>
             </ul>
           </section>
           <section class="topic-card topic-terms is-wide" aria-labelledby="terms-heading">
-            <h3 id="terms-heading">Istilah</h3>
+            <h3 id="terms-heading">Daftar istilah</h3>
             <dl>
-              <div><dt>Knowledge graph</dt><dd>Pengetahuan yang disimpan sebagai jaringan: titik mewakili hal (misalnya hama atau gejala), garis mewakili hubungannya.</dd></div>
-              <div><dt>Graph neural network (GNN)</dt><dd>Jaringan saraf yang belajar dari titik beserta hubungan di sekitarnya, bukan dari tiap data secara terpisah.</dd></div>
-              <div><dt>Vascular streak dieback (VSD)</dt><dd>Penyakit kakao yang merusak di Asia Tenggara. Gejala awalnya sering samar dan tersebar di permukaan daun.</dd></div>
-              <div><dt>RMSE</dt><dd>Ukuran rata-rata besar kesalahan ramalan. Makin kecil nilainya, makin baik.</dd></div>
+              <div><dt>Knowledge graph</dt><dd>Representasi pengetahuan dalam bentuk graf. Simpul mewakili entitas, misalnya hama atau gejala, dan sisi mewakili hubungan antarentitas.</dd></div>
+              <div><dt>Graph neural network (GNN)</dt><dd>Jaringan saraf untuk data berbentuk graf yang memanfaatkan informasi dari simpul dan tetangganya.</dd></div>
+              <div><dt>Vascular streak dieback (VSD)</dt><dd>Penyakit pada tanaman kakao yang banyak ditemukan di Asia Tenggara. Gejala awalnya sering kali sulit dikenali.</dd></div>
+              <div><dt>RMSE</dt><dd>Root mean square error, yaitu ukuran kesalahan peramalan. Semakin kecil nilainya, semakin baik.</dd></div>
             </dl>
           </section>
         </div>
@@ -371,7 +371,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
         </ol>
       </section>
       <section aria-labelledby="records-heading">
-        <h2 id="records-heading">Hibah dan kekayaan intelektual</h2>
+        <h2 id="records-heading">Hibah dan kekayaan intelektual terkait</h2>
         <div class="topic-grid">
           <div class="topic-card topic-records">
             <h3>Hibah Penelitian</h3>

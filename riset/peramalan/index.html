@@ -256,7 +256,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       <header class="topic-hero">
         <div class="topic-hero-text">
           <h1>Peramalan Deret Waktu</h1>
-          <p class="topic-lead">Riset ini menerapkan metode peramalan untuk kebutuhan nyata, dari stok usaha kecil di Bondowoso hingga harga pangan dan inflasi nasional.</p>
+          <p class="topic-lead">Topik ini menerapkan metode peramalan deret waktu pada berbagai kasus, mulai dari penjualan usaha kecil di Bondowoso hingga harga pangan dan inflasi di Indonesia.</p>
         </div>
         <svg class="topic-art" viewBox="0 0 260 200" aria-hidden="true">
           <g stroke="rgba(255,255,255,.45)" stroke-width="2" fill="none">
@@ -283,39 +283,39 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       <div class="topic-grid">
         <section class="topic-card" aria-labelledby="s1-heading">
           <h2 id="s1-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M9 3.5v2.5M12.5 3.5v2.5"/></svg></span>Penjualan dan stok usaha</h2>
-          <p>Untuk produsen kopi KOTEM Bondowoso, gabungan ARIMA dan jaringan saraf lebih akurat daripada ARIMA saja. Penjualan kopi di Kafe Tjap Daoen diramalkan dengan Extreme Learning Machine.</p>
-          <p>Metode yang lebih sederhana dipakai untuk penjualan obat di apotek dan stok kaos sablon.</p>
+          <p>Model hibrida ARIMA dan jaringan saraf digunakan untuk meramalkan penjualan kopi KOTEM Bondowoso, dengan hasil yang lebih akurat dibandingkan ARIMA saja. Penjualan kopi bubuk di Kafe Tjap Daoen diramalkan dengan Extreme Learning Machine.</p>
+          <p>Penelitian lainnya menggunakan single exponential smoothing untuk penjualan obat di apotek dan weighted moving average untuk stok kaos sablon.</p>
         </section>
         <section class="topic-card" aria-labelledby="s2-heading">
           <h2 id="s2-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-3M12 16V9M17 16V6"/><path d="M5 10l5-4 4 3 6-5"/></svg></span>Harga pangan dan inflasi</h2>
-          <p>Fuzzy time series dipakai untuk meramalkan harga cabai rawit di Jawa Timur (model Lee), harga minyak goreng curah (model Chen), dan inflasi Indonesia (model Cheng).</p>
+          <p>Metode fuzzy time series diterapkan pada tiga kasus, yaitu harga cabai rawit di Jawa Timur (model Lee), harga minyak goreng curah (model Chen), dan inflasi di Indonesia (model Cheng).</p>
         </section>
         <section class="topic-card" aria-labelledby="s3-heading">
           <h2 id="s3-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.3"/><path d="M15.8 14.2c2.4-.3 4.3 1.2 4.7 4.3"/></svg></span>Kunjungan wisata Kawah Ijen</h2>
-          <p>Jumlah pengunjung Kawah Ijen diramalkan dengan metode Holt-Winters. Ramalannya cukup dekat jika data tahun 2020 tidak disertakan, tetapi meleset jauh jika disertakan.</p>
+          <p>Jumlah pengunjung Kawah Ijen diramalkan dengan metode Holt-Winters multiplicative. Data tahun 2020 sangat memengaruhi hasilnya, sehingga peramalan dilakukan dengan dan tanpa data tahun tersebut.</p>
         </section>
         <section class="topic-card" aria-labelledby="s4-heading">
           <h2 id="s4-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>Kasus tuberkulosis</h2>
-          <p>Tiga model dibandingkan untuk meramalkan kasus tuberkulosis. Holt-Winters multiplicative memberi galat terkecil (RMSE 124,60).</p>
+          <p>SARIMA, Holt-Winters aditif, dan Holt-Winters multiplicative dibandingkan untuk meramalkan jumlah kasus tuberkulosis. Holt-Winters multiplicative menghasilkan RMSE terkecil, yaitu 124,60.</p>
         </section>
       </div>
       <section class="topic-method" aria-labelledby="method-heading">
-        <h2 id="method-heading">Cara kerjanya: membandingkan metode untuk kasus tuberkulosis</h2>
+        <h2 id="method-heading">Tahapan penelitian: peramalan kasus tuberkulosis</h2>
         <ol class="topic-steps">
-          <li><h3>Siapkan data</h3><p>Data kasus disusun menurut waktu.</p></li>
-          <li><h3>Latih</h3><p>70% data dipakai untuk membangun model SARIMA, Holt-Winters aditif, dan Holt-Winters multiplicative.</p></li>
-          <li><h3>Uji</h3><p>30% data lainnya dibandingkan dengan hasil ramalan tiap model.</p></li>
-          <li><h3>Pilih</h3><p>Model dengan RMSE dan MAPE terkecil yang dipilih, yaitu Holt-Winters multiplicative.</p></li>
-          <li><h3>Ramalkan</h3><p>Model terpilih dipakai untuk memperkirakan jumlah kasus berikutnya.</p></li>
+          <li><h3>Persiapan data</h3><p>Data kasus disusun sebagai deret waktu.</p></li>
+          <li><h3>Pembentukan model</h3><p>Model SARIMA, Holt-Winters aditif, dan Holt-Winters multiplicative dibangun dengan 70% data.</p></li>
+          <li><h3>Pengujian</h3><p>Hasil peramalan dibandingkan dengan 30% data sisanya.</p></li>
+          <li><h3>Pemilihan model</h3><p>Model dengan RMSE dan MAPE terkecil dipilih, yaitu Holt-Winters multiplicative.</p></li>
+          <li><h3>Peramalan</h3><p>Model terpilih digunakan untuk meramalkan jumlah kasus pada periode berikutnya.</p></li>
         </ol>
         <p class="topic-paper-meta">Sumber: <a href="https://doi.org/10.1109/ICOVET50258.2020.9229889" target="_blank" rel="noreferrer">SARIMA and Holt-Winters Seasonal Methods for Time Series Forecasting in Tuberculosis Case</a></p>
       </section>
       <section aria-labelledby="results-heading">
-        <h2 id="results-heading">Hasil dan penjelasan</h2>
+        <h2 id="results-heading">Hasil penelitian</h2>
         <div class="topic-grid">
           <section class="topic-card topic-chart is-wide" aria-labelledby="c1-heading">
-            <h3 id="c1-heading">Galat peramalan di semua penelitian (MAPE)</h3>
-            <p class="topic-paper-meta">Makin pendek batangnya, makin kecil galatnya. Datanya berbeda-beda, jadi urutan ini bukan peringkat metode.</p>
+            <h3 id="c1-heading">Nilai MAPE pada setiap penelitian</h3>
+            <p class="topic-paper-meta">Nilai MAPE yang lebih kecil menunjukkan hasil yang lebih baik. Data yang digunakan berbeda sehingga nilainya tidak dapat dibandingkan secara langsung.</p>
             <table role="table" aria-labelledby="c1-heading">
               <tr role="row"><th scope="row" role="rowheader">Kopi KOTEM <span>ARIMA-NN</span></th><td role="cell"><span class="bar-row"><span class="bar" style="width:6.9%"></span><span class="bar-value">1,0%</span></span></td></tr>
               <tr role="row"><th scope="row" role="rowheader">Arabica Specialty <span>Extreme Learning Machine</span></th><td role="cell"><span class="bar-row"><span class="bar" style="width:12.7%"></span><span class="bar-value">1,845%</span></span></td></tr>
@@ -333,8 +333,8 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
             </table>
           </section>
           <section class="topic-card topic-chart" aria-labelledby="c2-heading">
-            <h3 id="c2-heading">Pengaruh data 2020 pada ramalan Kawah Ijen</h3>
-            <p class="topic-paper-meta">MAPE dengan metode yang sama, dengan dan tanpa data tahun 2020.</p>
+            <h3 id="c2-heading">Pengaruh data tahun 2020 pada peramalan Kawah Ijen</h3>
+            <p class="topic-paper-meta">Nilai MAPE dengan metode yang sama.</p>
             <table role="table" aria-labelledby="c2-heading">
               <tr role="row"><th scope="row" role="rowheader">Tanpa data 2020</th><td role="cell"><span class="bar-row"><span class="bar" style="width:4.3%"></span><span class="bar-value">9%</span></span></td></tr>
               <tr role="row"><th scope="row" role="rowheader">Dengan data 2020</th><td role="cell"><span class="bar-row"><span class="bar bar-other" style="width:100.0%"></span><span class="bar-value">209%</span></span></td></tr>
@@ -342,20 +342,20 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
             <p class="topic-paper-meta topic-source">Sumber: <a href="https://doi.org/10.24176/simet.v14i2.9549" target="_blank" rel="noreferrer">Implementasi Metode Holt-Winters Multiplicative pada Sistem Peramalan Pengunjung Objek Wisata Kawah Ijen Kabupaten Bondowoso</a></p>
           </section>
           <section class="topic-card topic-notes" aria-labelledby="notes-heading">
-            <h3 id="notes-heading">Catatan dan batasan</h3>
+            <h3 id="notes-heading">Catatan</h3>
             <ul>
-              <li>Beberapa penelitian ini menganggap MAPE di bawah 10% sangat baik.</li>
-              <li>Metode sederhana kadang sudah cukup, seperti pada stok kaos.</li>
-              <li>Data yang tidak biasa perlu diperiksa sebelum meramal, seperti data tahun 2020 di Kawah Ijen.</li>
+              <li>Beberapa penelitian ini mengategorikan MAPE di bawah 10% sebagai sangat baik.</li>
+              <li>Pada kasus stok kaos, metode sederhana seperti weighted moving average sudah menghasilkan MAPE di bawah 10%.</li>
+              <li>Data yang tidak biasa, seperti data kunjungan tahun 2020, perlu diperiksa sebelum peramalan dilakukan.</li>
             </ul>
           </section>
           <section class="topic-card topic-terms is-wide" aria-labelledby="terms-heading">
-            <h3 id="terms-heading">Istilah</h3>
+            <h3 id="terms-heading">Daftar istilah</h3>
             <dl>
-              <div><dt>MAPE</dt><dd>Rata-rata kesalahan ramalan dalam persen dari nilai sebenarnya. MAPE 5% berarti ramalan rata-rata meleset 5%.</dd></div>
-              <div><dt>ARIMA</dt><dd>Metode yang meramal dari nilai dan kesalahan sebelumnya. SARIMA menambahkan pola musiman.</dd></div>
-              <div><dt>Holt-Winters</dt><dd>Metode yang memperhalus data sambil mengikuti tren dan musimnya.</dd></div>
-              <div><dt>Fuzzy time series</dt><dd>Metode yang mengelompokkan nilai ke dalam rentang, lalu meramal dari pola perpindahan antarrentang.</dd></div>
+              <div><dt>MAPE</dt><dd>Mean absolute percentage error, yaitu rata-rata kesalahan peramalan dalam persen terhadap nilai sebenarnya.</dd></div>
+              <div><dt>ARIMA</dt><dd>Metode peramalan yang menggunakan nilai dan kesalahan pada periode sebelumnya. SARIMA adalah pengembangannya untuk data musiman.</dd></div>
+              <div><dt>Holt-Winters</dt><dd>Metode pemulusan eksponensial yang memperhitungkan tren dan pola musiman.</dd></div>
+              <div><dt>Fuzzy time series</dt><dd>Metode peramalan yang membagi data ke dalam himpunan fuzzy, lalu menggunakan pola perpindahan antarhimpunan.</dd></div>
             </dl>
           </section>
         </div>

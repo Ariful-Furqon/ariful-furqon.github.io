@@ -232,7 +232,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       <header class="topic-hero">
         <div class="topic-hero-text">
           <h1>AI and Data Analysis for Health</h1>
-          <p class="topic-lead">This research uses machine learning, data analysis and the semantic web to understand disease and support decisions in healthcare.</p>
+          <p class="topic-lead">This topic covers applications of machine learning, data analysis and the semantic web in healthcare, mainly for disease classification and decision support.</p>
         </div>
         <svg class="topic-art" viewBox="0 0 260 200" aria-hidden="true">
           <g stroke="rgba(255,255,255,.45)" stroke-width="2" fill="none">
@@ -258,39 +258,39 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       </section>
       <div class="topic-grid">
         <section class="topic-card" aria-labelledby="s1-heading">
-          <h2 id="s1-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.5v5.5c0 4.3-2.9 7.5-7 9-4.1-1.5-7-4.7-7-9V6z"/><path d="M9 12l2.2 2.2L15.2 10"/></svg></span>Classifying breast cancer</h2>
-          <p>Three ways of selecting features were compared on the Wisconsin Breast Cancer dataset. A random forest with sequential feature selection did best.</p>
+          <h2 id="s1-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.5v5.5c0 4.3-2.9 7.5-7 9-4.1-1.5-7-4.7-7-9V6z"/><path d="M9 12l2.2 2.2L15.2 10"/></svg></span>Breast cancer classification</h2>
+          <p>This study compared three feature selection methods on the Wisconsin Breast Cancer dataset. The best results came from combining sequential feature selection with a random forest.</p>
         </section>
         <section class="topic-card" aria-labelledby="s2-heading">
           <h2 id="s2-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>Stroke risk factors</h2>
-          <p>Stroke was significantly related to age, hypertension, heart disease and average glucose level. Its link with body mass index was weaker.</p>
+          <p>Exploratory data analysis showed that stroke is significantly associated with age, hypertension, heart disease and average glucose level. The association with body mass index was weaker.</p>
         </section>
         <section class="topic-card" aria-labelledby="s3-heading">
           <h2 id="s3-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><circle cx="19" cy="17" r="1.8"/><path d="M8.3 6.4l7.2.4M7.3 8.2l3.6 7.6M16.9 9.2l-3.8 6.6M14.5 18l2.7-.7"/></svg></span>Decision support for heart failure</h2>
-          <p>A literature review (2018) maps the semantic methods that support decisions in heart failure. My master's thesis (2019) continued it by predicting congestive heart failure with a Semantic Bayesian Network.</p>
+          <p>This work began with a systematic literature review in 2018 on semantic web methods for heart failure decision support. I continued the topic in my master's thesis (2019), which predicts congestive heart failure using a Semantic Bayesian Network.</p>
         </section>
         <section class="topic-card" aria-labelledby="s4-heading">
           <h2 id="s4-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-3M12 16V9M17 16V6"/><path d="M5 10l5-4 4 3 6-5"/></svg></span>Readiness for the COVID-19 new normal</h2>
-          <p>This 2020 study measured how ready Indonesia was for its new-normal period. New cases rose faster than predicted, so it recommended that the policy be reviewed.</p>
+          <p>This 2020 study analysed Indonesia's readiness to adopt its new-normal policy. New cases rose faster than predicted, and the study recommended that the policy be reviewed.</p>
         </section>
       </div>
       <section class="topic-method" aria-labelledby="method-heading">
-        <h2 id="method-heading">How it works: classifying breast cancer</h2>
+        <h2 id="method-heading">Method: breast cancer classification</h2>
         <ol class="topic-steps">
-          <li><h3>Data</h3><p>The Wisconsin Breast Cancer dataset: 569 records with 30 attributes.</p></li>
-          <li><h3>Select features</h3><p>The most useful attributes are chosen in three ways: sequential, chi-square and embedded.</p></li>
-          <li><h3>Tune the model</h3><p>Grid search looks for the best settings for the random forest.</p></li>
-          <li><h3>Test</h3><p>Twenty testing schemes combine data splits, cross-validation and grid search.</p></li>
-          <li><h3>Compare</h3><p>The best scheme uses 20 features chosen by sequential feature selection.</p></li>
+          <li><h3>Data</h3><p>The Wisconsin Breast Cancer dataset contains 569 records with 30 attributes.</p></li>
+          <li><h3>Feature selection</h3><p>Features are selected using sequential, chi-square and embedded methods.</p></li>
+          <li><h3>Model tuning</h3><p>The random forest parameters are set with grid search.</p></li>
+          <li><h3>Testing</h3><p>Twenty schemes combining data splits, cross-validation and grid search are tested.</p></li>
+          <li><h3>Result</h3><p>The best scheme uses 20 features from sequential feature selection.</p></li>
         </ol>
         <p class="topic-paper-meta">Source: <a href="https://doi.org/10.31284/j.integer.2026.v11i1.7984" target="_blank" rel="noreferrer">Perbandingan Seleksi Fitur Sequential, Chi-Square, dan Embedded Pada Klasifikasi Penyakit Kanker Payudara Menggunakan Algoritma Random Forest</a></p>
       </section>
       <section aria-labelledby="results-heading">
-        <h2 id="results-heading">Results and explanations</h2>
+        <h2 id="results-heading">Results</h2>
         <div class="topic-grid">
           <section class="topic-card topic-chart" aria-labelledby="c1-heading">
-            <h3 id="c1-heading">Results of the best breast-cancer model</h3>
-            <p class="topic-paper-meta">Random forest with 20 features. Scale 0–100%.</p>
+            <h3 id="c1-heading">Performance of the best model</h3>
+            <p class="topic-paper-meta">Random forest with 20 features.</p>
             <table role="table" aria-labelledby="c1-heading">
               <tr role="row"><th scope="row" role="rowheader">Accuracy <span>all predictions that are right</span></th><td role="cell"><span class="bar-row"><span class="bar" style="width:97.4%"></span><span class="bar-value">97.37%</span></span></td></tr>
               <tr role="row"><th scope="row" role="rowheader">Precision <span>positive predictions that are right</span></th><td role="cell"><span class="bar-row"><span class="bar" style="width:95.8%"></span><span class="bar-value">95.83%</span></span></td></tr>
@@ -300,20 +300,20 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
             <p class="topic-paper-meta topic-source">Source: <a href="https://doi.org/10.31284/j.integer.2026.v11i1.7984" target="_blank" rel="noreferrer">Perbandingan Seleksi Fitur Sequential, Chi-Square, dan Embedded Pada Klasifikasi Penyakit Kanker Payudara Menggunakan Algoritma Random Forest</a></p>
           </section>
           <section class="topic-card topic-notes" aria-labelledby="notes-heading">
-            <h3 id="notes-heading">Notes and limits</h3>
+            <h3 id="notes-heading">Notes</h3>
             <ul>
-              <li>The breast-cancer model was tested on a public dataset. It is a research result, not a diagnostic tool.</li>
-              <li>The stroke analysis shows how factors are related, not cause and effect.</li>
-              <li>Heart-failure prediction typically uses patient data, symptoms, blood tests and ECG (2018 review).</li>
+              <li>The breast cancer model was tested on a public dataset and is not intended for clinical diagnosis.</li>
+              <li>The associations found in the stroke analysis do not imply causation.</li>
+              <li>According to the 2018 review, heart failure prediction commonly uses patient information, symptoms, blood tests and ECG data.</li>
             </ul>
           </section>
           <section class="topic-card topic-terms is-wide" aria-labelledby="terms-heading">
-            <h3 id="terms-heading">Terms</h3>
+            <h3 id="terms-heading">Glossary</h3>
             <dl>
-              <div><dt>Random forest</dt><dd>Many decision trees combined; the final answer is the majority vote.</dd></div>
-              <div><dt>Feature selection</dt><dd>Choosing the most useful attributes, so the model is simpler and less distracted by irrelevant data.</dd></div>
-              <div><dt>Ontology</dt><dd>A set of concepts and their relations, written so that a computer can use it.</dd></div>
-              <div><dt>Bayesian network</dt><dd>A network that works out how likely an event is from known symptoms or factors.</dd></div>
+              <div><dt>Random forest</dt><dd>A method that combines many decision trees and takes the majority vote.</dd></div>
+              <div><dt>Feature selection</dt><dd>The process of selecting relevant attributes for a model.</dd></div>
+              <div><dt>Ontology</dt><dd>A formal representation of the concepts in a domain and the relations between them.</dd></div>
+              <div><dt>Bayesian network</dt><dd>A probabilistic model that describes dependencies between variables.</dd></div>
             </dl>
           </section>
         </div>

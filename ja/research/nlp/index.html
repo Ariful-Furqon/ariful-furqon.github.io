@@ -238,7 +238,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       <header class="topic-hero">
         <div class="topic-hero-text">
           <h1>自然言語処理</h1>
-          <p class="topic-lead">ニュース、ツイート、アプリのレビュー、歌詞など、主にインドネシア語のテキストを扱う研究です。</p>
+          <p class="topic-lead">自然言語処理の研究では、ニュース、ツイート、アプリのレビュー、歌詞など、主にインドネシア語のデータを扱っています。</p>
         </div>
         <svg class="topic-art" viewBox="0 0 260 200" aria-hidden="true">
           <g stroke="rgba(255,255,255,.45)" stroke-width="2" fill="none">
@@ -265,36 +265,36 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       <div class="topic-grid">
         <section class="topic-card" aria-labelledby="s1-heading">
           <h2 id="s1-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.5v5.5c0 4.3-2.9 7.5-7 9-4.1-1.5-7-4.7-7-9V6z"/><path d="M9 12l2.2 2.2L15.2 10"/></svg></span>インドネシア語のフェイクニュース検出</h2>
-          <p>1D-CNNを学習させ、正しいニュースとフェイクニュースを見分けます。CNN-BiLSTM、GRU、ナイーブベイズ、SVMなどの比較手法より高い正解率でした。</p>
-          <p>次のモデルME-Net（プレプリント）は、接辞などの言語的特徴を加えたものです。予備的な結果では少ない学習データで済みましたが、正解率は単純な特徴の結合と同等でした。</p>
+          <p>1D-CNNを用いて、正しいニュースとフェイクニュースを分類しました。CNN-BiLSTM、GRU、ナイーブベイズ、SVMよりも高い正解率が得られました。</p>
+          <p>その後の研究であるME-Net（プレプリント）では、CNNに接辞などの言語的特徴を組み合わせました。予備的な結果では、学習データをより効率的に利用できる一方、正解率は単純な特徴の結合と同程度でした。</p>
         </section>
         <section class="topic-card" aria-labelledby="s2-heading">
           <h2 id="s2-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M8 9h8M8 12.5h5"/></svg></span>感情分析</h2>
-          <p>ChatGPTに関するツイートを、ルール、辞書、SVMを組み合わせて分析しました。全体として肯定的な傾向が見られました。</p>
-          <p>ジェンベル大学のアプリ「Sister for Student」のレビューは、ガウシアンナイーブベイズで分析し、正解率は68%でした。</p>
+          <p>ChatGPTに関するツイートの感情を、ルールベース、辞書ベース、SVMを組み合わせた手法で分析しました。大半は肯定的または中立的な内容でした。</p>
+          <p>別の研究では、ジェンベル大学のアプリ「Sister for Student」のレビューをガウシアンナイーブベイズで分析し、正解率は68%でした。</p>
         </section>
         <section class="topic-card" aria-labelledby="s3-heading">
           <h2 id="s3-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="17.5" r="2.5"/><circle cx="17" cy="15.5" r="2.5"/><path d="M9.5 17.5V6.5l10-2v11"/></svg></span>歌詞に基づく音楽推薦</h2>
-          <p>TF-IDFとIndoBERTを使い、歌詞からテーマの近い曲を探すシステムです。Precision@kは0.7965〜0.8371でした。</p>
+          <p>TF-IDFとIndoBERTを用いて、歌詞のテーマが近い曲を推薦するシステムです。Precision@kは0.7965〜0.8371でした。</p>
         </section>
         <section class="topic-card" aria-labelledby="s4-heading">
-          <h2 id="s4-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.3"/><path d="M15.8 14.2c2.4-.3 4.3 1.2 4.7 4.3"/></svg></span>論文執筆ガイドの仮想アシスタント</h2>
-          <p>学位論文の執筆要領を学生に案内するチャットボットです。モデルの評価では、正解率99.49%、F1スコア91%でした。</p>
+          <h2 id="s4-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.3"/><path d="M15.8 14.2c2.4-.3 4.3 1.2 4.7 4.3"/></svg></span>学位論文ガイドの仮想アシスタント</h2>
+          <p>学位論文の執筆要領に関する学生の質問に答える、人工ニューラルネットワークを用いたチャットボットです。評価では正解率99.49%、F1スコア91%でした。</p>
         </section>
       </div>
       <section class="topic-method" aria-labelledby="method-heading">
-        <h2 id="method-heading">研究の進め方：1D-CNNでフェイクニュースを検出する</h2>
+        <h2 id="method-heading">研究の手順：1D-CNNによるフェイクニュース検出</h2>
         <ol class="topic-steps">
-          <li><h3>ニュースの収集</h3><p>信頼できる情報源とフェイクニュース対策サイトから12,151件の記事を集めます。</p></li>
-          <li><h3>テキストの前処理</h3><p>文字を小文字に統一し、句読点、数字、ストップワードを取り除きます。</p></li>
-          <li><h3>数値への変換</h3><p>テキストをトークンに分割し、長さをそろえます。</p></li>
-          <li><h3>モデルの学習</h3><p>畳み込み層が単語の並びのパターンを捉え、ドロップアウトが過学習を抑えます。</p></li>
-          <li><h3>評価</h3><p>10分割交差検証により、データの分け方を変えながら学習とテストを10回繰り返します。</p></li>
+          <li><h3>データ収集</h3><p>信頼できる情報源とフェイクニュース対策サイトから12,151件の記事を収集しました。</p></li>
+          <li><h3>前処理</h3><p>テキストを小文字に統一し、句読点、数字、ストップワードを除去します。</p></li>
+          <li><h3>トークン化</h3><p>テキストをトークンに分割し、長さをそろえます。</p></li>
+          <li><h3>モデルの学習</h3><p>過学習を抑えるため、ドロップアウトを用いて1D-CNNを学習させます。</p></li>
+          <li><h3>評価</h3><p>10分割交差検証でモデルを評価します。</p></li>
         </ol>
         <p class="topic-paper-meta">出典： <a href="https://doi.org/10.22146/jnteti.v14i2.19050" target="_blank" rel="noreferrer">Deteksi Berita Hoaks Berbahasa Indonesia Menggunakan One-Dimensional Convolutional Neural Network</a></p>
       </section>
       <section aria-labelledby="results-heading">
-        <h2 id="results-heading">結果と解説</h2>
+        <h2 id="results-heading">研究結果</h2>
         <div class="topic-grid">
           <section class="topic-card topic-chart" aria-labelledby="c1-heading">
             <h3 id="c1-heading">ChatGPTに関するツイートの感情</h3>
@@ -307,8 +307,8 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
             <p class="topic-paper-meta topic-source">出典： <a href="https://www.semanticscholar.org/paper/4506384c47a66af20caa88277b9b20ccb2e849c9" target="_blank" rel="noreferrer">Combining Rule Based, Lexicon Based and Support Vector Machine for Improve Accuracy in Sentiment Analysis of ChatGPT Usage</a></p>
           </section>
           <section class="topic-card topic-chart" aria-labelledby="c2-heading">
-            <h3 id="c2-heading">研究で扱ったデータ</h3>
-            <p class="topic-paper-meta">各研究で処理したテキストの数。</p>
+            <h3 id="c2-heading">使用したデータの件数</h3>
+            <p class="topic-paper-meta">各研究で使用したテキストの数。</p>
             <table role="table" aria-labelledby="c2-heading">
               <tr role="row"><th scope="row" role="rowheader">ニュース記事（フェイクニュース）</th><td role="cell"><span class="bar-row"><span class="bar" style="width:100.0%"></span><span class="bar-value">12,151</span></span></td></tr>
               <tr role="row"><th scope="row" role="rowheader">歌詞（音楽推薦）</th><td role="cell"><span class="bar-row"><span class="bar" style="width:73.6%"></span><span class="bar-value">8,944</span></span></td></tr>
@@ -317,20 +317,20 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
             </table>
           </section>
           <section class="topic-card topic-notes is-wide" aria-labelledby="notes-heading">
-            <h3 id="notes-heading">補足と限界</h3>
+            <h3 id="notes-heading">補足</h3>
             <ul>
-              <li>ME-Netが通常のCNNに追加するパラメータは2.4%だけです。</li>
-              <li>Sisterアプリの否定的なレビューには、「hp」（携帯電話）や「absen」（出欠）がよく出てきます。</li>
-              <li>データもタスクも異なるため、研究間で正解率を直接比べることはできません。</li>
+              <li>ME-Netのパラメータ数は、通常のCNNより2.4%多いだけです。</li>
+              <li>「Sister for Student」の否定的なレビューでは、「hp」（携帯電話）や「absen」（出欠）という語が頻出します。</li>
+              <li>データとタスクが異なるため、研究間で正解率を直接比較することはできません。</li>
             </ul>
           </section>
           <section class="topic-card topic-terms is-wide" aria-labelledby="terms-heading">
-            <h3 id="terms-heading">用語</h3>
+            <h3 id="terms-heading">用語集</h3>
             <dl>
-              <div><dt>1D-CNN</dt><dd>小さな窓をテキストに沿って動かし、単語の並びのパターンを見つけるニューラルネットワーク。</dd></div>
-              <div><dt>IndoBERT</dt><dd>インドネシア語のテキストで学習し、文脈に応じて単語を捉える言語モデル。</dd></div>
-              <div><dt>TF-IDF</dt><dd>あるテキストに多く、ほかのテキストには少ない単語を重視する重みづけ。</dd></div>
-              <div><dt>Precision@k</dt><dd>上位k件の推薦のうち、実際に関連のあるものの割合。</dd></div>
+              <div><dt>1D-CNN</dt><dd>単語の並びのパターンを捉える1次元の畳み込みニューラルネットワーク。</dd></div>
+              <div><dt>IndoBERT</dt><dd>インドネシア語のテキストで学習した、BERTベースの言語モデル。</dd></div>
+              <div><dt>TF-IDF</dt><dd>ある文書での出現頻度と、ほかの文書での希少さに基づいて単語に重みをつける手法。</dd></div>
+              <div><dt>Precision@k</dt><dd>上位k件の推薦のうち、関連のあるものの割合。</dd></div>
             </dl>
           </section>
         </div>

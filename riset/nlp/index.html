@@ -238,7 +238,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       <header class="topic-hero">
         <div class="topic-hero-text">
           <h1>Natural Language Processing</h1>
-          <p class="topic-lead">Riset ini terutama mengolah teks berbahasa Indonesia, seperti berita, cuitan, ulasan aplikasi, dan lirik lagu.</p>
+          <p class="topic-lead">Penelitian NLP saya sebagian besar menggunakan data berbahasa Indonesia, seperti berita, cuitan, ulasan aplikasi, dan lirik lagu.</p>
         </div>
         <svg class="topic-art" viewBox="0 0 260 200" aria-hidden="true">
           <g stroke="rgba(255,255,255,.45)" stroke-width="2" fill="none">
@@ -265,40 +265,40 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       <div class="topic-grid">
         <section class="topic-card" aria-labelledby="s1-heading">
           <h2 id="s1-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.5v5.5c0 4.3-2.9 7.5-7 9-4.1-1.5-7-4.7-7-9V6z"/><path d="M9 12l2.2 2.2L15.2 10"/></svg></span>Deteksi hoaks berbahasa Indonesia</h2>
-          <p>Model 1D-CNN dilatih untuk membedakan berita valid dan hoaks. Akurasinya lebih tinggi daripada metode pembanding seperti CNN-BiLSTM, GRU, naïve Bayes, dan SVM.</p>
-          <p>Model berikutnya, ME-Net (preprint), menambahkan ciri bahasa seperti imbuhan. Temuan awal menunjukkan model ini lebih hemat data latih, tetapi akurasinya setara dengan penggabungan fitur biasa.</p>
+          <p>Model 1D-CNN digunakan untuk mengklasifikasikan berita valid dan berita hoaks. Akurasinya lebih tinggi dibandingkan CNN-BiLSTM, GRU, naïve Bayes, dan SVM.</p>
+          <p>Penelitian ini dilanjutkan dengan ME-Net (preprint), yang menggabungkan CNN dengan fitur linguistik seperti imbuhan. Hasil awal menunjukkan bahwa ME-Net lebih efisien dalam penggunaan data latih, sedangkan akurasinya setara dengan penggabungan fitur biasa.</p>
         </section>
         <section class="topic-card" aria-labelledby="s2-heading">
           <h2 id="s2-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M8 9h8M8 12.5h5"/></svg></span>Analisis sentimen</h2>
-          <p>Cuitan tentang ChatGPT dianalisis dengan gabungan aturan, leksikon, dan SVM. Sentimennya cenderung positif.</p>
-          <p>Ulasan aplikasi Sister for Student Universitas Jember dianalisis dengan Gaussian Naive Bayes, dengan akurasi 68%.</p>
+          <p>Sentimen cuitan tentang ChatGPT dianalisis dengan kombinasi metode rule-based, lexicon-based, dan SVM. Sebagian besar cuitan bersentimen positif atau netral.</p>
+          <p>Penelitian lain menganalisis ulasan aplikasi Sister for Student milik Universitas Jember menggunakan Gaussian Naive Bayes, dengan akurasi 68%.</p>
         </section>
         <section class="topic-card" aria-labelledby="s3-heading">
-          <h2 id="s3-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="17.5" r="2.5"/><circle cx="17" cy="15.5" r="2.5"/><path d="M9.5 17.5V6.5l10-2v11"/></svg></span>Rekomendasi musik dari lirik</h2>
-          <p>Sistem ini menggunakan TF-IDF dan IndoBERT untuk mencari lagu dengan tema serupa berdasarkan liriknya. Precision@k-nya antara 0,7965 dan 0,8371.</p>
+          <h2 id="s3-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="17.5" r="2.5"/><circle cx="17" cy="15.5" r="2.5"/><path d="M9.5 17.5V6.5l10-2v11"/></svg></span>Rekomendasi musik berdasarkan lirik</h2>
+          <p>Sistem rekomendasi ini menggunakan TF-IDF dan IndoBERT untuk mencari lagu dengan lirik yang bertema serupa. Nilai Precision@k yang diperoleh berkisar antara 0,7965 dan 0,8371.</p>
         </section>
         <section class="topic-card" aria-labelledby="s4-heading">
-          <h2 id="s4-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.3"/><path d="M15.8 14.2c2.4-.3 4.3 1.2 4.7 4.3"/></svg></span>Asisten virtual panduan skripsi</h2>
-          <p>Chatbot ini membantu mahasiswa memahami petunjuk teknis skripsi. Pada pengujian model, akurasinya 99,49% dan F1-score-nya 91%.</p>
+          <h2 id="s4-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.3"/><path d="M15.8 14.2c2.4-.3 4.3 1.2 4.7 4.3"/></svg></span>Asisten virtual pedoman skripsi</h2>
+          <p>Chatbot berbasis jaringan saraf tiruan ini menjawab pertanyaan mahasiswa tentang petunjuk teknis penulisan skripsi. Hasil pengujian menunjukkan akurasi 99,49% dan F1-score 91%.</p>
         </section>
       </div>
       <section class="topic-method" aria-labelledby="method-heading">
-        <h2 id="method-heading">Cara kerjanya: mendeteksi berita hoaks dengan 1D-CNN</h2>
+        <h2 id="method-heading">Tahapan penelitian: deteksi hoaks dengan 1D-CNN</h2>
         <ol class="topic-steps">
-          <li><h3>Kumpulkan berita</h3><p>12.151 artikel dari sumber tepercaya dan platform antihoaks.</p></li>
-          <li><h3>Bersihkan teks</h3><p>Huruf diseragamkan, lalu tanda baca, angka, dan kata umum (stopword) dihapus.</p></li>
-          <li><h3>Ubah menjadi angka</h3><p>Teks dipecah menjadi token dan disamakan panjangnya.</p></li>
-          <li><h3>Latih model</h3><p>Lapisan konvolusi mencari pola urutan kata, dan dropout mengurangi risiko overfitting.</p></li>
-          <li><h3>Uji</h3><p>10-fold cross-validation: sepuluh kali latih dan uji dengan pembagian data yang bergantian.</p></li>
+          <li><h3>Pengumpulan data</h3><p>Sebanyak 12.151 artikel dikumpulkan dari sumber tepercaya dan platform antihoaks.</p></li>
+          <li><h3>Prapemrosesan</h3><p>Teks diubah menjadi huruf kecil, lalu tanda baca, angka, dan stopword dihapus.</p></li>
+          <li><h3>Tokenisasi</h3><p>Teks dipecah menjadi token dan disamakan panjangnya.</p></li>
+          <li><h3>Pelatihan model</h3><p>Model 1D-CNN dilatih dengan dropout untuk mengurangi overfitting.</p></li>
+          <li><h3>Evaluasi</h3><p>Model dievaluasi dengan 10-fold cross-validation.</p></li>
         </ol>
         <p class="topic-paper-meta">Sumber: <a href="https://doi.org/10.22146/jnteti.v14i2.19050" target="_blank" rel="noreferrer">Deteksi Berita Hoaks Berbahasa Indonesia Menggunakan One-Dimensional Convolutional Neural Network</a></p>
       </section>
       <section aria-labelledby="results-heading">
-        <h2 id="results-heading">Hasil dan penjelasan</h2>
+        <h2 id="results-heading">Hasil penelitian</h2>
         <div class="topic-grid">
           <section class="topic-card topic-chart" aria-labelledby="c1-heading">
             <h3 id="c1-heading">Sentimen cuitan tentang ChatGPT</h3>
-            <p class="topic-paper-meta">Jumlah cuitan berbahasa Indonesia, dari total 1.728.</p>
+            <p class="topic-paper-meta">Jumlah cuitan berbahasa Indonesia dari total 1.728 data.</p>
             <table role="table" aria-labelledby="c1-heading">
               <tr role="row"><th scope="row" role="rowheader">Positif</th><td role="cell"><span class="bar-row"><span class="bar" style="width:100.0%"></span><span class="bar-value">739</span></span></td></tr>
               <tr role="row"><th scope="row" role="rowheader">Netral</th><td role="cell"><span class="bar-row"><span class="bar" style="width:81.7%"></span><span class="bar-value">604</span></span></td></tr>
@@ -307,8 +307,8 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
             <p class="topic-paper-meta topic-source">Sumber: <a href="https://www.semanticscholar.org/paper/4506384c47a66af20caa88277b9b20ccb2e849c9" target="_blank" rel="noreferrer">Combining Rule Based, Lexicon Based and Support Vector Machine for Improve Accuracy in Sentiment Analysis of ChatGPT Usage</a></p>
           </section>
           <section class="topic-card topic-chart" aria-labelledby="c2-heading">
-            <h3 id="c2-heading">Data di balik penelitian ini</h3>
-            <p class="topic-paper-meta">Jumlah teks yang diolah di tiap penelitian.</p>
+            <h3 id="c2-heading">Jumlah data yang digunakan</h3>
+            <p class="topic-paper-meta">Jumlah teks pada setiap penelitian.</p>
             <table role="table" aria-labelledby="c2-heading">
               <tr role="row"><th scope="row" role="rowheader">Artikel berita (hoaks)</th><td role="cell"><span class="bar-row"><span class="bar" style="width:100.0%"></span><span class="bar-value">12.151</span></span></td></tr>
               <tr role="row"><th scope="row" role="rowheader">Lirik lagu (musik)</th><td role="cell"><span class="bar-row"><span class="bar" style="width:73.6%"></span><span class="bar-value">8.944</span></span></td></tr>
@@ -317,20 +317,20 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
             </table>
           </section>
           <section class="topic-card topic-notes is-wide" aria-labelledby="notes-heading">
-            <h3 id="notes-heading">Catatan dan batasan</h3>
+            <h3 id="notes-heading">Catatan</h3>
             <ul>
-              <li>ME-Net hanya menambah 2,4% parameter pada CNN biasa.</li>
-              <li>Kata &quot;hp&quot; dan &quot;absen&quot; sering muncul dalam ulasan negatif aplikasi Sister.</li>
-              <li>Akurasi antarpenelitian tidak bisa dibandingkan langsung karena data dan tugasnya berbeda.</li>
+              <li>Jumlah parameter ME-Net hanya 2,4% lebih banyak daripada CNN biasa.</li>
+              <li>Kata &quot;hp&quot; dan &quot;absen&quot; sering muncul pada ulasan negatif aplikasi Sister for Student.</li>
+              <li>Nilai akurasi antarpenelitian tidak dapat dibandingkan secara langsung karena data dan tugasnya berbeda.</li>
             </ul>
           </section>
           <section class="topic-card topic-terms is-wide" aria-labelledby="terms-heading">
-            <h3 id="terms-heading">Istilah</h3>
+            <h3 id="terms-heading">Daftar istilah</h3>
             <dl>
-              <div><dt>1D-CNN</dt><dd>Jaringan saraf yang menggeser &quot;jendela&quot; kecil di sepanjang teks untuk menemukan pola urutan kata.</dd></div>
-              <div><dt>IndoBERT</dt><dd>Model bahasa yang dilatih dengan teks bahasa Indonesia dan memahami kata menurut konteksnya.</dd></div>
-              <div><dt>TF-IDF</dt><dd>Pembobotan yang menonjolkan kata yang sering muncul di satu teks, tetapi jarang di teks lain.</dd></div>
-              <div><dt>Precision@k</dt><dd>Bagian dari k rekomendasi teratas yang memang relevan.</dd></div>
+              <div><dt>1D-CNN</dt><dd>Jaringan saraf konvolusional satu dimensi yang mengenali pola pada urutan kata.</dd></div>
+              <div><dt>IndoBERT</dt><dd>Model bahasa berbasis BERT yang dilatih dengan teks bahasa Indonesia.</dd></div>
+              <div><dt>TF-IDF</dt><dd>Metode pembobotan kata berdasarkan frekuensinya dalam suatu dokumen dan kelangkaannya di dokumen lain.</dd></div>
+              <div><dt>Precision@k</dt><dd>Proporsi hasil yang relevan di antara k rekomendasi teratas.</dd></div>
             </dl>
           </section>
         </div>

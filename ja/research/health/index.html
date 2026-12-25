@@ -232,7 +232,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       <header class="topic-hero">
         <div class="topic-hero-text">
           <h1>医療・健康のためのAIとデータ分析</h1>
-          <p class="topic-lead">機械学習、データ分析、セマンティックウェブを用いて、病気の理解と医療分野の意思決定を支援する研究です。</p>
+          <p class="topic-lead">機械学習、データ分析、セマンティックウェブの医療分野への応用を扱うテーマです。主に疾患の分類と意思決定支援に取り組んでいます。</p>
         </div>
         <svg class="topic-art" viewBox="0 0 260 200" aria-hidden="true">
           <g stroke="rgba(255,255,255,.45)" stroke-width="2" fill="none">
@@ -259,38 +259,38 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       <div class="topic-grid">
         <section class="topic-card" aria-labelledby="s1-heading">
           <h2 id="s1-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.5v5.5c0 4.3-2.9 7.5-7 9-4.1-1.5-7-4.7-7-9V6z"/><path d="M9 12l2.2 2.2L15.2 10"/></svg></span>乳がんの分類</h2>
-          <p>Wisconsin Breast Cancerデータセットで、特徴を選ぶ3つの方法を比較しました。最も良かったのは、逐次特徴選択とランダムフォレストの組み合わせです。</p>
+          <p>Wisconsin Breast Cancerデータセットを用いて、3つの特徴選択手法を比較しました。逐次特徴選択とランダムフォレストの組み合わせが最も良い結果となりました。</p>
         </section>
         <section class="topic-card" aria-labelledby="s2-heading">
           <h2 id="s2-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>脳卒中のリスク要因</h2>
-          <p>脳卒中は、年齢、高血圧、心疾患、平均血糖値と有意に関係していました。BMIとの関係はより弱いものでした。</p>
+          <p>探索的データ分析により、脳卒中と年齢、高血圧、心疾患、平均血糖値との間に有意な関連が見られました。BMIとの関連は比較的弱いものでした。</p>
         </section>
         <section class="topic-card" aria-labelledby="s3-heading">
           <h2 id="s3-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><circle cx="19" cy="17" r="1.8"/><path d="M8.3 6.4l7.2.4M7.3 8.2l3.6 7.6M16.9 9.2l-3.8 6.6M14.5 18l2.7-.7"/></svg></span>心不全の意思決定支援</h2>
-          <p>文献レビュー（2018年）で、心不全の意思決定を支援するセマンティック手法を整理しました。修士論文（2019年）ではこれを発展させ、Semantic Bayesian Networkでうっ血性心不全を予測しました。</p>
+          <p>2018年に、心不全の意思決定支援に用いられるセマンティックウェブの手法について系統的文献レビューを行いました。修士論文（2019年）ではこのテーマを発展させ、Semantic Bayesian Networkによるうっ血性心不全の予測に取り組みました。</p>
         </section>
         <section class="topic-card" aria-labelledby="s4-heading">
-          <h2 id="s4-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-3M12 16V9M17 16V6"/><path d="M5 10l5-4 4 3 6-5"/></svg></span>COVID-19の「ニューノーマル」への準備状況</h2>
-          <p>2020年の研究で、インドネシアがニューノーマル期に移行する準備ができているかを評価しました。新規感染者数は予測より速く増えたため、政策の見直しを提言しました。</p>
+          <h2 id="s4-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-3M12 16V9M17 16V6"/><path d="M5 10l5-4 4 3 6-5"/></svg></span>COVID-19のニューノーマルへの準備状況</h2>
+          <p>2020年に、インドネシアのニューノーマル政策への準備状況を分析しました。新規感染者数の増加が予測を上回ったため、政策の見直しを提言しました。</p>
         </section>
       </div>
       <section class="topic-method" aria-labelledby="method-heading">
-        <h2 id="method-heading">研究の進め方：乳がんを分類する</h2>
+        <h2 id="method-heading">研究の手順：乳がんの分類</h2>
         <ol class="topic-steps">
-          <li><h3>データ</h3><p>Wisconsin Breast Cancerデータセットの569件、30属性を使います。</p></li>
-          <li><h3>特徴の選択</h3><p>逐次選択、カイ二乗、埋め込み型の3つの方法で、有用な属性を選びます。</p></li>
-          <li><h3>モデルの調整</h3><p>グリッドサーチで、ランダムフォレストの最適な設定を探します。</p></li>
-          <li><h3>テスト</h3><p>データ分割、交差検証、グリッドサーチを組み合わせた20通りの方法で評価します。</p></li>
-          <li><h3>比較</h3><p>最も良かったのは、逐次特徴選択で選んだ20の特徴を使う方法でした。</p></li>
+          <li><h3>データ</h3><p>Wisconsin Breast Cancerデータセット（569件、30属性）を使用しました。</p></li>
+          <li><h3>特徴選択</h3><p>逐次選択、カイ二乗、埋め込み型の3つの手法で特徴を選択します。</p></li>
+          <li><h3>モデルの調整</h3><p>グリッドサーチでランダムフォレストのパラメータを決定します。</p></li>
+          <li><h3>テスト</h3><p>データ分割、交差検証、グリッドサーチを組み合わせた20通りの条件で評価しました。</p></li>
+          <li><h3>結果</h3><p>逐次特徴選択による20の特徴を用いた条件が最も良い結果でした。</p></li>
         </ol>
         <p class="topic-paper-meta">出典： <a href="https://doi.org/10.31284/j.integer.2026.v11i1.7984" target="_blank" rel="noreferrer">Perbandingan Seleksi Fitur Sequential, Chi-Square, dan Embedded Pada Klasifikasi Penyakit Kanker Payudara Menggunakan Algoritma Random Forest</a></p>
       </section>
       <section aria-labelledby="results-heading">
-        <h2 id="results-heading">結果と解説</h2>
+        <h2 id="results-heading">研究結果</h2>
         <div class="topic-grid">
           <section class="topic-card topic-chart" aria-labelledby="c1-heading">
-            <h3 id="c1-heading">最も良かった乳がん分類モデルの結果</h3>
-            <p class="topic-paper-meta">20の特徴を用いたランダムフォレスト。目盛りは0〜100%。</p>
+            <h3 id="c1-heading">最良モデルの性能</h3>
+            <p class="topic-paper-meta">20の特徴を用いたランダムフォレスト。</p>
             <table role="table" aria-labelledby="c1-heading">
               <tr role="row"><th scope="row" role="rowheader">正解率 <span>全予測のうち正しいもの</span></th><td role="cell"><span class="bar-row"><span class="bar" style="width:97.4%"></span><span class="bar-value">97.37%</span></span></td></tr>
               <tr role="row"><th scope="row" role="rowheader">適合率 <span>陽性の予測のうち正しいもの</span></th><td role="cell"><span class="bar-row"><span class="bar" style="width:95.8%"></span><span class="bar-value">95.83%</span></span></td></tr>
@@ -300,20 +300,20 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
             <p class="topic-paper-meta topic-source">出典： <a href="https://doi.org/10.31284/j.integer.2026.v11i1.7984" target="_blank" rel="noreferrer">Perbandingan Seleksi Fitur Sequential, Chi-Square, dan Embedded Pada Klasifikasi Penyakit Kanker Payudara Menggunakan Algoritma Random Forest</a></p>
           </section>
           <section class="topic-card topic-notes" aria-labelledby="notes-heading">
-            <h3 id="notes-heading">補足と限界</h3>
+            <h3 id="notes-heading">補足</h3>
             <ul>
-              <li>乳がんのモデルは公開データセットで評価したものです。研究成果であり、診断ツールではありません。</li>
-              <li>脳卒中の分析が示すのは要因間の関連であり、因果関係ではありません。</li>
-              <li>心不全の予測には、主に患者情報、症状、血液検査、心電図が使われています（2018年のレビュー）。</li>
+              <li>乳がんの分類モデルは公開データセットで評価したもので、臨床診断を目的としたものではありません。</li>
+              <li>脳卒中の分析で見られた関連は、因果関係を示すものではありません。</li>
+              <li>2018年のレビューによると、心不全の予測には患者情報、症状、血液検査、心電図のデータがよく使われています。</li>
             </ul>
           </section>
           <section class="topic-card topic-terms is-wide" aria-labelledby="terms-heading">
-            <h3 id="terms-heading">用語</h3>
+            <h3 id="terms-heading">用語集</h3>
             <dl>
-              <div><dt>ランダムフォレスト</dt><dd>多数の決定木を組み合わせ、多数決で結論を出す手法。</dd></div>
-              <div><dt>特徴選択</dt><dd>有用な属性を選び、モデルを簡潔にして無関係なデータの影響を減らすこと。</dd></div>
-              <div><dt>オントロジー</dt><dd>概念とその関係を、コンピュータが扱える形で記述したもの。</dd></div>
-              <div><dt>ベイジアンネットワーク</dt><dd>わかっている症状や要因から、ある事象が起こる確率を計算するネットワーク。</dd></div>
+              <div><dt>ランダムフォレスト</dt><dd>多数の決定木を組み合わせ、多数決で結果を決める手法。</dd></div>
+              <div><dt>特徴選択</dt><dd>モデルに用いる有用な属性を選ぶ処理。</dd></div>
+              <div><dt>オントロジー</dt><dd>ある分野の概念とその関係を形式的に表現したもの。</dd></div>
+              <div><dt>ベイジアンネットワーク</dt><dd>変数間の依存関係を表す確率モデル。</dd></div>
             </dl>
           </section>
         </div>

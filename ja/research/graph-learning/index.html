@@ -231,7 +231,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       <header class="topic-hero">
         <div class="topic-hero-text">
           <h1>知識表現とグラフ学習</h1>
-          <p class="topic-lead">知識をどのようにグラフにまとめるべきか、モデルの学習に何が役立つのか。このテーマでは、サーベイ、実験、特定分野への応用に取り組んでいます。</p>
+          <p class="topic-lead">知識をグラフとして表現する方法と、グラフ上でのモデルの学習を扱うテーマです。手法のサーベイ、実験、複数の分野でのグラフモデリングに取り組んでいます。</p>
         </div>
         <svg class="topic-art" viewBox="0 0 260 200" aria-hidden="true">
           <g stroke="rgba(255,255,255,.45)" stroke-width="2" fill="none">
@@ -258,39 +258,39 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       <div class="topic-grid">
         <section class="topic-card" aria-labelledby="s1-heading">
           <h2 id="s1-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><circle cx="19" cy="17" r="1.8"/><path d="M8.3 6.4l7.2.4M7.3 8.2l3.6 7.6M16.9 9.2l-3.8 6.6M14.5 18l2.7-.7"/></svg></span>マルチモーダルな知識表現</h2>
-          <p>マルチモーダルナレッジグラフは、グラフの構造、テキスト、画像などを組み合わせたものです。このサーベイでは、手法を埋め込み、融合、アテンション、対照学習の4つに分類しました。</p>
-          <p>多くの手法は、質の低いデータでの検証を行っておらず、計算コストも報告していません。</p>
+          <p>マルチモーダルナレッジグラフは、グラフ構造にテキストや画像などのデータを組み合わせたものです。このサーベイでは、既存の手法を埋め込み、融合、アテンション、対照学習の4つに分類しました。</p>
+          <p>調査した手法の多くは、劣化したモダリティでの検証や計算コストの報告を行っていませんでした。</p>
         </section>
         <section class="topic-card" aria-labelledby="s2-heading">
           <h2 id="s2-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-3M12 16V9M17 16V6"/><path d="M5 10l5-4 4 3 6-5"/></svg></span>疎なグラフにおけるリンク予測</h2>
-          <p>伝統的な薬用植物のグラフで、ランダムな初期表現とMetaPath2Vecを比較しました。ランダムのほうが良い結果となり、単純なモデルが約4倍の規模のモデルと同等の性能を示しました。</p>
+          <p>伝統的な薬用植物のグラフを対象に、GraphSAGEの4種類の集約関数を用いて、ランダム初期化とMetaPath2Vecを比較しました。MRRはランダム初期化のほうが高く、sum集約は、はるかに少ないパラメータ数でLSTM集約と同等の性能を示しました。</p>
         </section>
         <section class="topic-card" aria-labelledby="s3-heading">
           <h2 id="s3-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>医療分野のナレッジグラフ</h2>
-          <p>この計量書誌分析では、医療分野におけるナレッジグラフの動向を整理し、今後の研究テーマを提案しました。</p>
+          <p>計量書誌分析により、医療分野におけるナレッジグラフ研究の動向を整理し、今後の研究テーマを提案しました。</p>
         </section>
         <section class="topic-card" aria-labelledby="s4-heading">
-          <h2 id="s4-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M6 9.5V19h12V9.5M3 19h18M10 19v-5h4v5"/></svg></span>マレー建築のグラフ化</h2>
-          <p>マレー建築のデジタル保存を支援するため、BIMソフトウェアの建物データ（IFC）をグラフデータベースに変換しました。</p>
+          <h2 id="s4-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M6 9.5V19h12V9.5M3 19h18M10 19v-5h4v5"/></svg></span>マレー建築のグラフデータベース</h2>
+          <p>マレー建築のデジタル保存を支援するため、BIMソフトウェアから出力したIFC形式の建物データをグラフデータベースとしてモデル化しました。</p>
         </section>
       </div>
       <section class="topic-method" aria-labelledby="method-heading">
-        <h2 id="method-heading">研究の進め方：薬用植物の効能を予測する</h2>
+        <h2 id="method-heading">研究の手順：薬用植物グラフにおけるリンク予測</h2>
         <ol class="topic-steps">
-          <li><h3>グラフ</h3><p>薬草99種と効能111種が、488の関係で結ばれています。</p></li>
-          <li><h3>データの分割</h3><p>関係の70%を学習、15%を検証、15%をテストに使います。</p></li>
-          <li><h3>初期化</h3><p>各点の初期表現を、ランダムに、またはMetaPath2Vecで作ります。</p></li>
-          <li><h3>集約</h3><p>GraphSAGEが、mean、sum、max-pooling、LSTMの4通りで隣接する点の情報をまとめます。</p></li>
-          <li><h3>評価</h3><p>DistMultで薬草と効能の組にスコアをつけます。各構成を5つのシードで繰り返します。</p></li>
+          <li><h3>データ</h3><p>薬草99種と効能111種、488の関係からなるグラフを使用しました。</p></li>
+          <li><h3>データの分割</h3><p>関係を学習用70%、検証用15%、テスト用15%に分割しました。</p></li>
+          <li><h3>初期化</h3><p>ノードの初期表現は、ランダムまたはMetaPath2Vecで生成しました。</p></li>
+          <li><h3>集約</h3><p>GraphSAGEの集約関数として、mean、sum、max-pooling、LSTMの4種類を比較しました。</p></li>
+          <li><h3>評価</h3><p>薬草と効能の組をDistMultでスコアリングし、各構成を5つのシードで実行しました。</p></li>
         </ol>
         <p class="topic-paper-meta">出典： <a href="https://doi.org/10.14710/jmasif.17.2.87838" target="_blank" rel="noreferrer">An Empirical Evaluation of MetaPath2Vec Initialization and GraphSAGE Aggregation for Link Prediction in Sparse Bipartite Knowledge Graphs</a></p>
       </section>
       <section aria-labelledby="results-heading">
-        <h2 id="results-heading">結果と解説</h2>
+        <h2 id="results-heading">研究結果</h2>
         <div class="topic-grid">
           <section class="topic-card topic-chart" aria-labelledby="c1-heading">
-            <h3 id="c1-heading">モデルの大きさ（パラメータ数）</h3>
-            <p class="topic-paper-meta">性能は同等ですが、LSTMのモデルは約4倍の大きさです。</p>
+            <h3 id="c1-heading">モデルのパラメータ数</h3>
+            <p class="topic-paper-meta">2つの集約関数の性能は同等でした。</p>
             <table role="table" aria-labelledby="c1-heading">
               <tr role="row"><th scope="row" role="rowheader">sum集約</th><td role="cell"><span class="bar-row"><span class="bar" style="width:25.9%"></span><span class="bar-value">46,528</span></span></td></tr>
               <tr role="row"><th scope="row" role="rowheader">LSTM集約</th><td role="cell"><span class="bar-row"><span class="bar bar-other" style="width:100.0%"></span><span class="bar-value">179,648</span></span></td></tr>
@@ -298,8 +298,8 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
             <p class="topic-paper-meta topic-source">出典： <a href="https://doi.org/10.14710/jmasif.17.2.87838" target="_blank" rel="noreferrer">An Empirical Evaluation of MetaPath2Vec Initialization and GraphSAGE Aggregation for Link Prediction in Sparse Bipartite Knowledge Graphs</a></p>
           </section>
           <section class="topic-card topic-chart" aria-labelledby="c2-heading">
-            <h3 id="c2-heading">マルチモーダル手法の報告内容</h3>
-            <p class="topic-paper-meta">サーベイ対象の手法数。</p>
+            <h3 id="c2-heading">マルチモーダル手法の評価状況</h3>
+            <p class="topic-paper-meta">サーベイの対象とした手法の数。</p>
             <table role="table" aria-labelledby="c2-heading">
               <tr role="row"><th scope="row" role="rowheader">対象とした全手法</th><td role="cell"><span class="bar-row"><span class="bar" style="width:100.0%"></span><span class="bar-value">194</span></span></td></tr>
               <tr role="row"><th scope="row" role="rowheader">計算コストを報告</th><td role="cell"><span class="bar-row"><span class="bar bar-other" style="width:36.1%"></span><span class="bar-value">70</span></span></td></tr>
@@ -308,20 +308,20 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
             <p class="topic-paper-meta topic-source">出典： <a href="https://doi.org/10.2139/ssrn.7782600" target="_blank" rel="noreferrer">Multimodal Knowledge Representation in Knowledge Graphs: Methods, Challenges, and Future Directions</a></p>
           </section>
           <section class="topic-card topic-notes is-wide" aria-labelledby="notes-heading">
-            <h3 id="notes-heading">補足と限界</h3>
+            <h3 id="notes-heading">補足</h3>
             <ul>
-              <li>MetaPath2Vecとmean集約の組み合わせは、学習データに最も過剰適合しやすい結果でした。</li>
-              <li>6層のモデルでは各点の表現がほぼ同じになりましたが、層を増やすほど性能が下がり続けたわけではありません。</li>
-              <li>マルチモーダルのサーベイで挙げた課題は、データの欠損、ノイズ、データの種類の偏り、意味の不整合、スケーラビリティの5つです。</li>
+              <li>学習データと検証データの性能差が最も大きかったのは、MetaPath2Vecとmean集約の組み合わせで、過学習の傾向が見られました。</li>
+              <li>6層のモデルでは過平滑化が見られましたが、層を増やすと必ず性能が下がるわけではありませんでした。</li>
+              <li>マルチモーダルのサーベイでは、モダリティの欠損、ノイズ、モダリティの不均衡、意味の不整合、スケーラビリティの5つを課題として挙げました。</li>
             </ul>
           </section>
           <section class="topic-card topic-terms is-wide" aria-labelledby="terms-heading">
-            <h3 id="terms-heading">用語</h3>
+            <h3 id="terms-heading">用語集</h3>
             <dl>
-              <div><dt>リンク予測</dt><dd>グラフにまだ記録されていない関係を推測すること。例えば、薬草の別の効能を予測します。</dd></div>
-              <div><dt>平均逆順位（MRR）</dt><dd>正解が予測リストのどれだけ上位にあるかを0から1で示す指標。大きいほど良い結果です。</dd></div>
-              <div><dt>モダリティ</dt><dd>テキスト、画像、グラフ構造などデータの種類。マルチモーダルは複数の種類を組み合わせることです。</dd></div>
-              <div><dt>過平滑化（oversmoothing）</dt><dd>グラフのモデルを深くしすぎると、すべての点の表現が似通ってしまう現象。</dd></div>
+              <div><dt>リンク予測</dt><dd>グラフに含まれていない関係を予測するタスク。例えば、薬草の別の効能を予測します。</dd></div>
+              <div><dt>平均逆順位（MRR）</dt><dd>0から1の値をとるランキングの評価指標。値が大きいほど、正解が上位に順位付けされています。</dd></div>
+              <div><dt>モダリティ</dt><dd>テキスト、画像、グラフ構造などのデータの種類。</dd></div>
+              <div><dt>過平滑化（oversmoothing）</dt><dd>GNNの層が多すぎるために、ノードの表現が互いに似通ってしまう現象。</dd></div>
             </dl>
           </section>
         </div>
@@ -336,7 +336,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
         </ol>
       </section>
       <section aria-labelledby="records-heading">
-        <h2 id="records-heading">研究助成と知的財産</h2>
+        <h2 id="records-heading">関連する研究助成と知的財産</h2>
         <div class="topic-grid">
           <div class="topic-card topic-records">
             <h3>研究助成</h3>

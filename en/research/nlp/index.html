@@ -238,7 +238,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       <header class="topic-hero">
         <div class="topic-hero-text">
           <h1>Natural Language Processing</h1>
-          <p class="topic-lead">This research mainly works with Indonesian text, such as news, tweets, app reviews and song lyrics.</p>
+          <p class="topic-lead">Most of my NLP research uses Indonesian-language data, such as news articles, tweets, app reviews and song lyrics.</p>
         </div>
         <svg class="topic-art" viewBox="0 0 260 200" aria-hidden="true">
           <g stroke="rgba(255,255,255,.45)" stroke-width="2" fill="none">
@@ -265,40 +265,40 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       <div class="topic-grid">
         <section class="topic-card" aria-labelledby="s1-heading">
           <h2 id="s1-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.5v5.5c0 4.3-2.9 7.5-7 9-4.1-1.5-7-4.7-7-9V6z"/><path d="M9 12l2.2 2.2L15.2 10"/></svg></span>Indonesian hoax detection</h2>
-          <p>A 1D-CNN was trained to tell valid news from hoaxes. It was more accurate than comparison methods such as CNN-BiLSTM, GRU, naïve Bayes and SVM.</p>
-          <p>The next model, ME-Net (preprint), adds linguistic features such as affixes. Early findings show that it needs less training data, but its accuracy only matches plain feature concatenation.</p>
+          <p>A 1D-CNN was used to classify news as valid or hoax. It achieved higher accuracy than CNN-BiLSTM, GRU, naïve Bayes and SVM.</p>
+          <p>This work continues with ME-Net (preprint), which combines a CNN with linguistic features such as affixes. Preliminary results show that ME-Net makes more efficient use of training data, while its accuracy is on par with plain feature concatenation.</p>
         </section>
         <section class="topic-card" aria-labelledby="s2-heading">
           <h2 id="s2-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M8 9h8M8 12.5h5"/></svg></span>Sentiment analysis</h2>
-          <p>Tweets about ChatGPT were analysed with a combination of rules, a lexicon and an SVM. Their sentiment tended to be positive.</p>
-          <p>Reviews of Universitas Jember's Sister for Student app were analysed with Gaussian Naive Bayes, at 68% accuracy.</p>
+          <p>The sentiment of tweets about ChatGPT was analysed using a combination of rule-based, lexicon-based and SVM methods. Most of the tweets were positive or neutral.</p>
+          <p>Another study analysed reviews of Universitas Jember's Sister for Student app using Gaussian Naive Bayes, with an accuracy of 68%.</p>
         </section>
         <section class="topic-card" aria-labelledby="s3-heading">
-          <h2 id="s3-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="17.5" r="2.5"/><circle cx="17" cy="15.5" r="2.5"/><path d="M9.5 17.5V6.5l10-2v11"/></svg></span>Music recommendation from lyrics</h2>
-          <p>The system uses TF-IDF and IndoBERT to find songs with similar themes from their lyrics. Its Precision@k ranges from 0.7965 to 0.8371.</p>
+          <h2 id="s3-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="17.5" r="2.5"/><circle cx="17" cy="15.5" r="2.5"/><path d="M9.5 17.5V6.5l10-2v11"/></svg></span>Lyrics-based music recommendation</h2>
+          <p>This recommender system uses TF-IDF and IndoBERT to find songs whose lyrics share similar themes. Precision@k ranged from 0.7965 to 0.8371.</p>
         </section>
         <section class="topic-card" aria-labelledby="s4-heading">
-          <h2 id="s4-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.3"/><path d="M15.8 14.2c2.4-.3 4.3 1.2 4.7 4.3"/></svg></span>A virtual assistant for thesis guidelines</h2>
-          <p>This chatbot helps students with the technical guidelines for their thesis. In testing, the model reached 99.49% accuracy and a 91% F1-score.</p>
+          <h2 id="s4-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.3"/><path d="M15.8 14.2c2.4-.3 4.3 1.2 4.7 4.3"/></svg></span>Virtual assistant for thesis guidelines</h2>
+          <p>This chatbot, based on an artificial neural network, answers students' questions about the technical guidelines for writing a thesis. It achieved 99.49% accuracy and an F1-score of 91% in testing.</p>
         </section>
       </div>
       <section class="topic-method" aria-labelledby="method-heading">
-        <h2 id="method-heading">How it works: detecting hoax news with a 1D-CNN</h2>
+        <h2 id="method-heading">Method: hoax detection with a 1D-CNN</h2>
         <ol class="topic-steps">
-          <li><h3>Collect news</h3><p>12,151 articles from trusted sources and anti-hoax platforms.</p></li>
-          <li><h3>Clean the text</h3><p>Letters are lower-cased, and punctuation, digits and stopwords are removed.</p></li>
-          <li><h3>Turn it into numbers</h3><p>The text is split into tokens and padded to equal length.</p></li>
-          <li><h3>Train the model</h3><p>Convolution layers look for patterns in word sequences, and dropout lowers the risk of overfitting.</p></li>
-          <li><h3>Test</h3><p>10-fold cross-validation: ten rounds of training and testing on rotating splits of the data.</p></li>
+          <li><h3>Data collection</h3><p>A total of 12,151 articles were collected from trusted sources and anti-hoax platforms.</p></li>
+          <li><h3>Preprocessing</h3><p>The text is lower-cased, and punctuation, digits and stopwords are removed.</p></li>
+          <li><h3>Tokenisation</h3><p>The text is split into tokens and padded to the same length.</p></li>
+          <li><h3>Model training</h3><p>The 1D-CNN is trained with dropout to reduce overfitting.</p></li>
+          <li><h3>Evaluation</h3><p>The model is evaluated with 10-fold cross-validation.</p></li>
         </ol>
         <p class="topic-paper-meta">Source: <a href="https://doi.org/10.22146/jnteti.v14i2.19050" target="_blank" rel="noreferrer">Deteksi Berita Hoaks Berbahasa Indonesia Menggunakan One-Dimensional Convolutional Neural Network</a></p>
       </section>
       <section aria-labelledby="results-heading">
-        <h2 id="results-heading">Results and explanations</h2>
+        <h2 id="results-heading">Results</h2>
         <div class="topic-grid">
           <section class="topic-card topic-chart" aria-labelledby="c1-heading">
             <h3 id="c1-heading">Sentiment of tweets about ChatGPT</h3>
-            <p class="topic-paper-meta">Number of Indonesian tweets, out of 1,728.</p>
+            <p class="topic-paper-meta">Number of Indonesian tweets out of 1,728.</p>
             <table role="table" aria-labelledby="c1-heading">
               <tr role="row"><th scope="row" role="rowheader">Positive</th><td role="cell"><span class="bar-row"><span class="bar" style="width:100.0%"></span><span class="bar-value">739</span></span></td></tr>
               <tr role="row"><th scope="row" role="rowheader">Neutral</th><td role="cell"><span class="bar-row"><span class="bar" style="width:81.7%"></span><span class="bar-value">604</span></span></td></tr>
@@ -307,8 +307,8 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
             <p class="topic-paper-meta topic-source">Source: <a href="https://www.semanticscholar.org/paper/4506384c47a66af20caa88277b9b20ccb2e849c9" target="_blank" rel="noreferrer">Combining Rule Based, Lexicon Based and Support Vector Machine for Improve Accuracy in Sentiment Analysis of ChatGPT Usage</a></p>
           </section>
           <section class="topic-card topic-chart" aria-labelledby="c2-heading">
-            <h3 id="c2-heading">The data behind these studies</h3>
-            <p class="topic-paper-meta">Number of texts processed in each study.</p>
+            <h3 id="c2-heading">Size of the datasets</h3>
+            <p class="topic-paper-meta">Number of texts used in each study.</p>
             <table role="table" aria-labelledby="c2-heading">
               <tr role="row"><th scope="row" role="rowheader">News articles (hoaxes)</th><td role="cell"><span class="bar-row"><span class="bar" style="width:100.0%"></span><span class="bar-value">12,151</span></span></td></tr>
               <tr role="row"><th scope="row" role="rowheader">Song lyrics (music)</th><td role="cell"><span class="bar-row"><span class="bar" style="width:73.6%"></span><span class="bar-value">8,944</span></span></td></tr>
@@ -317,20 +317,20 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
             </table>
           </section>
           <section class="topic-card topic-notes is-wide" aria-labelledby="notes-heading">
-            <h3 id="notes-heading">Notes and limits</h3>
+            <h3 id="notes-heading">Notes</h3>
             <ul>
-              <li>ME-Net adds only 2.4% more parameters to a plain CNN.</li>
-              <li>The words &quot;hp&quot; (phone) and &quot;absen&quot; (attendance) are frequent in negative reviews of the Sister app.</li>
-              <li>Accuracy cannot be compared directly between these studies, because the data and tasks differ.</li>
+              <li>ME-Net has only 2.4% more parameters than a plain CNN.</li>
+              <li>The words &quot;hp&quot; (phone) and &quot;absen&quot; (attendance) often appear in negative reviews of the Sister for Student app.</li>
+              <li>Accuracy values are not directly comparable across these studies because the data and tasks differ.</li>
             </ul>
           </section>
           <section class="topic-card topic-terms is-wide" aria-labelledby="terms-heading">
-            <h3 id="terms-heading">Terms</h3>
+            <h3 id="terms-heading">Glossary</h3>
             <dl>
-              <div><dt>1D-CNN</dt><dd>A neural network that slides a small window along the text to find patterns in word order.</dd></div>
-              <div><dt>IndoBERT</dt><dd>A language model trained on Indonesian text that reads words in context.</dd></div>
-              <div><dt>TF-IDF</dt><dd>A weighting that highlights words frequent in one text but rare in the others.</dd></div>
-              <div><dt>Precision@k</dt><dd>The share of the top k recommendations that are actually relevant.</dd></div>
+              <div><dt>1D-CNN</dt><dd>A one-dimensional convolutional neural network that recognises patterns in word sequences.</dd></div>
+              <div><dt>IndoBERT</dt><dd>A BERT-based language model trained on Indonesian text.</dd></div>
+              <div><dt>TF-IDF</dt><dd>A word-weighting method based on how frequent a word is in one document and how rare it is in others.</dd></div>
+              <div><dt>Precision@k</dt><dd>The proportion of relevant items among the top k recommendations.</dd></div>
             </dl>
           </section>
         </div>

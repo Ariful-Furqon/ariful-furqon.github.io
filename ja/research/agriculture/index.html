@@ -267,7 +267,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       <header class="topic-hero">
         <div class="topic-hero-text">
           <h1>農業のためのナレッジグラフとAI</h1>
-          <p class="topic-lead">ナレッジグラフとグラフニューラルネットワーク（GNN）を使って、インドネシアの農家による病害虫の識別と収穫量の予測を支援する研究です。</p>
+          <p class="topic-lead">ナレッジグラフとグラフニューラルネットワーク（GNN）の農業への応用を研究しています。主な対象は、インドネシアにおける作物の病害虫診断と収穫量予測です。</p>
         </div>
         <svg class="topic-art" viewBox="0 0 260 200" aria-hidden="true">
           <g stroke="rgba(255,255,255,.45)" stroke-width="2" fill="none">
@@ -293,42 +293,42 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       </section>
       <div class="topic-grid">
         <section class="topic-card" aria-labelledby="s1-heading">
-          <h2 id="s1-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z"/><path d="M5 19l8-8"/></svg></span>作物の病害虫の診断</h2>
-          <p>イネについては、病害虫のナレッジグラフを作り、それを「RiceDKG」へと発展させました。LSTMを使い、症状のパターンから病気を診断するエキスパートシステムです。</p>
-          <p>カカオについては、CNNとGNNを組み合わせ、葉の写真からVSD（vascular streak dieback）を識別します。バナナについては、ルールベースのエキスパートシステムで10種類の病害虫と37の症状を扱っています。</p>
+          <h2 id="s1-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z"/><path d="M5 19l8-8"/></svg></span>作物の病害虫診断</h2>
+          <p>イネについては、まず病害虫のナレッジグラフを構築し、それをもとにエキスパートシステム「RiceDKG」を開発しました。LSTMを用いて、症状から病気を診断します。</p>
+          <p>カカオについては、CNNとGNNを組み合わせ、葉の画像からVSD（vascular streak dieback）を検出する手法を提案しました。バナナについては、前向き推論と確信度を用いて、10種類の病害虫と37の症状を扱うエキスパートシステムを開発しました。</p>
         </section>
         <section class="topic-card" aria-labelledby="s2-heading">
           <h2 id="s2-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-3M12 16V9M17 16V6"/><path d="M5 10l5-4 4 3 6-5"/></svg></span>収穫量の予測</h2>
-          <p>Agri-GNNは、データをグラフとして扱い、インドネシアの年間コメ収量を予測します。予測の不確実性も推定します。</p>
-          <p>20件の研究を対象としたレビューでは、リモートセンシングデータを用いた収量予測で、深層学習とハイブリッドモデルの利用が増えていることを示しました。</p>
+          <p>Agri-GNNは、インドネシアの年間コメ収量を予測するグラフベースのモデルで、予測の不確実性も推定します。</p>
+          <p>また、リモートセンシングデータを用いた収量予測に関する20件の研究を系統的にレビューし、深層学習とハイブリッドモデルが主流になりつつあることを示しました。</p>
         </section>
         <section class="topic-card" aria-labelledby="s3-heading">
           <h2 id="s3-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><circle cx="19" cy="17" r="1.8"/><path d="M8.3 6.4l7.2.4M7.3 8.2l3.6 7.6M16.9 9.2l-3.8 6.6M14.5 18l2.7-.7"/></svg></span>小規模ナレッジグラフにおけるグラフ学習</h2>
-          <p>特定分野のナレッジグラフは、たいてい小規模でつながりも少なめです。薬用植物のグラフでは、複雑なモデルが必ずしも良い結果を出すわけではないことがわかりました。</p>
-          <p>現在は、マルチモーダルナレッジグラフも研究しています。</p>
+          <p>特定分野のナレッジグラフは、一般に小規模で疎です。薬用植物のグラフを用いた実験では、複雑なモデルが必ずしも高い性能を示すわけではないことを確認しました。</p>
+          <p>現在は、ナレッジグラフにおけるマルチモーダルな知識表現の研究も進めています。</p>
         </section>
         <section class="topic-card" aria-labelledby="s4-heading">
-          <h2 id="s4-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.3"/><path d="M15.8 14.2c2.4-.3 4.3 1.2 4.7 4.3"/></svg></span>研究から現場へ</h2>
-          <p>ジェンベル県スコレジョ村で、アプリ「GermasTani」を開発し、農家を支援しました。この活動から「デジタル農家グループ」が生まれ、高齢の農家も含めてデジタルリテラシーが向上しました。</p>
+          <h2 id="s4-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.3"/><path d="M15.8 14.2c2.4-.3 4.3 1.2 4.7 4.3"/></svg></span>農家への支援活動</h2>
+          <p>ジェンベル県スコレジョ村の農家向けにアプリ「GermasTani」を開発し、あわせて支援活動を行いました。その結果、「デジタル農家グループ」が結成され、高齢の農家を含めてデジタルリテラシーが向上しました。</p>
         </section>
       </div>
       <section class="topic-method" aria-labelledby="method-heading">
-        <h2 id="method-heading">研究の進め方：カカオの葉の写真からVSDを識別する</h2>
+        <h2 id="method-heading">研究の手順：カカオの葉の画像によるVSDの検出</h2>
         <ol class="topic-steps">
-          <li><h3>葉の写真</h3><p>ジェンベル県のカカオ農園で、実際の栽培環境のまま1,000枚を撮影しました。</p></li>
-          <li><h3>CNNで局所的な特徴を抽出</h3><p>CNNが、病斑など葉の表面の細かなパターンを捉えます。</p></li>
-          <li><h3>特徴をグラフに変換</h3><p>葉の各部分を結びつけ、位置関係も表現します。</p></li>
-          <li><h3>GNNで全体のパターンを把握</h3><p>メッセージパッシングにより、葉脈の乱れなど葉全体に広がる症状を捉えます。</p></li>
-          <li><h3>判定</h3><p>健康な葉か、VSDに感染した葉かを分類します。</p></li>
+          <li><h3>画像の収集</h3><p>ジェンベル県のカカオ農園で葉の画像を1,000枚撮影しました。</p></li>
+          <li><h3>特徴抽出</h3><p>CNNで、病斑など葉の表面の局所的な特徴を抽出します。</p></li>
+          <li><h3>グラフの構築</h3><p>葉の各部分の特徴を結びつけ、グラフを構築します。</p></li>
+          <li><h3>GNNによる処理</h3><p>葉脈の乱れなど、葉全体に広がる症状をGNNで学習します。</p></li>
+          <li><h3>分類</h3><p>健康な葉とVSDに感染した葉に分類します。</p></li>
         </ol>
         <p class="topic-paper-meta">出典： <a href="https://doi.org/10.11591/ijeecs.v42.i1.pp194-204" target="_blank" rel="noreferrer">A Graph Neural Network Framework for Vascular Streak Dieback Recognition</a></p>
       </section>
       <section aria-labelledby="results-heading">
-        <h2 id="results-heading">結果と解説</h2>
+        <h2 id="results-heading">研究結果</h2>
         <div class="topic-grid">
           <section class="topic-card topic-chart" aria-labelledby="c1-heading">
-            <h3 id="c1-heading">コメ収量予測の誤差（RMSE）</h3>
-            <p class="topic-paper-meta">棒が短いほど誤差が小さいことを示します。</p>
+            <h3 id="c1-heading">コメ収量予測のRMSE</h3>
+            <p class="topic-paper-meta">値が小さいほど予測精度が高いことを示します。</p>
             <table role="table" aria-labelledby="c1-heading">
               <tr role="row"><th scope="row" role="rowheader">Agri-GNN</th><td role="cell"><span class="bar-row"><span class="bar" style="width:54.2%"></span><span class="bar-value">0.314</span></span></td></tr>
               <tr role="row"><th scope="row" role="rowheader">線形回帰</th><td role="cell"><span class="bar-row"><span class="bar bar-other" style="width:86.0%"></span><span class="bar-value">0.498</span></span></td></tr>
@@ -337,20 +337,20 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
             <p class="topic-paper-meta topic-source">出典： <a href="https://doi.org/10.1109/ICoMMS66553.2025.11200184" target="_blank" rel="noreferrer">Indonesia Rice Yields Forecasting Using Agri-Graph Neural Network</a></p>
           </section>
           <section class="topic-card topic-notes" aria-labelledby="notes-heading">
-            <h3 id="notes-heading">補足と限界</h3>
+            <h3 id="notes-heading">補足</h3>
             <ul>
-              <li>RiceDKGの評価は25件だけなので、より多くのデータで精度を確かめる必要があります。</li>
-              <li>VSDの識別では、健康な葉でも感染した葉でも、適合率と再現率のバランスが取れています。</li>
-              <li>2023年の調査時点では、GermasTaniはまだ試作段階でした。</li>
+              <li>RiceDKGの評価は25件にとどまっており、より多くのデータによる検証が必要です。</li>
+              <li>VSD検出の適合率と再現率は、健康な葉と感染した葉で同程度でした。</li>
+              <li>GermasTaniは、2023年の調査時点では試作段階でした。</li>
             </ul>
           </section>
           <section class="topic-card topic-terms is-wide" aria-labelledby="terms-heading">
-            <h3 id="terms-heading">用語</h3>
+            <h3 id="terms-heading">用語集</h3>
             <dl>
-              <div><dt>ナレッジグラフ</dt><dd>知識をネットワークとして表したもの。点は病害虫や症状などの対象を、線はその関係を表します。</dd></div>
-              <div><dt>グラフニューラルネットワーク（GNN）</dt><dd>個々のデータだけでなく、点とその周囲のつながりから学習するニューラルネットワーク。</dd></div>
-              <div><dt>VSD（vascular streak dieback）</dt><dd>東南アジアで大きな被害をもたらすカカオの病気。初期症状は目立ちにくく、葉全体に散らばって現れます。</dd></div>
-              <div><dt>RMSE</dt><dd>予測誤差の平均的な大きさを示す指標。小さいほど良い結果です。</dd></div>
+              <div><dt>ナレッジグラフ</dt><dd>知識をグラフで表現したもの。ノードは病害虫や症状などの対象を、エッジは対象間の関係を表します。</dd></div>
+              <div><dt>グラフニューラルネットワーク（GNN）</dt><dd>グラフデータを扱うニューラルネットワーク。各ノードとその隣接ノードの情報を利用します。</dd></div>
+              <div><dt>VSD（vascular streak dieback）</dt><dd>東南アジアで広く発生しているカカオの病気。初期症状は見分けにくいことがあります。</dd></div>
+              <div><dt>RMSE</dt><dd>二乗平均平方根誤差。予測誤差の大きさを示し、値が小さいほど良い結果です。</dd></div>
             </dl>
           </section>
         </div>
@@ -371,7 +371,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
         </ol>
       </section>
       <section aria-labelledby="records-heading">
-        <h2 id="records-heading">研究助成と知的財産</h2>
+        <h2 id="records-heading">関連する研究助成と知的財産</h2>
         <div class="topic-grid">
           <div class="topic-card topic-records">
             <h3>研究助成</h3>
