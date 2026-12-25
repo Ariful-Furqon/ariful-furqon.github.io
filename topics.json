@@ -1,5 +1,5 @@
 {
-  "_comment": "Research topic pages, built by tools/build.py into one page per language. Text is plain (no HTML); papers are links exactly as they appear in index.html's publication list, newest first. about: topics with their Wikidata items, for the page's JSON-LD. Each section has an icon (a key of TOPIC_ICONS in tools/build.py); stats are the key numbers shown under the title. method describes one study step by step (method_paper is its link). charts are bars: values, unit, max and paper (its link, or null when the bars come from several papers) are shared, the words are per language, main lists the bars in the strong colour. notes and terms close the page. index.themes also gives the topic cards on the home page. \"index\" is the list of all topics (/riset/): each theme names its topic, and takes its papers from it. \"graph\" is the publication graph: each group is a topic page (\"topic\"), extra papers, or both; the \"rest\" group takes every publication no other group lists. aliases joins spellings of one co-author.",
+  "_comment": "Research topic pages, built by tools/build.py into one page per language. Text is plain (no HTML); papers are links exactly as they appear in index.html's publication list, newest first. about: topics with their Wikidata items, for the page's JSON-LD. Each section has an icon (a key of TOPIC_ICONS in tools/build.py); stats are the key numbers shown under the title. method describes one study step by step (method_paper is its link). charts are bars: values, unit, max and paper (its link, or null when the bars come from several papers) are shared, the words are per language, main lists the bars in the strong colour. notes and terms close the page. index.themes also gives the topic cards on the home page. \"index\" is the list of all topics (/riset/): each theme names its topic, and takes its papers from it; index.applications labels papers by the field they are applied in. \"moved\" lists the addresses of topics that no longer exist; each becomes a page that leads to the topic in \"to\". \"graph\" is the publication graph: each group is a topic page (\"topic\"), extra papers, or both; the \"rest\" group takes every publication no other group lists. aliases joins spellings of one co-author.",
   "index": {
     "paths": {
       "id": "riset/",
@@ -9,7 +9,7 @@
     "id": {
       "title": "Topik Riset",
       "meta_title": "Topik Riset — Muhammad Ariful Furqon",
-      "description": "Daftar topik riset Muhammad Ariful Furqon: knowledge graph, AI untuk pertanian dan kesehatan, NLP bahasa Indonesia, peramalan deret waktu, dan game.",
+      "description": "Topik riset Muhammad Ariful Furqon: knowledge graph, NLP bahasa Indonesia, machine learning, peramalan deret waktu, dan game.",
       "lead": "Penelitian saya berfokus pada knowledge graph dan penerapannya di bidang pertanian. Selain itu, saya juga meneliti beberapa topik lain di bidang kecerdasan buatan dan analisis data.",
       "back": "← Kembali ke profil",
       "topic_back": "← Semua topik riset",
@@ -24,14 +24,15 @@
       "notes_h": "Catatan",
       "terms_h": "Daftar istilah",
       "og_alt": "Kartu pratinjau halaman {title}, Muhammad Ariful Furqon",
-      "og_lead": "Knowledge graph, AI untuk pertanian dan kesehatan, NLP bahasa Indonesia, peramalan, dan game.",
+      "og_lead": "Knowledge graph, NLP, machine learning, peramalan, dan game.",
       "focus": "Fokus utama",
-      "records_h": "Hibah dan kekayaan intelektual terkait"
+      "records_h": "Hibah dan kekayaan intelektual terkait",
+      "applied": "Penerapan: {names}"
     },
     "en": {
       "title": "Research Topics",
       "meta_title": "Research Topics — Muhammad Ariful Furqon",
-      "description": "Research topics of Muhammad Ariful Furqon: knowledge graphs, AI for agriculture and health, Indonesian NLP, time-series forecasting, and games.",
+      "description": "Research topics of Muhammad Ariful Furqon: knowledge graphs, Indonesian NLP, machine learning, time-series forecasting, and games.",
       "lead": "My research focuses on knowledge graphs and their applications in agriculture. I also work on several other topics in artificial intelligence and data analysis.",
       "back": "← Back to profile",
       "topic_back": "← All research topics",
@@ -46,14 +47,15 @@
       "notes_h": "Notes",
       "terms_h": "Glossary",
       "og_alt": "Preview card for the page {title}, Muhammad Ariful Furqon",
-      "og_lead": "Knowledge graphs, AI for agriculture and health, Indonesian NLP, forecasting, and games.",
+      "og_lead": "Knowledge graphs, NLP, machine learning, forecasting, and games.",
       "focus": "Main focus",
-      "records_h": "Related grants and intellectual property"
+      "records_h": "Related grants and intellectual property",
+      "applied": "Application: {names}"
     },
     "ja": {
       "title": "研究テーマ",
       "meta_title": "研究テーマ — Muhammad Ariful Furqon",
-      "description": "Muhammad Ariful Furqonの研究テーマ一覧：ナレッジグラフ、農業・医療のためのAI、インドネシア語の自然言語処理、時系列予測、ゲーム開発。",
+      "description": "Muhammad Ariful Furqonの研究テーマ一覧：ナレッジグラフ、インドネシア語の自然言語処理、機械学習、時系列予測、ゲーム開発。",
       "lead": "ナレッジグラフとその農業への応用を中心に研究しています。このほか、人工知能やデータ分析に関するテーマにも取り組んでいます。",
       "back": "← プロフィールに戻る",
       "topic_back": "← 研究テーマ一覧",
@@ -68,39 +70,25 @@
       "notes_h": "補足",
       "terms_h": "用語集",
       "og_alt": "「{title}」のページのプレビュー画像（Muhammad Ariful Furqon）",
-      "og_lead": "ナレッジグラフ、農業・医療のためのAI、インドネシア語の自然言語処理、時系列予測、ゲーム開発。",
+      "og_lead": "ナレッジグラフ、自然言語処理、機械学習、時系列予測、ゲーム開発。",
       "focus": "主な研究",
-      "records_h": "関連する研究助成と知的財産"
+      "records_h": "関連する研究助成と知的財産",
+      "applied": "応用分野：{names}"
     },
     "themes": [
       {
-        "topic": "agriculture",
+        "topic": "knowledge_graph",
         "id": {
-          "h": "Knowledge Graph dan AI untuk Pertanian",
-          "p": "Diagnosis hama dan penyakit tanaman padi, kakao, dan pisang, peramalan hasil panen, serta pengabdian kepada petani di Jember."
+          "h": "Knowledge Graph dan Representasi Pengetahuan",
+          "p": "Pembangunan knowledge graph, graph neural network, dan sistem pakar, terutama untuk diagnosis penyakit tanaman dan peramalan hasil panen."
         },
         "en": {
-          "h": "Knowledge Graphs and AI for Agriculture",
-          "p": "Pest and disease diagnosis for rice, cocoa and bananas, crop yield forecasting, and community service with farmers in Jember."
+          "h": "Knowledge Graphs and Knowledge Representation",
+          "p": "Knowledge graph construction, graph neural networks and expert systems, mainly for plant disease diagnosis and crop yield forecasting."
         },
         "ja": {
-          "h": "農業のためのナレッジグラフとAI",
-          "p": "イネ・カカオ・バナナの病害虫診断、収穫量の予測、ジェンベルの農家への支援活動。"
-        }
-      },
-      {
-        "topic": "graph_learning",
-        "id": {
-          "h": "Representasi Pengetahuan dan Graph Learning",
-          "p": "Representasi pengetahuan multimodal, link prediction pada knowledge graph yang sparse, serta pemodelan graf untuk bidang kesehatan dan arsitektur Melayu."
-        },
-        "en": {
-          "h": "Knowledge Representation and Graph Learning",
-          "p": "Multimodal knowledge representation, link prediction in sparse knowledge graphs, and graph modelling for healthcare and Malay architecture."
-        },
-        "ja": {
-          "h": "知識表現とグラフ学習",
-          "p": "マルチモーダルな知識表現、疎なナレッジグラフにおけるリンク予測、医療分野やマレー建築を対象としたグラフモデリング。"
+          "h": "ナレッジグラフと知識表現",
+          "p": "ナレッジグラフの構築、グラフニューラルネットワーク、エキスパートシステム。主に作物の病害診断と収穫量予測に応用。"
         }
       },
       {
@@ -119,6 +107,21 @@
         }
       },
       {
+        "topic": "machine_learning",
+        "id": {
+          "h": "Machine Learning dan Analisis Data",
+          "p": "Klasifikasi kanker payudara, prediksi cacat perangkat lunak, serta analisis data stroke, COVID-19, hasil panen, dan UMKM."
+        },
+        "en": {
+          "h": "Machine Learning and Data Analysis",
+          "p": "Breast cancer classification, software defect prediction, and analysis of stroke, COVID-19, crop yield and small business data."
+        },
+        "ja": {
+          "h": "機械学習とデータ分析",
+          "p": "乳がんの分類、ソフトウェア欠陥の予測、脳卒中、COVID-19、収穫量、中小企業に関するデータ分析。"
+        }
+      },
+      {
         "topic": "forecasting",
         "id": {
           "h": "Peramalan Deret Waktu",
@@ -131,21 +134,6 @@
         "ja": {
           "h": "時系列予測",
           "p": "ファジィ時系列、ARIMA、Holt-Winters法、ニューラルネットワークなどを用いた、食品価格、インフレ率、売上、観光客数、結核症例数の予測。"
-        }
-      },
-      {
-        "topic": "health",
-        "id": {
-          "h": "AI dan Analisis Data untuk Kesehatan",
-          "p": "Klasifikasi kanker payudara, analisis data stroke dan COVID-19, serta sistem pendukung keputusan gagal jantung berbasis web semantik."
-        },
-        "en": {
-          "h": "AI and Data Analysis for Health",
-          "p": "Classifying breast cancer, analysing stroke and COVID-19 data, and decision support for heart failure based on the semantic web."
-        },
-        "ja": {
-          "h": "医療・健康のためのAIとデータ分析",
-          "p": "乳がんの分類、脳卒中やCOVID-19のデータ分析、セマンティックウェブに基づく心不全の意思決定支援システム。"
         }
       },
       {
@@ -163,14 +151,71 @@
           "p": "小学生や職業高校生向けの教育ゲーム、フローチャート型のビジュアルプログラミングゲーム、有限状態機械によるキャラクター（NPC）の行動制御。"
         }
       }
+    ],
+    "applications": [
+      {
+        "id": "pertanian",
+        "en": "agriculture",
+        "ja": "農業",
+        "papers": [
+          "https://doi.org/10.37595/mediainfo.v25i2.496",
+          "https://doi.org/10.11591/ijeecs.v42.i1.pp194-204",
+          "https://doi.org/10.55043/jaast.v10i1.332",
+          "https://doi.org/10.35143/jiter-pm.v3i4.6839",
+          "https://doi.org/10.1109/ICoMMS66553.2025.11200184",
+          "https://www.semanticscholar.org/paper/302211a4ff65d28382dd99a4b9963a6ed5bf997c",
+          "http://article.sapub.org/10.5923.j.ijaf.20231301.02.html",
+          "https://ijair.id/index.php/ijair/article/view/1022"
+        ]
+      },
+      {
+        "id": "kesehatan",
+        "en": "healthcare",
+        "ja": "医療・健康",
+        "papers": [
+          "https://doi.org/10.31284/j.integer.2026.v11i1.7984",
+          "https://doi.org/10.35143/jkt.v10i1.6307",
+          "https://doi.org/10.35143/jkt.v8i1.5373",
+          "https://doi.org/10.48550/arxiv.2011.07679",
+          "https://doi.org/10.1109/ICOVET50258.2020.9229889",
+          "https://doi.org/10.13140/RG.2.2.29186.71363",
+          "https://doi.org/10.1109/ICITISEE.2018.8720984"
+        ]
+      }
     ]
   },
-  "agriculture": {
-    "icon": "leaf",
+  "moved": {
+    "agriculture": {
+      "to": "knowledge_graph",
+      "paths": {
+        "id": "riset/pertanian/",
+        "en": "en/research/agriculture/",
+        "ja": "ja/research/agriculture/"
+      }
+    },
+    "graph_learning": {
+      "to": "knowledge_graph",
+      "paths": {
+        "id": "riset/graph-learning/",
+        "en": "en/research/graph-learning/",
+        "ja": "ja/research/graph-learning/"
+      }
+    },
+    "health": {
+      "to": "machine_learning",
+      "paths": {
+        "id": "riset/kesehatan/",
+        "en": "en/research/health/",
+        "ja": "ja/research/health/"
+      }
+    }
+  },
+  "knowledge_graph": {
+    "icon": "graph",
     "paths": {
-      "id": "riset/pertanian/",
-      "en": "en/research/agriculture/",
-      "ja": "ja/research/agriculture/"
+      "id": "riset/knowledge-graph/",
+      "en": "en/research/knowledge-graph/",
+      "ja": "ja/research/knowledge-graph/"
     },
     "about": [
       {
@@ -178,8 +223,16 @@
         "wikidata": "Q33002955"
       },
       {
+        "name": "Knowledge representation and reasoning",
+        "wikidata": "Q3478658"
+      },
+      {
         "name": "Graph neural network",
         "wikidata": "Q107750691"
+      },
+      {
+        "name": "Link prediction",
+        "wikidata": "Q98925312"
       },
       {
         "name": "Expert system",
@@ -190,62 +243,74 @@
         "wikidata": "Q2662845"
       },
       {
-        "name": "Crop yield",
-        "wikidata": "Q889514"
-      },
-      {
         "name": "Agriculture",
         "wikidata": "Q11451"
       }
     ],
     "papers": [
-      "https://doi.org/10.55043/jaast.v10i1.332",
-      "https://doi.org/10.11591/ijeecs.v42.i1.pp194-204",
-      "https://doi.org/10.37595/mediainfo.v25i2.496",
-      "https://doi.org/10.14710/jmasif.17.2.87838",
       "https://doi.org/10.2139/ssrn.7782600",
+      "https://doi.org/10.14710/jmasif.17.2.87838",
+      "https://doi.org/10.11591/ijeecs.v42.i1.pp194-204",
+      "https://doi.org/10.55043/jaast.v10i1.332",
       "https://doi.org/10.1109/ICoMMS66553.2025.11200184",
-      "https://doi.org/10.35143/jiter-pm.v3i4.6839",
       "https://www.semanticscholar.org/paper/302211a4ff65d28382dd99a4b9963a6ed5bf997c",
-      "http://article.sapub.org/10.5923.j.ijaf.20231301.02.html",
-      "https://ijair.id/index.php/ijair/article/view/1022"
+      "https://ijair.id/index.php/ijair/article/view/1022",
+      "https://doi.org/10.35143/jkt.v8i1.5373",
+      "https://doi.org/10.38027/iccaua2021139n7",
+      "https://doi.org/10.13140/RG.2.2.29186.71363",
+      "https://doi.org/10.1109/ICITISEE.2018.8720984"
     ],
     "id": {
-      "title": "Knowledge Graph dan AI untuk Pertanian",
-      "meta_title": "Knowledge Graph dan AI untuk Pertanian — Muhammad Ariful Furqon",
-      "description": "Riset knowledge graph dan graph neural network untuk diagnosis hama dan penyakit padi, kakao, dan pisang, serta peramalan hasil panen di Indonesia.",
-      "lead": "Penelitian saya berfokus pada penerapan knowledge graph dan graph neural network (GNN) di bidang pertanian, terutama untuk diagnosis hama dan penyakit tanaman serta peramalan hasil panen di Indonesia.",
+      "title": "Knowledge Graph dan Representasi Pengetahuan",
+      "meta_title": "Knowledge Graph dan Representasi Pengetahuan — Muhammad Ariful Furqon",
+      "description": "Riset knowledge graph, graph neural network, dan sistem pakar, terutama untuk diagnosis penyakit tanaman dan peramalan hasil panen di Indonesia.",
+      "lead": "Topik ini merupakan fokus utama penelitian saya. Pembahasannya meliputi pembangunan knowledge graph, pembelajaran model pada graf, dan sistem pakar. Sebagian besar penerapannya di bidang pertanian.",
       "sections": [
         {
           "h": "Diagnosis hama dan penyakit tanaman",
           "p": [
             "Penelitian pada tanaman padi dimulai dengan membangun knowledge graph hama dan penyakit, yang kemudian dikembangkan menjadi sistem pakar RiceDKG. Sistem ini menggunakan LSTM untuk mendiagnosis penyakit berdasarkan gejala yang muncul.",
-            "Pada tanaman kakao, saya menggabungkan CNN dan GNN untuk mendeteksi penyakit vascular streak dieback (VSD) dari citra daun. Untuk tanaman pisang, dikembangkan sistem pakar dengan metode forward chaining dan certainty factor yang mencakup 10 hama dan penyakit serta 37 gejala."
+            "Untuk tanaman pisang, dikembangkan sistem pakar dengan metode forward chaining dan certainty factor yang mencakup 10 hama dan penyakit serta 37 gejala."
           ],
           "icon": "leaf"
         },
         {
-          "h": "Peramalan hasil panen",
+          "h": "Graph neural network untuk pertanian",
           "p": [
-            "Agri-GNN adalah model berbasis graf untuk meramalkan hasil panen padi tahunan di Indonesia, lengkap dengan estimasi ketidakpastiannya.",
-            "Saya juga menulis tinjauan literatur sistematis terhadap 20 studi tentang prediksi hasil panen dengan data penginderaan jauh. Metode yang paling banyak berkembang adalah deep learning dan model hibrida."
-          ],
-          "icon": "chart"
-        },
-        {
-          "h": "Graph learning pada knowledge graph berukuran kecil",
-          "p": [
-            "Knowledge graph pada domain tertentu umumnya berukuran kecil dan jarang (sparse). Hasil percobaan pada graf tanaman obat menunjukkan bahwa model yang lebih kompleks belum tentu memberikan kinerja yang lebih baik.",
-            "Saat ini saya juga meneliti representasi pengetahuan multimodal pada knowledge graph."
+            "Pada tanaman kakao, saya menggabungkan CNN dan GNN untuk mendeteksi penyakit vascular streak dieback (VSD) dari citra daun.",
+            "Agri-GNN adalah model berbasis graf untuk meramalkan hasil panen padi tahunan di Indonesia, lengkap dengan estimasi ketidakpastiannya."
           ],
           "icon": "graph"
         },
         {
-          "h": "Pengabdian kepada petani",
+          "h": "Link prediction pada graf sparse",
           "p": [
-            "Aplikasi GermasTani dikembangkan untuk petani di Desa Sukorejo, Kabupaten Jember, dan disertai kegiatan pendampingan. Kegiatan ini menghasilkan Kelompok Tani Digital serta meningkatkan literasi digital petani, termasuk petani lanjut usia."
+            "Inisialisasi acak dan MetaPath2Vec dibandingkan pada graf tanaman obat tradisional dengan empat aggregator GraphSAGE. Inisialisasi acak menghasilkan nilai MRR yang lebih tinggi, sedangkan aggregator sum memberikan kinerja yang setara dengan LSTM dengan jumlah parameter jauh lebih sedikit."
           ],
-          "icon": "people"
+          "icon": "chart"
+        },
+        {
+          "h": "Representasi pengetahuan multimodal",
+          "p": [
+            "Knowledge graph multimodal menggabungkan struktur graf dengan teks, gambar, dan sumber data lain. Survei ini mengelompokkan metode yang ada ke dalam empat paradigma, yaitu embedding, fusi, attention, dan contrastive learning.",
+            "Dari metode yang ditinjau, sebagian besar belum diuji pada modalitas yang terdegradasi dan belum melaporkan biaya komputasi."
+          ],
+          "icon": "text"
+        },
+        {
+          "h": "Penerapan di bidang kesehatan",
+          "p": [
+            "Tesis magister saya (2019) membahas prediksi gagal jantung kongestif dengan Semantic Bayesian Network. Penelitian tersebut didahului tinjauan literatur sistematis tentang metode web semantik untuk pendukung keputusan gagal jantung.",
+            "Saya juga melakukan analisis bibliometrik terhadap 867 artikel untuk memetakan tren penelitian knowledge graph di bidang kesehatan."
+          ],
+          "icon": "pulse"
+        },
+        {
+          "h": "Basis data graf untuk arsitektur Melayu",
+          "p": [
+            "Data bangunan berformat Industry Foundation Classes (IFC) dari perangkat lunak BIM dimodelkan sebagai basis data graf untuk mendukung pelestarian digital arsitektur Melayu."
+          ],
+          "icon": "building"
         }
       ],
       "papers_h": "Publikasi terkait",
@@ -263,438 +328,11 @@
           "label": "RMSE peramalan hasil padi Agri-GNN"
         },
         {
-          "n": "6 bulan",
-          "label": "kegiatan pendampingan petani"
-        }
-      ],
-      "stats_h": "Angka kunci",
-      "method": {
-        "h": "deteksi VSD dari citra daun kakao",
-        "steps": [
-          {
-            "h": "Pengambilan citra",
-            "p": "Sebanyak 1.000 citra daun diambil langsung di perkebunan kakao di Kabupaten Jember."
-          },
-          {
-            "h": "Ekstraksi fitur",
-            "p": "CNN mengekstraksi fitur lokal pada permukaan daun, misalnya bercak."
-          },
-          {
-            "h": "Pembentukan graf",
-            "p": "Fitur dari tiap bagian daun dihubungkan menjadi graf."
-          },
-          {
-            "h": "Pemrosesan dengan GNN",
-            "p": "GNN mempelajari gejala yang tersebar di seluruh daun, misalnya gangguan pada tulang daun."
-          },
-          {
-            "h": "Klasifikasi",
-            "p": "Daun diklasifikasikan sebagai sehat atau terinfeksi VSD."
-          }
-        ]
-      },
-      "charts": [
-        {
-          "h": "RMSE peramalan hasil panen padi",
-          "note": "Nilai RMSE yang lebih kecil menunjukkan hasil peramalan yang lebih baik.",
-          "labels": [
-            "Agri-GNN",
-            "Regresi linear",
-            "ARIMA"
-          ]
-        }
-      ],
-      "notes": [
-        "Pengujian RiceDKG masih terbatas pada 25 kasus sehingga perlu dilanjutkan dengan data yang lebih banyak.",
-        "Nilai presisi dan recall deteksi VSD seimbang antara kelas daun sehat dan daun terinfeksi.",
-        "GermasTani masih berupa prototipe ketika diteliti pada tahun 2023."
-      ],
-      "terms": [
-        {
-          "t": "Knowledge graph",
-          "d": "Representasi pengetahuan dalam bentuk graf. Simpul mewakili entitas, misalnya hama atau gejala, dan sisi mewakili hubungan antarentitas."
-        },
-        {
-          "t": "Graph neural network (GNN)",
-          "d": "Jaringan saraf untuk data berbentuk graf yang memanfaatkan informasi dari simpul dan tetangganya."
-        },
-        {
-          "t": "Vascular streak dieback (VSD)",
-          "d": "Penyakit pada tanaman kakao yang banyak ditemukan di Asia Tenggara. Gejala awalnya sering kali sulit dikenali."
-        },
-        {
-          "t": "RMSE",
-          "d": "Root mean square error, yaitu ukuran kesalahan peramalan. Semakin kecil nilainya, semakin baik."
-        }
-      ]
-    },
-    "en": {
-      "title": "Knowledge Graphs and AI for Agriculture",
-      "meta_title": "Knowledge Graphs and AI for Agriculture — Muhammad Ariful Furqon",
-      "description": "Research on knowledge graphs and graph neural networks for diagnosing rice, cocoa and banana pests and diseases and forecasting harvests in Indonesia.",
-      "lead": "My research applies knowledge graphs and graph neural networks (GNNs) to agriculture, mainly to diagnose crop pests and diseases and to forecast yields in Indonesia.",
-      "sections": [
-        {
-          "h": "Crop pest and disease diagnosis",
-          "p": [
-            "The work on rice began with a knowledge graph of pests and diseases, which was later extended into an expert system called RiceDKG. It uses an LSTM to diagnose diseases from observed symptoms.",
-            "For cocoa, I combined a CNN and a GNN to detect vascular streak dieback (VSD) in leaf images. For bananas, an expert system using forward chaining and certainty factors was developed to cover 10 pests and diseases and 37 symptoms."
-          ],
-          "icon": "leaf"
-        },
-        {
-          "h": "Crop yield forecasting",
-          "p": [
-            "Agri-GNN is a graph-based model that forecasts annual rice yields in Indonesia and estimates the uncertainty of its predictions.",
-            "I also wrote a systematic review of 20 studies on crop yield prediction using remote sensing data, a field where deep learning and hybrid models are increasingly dominant."
-          ],
-          "icon": "chart"
-        },
-        {
-          "h": "Graph learning on small knowledge graphs",
-          "p": [
-            "Domain-specific knowledge graphs are usually small and sparse. Experiments on a medicinal plant graph showed that more complex models do not necessarily perform better.",
-            "I am currently also working on multimodal knowledge representation in knowledge graphs."
-          ],
-          "icon": "graph"
-        },
-        {
-          "h": "Community service with farmers",
-          "p": [
-            "The GermasTani app was developed for farmers in Sukorejo village, Jember, alongside a mentoring programme. The programme led to the formation of a Digital Farmers Group and improved digital literacy among farmers, including older farmers."
-          ],
-          "icon": "people"
-        }
-      ],
-      "papers_h": "Related publications",
-      "stats": [
-        {
-          "n": "84%",
-          "label": "RiceDKG diagnostic accuracy (21 of 25 cases)"
-        },
-        {
-          "n": "95.2%",
-          "label": "validation accuracy for cocoa VSD recognition"
-        },
-        {
-          "n": "0.314",
-          "label": "Agri-GNN RMSE for rice-yield forecasting"
-        },
-        {
-          "n": "6 months",
-          "label": "mentoring programme for farmers"
-        }
-      ],
-      "stats_h": "Key results",
-      "method": {
-        "h": "VSD detection from cocoa leaf images",
-        "steps": [
-          {
-            "h": "Image collection",
-            "p": "A total of 1,000 leaf images were taken in cocoa plantations in Jember Regency."
-          },
-          {
-            "h": "Feature extraction",
-            "p": "A CNN extracts local features from the leaf surface, such as lesions."
-          },
-          {
-            "h": "Graph construction",
-            "p": "Features from different parts of the leaf are connected to form a graph."
-          },
-          {
-            "h": "GNN processing",
-            "p": "The GNN learns symptoms that spread across the leaf, such as vein disruption."
-          },
-          {
-            "h": "Classification",
-            "p": "Each leaf is classified as healthy or infected with VSD."
-          }
-        ]
-      },
-      "charts": [
-        {
-          "h": "RMSE for rice yield forecasting",
-          "note": "A lower RMSE indicates a better forecast.",
-          "labels": [
-            "Agri-GNN",
-            "Linear regression",
-            "ARIMA"
-          ]
-        }
-      ],
-      "notes": [
-        "RiceDKG has only been tested on 25 cases and needs further evaluation on a larger dataset.",
-        "Precision and recall for VSD detection were balanced between the healthy and infected classes.",
-        "GermasTani was still a prototype when it was studied in 2023."
-      ],
-      "terms": [
-        {
-          "t": "Knowledge graph",
-          "d": "Knowledge represented as a graph. Nodes are entities, such as pests or symptoms, and edges are the relations between them."
-        },
-        {
-          "t": "Graph neural network (GNN)",
-          "d": "A neural network for graph data that uses information from each node and its neighbours."
-        },
-        {
-          "t": "Vascular streak dieback (VSD)",
-          "d": "A cocoa disease found widely in Southeast Asia. Its early symptoms are often hard to recognise."
-        },
-        {
-          "t": "RMSE",
-          "d": "Root mean square error, a measure of forecasting error. Lower values are better."
-        }
-      ]
-    },
-    "ja": {
-      "title": "農業のためのナレッジグラフとAI",
-      "meta_title": "農業のためのナレッジグラフとAI — Muhammad Ariful Furqon",
-      "description": "イネ・カカオ・バナナの病害虫診断とインドネシアの収穫量予測のための、ナレッジグラフとグラフニューラルネットワークの研究。",
-      "lead": "ナレッジグラフとグラフニューラルネットワーク（GNN）の農業への応用を研究しています。主な対象は、インドネシアにおける作物の病害虫診断と収穫量予測です。",
-      "sections": [
-        {
-          "h": "作物の病害虫診断",
-          "p": [
-            "イネについては、まず病害虫のナレッジグラフを構築し、それをもとにエキスパートシステム「RiceDKG」を開発しました。LSTMを用いて、症状から病気を診断します。",
-            "カカオについては、CNNとGNNを組み合わせ、葉の画像からVSD（vascular streak dieback）を検出する手法を提案しました。バナナについては、前向き推論と確信度を用いて、10種類の病害虫と37の症状を扱うエキスパートシステムを開発しました。"
-          ],
-          "icon": "leaf"
-        },
-        {
-          "h": "収穫量の予測",
-          "p": [
-            "Agri-GNNは、インドネシアの年間コメ収量を予測するグラフベースのモデルで、予測の不確実性も推定します。",
-            "また、リモートセンシングデータを用いた収量予測に関する20件の研究を系統的にレビューし、深層学習とハイブリッドモデルが主流になりつつあることを示しました。"
-          ],
-          "icon": "chart"
-        },
-        {
-          "h": "小規模ナレッジグラフにおけるグラフ学習",
-          "p": [
-            "特定分野のナレッジグラフは、一般に小規模で疎です。薬用植物のグラフを用いた実験では、複雑なモデルが必ずしも高い性能を示すわけではないことを確認しました。",
-            "現在は、ナレッジグラフにおけるマルチモーダルな知識表現の研究も進めています。"
-          ],
-          "icon": "graph"
-        },
-        {
-          "h": "農家への支援活動",
-          "p": [
-            "ジェンベル県スコレジョ村の農家向けにアプリ「GermasTani」を開発し、あわせて支援活動を行いました。その結果、「デジタル農家グループ」が結成され、高齢の農家を含めてデジタルリテラシーが向上しました。"
-          ],
-          "icon": "people"
-        }
-      ],
-      "papers_h": "関連論文",
-      "stats": [
-        {
-          "n": "84%",
-          "label": "RiceDKGの診断正解率（25件中21件）"
-        },
-        {
-          "n": "95.2%",
-          "label": "カカオVSD識別の検証精度"
-        },
-        {
-          "n": "0.314",
-          "label": "Agri-GNNによるコメ収量予測のRMSE"
-        },
-        {
-          "n": "6か月",
-          "label": "GermasTaniによる農家支援"
-        }
-      ],
-      "stats_h": "主な成果",
-      "method": {
-        "h": "カカオの葉の画像によるVSDの検出",
-        "steps": [
-          {
-            "h": "画像の収集",
-            "p": "ジェンベル県のカカオ農園で葉の画像を1,000枚撮影しました。"
-          },
-          {
-            "h": "特徴抽出",
-            "p": "CNNで、病斑など葉の表面の局所的な特徴を抽出します。"
-          },
-          {
-            "h": "グラフの構築",
-            "p": "葉の各部分の特徴を結びつけ、グラフを構築します。"
-          },
-          {
-            "h": "GNNによる処理",
-            "p": "葉脈の乱れなど、葉全体に広がる症状をGNNで学習します。"
-          },
-          {
-            "h": "分類",
-            "p": "健康な葉とVSDに感染した葉に分類します。"
-          }
-        ]
-      },
-      "charts": [
-        {
-          "h": "コメ収量予測のRMSE",
-          "note": "値が小さいほど予測精度が高いことを示します。",
-          "labels": [
-            "Agri-GNN",
-            "線形回帰",
-            "ARIMA"
-          ]
-        }
-      ],
-      "notes": [
-        "RiceDKGの評価は25件にとどまっており、より多くのデータによる検証が必要です。",
-        "VSD検出の適合率と再現率は、健康な葉と感染した葉で同程度でした。",
-        "GermasTaniは、2023年の調査時点では試作段階でした。"
-      ],
-      "terms": [
-        {
-          "t": "ナレッジグラフ",
-          "d": "知識をグラフで表現したもの。ノードは病害虫や症状などの対象を、エッジは対象間の関係を表します。"
-        },
-        {
-          "t": "グラフニューラルネットワーク（GNN）",
-          "d": "グラフデータを扱うニューラルネットワーク。各ノードとその隣接ノードの情報を利用します。"
-        },
-        {
-          "t": "VSD（vascular streak dieback）",
-          "d": "東南アジアで広く発生しているカカオの病気。初期症状は見分けにくいことがあります。"
-        },
-        {
-          "t": "RMSE",
-          "d": "二乗平均平方根誤差。予測誤差の大きさを示し、値が小さいほど良い結果です。"
-        }
-      ]
-    },
-    "method_paper": "https://doi.org/10.11591/ijeecs.v42.i1.pp194-204",
-    "charts": [
-      {
-        "paper": "https://doi.org/10.1109/ICoMMS66553.2025.11200184",
-        "values": [
-          "0.314",
-          "0.498",
-          "0.579"
-        ],
-        "main": [
-          0
-        ]
-      }
-    ],
-    "records": {
-      "grants": [
-        "grant_9",
-        "grant_10",
-        "grant_11",
-        "grant_1",
-        "grant_3",
-        "grant_4",
-        "grant_6",
-        "grant_7"
-      ],
-      "ip": [
-        "ip_24d66f79",
-        "ip_e5335080",
-        "ip_e635f55c",
-        "ip_d3c07af3",
-        "ip_5c9dd9b9",
-        "ip_f18e5d2c",
-        "ip_f62bb31c"
-      ]
-    }
-  },
-  "graph_learning": {
-    "icon": "graph",
-    "paths": {
-      "id": "riset/graph-learning/",
-      "en": "en/research/graph-learning/",
-      "ja": "ja/research/graph-learning/"
-    },
-    "about": [
-      {
-        "name": "Knowledge graph",
-        "wikidata": "Q33002955"
-      },
-      {
-        "name": "Knowledge representation and reasoning",
-        "wikidata": "Q3478658"
-      },
-      {
-        "name": "Multimodal learning",
-        "wikidata": "Q25052564"
-      },
-      {
-        "name": "Link prediction",
-        "wikidata": "Q98925312"
-      },
-      {
-        "name": "Graph neural network",
-        "wikidata": "Q107750691"
-      },
-      {
-        "name": "Graph database",
-        "wikidata": "Q595971"
-      }
-    ],
-    "papers": [
-      "https://doi.org/10.2139/ssrn.7782600",
-      "https://doi.org/10.14710/jmasif.17.2.87838",
-      "https://doi.org/10.35143/jkt.v8i1.5373",
-      "https://doi.org/10.38027/iccaua2021139n7"
-    ],
-    "id": {
-      "title": "Representasi Pengetahuan dan Graph Learning",
-      "meta_title": "Representasi Pengetahuan dan Graph Learning — Muhammad Ariful Furqon",
-      "description": "Riset representasi pengetahuan multimodal, prediksi relasi pada knowledge graph kecil dan jarang, serta pemodelan graf untuk kesehatan dan arsitektur Melayu.",
-      "lead": "Topik ini membahas cara merepresentasikan pengetahuan dalam bentuk graf dan melatih model di atasnya. Penelitiannya meliputi survei metode, percobaan, dan pemodelan graf pada beberapa domain.",
-      "sections": [
-        {
-          "h": "Representasi pengetahuan multimodal",
-          "p": [
-            "Knowledge graph multimodal menggabungkan struktur graf dengan teks, gambar, dan sumber data lain. Survei ini mengelompokkan metode yang ada ke dalam empat paradigma, yaitu embedding, fusi, attention, dan contrastive learning.",
-            "Dari metode yang ditinjau, sebagian besar belum diuji pada modalitas yang terdegradasi dan belum melaporkan biaya komputasi."
-          ],
-          "icon": "graph"
-        },
-        {
-          "h": "Link prediction pada graf sparse",
-          "p": [
-            "Inisialisasi acak dan MetaPath2Vec dibandingkan pada graf tanaman obat tradisional dengan empat aggregator GraphSAGE. Inisialisasi acak menghasilkan nilai MRR yang lebih tinggi, sedangkan aggregator sum memberikan kinerja yang setara dengan LSTM dengan jumlah parameter jauh lebih sedikit."
-          ],
-          "icon": "chart"
-        },
-        {
-          "h": "Knowledge graph di bidang kesehatan",
-          "p": [
-            "Analisis bibliometrik ini memetakan tren penelitian knowledge graph di bidang kesehatan dan memberikan rekomendasi topik penelitian selanjutnya."
-          ],
-          "icon": "pulse"
-        },
-        {
-          "h": "Basis data graf untuk arsitektur Melayu",
-          "p": [
-            "Data bangunan berformat Industry Foundation Classes (IFC) dari perangkat lunak BIM dimodelkan sebagai basis data graf untuk mendukung pelestarian digital arsitektur Melayu."
-          ],
-          "icon": "building"
-        }
-      ],
-      "papers_h": "Publikasi terkait",
-      "stats_h": "Angka kunci",
-      "stats": [
-        {
           "n": "194",
           "label": "metode multimodal ditinjau dalam survei"
-        },
-        {
-          "n": "867",
-          "label": "artikel dalam analisis bibliometrik kesehatan"
-        },
-        {
-          "n": "0,134",
-          "label": "MRR inisialisasi acak (MetaPath2Vec: 0,122)"
-        },
-        {
-          "n": "488",
-          "label": "relasi dalam graf tanaman obat"
         }
       ],
+      "stats_h": "Angka kunci",
       "method": {
         "h": "link prediction pada graf tanaman obat",
         "steps": [
@@ -722,6 +360,15 @@
       },
       "charts": [
         {
+          "h": "RMSE peramalan hasil panen padi",
+          "note": "Nilai RMSE yang lebih kecil menunjukkan hasil peramalan yang lebih baik.",
+          "labels": [
+            "Agri-GNN",
+            "Regresi linear",
+            "ARIMA"
+          ]
+        },
+        {
           "h": "Jumlah parameter model",
           "note": "Kedua aggregator memberikan kinerja yang setara.",
           "labels": [
@@ -740,14 +387,26 @@
         }
       ],
       "notes": [
-        "Selisih kinerja antara data latih dan data validasi paling besar terjadi pada MetaPath2Vec dengan aggregator mean, yang mengindikasikan overfitting.",
-        "Oversmoothing terlihat pada model enam lapis, tetapi penambahan lapisan tidak selalu menurunkan kinerja.",
+        "Pengujian RiceDKG masih terbatas pada 25 kasus sehingga perlu dilanjutkan dengan data yang lebih banyak.",
+        "Nilai presisi dan recall deteksi VSD seimbang antara kelas daun sehat dan daun terinfeksi.",
         "Survei multimodal mengidentifikasi lima tantangan, yaitu modalitas yang hilang, noise, ketidakseimbangan modalitas, inkonsistensi semantik, dan skalabilitas."
       ],
       "terms": [
         {
+          "t": "Knowledge graph",
+          "d": "Representasi pengetahuan dalam bentuk graf. Simpul mewakili entitas, misalnya hama atau gejala, dan sisi mewakili hubungan antarentitas."
+        },
+        {
+          "t": "Graph neural network (GNN)",
+          "d": "Jaringan saraf untuk data berbentuk graf yang memanfaatkan informasi dari simpul dan tetangganya."
+        },
+        {
           "t": "Link prediction",
           "d": "Tugas memprediksi relasi yang belum ada di dalam graf, misalnya indikasi lain dari suatu tanaman obat."
+        },
+        {
+          "t": "Vascular streak dieback (VSD)",
+          "d": "Penyakit pada tanaman kakao yang banyak ditemukan di Asia Tenggara. Gejala awalnya sering kali sulit dikenali."
         },
         {
           "t": "Mean reciprocal rank (MRR)",
@@ -756,24 +415,28 @@
         {
           "t": "Modalitas",
           "d": "Jenis data, misalnya teks, gambar, atau struktur graf."
-        },
-        {
-          "t": "Oversmoothing",
-          "d": "Kondisi ketika representasi simpul menjadi semakin mirip karena lapisan GNN terlalu banyak."
         }
       ]
     },
     "en": {
-      "title": "Knowledge Representation and Graph Learning",
-      "meta_title": "Knowledge Representation and Graph Learning — Muhammad Ariful Furqon",
-      "description": "Research on multimodal knowledge representation, link prediction in small, sparse knowledge graphs, and graph models for healthcare and Malay architecture.",
-      "lead": "This topic covers how knowledge is represented as graphs and how models are trained on them. It includes a survey of methods, experiments, and graph modelling in several domains.",
+      "title": "Knowledge Graphs and Knowledge Representation",
+      "meta_title": "Knowledge Graphs and Knowledge Representation — Muhammad Ariful Furqon",
+      "description": "Research on knowledge graphs, graph neural networks and expert systems, mainly for plant disease diagnosis and crop yield forecasting in Indonesia.",
+      "lead": "This topic is the main focus of my research. It covers knowledge graph construction, learning on graphs, and expert systems, with most applications in agriculture.",
       "sections": [
         {
-          "h": "Multimodal knowledge representation",
+          "h": "Crop pest and disease diagnosis",
           "p": [
-            "Multimodal knowledge graphs combine graph structure with text, images and other data sources. This survey groups existing methods into four paradigms: embedding, fusion, attention and contrastive learning.",
-            "Most of the methods reviewed have not been tested under degraded modalities and do not report computational cost."
+            "The work on rice began with a knowledge graph of pests and diseases, which was later extended into an expert system called RiceDKG. It uses an LSTM to diagnose diseases from observed symptoms.",
+            "For bananas, an expert system using forward chaining and certainty factors was developed to cover 10 pests and diseases and 37 symptoms."
+          ],
+          "icon": "leaf"
+        },
+        {
+          "h": "Graph neural networks for agriculture",
+          "p": [
+            "For cocoa, I combined a CNN and a GNN to detect vascular streak dieback (VSD) in leaf images.",
+            "Agri-GNN is a graph-based model that forecasts annual rice yields in Indonesia and estimates the uncertainty of its predictions."
           ],
           "icon": "graph"
         },
@@ -785,9 +448,18 @@
           "icon": "chart"
         },
         {
-          "h": "Knowledge graphs in healthcare",
+          "h": "Multimodal knowledge representation",
           "p": [
-            "This bibliometric analysis maps research trends in healthcare knowledge graphs and recommends topics for future work."
+            "Multimodal knowledge graphs combine graph structure with text, images and other data sources. This survey groups existing methods into four paradigms: embedding, fusion, attention and contrastive learning.",
+            "Most of the methods reviewed have not been tested under degraded modalities and do not report computational cost."
+          ],
+          "icon": "text"
+        },
+        {
+          "h": "Applications in healthcare",
+          "p": [
+            "My master's thesis (2019) addressed the prediction of congestive heart failure using a Semantic Bayesian Network. It followed a systematic literature review of semantic web methods for heart failure decision support.",
+            "I also conducted a bibliometric analysis of 867 articles to map research trends in healthcare knowledge graphs."
           ],
           "icon": "pulse"
         },
@@ -800,25 +472,25 @@
         }
       ],
       "papers_h": "Related publications",
-      "stats_h": "Key results",
       "stats": [
+        {
+          "n": "84%",
+          "label": "RiceDKG diagnostic accuracy (21 of 25 cases)"
+        },
+        {
+          "n": "95.2%",
+          "label": "validation accuracy for cocoa VSD recognition"
+        },
+        {
+          "n": "0.314",
+          "label": "Agri-GNN RMSE for rice-yield forecasting"
+        },
         {
           "n": "194",
           "label": "multimodal methods reviewed in the survey"
-        },
-        {
-          "n": "867",
-          "label": "articles in the healthcare bibliometric analysis"
-        },
-        {
-          "n": "0.134",
-          "label": "MRR with random initialisation (MetaPath2Vec: 0.122)"
-        },
-        {
-          "n": "488",
-          "label": "links in the herbal-medicine graph"
         }
       ],
+      "stats_h": "Key results",
       "method": {
         "h": "link prediction on a medicinal plant graph",
         "steps": [
@@ -846,6 +518,15 @@
       },
       "charts": [
         {
+          "h": "RMSE for rice yield forecasting",
+          "note": "A lower RMSE indicates a better forecast.",
+          "labels": [
+            "Agri-GNN",
+            "Linear regression",
+            "ARIMA"
+          ]
+        },
+        {
           "h": "Number of model parameters",
           "note": "The two aggregators performed comparably.",
           "labels": [
@@ -864,14 +545,26 @@
         }
       ],
       "notes": [
-        "The largest gap between training and validation performance occurred with MetaPath2Vec and the mean aggregator, which indicates overfitting.",
-        "Oversmoothing was observed in the six-layer models, but adding layers did not always reduce performance.",
+        "RiceDKG has only been tested on 25 cases and needs further evaluation on a larger dataset.",
+        "Precision and recall for VSD detection were balanced between the healthy and infected classes.",
         "The multimodal survey identifies five challenges: missing modalities, noise, modality imbalance, semantic inconsistency and scalability."
       ],
       "terms": [
         {
+          "t": "Knowledge graph",
+          "d": "Knowledge represented as a graph. Nodes are entities, such as pests or symptoms, and edges are the relations between them."
+        },
+        {
+          "t": "Graph neural network (GNN)",
+          "d": "A neural network for graph data that uses information from each node and its neighbours."
+        },
+        {
           "t": "Link prediction",
           "d": "The task of predicting relations missing from a graph, such as another indication for a medicinal herb."
+        },
+        {
+          "t": "Vascular streak dieback (VSD)",
+          "d": "A cocoa disease found widely in Southeast Asia. Its early symptoms are often hard to recognise."
         },
         {
           "t": "Mean reciprocal rank (MRR)",
@@ -880,24 +573,28 @@
         {
           "t": "Modality",
           "d": "A type of data, such as text, images or graph structure."
-        },
-        {
-          "t": "Oversmoothing",
-          "d": "A condition in which node representations become increasingly similar because a GNN has too many layers."
         }
       ]
     },
     "ja": {
-      "title": "知識表現とグラフ学習",
-      "meta_title": "知識表現とグラフ学習 — Muhammad Ariful Furqon",
-      "description": "マルチモーダルな知識表現、小規模で疎なナレッジグラフにおけるリンク予測、医療とマレー建築を対象としたグラフモデリングの研究。",
-      "lead": "知識をグラフとして表現する方法と、グラフ上でのモデルの学習を扱うテーマです。手法のサーベイ、実験、複数の分野でのグラフモデリングに取り組んでいます。",
+      "title": "ナレッジグラフと知識表現",
+      "meta_title": "ナレッジグラフと知識表現 — Muhammad Ariful Furqon",
+      "description": "ナレッジグラフ、グラフニューラルネットワーク、エキスパートシステムの研究。主な応用は、インドネシアにおける作物の病害診断と収穫量予測です。",
+      "lead": "私の研究の中心となるテーマです。ナレッジグラフの構築、グラフ上での学習、エキスパートシステムを扱い、主に農業分野に応用しています。",
       "sections": [
         {
-          "h": "マルチモーダルな知識表現",
+          "h": "作物の病害虫診断",
           "p": [
-            "マルチモーダルナレッジグラフは、グラフ構造にテキストや画像などのデータを組み合わせたものです。このサーベイでは、既存の手法を埋め込み、融合、アテンション、対照学習の4つに分類しました。",
-            "調査した手法の多くは、劣化したモダリティでの検証や計算コストの報告を行っていませんでした。"
+            "イネについては、まず病害虫のナレッジグラフを構築し、それをもとにエキスパートシステム「RiceDKG」を開発しました。LSTMを用いて、症状から病気を診断します。",
+            "バナナについては、前向き推論と確信度を用いて、10種類の病害虫と37の症状を扱うエキスパートシステムを開発しました。"
+          ],
+          "icon": "leaf"
+        },
+        {
+          "h": "農業のためのGNN",
+          "p": [
+            "カカオについては、CNNとGNNを組み合わせ、葉の画像からVSD（vascular streak dieback）を検出する手法を提案しました。",
+            "Agri-GNNは、インドネシアの年間コメ収量を予測するグラフベースのモデルで、予測の不確実性も推定します。"
           ],
           "icon": "graph"
         },
@@ -909,9 +606,18 @@
           "icon": "chart"
         },
         {
-          "h": "医療分野のナレッジグラフ",
+          "h": "マルチモーダルな知識表現",
           "p": [
-            "計量書誌分析により、医療分野におけるナレッジグラフ研究の動向を整理し、今後の研究テーマを提案しました。"
+            "マルチモーダルナレッジグラフは、グラフ構造にテキストや画像などのデータを組み合わせたものです。このサーベイでは、既存の手法を埋め込み、融合、アテンション、対照学習の4つに分類しました。",
+            "調査した手法の多くは、劣化したモダリティでの検証や計算コストの報告を行っていませんでした。"
+          ],
+          "icon": "text"
+        },
+        {
+          "h": "医療分野への応用",
+          "p": [
+            "修士論文（2019年）では、Semantic Bayesian Networkによるうっ血性心不全の予測に取り組みました。これに先立ち、心不全の意思決定支援に用いられるセマンティックウェブの手法について系統的文献レビューを行いました。",
+            "また、867件の論文を対象とした計量書誌分析により、医療分野におけるナレッジグラフ研究の動向を整理しました。"
           ],
           "icon": "pulse"
         },
@@ -924,25 +630,25 @@
         }
       ],
       "papers_h": "関連論文",
-      "stats_h": "主な成果",
       "stats": [
+        {
+          "n": "84%",
+          "label": "RiceDKGの診断正解率（25件中21件）"
+        },
+        {
+          "n": "95.2%",
+          "label": "カカオVSD識別の検証精度"
+        },
+        {
+          "n": "0.314",
+          "label": "Agri-GNNによるコメ収量予測のRMSE"
+        },
         {
           "n": "194",
           "label": "サーベイで整理したマルチモーダル手法"
-        },
-        {
-          "n": "867",
-          "label": "医療分野の計量書誌分析の対象論文"
-        },
-        {
-          "n": "0.134",
-          "label": "ランダム初期化のMRR（MetaPath2Vecは0.122）"
-        },
-        {
-          "n": "488",
-          "label": "薬用植物グラフの関係数"
         }
       ],
+      "stats_h": "主な成果",
       "method": {
         "h": "薬用植物グラフにおけるリンク予測",
         "steps": [
@@ -970,6 +676,15 @@
       },
       "charts": [
         {
+          "h": "コメ収量予測のRMSE",
+          "note": "値が小さいほど予測精度が高いことを示します。",
+          "labels": [
+            "Agri-GNN",
+            "線形回帰",
+            "ARIMA"
+          ]
+        },
+        {
           "h": "モデルのパラメータ数",
           "note": "2つの集約関数の性能は同等でした。",
           "labels": [
@@ -988,14 +703,26 @@
         }
       ],
       "notes": [
-        "学習データと検証データの性能差が最も大きかったのは、MetaPath2Vecとmean集約の組み合わせで、過学習の傾向が見られました。",
-        "6層のモデルでは過平滑化が見られましたが、層を増やすと必ず性能が下がるわけではありませんでした。",
+        "RiceDKGの評価は25件にとどまっており、より多くのデータによる検証が必要です。",
+        "VSD検出の適合率と再現率は、健康な葉と感染した葉で同程度でした。",
         "マルチモーダルのサーベイでは、モダリティの欠損、ノイズ、モダリティの不均衡、意味の不整合、スケーラビリティの5つを課題として挙げました。"
       ],
       "terms": [
         {
+          "t": "ナレッジグラフ",
+          "d": "知識をグラフで表現したもの。ノードは病害虫や症状などの対象を、エッジは対象間の関係を表します。"
+        },
+        {
+          "t": "グラフニューラルネットワーク（GNN）",
+          "d": "グラフデータを扱うニューラルネットワーク。各ノードとその隣接ノードの情報を利用します。"
+        },
+        {
           "t": "リンク予測",
           "d": "グラフに含まれていない関係を予測するタスク。例えば、薬草の別の効能を予測します。"
+        },
+        {
+          "t": "VSD（vascular streak dieback）",
+          "d": "東南アジアで広く発生しているカカオの病気。初期症状は見分けにくいことがあります。"
         },
         {
           "t": "平均逆順位（MRR）",
@@ -1004,15 +731,22 @@
         {
           "t": "モダリティ",
           "d": "テキスト、画像、グラフ構造などのデータの種類。"
-        },
-        {
-          "t": "過平滑化（oversmoothing）",
-          "d": "GNNの層が多すぎるために、ノードの表現が互いに似通ってしまう現象。"
         }
       ]
     },
     "method_paper": "https://doi.org/10.14710/jmasif.17.2.87838",
     "charts": [
+      {
+        "paper": "https://doi.org/10.1109/ICoMMS66553.2025.11200184",
+        "values": [
+          "0.314",
+          "0.498",
+          "0.579"
+        ],
+        "main": [
+          0
+        ]
+      },
       {
         "paper": "https://doi.org/10.14710/jmasif.17.2.87838",
         "values": [
@@ -1037,12 +771,18 @@
     ],
     "records": {
       "grants": [
+        "grant_9",
         "grant_10",
         "grant_1",
+        "grant_3",
+        "grant_4",
         "grant_7"
       ],
       "ip": [
         "ip_24d66f79",
+        "ip_e5335080",
+        "ip_e635f55c",
+        "ip_d3c07af3",
         "ip_5c9dd9b9",
         "ip_f18e5d2c"
       ]
@@ -1083,7 +823,8 @@
       "https://www.semanticscholar.org/paper/4506384c47a66af20caa88277b9b20ccb2e849c9",
       "https://doi.org/10.22146/jnteti.v14i2.19050",
       "https://doi.org/10.35970/jinita.v6i2.2400",
-      "https://doi.org/10.24014/ijaidm.v6i2.23473"
+      "https://doi.org/10.24014/ijaidm.v6i2.23473",
+      "https://doi.org/10.5614/SOSTEK.ITBJ.2018.17.2.1"
     ],
     "id": {
       "title": "Natural Language Processing",
@@ -1103,7 +844,8 @@
           "h": "Analisis sentimen",
           "p": [
             "Sentimen cuitan tentang ChatGPT dianalisis dengan kombinasi metode rule-based, lexicon-based, dan SVM. Sebagian besar cuitan bersentimen positif atau netral.",
-            "Penelitian lain menganalisis ulasan aplikasi Sister for Student milik Universitas Jember menggunakan Gaussian Naive Bayes, dengan akurasi 68%."
+            "Penelitian lain menganalisis ulasan aplikasi Sister for Student milik Universitas Jember menggunakan Gaussian Naive Bayes, dengan akurasi 68%.",
+            "Pada tahun 2018, saya menganalisis sentimen warganet di 39 halaman Facebook pemerintah daerah. Sentimennya secara umum positif, dan unggahan video memperoleh respons positif terbanyak."
           ],
           "icon": "text"
         },
@@ -1230,7 +972,8 @@
           "h": "Sentiment analysis",
           "p": [
             "The sentiment of tweets about ChatGPT was analysed using a combination of rule-based, lexicon-based and SVM methods. Most of the tweets were positive or neutral.",
-            "Another study analysed reviews of Universitas Jember's Sister for Student app using Gaussian Naive Bayes, with an accuracy of 68%."
+            "Another study analysed reviews of Universitas Jember's Sister for Student app using Gaussian Naive Bayes, with an accuracy of 68%.",
+            "In 2018, I analysed public sentiment on 39 local government Facebook pages. The sentiment was generally positive, and video posts received the most positive responses."
           ],
           "icon": "text"
         },
@@ -1357,7 +1100,8 @@
           "h": "感情分析",
           "p": [
             "ChatGPTに関するツイートの感情を、ルールベース、辞書ベース、SVMを組み合わせた手法で分析しました。大半は肯定的または中立的な内容でした。",
-            "別の研究では、ジェンベル大学のアプリ「Sister for Student」のレビューをガウシアンナイーブベイズで分析し、正解率は68%でした。"
+            "別の研究では、ジェンベル大学のアプリ「Sister for Student」のレビューをガウシアンナイーブベイズで分析し、正解率は68%でした。",
+            "2018年には、地方自治体のFacebookページ39件に対する利用者の感情を分析しました。感情は全体として肯定的で、動画の投稿が最も好意的な反応を得ていました。"
           ],
           "icon": "text"
         },
@@ -1502,6 +1246,506 @@
       "ip": [
         "ip_6167fb94"
       ]
+    }
+  },
+  "machine_learning": {
+    "icon": "chip",
+    "paths": {
+      "id": "riset/machine-learning/",
+      "en": "en/research/machine-learning/",
+      "ja": "ja/research/machine-learning/"
+    },
+    "about": [
+      {
+        "name": "Machine learning",
+        "wikidata": "Q2539"
+      },
+      {
+        "name": "Feature selection",
+        "wikidata": "Q446488"
+      },
+      {
+        "name": "Random forest",
+        "wikidata": "Q245748"
+      },
+      {
+        "name": "Exploratory data analysis",
+        "wikidata": "Q1322871"
+      },
+      {
+        "name": "Data visualization",
+        "wikidata": "Q6504956"
+      }
+    ],
+    "papers": [
+      "https://doi.org/10.37595/mediainfo.v25i2.496",
+      "https://doi.org/10.31284/j.integer.2026.v11i1.7984",
+      "https://www.semanticscholar.org/paper/046281c7c1b69107fbdb523f202bbc2561b529ed",
+      "https://doi.org/10.22219/kinetik.v9i4.2038",
+      "https://doi.org/10.35143/jkt.v10i1.6307",
+      "https://doi.org/10.1051/e3sconf/202344802018",
+      "https://doi.org/10.5614/sostek.itbj.2021.20.1.5",
+      "https://doi.org/10.48550/arxiv.2011.07679"
+    ],
+    "id": {
+      "title": "Machine Learning dan Analisis Data",
+      "meta_title": "Machine Learning dan Analisis Data — Muhammad Ariful Furqon",
+      "description": "Riset machine learning dan analisis data: klasifikasi kanker payudara, prediksi cacat perangkat lunak, faktor risiko stroke, hasil panen, dan data UMKM.",
+      "lead": "Topik ini mencakup penerapan machine learning untuk klasifikasi dan prediksi, serta analisis data di bidang kesehatan, pertanian, perangkat lunak, dan usaha kecil.",
+      "sections": [
+        {
+          "h": "Klasifikasi kanker payudara",
+          "p": [
+            "Penelitian ini membandingkan tiga metode seleksi fitur pada dataset Wisconsin Breast Cancer. Hasil terbaik diperoleh dari kombinasi sequential feature selection dan random forest."
+          ],
+          "icon": "shield"
+        },
+        {
+          "h": "Prediksi cacat perangkat lunak",
+          "p": [
+            "Penelitian ini menggabungkan seleksi fitur Ant Colony Optimization (ACO) dengan Gradient Boosting pada tiga dataset NASA. Akurasi keempat algoritma yang diuji meningkat, dengan hasil tertinggi pada random forest."
+          ],
+          "icon": "chip"
+        },
+        {
+          "h": "Analisis data stroke dan COVID-19",
+          "p": [
+            "Analisis data eksploratori menunjukkan bahwa stroke berhubungan signifikan dengan usia, hipertensi, penyakit jantung, dan rata-rata kadar glukosa.",
+            "Pada tahun 2020, saya menganalisis kesiapan Indonesia dalam menerapkan kebijakan new normal. Kenaikan kasus baru saat itu lebih cepat daripada hasil prediksi.",
+            "Penelitian lain menganalisis 300 unggahan Instagram pemerintah provinsi untuk melihat keterbukaan informasi COVID-19."
+          ],
+          "icon": "pulse"
+        },
+        {
+          "h": "Prediksi hasil panen",
+          "p": [
+            "Tinjauan literatur sistematis terhadap 20 studi ini membahas prediksi hasil panen dengan data penginderaan jauh. Metode yang paling banyak berkembang adalah deep learning dan model hibrida."
+          ],
+          "icon": "leaf"
+        },
+        {
+          "h": "Visualisasi data UMKM",
+          "p": [
+            "Data UMKM di Kabupaten Jember tahun 2020–2021 divisualisasikan dengan scatter plot untuk melihat hubungan aset dan omzet menurut kecamatan dan jenis usaha."
+          ],
+          "icon": "building"
+        },
+        {
+          "h": "Segmentasi citra tanda tangan",
+          "p": [
+            "Penelitian ini menggunakan titik fitur SURF dan jaringan saraf tiruan untuk memisahkan tanda tangan dari bagian lain pada citra."
+          ],
+          "icon": "text"
+        }
+      ],
+      "papers_h": "Publikasi terkait",
+      "stats": [
+        {
+          "n": "97,37%",
+          "label": "akurasi klasifikasi kanker payudara"
+        },
+        {
+          "n": "99%",
+          "label": "akurasi random forest pada dataset MC1"
+        },
+        {
+          "n": "4",
+          "label": "faktor yang berkaitan dengan stroke"
+        },
+        {
+          "n": "92%",
+          "label": "UMKM beromzet paling tinggi Rp25 juta"
+        }
+      ],
+      "stats_h": "Angka kunci",
+      "method": {
+        "h": "klasifikasi kanker payudara",
+        "steps": [
+          {
+            "h": "Data",
+            "p": "Dataset Wisconsin Breast Cancer berisi 569 data dengan 30 atribut."
+          },
+          {
+            "h": "Seleksi fitur",
+            "p": "Fitur dipilih dengan metode sequential, chi-square, dan embedded."
+          },
+          {
+            "h": "Optimasi model",
+            "p": "Parameter random forest ditentukan dengan grid search."
+          },
+          {
+            "h": "Pengujian",
+            "p": "Pengujian dilakukan dengan 20 skema yang mengombinasikan pembagian data, cross-validation, dan grid search."
+          },
+          {
+            "h": "Hasil",
+            "p": "Skema terbaik menggunakan 20 fitur dari sequential feature selection."
+          }
+        ]
+      },
+      "charts": [
+        {
+          "h": "Kinerja model terbaik",
+          "note": "Random forest dengan 20 fitur.",
+          "labels": [
+            [
+              "Akurasi",
+              "semua tebakan yang benar"
+            ],
+            [
+              "Presisi",
+              "tebakan positif yang benar"
+            ],
+            [
+              "Recall",
+              "kasus positif yang ditemukan"
+            ],
+            [
+              "F1-score",
+              "gabungan presisi dan recall"
+            ]
+          ]
+        }
+      ],
+      "notes": [
+        "Model klasifikasi kanker payudara diuji pada dataset publik dan tidak ditujukan untuk diagnosis klinis.",
+        "Hubungan antarfaktor pada analisis stroke tidak menunjukkan sebab akibat.",
+        "Akurasi 99% pada prediksi cacat perangkat lunak diperoleh pada dataset MC1, satu dari tiga dataset yang diuji."
+      ],
+      "terms": [
+        {
+          "t": "Random forest",
+          "d": "Metode yang menggabungkan banyak pohon keputusan dan menentukan hasil berdasarkan suara terbanyak."
+        },
+        {
+          "t": "Seleksi fitur",
+          "d": "Proses memilih atribut yang relevan untuk digunakan dalam model."
+        },
+        {
+          "t": "Ant Colony Optimization (ACO)",
+          "d": "Metode optimasi yang meniru cara semut mencari jalur terpendek. Di sini digunakan untuk memilih fitur."
+        },
+        {
+          "t": "Analisis data eksploratori",
+          "d": "Tahap awal analisis untuk memahami pola dan hubungan dalam data, biasanya dengan statistik dan grafik."
+        }
+      ]
+    },
+    "en": {
+      "title": "Machine Learning and Data Analysis",
+      "meta_title": "Machine Learning and Data Analysis — Muhammad Ariful Furqon",
+      "description": "Research on machine learning and data analysis: breast cancer classification, software defect prediction, stroke risk factors, crop yields and small businesses.",
+      "lead": "This topic covers machine learning for classification and prediction, and data analysis in healthcare, agriculture, software and small businesses.",
+      "sections": [
+        {
+          "h": "Breast cancer classification",
+          "p": [
+            "This study compared three feature selection methods on the Wisconsin Breast Cancer dataset. The best results came from combining sequential feature selection with a random forest."
+          ],
+          "icon": "shield"
+        },
+        {
+          "h": "Software defect prediction",
+          "p": [
+            "This study combined Ant Colony Optimization (ACO) feature selection with Gradient Boosting on three NASA datasets. Accuracy improved for all four algorithms tested, with random forest giving the highest result."
+          ],
+          "icon": "chip"
+        },
+        {
+          "h": "Stroke and COVID-19 data analysis",
+          "p": [
+            "Exploratory data analysis showed that stroke is significantly associated with age, hypertension, heart disease and average glucose level.",
+            "In 2020, I analysed Indonesia's readiness to adopt its new-normal policy. New cases were rising faster than predicted at the time.",
+            "Another study analysed 300 Instagram posts by provincial governments to examine how openly they shared COVID-19 information."
+          ],
+          "icon": "pulse"
+        },
+        {
+          "h": "Crop yield prediction",
+          "p": [
+            "This systematic review of 20 studies examines crop yield prediction using remote sensing data, a field where deep learning and hybrid models are increasingly dominant."
+          ],
+          "icon": "leaf"
+        },
+        {
+          "h": "Visualising small business data",
+          "p": [
+            "Data on small businesses in Jember Regency for 2020–2021 were visualised with scatter plots to examine assets and turnover by sub-district and type of business."
+          ],
+          "icon": "building"
+        },
+        {
+          "h": "Signature image segmentation",
+          "p": [
+            "This study uses SURF feature points and an artificial neural network to separate signatures from the rest of an image."
+          ],
+          "icon": "text"
+        }
+      ],
+      "papers_h": "Related publications",
+      "stats": [
+        {
+          "n": "97.37%",
+          "label": "accuracy in classifying breast cancer"
+        },
+        {
+          "n": "99%",
+          "label": "random forest accuracy on the MC1 dataset"
+        },
+        {
+          "n": "4",
+          "label": "factors linked to stroke"
+        },
+        {
+          "n": "92%",
+          "label": "of small businesses with turnover of at most Rp25 million"
+        }
+      ],
+      "stats_h": "Key results",
+      "method": {
+        "h": "breast cancer classification",
+        "steps": [
+          {
+            "h": "Data",
+            "p": "The Wisconsin Breast Cancer dataset contains 569 records with 30 attributes."
+          },
+          {
+            "h": "Feature selection",
+            "p": "Features are selected using sequential, chi-square and embedded methods."
+          },
+          {
+            "h": "Model tuning",
+            "p": "The random forest parameters are set with grid search."
+          },
+          {
+            "h": "Testing",
+            "p": "Twenty schemes combining data splits, cross-validation and grid search are tested."
+          },
+          {
+            "h": "Result",
+            "p": "The best scheme uses 20 features from sequential feature selection."
+          }
+        ]
+      },
+      "charts": [
+        {
+          "h": "Performance of the best model",
+          "note": "Random forest with 20 features.",
+          "labels": [
+            [
+              "Accuracy",
+              "all predictions that are right"
+            ],
+            [
+              "Precision",
+              "positive predictions that are right"
+            ],
+            [
+              "Recall",
+              "positive cases that are found"
+            ],
+            [
+              "F1-score",
+              "precision and recall combined"
+            ]
+          ]
+        }
+      ],
+      "notes": [
+        "The breast cancer model was tested on a public dataset and is not intended for clinical diagnosis.",
+        "The associations found in the stroke analysis do not imply causation.",
+        "The 99% accuracy in software defect prediction was obtained on MC1, one of the three datasets tested."
+      ],
+      "terms": [
+        {
+          "t": "Random forest",
+          "d": "A method that combines many decision trees and takes the majority vote."
+        },
+        {
+          "t": "Feature selection",
+          "d": "The process of selecting relevant attributes for a model."
+        },
+        {
+          "t": "Ant Colony Optimization (ACO)",
+          "d": "An optimisation method modelled on how ants find the shortest path. Here it is used to select features."
+        },
+        {
+          "t": "Exploratory data analysis",
+          "d": "The first stage of an analysis, which looks for patterns and relationships in the data, usually with statistics and plots."
+        }
+      ]
+    },
+    "ja": {
+      "title": "機械学習とデータ分析",
+      "meta_title": "機械学習とデータ分析 — Muhammad Ariful Furqon",
+      "description": "機械学習とデータ分析の研究：乳がんの分類、ソフトウェア欠陥の予測、脳卒中のリスク要因、収穫量予測、中小企業データの可視化。",
+      "lead": "分類や予測のための機械学習と、医療、農業、ソフトウェア、中小企業に関するデータ分析を扱うテーマです。",
+      "sections": [
+        {
+          "h": "乳がんの分類",
+          "p": [
+            "Wisconsin Breast Cancerデータセットを用いて、3つの特徴選択手法を比較しました。逐次特徴選択とランダムフォレストの組み合わせが最も良い結果となりました。"
+          ],
+          "icon": "shield"
+        },
+        {
+          "h": "ソフトウェア欠陥の予測",
+          "p": [
+            "蟻コロニー最適化（ACO）による特徴選択と勾配ブースティングを組み合わせ、NASAの3つのデータセットで評価しました。比較した4つのアルゴリズムすべてで正解率が向上し、ランダムフォレストが最も高い値を示しました。"
+          ],
+          "icon": "chip"
+        },
+        {
+          "h": "脳卒中とCOVID-19のデータ分析",
+          "p": [
+            "探索的データ分析により、脳卒中と年齢、高血圧、心疾患、平均血糖値との間に有意な関連が見られました。",
+            "2020年には、インドネシアのニューノーマル政策への準備状況を分析しました。当時の新規感染者数は、予測を上回る速さで増加していました。",
+            "別の研究では、州政府のInstagramの投稿300件を分析し、COVID-19に関する情報公開の状況を調べました。"
+          ],
+          "icon": "pulse"
+        },
+        {
+          "h": "収穫量の予測",
+          "p": [
+            "リモートセンシングデータを用いた収量予測に関する20件の研究を系統的にレビューし、深層学習とハイブリッドモデルが主流になりつつあることを示しました。"
+          ],
+          "icon": "leaf"
+        },
+        {
+          "h": "中小企業データの可視化",
+          "p": [
+            "ジェンベル県の中小零細企業のデータ（2020〜2021年）を散布図で可視化し、地区別・業種別に資産と売上高の関係を分析しました。"
+          ],
+          "icon": "building"
+        },
+        {
+          "h": "署名画像のセグメンテーション",
+          "p": [
+            "SURF特徴点と人工ニューラルネットワークを用いて、画像から署名の部分を分離する研究です。"
+          ],
+          "icon": "text"
+        }
+      ],
+      "papers_h": "関連論文",
+      "stats": [
+        {
+          "n": "97.37%",
+          "label": "乳がん分類の正解率"
+        },
+        {
+          "n": "99%",
+          "label": "MC1データセットでのランダムフォレストの正解率"
+        },
+        {
+          "n": "4",
+          "label": "脳卒中と関連のある要因"
+        },
+        {
+          "n": "92%",
+          "label": "売上高が2,500万ルピア以下の中小零細企業"
+        }
+      ],
+      "stats_h": "主な成果",
+      "method": {
+        "h": "乳がんの分類",
+        "steps": [
+          {
+            "h": "データ",
+            "p": "Wisconsin Breast Cancerデータセット（569件、30属性）を使用しました。"
+          },
+          {
+            "h": "特徴選択",
+            "p": "逐次選択、カイ二乗、埋め込み型の3つの手法で特徴を選択します。"
+          },
+          {
+            "h": "モデルの調整",
+            "p": "グリッドサーチでランダムフォレストのパラメータを決定します。"
+          },
+          {
+            "h": "テスト",
+            "p": "データ分割、交差検証、グリッドサーチを組み合わせた20通りの条件で評価しました。"
+          },
+          {
+            "h": "結果",
+            "p": "逐次特徴選択による20の特徴を用いた条件が最も良い結果でした。"
+          }
+        ]
+      },
+      "charts": [
+        {
+          "h": "最良モデルの性能",
+          "note": "20の特徴を用いたランダムフォレスト。",
+          "labels": [
+            [
+              "正解率",
+              "全予測のうち正しいもの"
+            ],
+            [
+              "適合率",
+              "陽性の予測のうち正しいもの"
+            ],
+            [
+              "再現率",
+              "陽性例のうち見つけたもの"
+            ],
+            [
+              "F1スコア",
+              "適合率と再現率の調和平均"
+            ]
+          ]
+        }
+      ],
+      "notes": [
+        "乳がんの分類モデルは公開データセットで評価したもので、臨床診断を目的としたものではありません。",
+        "脳卒中の分析で見られた関連は、因果関係を示すものではありません。",
+        "ソフトウェア欠陥予測の正解率99%は、評価に用いた3つのデータセットのうちMC1での結果です。"
+      ],
+      "terms": [
+        {
+          "t": "ランダムフォレスト",
+          "d": "多数の決定木を組み合わせ、多数決で結果を決める手法。"
+        },
+        {
+          "t": "特徴選択",
+          "d": "モデルに用いる有用な属性を選ぶ処理。"
+        },
+        {
+          "t": "蟻コロニー最適化（ACO）",
+          "d": "アリが最短経路を見つける行動を模した最適化手法。ここでは特徴選択に用いています。"
+        },
+        {
+          "t": "探索的データ分析",
+          "d": "統計量やグラフを用いて、データの傾向や関係を把握する分析の初期段階。"
+        }
+      ]
+    },
+    "method_paper": "https://doi.org/10.31284/j.integer.2026.v11i1.7984",
+    "charts": [
+      {
+        "paper": "https://doi.org/10.31284/j.integer.2026.v11i1.7984",
+        "unit": "%",
+        "max": 100,
+        "values": [
+          "97.37",
+          "95.83",
+          "97.87",
+          "96.84"
+        ],
+        "main": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    ],
+    "records": {
+      "grants": [
+        "grant_11",
+        "grant_5",
+        "grant_8"
+      ],
+      "ip": []
     }
   },
   "forecasting": {
@@ -2119,453 +2363,6 @@
       ]
     }
   },
-  "health": {
-    "icon": "pulse",
-    "paths": {
-      "id": "riset/kesehatan/",
-      "en": "en/research/health/",
-      "ja": "ja/research/health/"
-    },
-    "about": [
-      {
-        "name": "Health informatics",
-        "wikidata": "Q870895"
-      },
-      {
-        "name": "Breast cancer",
-        "wikidata": "Q128581"
-      },
-      {
-        "name": "Stroke",
-        "wikidata": "Q12202"
-      },
-      {
-        "name": "Heart failure",
-        "wikidata": "Q181754"
-      },
-      {
-        "name": "COVID-19",
-        "wikidata": "Q84263196"
-      }
-    ],
-    "papers": [
-      "https://doi.org/10.31284/j.integer.2026.v11i1.7984",
-      "https://doi.org/10.35143/jkt.v10i1.6307",
-      "https://doi.org/10.48550/arxiv.2011.07679",
-      "https://doi.org/10.13140/RG.2.2.29186.71363",
-      "https://doi.org/10.1109/ICITISEE.2018.8720984"
-    ],
-    "id": {
-      "title": "AI dan Analisis Data untuk Kesehatan",
-      "meta_title": "AI dan Analisis Data untuk Kesehatan — Muhammad Ariful Furqon",
-      "description": "Riset AI dan analisis data kesehatan: klasifikasi kanker payudara, faktor risiko stroke, prediksi gagal jantung, dan penyebaran COVID-19.",
-      "lead": "Topik ini mencakup penerapan machine learning, analisis data, dan web semantik di bidang kesehatan, terutama untuk klasifikasi penyakit dan sistem pendukung keputusan.",
-      "sections": [
-        {
-          "h": "Klasifikasi kanker payudara",
-          "p": [
-            "Penelitian ini membandingkan tiga metode seleksi fitur pada dataset Wisconsin Breast Cancer. Hasil terbaik diperoleh dari kombinasi sequential feature selection dan random forest."
-          ],
-          "icon": "shield"
-        },
-        {
-          "h": "Faktor risiko stroke",
-          "p": [
-            "Analisis data eksploratori menunjukkan bahwa stroke berhubungan signifikan dengan usia, hipertensi, penyakit jantung, dan rata-rata kadar glukosa. Hubungan dengan indeks massa tubuh lebih lemah."
-          ],
-          "icon": "pulse"
-        },
-        {
-          "h": "Sistem pendukung keputusan gagal jantung",
-          "p": [
-            "Penelitian ini diawali dengan tinjauan literatur sistematis pada tahun 2018 tentang metode web semantik untuk pendukung keputusan gagal jantung. Topik tersebut saya lanjutkan dalam tesis magister (2019), yaitu prediksi gagal jantung kongestif dengan Semantic Bayesian Network."
-          ],
-          "icon": "graph"
-        },
-        {
-          "h": "Kesiapan new normal COVID-19",
-          "p": [
-            "Penelitian pada tahun 2020 ini menganalisis kesiapan Indonesia dalam menerapkan kebijakan new normal. Karena kenaikan kasus baru lebih cepat daripada hasil prediksi, kebijakan tersebut disarankan untuk ditinjau ulang."
-          ],
-          "icon": "chart"
-        }
-      ],
-      "papers_h": "Publikasi terkait",
-      "stats_h": "Angka kunci",
-      "stats": [
-        {
-          "n": "97,37%",
-          "label": "akurasi klasifikasi kanker payudara"
-        },
-        {
-          "n": "97,87%",
-          "label": "recall klasifikasi kanker payudara"
-        },
-        {
-          "n": "4",
-          "label": "faktor yang berkaitan dengan stroke"
-        },
-        {
-          "n": ">2×",
-          "label": "kenaikan kasus baru COVID-19 dalam sebulan (2020)"
-        }
-      ],
-      "method": {
-        "h": "klasifikasi kanker payudara",
-        "steps": [
-          {
-            "h": "Data",
-            "p": "Dataset Wisconsin Breast Cancer berisi 569 data dengan 30 atribut."
-          },
-          {
-            "h": "Seleksi fitur",
-            "p": "Fitur dipilih dengan metode sequential, chi-square, dan embedded."
-          },
-          {
-            "h": "Optimasi model",
-            "p": "Parameter random forest ditentukan dengan grid search."
-          },
-          {
-            "h": "Pengujian",
-            "p": "Pengujian dilakukan dengan 20 skema yang mengombinasikan pembagian data, cross-validation, dan grid search."
-          },
-          {
-            "h": "Hasil",
-            "p": "Skema terbaik menggunakan 20 fitur dari sequential feature selection."
-          }
-        ]
-      },
-      "charts": [
-        {
-          "h": "Kinerja model terbaik",
-          "note": "Random forest dengan 20 fitur.",
-          "labels": [
-            [
-              "Akurasi",
-              "semua tebakan yang benar"
-            ],
-            [
-              "Presisi",
-              "tebakan positif yang benar"
-            ],
-            [
-              "Recall",
-              "kasus positif yang ditemukan"
-            ],
-            [
-              "F1-score",
-              "gabungan presisi dan recall"
-            ]
-          ]
-        }
-      ],
-      "notes": [
-        "Model klasifikasi kanker payudara diuji pada dataset publik dan tidak ditujukan untuk diagnosis klinis.",
-        "Hubungan antarfaktor pada analisis stroke tidak menunjukkan sebab akibat.",
-        "Menurut tinjauan tahun 2018, data yang umum digunakan untuk prediksi gagal jantung adalah data pasien, gejala, tes darah, dan EKG."
-      ],
-      "terms": [
-        {
-          "t": "Random forest",
-          "d": "Metode yang menggabungkan banyak pohon keputusan dan menentukan hasil berdasarkan suara terbanyak."
-        },
-        {
-          "t": "Seleksi fitur",
-          "d": "Proses memilih atribut yang relevan untuk digunakan dalam model."
-        },
-        {
-          "t": "Ontologi",
-          "d": "Representasi formal konsep dan hubungannya dalam suatu domain."
-        },
-        {
-          "t": "Bayesian network",
-          "d": "Model probabilistik yang menggambarkan hubungan ketergantungan antarvariabel."
-        }
-      ]
-    },
-    "en": {
-      "title": "AI and Data Analysis for Health",
-      "meta_title": "AI and Data Analysis for Health — Muhammad Ariful Furqon",
-      "description": "AI and data analysis for health: classifying breast cancer, stroke risk factors, heart-failure prediction, and the spread of COVID-19.",
-      "lead": "This topic covers applications of machine learning, data analysis and the semantic web in healthcare, mainly for disease classification and decision support.",
-      "sections": [
-        {
-          "h": "Breast cancer classification",
-          "p": [
-            "This study compared three feature selection methods on the Wisconsin Breast Cancer dataset. The best results came from combining sequential feature selection with a random forest."
-          ],
-          "icon": "shield"
-        },
-        {
-          "h": "Stroke risk factors",
-          "p": [
-            "Exploratory data analysis showed that stroke is significantly associated with age, hypertension, heart disease and average glucose level. The association with body mass index was weaker."
-          ],
-          "icon": "pulse"
-        },
-        {
-          "h": "Decision support for heart failure",
-          "p": [
-            "This work began with a systematic literature review in 2018 on semantic web methods for heart failure decision support. I continued the topic in my master's thesis (2019), which predicts congestive heart failure using a Semantic Bayesian Network."
-          ],
-          "icon": "graph"
-        },
-        {
-          "h": "Readiness for the COVID-19 new normal",
-          "p": [
-            "This 2020 study analysed Indonesia's readiness to adopt its new-normal policy. New cases rose faster than predicted, and the study recommended that the policy be reviewed."
-          ],
-          "icon": "chart"
-        }
-      ],
-      "papers_h": "Related publications",
-      "stats_h": "Key results",
-      "stats": [
-        {
-          "n": "97.37%",
-          "label": "accuracy in classifying breast cancer"
-        },
-        {
-          "n": "97.87%",
-          "label": "recall in classifying breast cancer"
-        },
-        {
-          "n": "4",
-          "label": "factors linked to stroke"
-        },
-        {
-          "n": ">2×",
-          "label": "rise in new COVID-19 cases in a month (2020)"
-        }
-      ],
-      "method": {
-        "h": "breast cancer classification",
-        "steps": [
-          {
-            "h": "Data",
-            "p": "The Wisconsin Breast Cancer dataset contains 569 records with 30 attributes."
-          },
-          {
-            "h": "Feature selection",
-            "p": "Features are selected using sequential, chi-square and embedded methods."
-          },
-          {
-            "h": "Model tuning",
-            "p": "The random forest parameters are set with grid search."
-          },
-          {
-            "h": "Testing",
-            "p": "Twenty schemes combining data splits, cross-validation and grid search are tested."
-          },
-          {
-            "h": "Result",
-            "p": "The best scheme uses 20 features from sequential feature selection."
-          }
-        ]
-      },
-      "charts": [
-        {
-          "h": "Performance of the best model",
-          "note": "Random forest with 20 features.",
-          "labels": [
-            [
-              "Accuracy",
-              "all predictions that are right"
-            ],
-            [
-              "Precision",
-              "positive predictions that are right"
-            ],
-            [
-              "Recall",
-              "positive cases that are found"
-            ],
-            [
-              "F1-score",
-              "precision and recall combined"
-            ]
-          ]
-        }
-      ],
-      "notes": [
-        "The breast cancer model was tested on a public dataset and is not intended for clinical diagnosis.",
-        "The associations found in the stroke analysis do not imply causation.",
-        "According to the 2018 review, heart failure prediction commonly uses patient information, symptoms, blood tests and ECG data."
-      ],
-      "terms": [
-        {
-          "t": "Random forest",
-          "d": "A method that combines many decision trees and takes the majority vote."
-        },
-        {
-          "t": "Feature selection",
-          "d": "The process of selecting relevant attributes for a model."
-        },
-        {
-          "t": "Ontology",
-          "d": "A formal representation of the concepts in a domain and the relations between them."
-        },
-        {
-          "t": "Bayesian network",
-          "d": "A probabilistic model that describes dependencies between variables."
-        }
-      ]
-    },
-    "ja": {
-      "title": "医療・健康のためのAIとデータ分析",
-      "meta_title": "医療・健康のためのAIとデータ分析 — Muhammad Ariful Furqon",
-      "description": "医療・健康のためのAIとデータ分析の研究：乳がんの分類、脳卒中のリスク要因、心不全の予測、COVID-19の感染拡大の分析。",
-      "lead": "機械学習、データ分析、セマンティックウェブの医療分野への応用を扱うテーマです。主に疾患の分類と意思決定支援に取り組んでいます。",
-      "sections": [
-        {
-          "h": "乳がんの分類",
-          "p": [
-            "Wisconsin Breast Cancerデータセットを用いて、3つの特徴選択手法を比較しました。逐次特徴選択とランダムフォレストの組み合わせが最も良い結果となりました。"
-          ],
-          "icon": "shield"
-        },
-        {
-          "h": "脳卒中のリスク要因",
-          "p": [
-            "探索的データ分析により、脳卒中と年齢、高血圧、心疾患、平均血糖値との間に有意な関連が見られました。BMIとの関連は比較的弱いものでした。"
-          ],
-          "icon": "pulse"
-        },
-        {
-          "h": "心不全の意思決定支援",
-          "p": [
-            "2018年に、心不全の意思決定支援に用いられるセマンティックウェブの手法について系統的文献レビューを行いました。修士論文（2019年）ではこのテーマを発展させ、Semantic Bayesian Networkによるうっ血性心不全の予測に取り組みました。"
-          ],
-          "icon": "graph"
-        },
-        {
-          "h": "COVID-19のニューノーマルへの準備状況",
-          "p": [
-            "2020年に、インドネシアのニューノーマル政策への準備状況を分析しました。新規感染者数の増加が予測を上回ったため、政策の見直しを提言しました。"
-          ],
-          "icon": "chart"
-        }
-      ],
-      "papers_h": "関連論文",
-      "stats_h": "主な成果",
-      "stats": [
-        {
-          "n": "97.37%",
-          "label": "乳がん分類の正解率"
-        },
-        {
-          "n": "97.87%",
-          "label": "乳がん分類の再現率"
-        },
-        {
-          "n": "4",
-          "label": "脳卒中と関連のある要因"
-        },
-        {
-          "n": ">2×",
-          "label": "1か月間のCOVID-19新規感染者の増加（2020年）"
-        }
-      ],
-      "method": {
-        "h": "乳がんの分類",
-        "steps": [
-          {
-            "h": "データ",
-            "p": "Wisconsin Breast Cancerデータセット（569件、30属性）を使用しました。"
-          },
-          {
-            "h": "特徴選択",
-            "p": "逐次選択、カイ二乗、埋め込み型の3つの手法で特徴を選択します。"
-          },
-          {
-            "h": "モデルの調整",
-            "p": "グリッドサーチでランダムフォレストのパラメータを決定します。"
-          },
-          {
-            "h": "テスト",
-            "p": "データ分割、交差検証、グリッドサーチを組み合わせた20通りの条件で評価しました。"
-          },
-          {
-            "h": "結果",
-            "p": "逐次特徴選択による20の特徴を用いた条件が最も良い結果でした。"
-          }
-        ]
-      },
-      "charts": [
-        {
-          "h": "最良モデルの性能",
-          "note": "20の特徴を用いたランダムフォレスト。",
-          "labels": [
-            [
-              "正解率",
-              "全予測のうち正しいもの"
-            ],
-            [
-              "適合率",
-              "陽性の予測のうち正しいもの"
-            ],
-            [
-              "再現率",
-              "陽性例のうち見つけたもの"
-            ],
-            [
-              "F1スコア",
-              "適合率と再現率の調和平均"
-            ]
-          ]
-        }
-      ],
-      "notes": [
-        "乳がんの分類モデルは公開データセットで評価したもので、臨床診断を目的としたものではありません。",
-        "脳卒中の分析で見られた関連は、因果関係を示すものではありません。",
-        "2018年のレビューによると、心不全の予測には患者情報、症状、血液検査、心電図のデータがよく使われています。"
-      ],
-      "terms": [
-        {
-          "t": "ランダムフォレスト",
-          "d": "多数の決定木を組み合わせ、多数決で結果を決める手法。"
-        },
-        {
-          "t": "特徴選択",
-          "d": "モデルに用いる有用な属性を選ぶ処理。"
-        },
-        {
-          "t": "オントロジー",
-          "d": "ある分野の概念とその関係を形式的に表現したもの。"
-        },
-        {
-          "t": "ベイジアンネットワーク",
-          "d": "変数間の依存関係を表す確率モデル。"
-        }
-      ]
-    },
-    "method_paper": "https://doi.org/10.31284/j.integer.2026.v11i1.7984",
-    "charts": [
-      {
-        "paper": "https://doi.org/10.31284/j.integer.2026.v11i1.7984",
-        "unit": "%",
-        "max": 100,
-        "values": [
-          "97.37",
-          "95.83",
-          "97.87",
-          "96.84"
-        ],
-        "main": [
-          0,
-          1,
-          2,
-          3
-        ]
-      }
-    ],
-    "records": {
-      "grants": [
-        "grant_8"
-      ],
-      "ip": []
-    }
-  },
   "games": {
     "icon": "game",
     "paths": {
@@ -2595,7 +2392,8 @@
       "https://doi.org/10.24821/jags.v12i1.13952",
       "https://doi.org/10.21512/jggag.v10i3.12133",
       "https://doi.org/10.21512/jggag.v9i1.10894",
-      "https://doi.org/10.13140/RG.2.2.10428.67206"
+      "https://doi.org/10.13140/RG.2.2.10428.67206",
+      "https://repository.um.ac.id/cgi/search/simple?q=%22pengalamatan+jaringan%22+Lumajang+Furqon"
     ],
     "id": {
       "title": "Pengembangan Game",
@@ -2986,28 +2784,10 @@
     },
     "groups": [
       {
-        "id": "Pertanian",
-        "en": "Agriculture",
-        "ja": "農業",
-        "topic": "agriculture"
-      },
-      {
-        "id": "Graph Learning",
-        "en": "Graph Learning",
-        "ja": "グラフ学習",
-        "topic": "graph_learning"
-      },
-      {
-        "id": "Kesehatan",
-        "en": "Health",
-        "ja": "医療・健康",
-        "topic": "health"
-      },
-      {
-        "id": "Peramalan",
-        "en": "Forecasting",
-        "ja": "時系列予測",
-        "topic": "forecasting"
+        "id": "Knowledge Graph",
+        "en": "Knowledge Graphs",
+        "ja": "ナレッジグラフ",
+        "topic": "knowledge_graph"
       },
       {
         "id": "NLP",
@@ -3016,31 +2796,22 @@
         "topic": "nlp"
       },
       {
-        "id": "Pemerintahan Digital",
-        "en": "Digital Government",
-        "ja": "電子行政",
-        "papers": [
-          "https://jppi.komdigi.go.id/index.php/jppi/article/view/167",
-          "https://doi.org/10.5614/SOSTEK.ITBJ.2018.17.2.1",
-          "https://doi.org/10.24089/j.sisfo.2018.05.003",
-          "https://doi.org/10.5614/sostek.itbj.2021.20.1.5"
-        ]
+        "id": "Machine Learning",
+        "en": "Machine Learning",
+        "ja": "機械学習",
+        "topic": "machine_learning"
       },
       {
-        "id": "Sistem Informasi",
-        "en": "Information Systems",
-        "ja": "情報システム",
-        "papers": [
-          "https://doi.org/10.22219/kinetik.v9i4.2038",
-          "https://doi.org/10.35143/jkt.v9i2.6159",
-          "https://doi.org/10.1051/e3sconf/202344802018",
-          "https://doi.org/10.25077/TEKNOSI.v8i1.2022.34-43",
-          "https://doi.org/10.30630/JOIV.5.3.479",
-          "https://scholar.google.com/scholar?q=The%20FMEA%20Traditional%20Modifications%20%28FMEA%20Improvement%29%20in%20IT%20Risk%20Assessment",
-          "https://doi.org/10.31937/TI.V12I2.1836",
-          "https://doi.org/10.1109/ITIS50118.2020.9321002",
-          "https://doi.org/10.5281/zenodo.21733734"
-        ]
+        "id": "Peramalan",
+        "en": "Forecasting",
+        "ja": "時系列予測",
+        "topic": "forecasting"
+      },
+      {
+        "id": "Game",
+        "en": "Games",
+        "ja": "ゲーム",
+        "topic": "games"
       },
       {
         "id": "Pengabdian Masyarakat",
@@ -3057,17 +2828,8 @@
         ]
       },
       {
-        "id": "Game",
-        "en": "Games",
-        "ja": "ゲーム",
-        "topic": "games",
-        "papers": [
-          "https://repository.um.ac.id/cgi/search/simple?q=%22pengalamatan+jaringan%22+Lumajang+Furqon"
-        ]
-      },
-      {
-        "id": "Topik Lain",
-        "en": "Other Topics",
+        "id": "Lainnya",
+        "en": "Others",
         "ja": "その他",
         "rest": true
       }

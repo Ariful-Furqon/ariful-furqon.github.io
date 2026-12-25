@@ -214,7 +214,7 @@ def cv_html(lang, cfg, pubs, bibs):
 
     affil = "\n".join("<p>%s</p>" % esc(words[a] + words[b])
                       for a, b in (("role_unej", "org_unej"), ("role_jaist", "org_jaist")))
-    interests = [text_of(x) for x in re.findall(r"<li data-i18n=\"ri_\d+\">(.*?)</li>", section("research"))]
+    interests = [text for key, text in words.items() if re.fullmatch(r"ri_\d+", key)]  # only the CV shows these
     courses = [(words[c["name"]], c["years"]) for c in json.loads(read("courses.json"))["courses"]]
     on_page = [text_of(x) for x in re.findall(r'<li data-i18n="course_\d+">(.*?)</li>', section("teaching"))]
     sep = "、" if lang == "ja" else ", "

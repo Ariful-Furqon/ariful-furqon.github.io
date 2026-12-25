@@ -355,24 +355,16 @@ li { margin-bottom: 9px; }
 li:last-child { margin-bottom: 0; }
 .meta { color: var(--muted); font-size: .9rem; margin-top: 12px; }
 
-/* Research interests as tags */
-.tag-list { display: flex; flex-wrap: wrap; gap: 8px; }
-/* Neutral on purpose: link colour is kept for things that can be clicked. */
-.tag-list li {
-  margin: 0; padding: 4px 14px;
-  background: var(--paper); color: var(--ink);
-  border: 1px solid var(--line); border-radius: 999px;
-  font-size: .92rem; font-weight: 500;
-}
-
 /* Topic cards: the title is the link, stretched over its whole card. */
-.home-topics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 18px; }
+.home-topics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .home-topics li {
   position: relative; margin: 0; padding: 20px 20px 18px;
   display: grid; grid-template-columns: 42px 1fr; gap: 12px 14px; align-items: center; align-content: start;
   border: 1px solid var(--line); border-radius: 16px; background: var(--paper);
   transition: border-color .15s ease, box-shadow .2s ease, transform .2s ease;
 }
+/* The main focus is the wider card. */
+.home-topics li:first-child { grid-column: span 2; }
 .home-topics li:hover { border-color: var(--accent); box-shadow: var(--shadow); transform: translateY(-2px); }
 .home-topics h3 { margin: 0; font-size: 1.02rem; }
 .home-topics h3 a { color: inherit; border: none; }
@@ -784,6 +776,7 @@ footer a { color: var(--muted); }
   .hero-stats span { font-size: .76rem; }
   .home-topics { grid-template-columns: 1fr; gap: 10px; }
   .home-topics li { padding: 14px 16px; gap: 8px 12px; }
+  .home-topics li:first-child { grid-column: auto; }
   .plain-list li { flex-direction: column; gap: 2px; }
   .plain-list .yr { min-width: auto; }
   .pub-group { grid-template-columns: 1fr; }
@@ -842,8 +835,12 @@ footer a { color: var(--muted); }
   /* Interactive chrome has no meaning on paper. */
   .skip-link, .lang-offer, .graph-promo, .site-nav, .theme-toggle, .lang-toggle, .list-toggle,
   .pub-selected, .pub-tools, .cite-btn, .cite-dialog, .cite-all, .cites, .pdf-btn,
-  #news, .topic-link, .home-topics, .hero-actions, .hero-tagline, .hero-stats, .topic-art, .hero-text svg,
+  #news, .topic-link, .home-topics .topic-icon, .home-topics p, .hero-actions, .hero-tagline, .hero-stats, .topic-art, .hero-text svg,
   .profile-link-card .badge, header::after { display: none !important; }
+  /* On paper the topics are one line of names. */
+  .home-topics { display: block; }
+  .home-topics li, .home-topics h3 { display: inline; padding: 0; border: none; background: none; box-shadow: none; font: inherit; color: #111; }
+  .home-topics li:not(:last-child)::after { content: ", "; }
 
   /* Flatten the hero into a plain CV masthead. */
   header {
@@ -895,9 +892,6 @@ footer a { color: var(--muted); }
   .pub-group + .pub-group { margin-top: 6px; }
   .pub-year { font-size: 10.5pt; color: #111; padding: 0 0 2px; break-after: avoid; page-break-after: avoid; }
 
-  .tag-list { display: block; }
-  .tag-list li { display: inline; padding: 0; border: none; background: none; color: #111; font-weight: 400; font-size: inherit; }
-  .tag-list li:not(:last-child)::after { content: ","; }
 
   .grant-list .year { border: none; padding: 0; font-size: inherit; font-weight: 400; color: #444; }
 
@@ -992,10 +986,9 @@ html:not([data-theme]) :is(#theme-toggle, #pub-toggle) { display: none; }
 .topic-records .grant-list li + li { border-top: 1px solid var(--line); }
 .topic-records .grant-list li::before { content: none; }
 .topic-records .grant-list li:last-child { padding-bottom: 0; }
-/* All topics: the main focus has the first row, then two cards, then three. */
-.topic-index { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-.topic-index .topic-card { grid-column: span 2; }
-.topic-index .topic-card:nth-child(2), .topic-index .topic-card:nth-child(3) { grid-column: span 3; }
+/* All topics: the main focus has the first row, then two cards a row. */
+.topic-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.topic-grid.topic-index > .topic-card:last-child:nth-child(odd) { grid-column: auto; }
 .topic-index .topic-card.is-main { grid-column: 1 / -1; border-color: var(--accent); }
 .topic-index .is-main h2 { font-size: 1.5rem; }
 .topic-index .is-main > p { max-width: 70ch; }
@@ -1242,7 +1235,7 @@ html:not([data-theme]) :is(#theme-toggle, #pub-toggle) { display: none; }
   display: grid; place-items: center; width: 32px; height: 32px; margin: 0;
   background: linear-gradient(135deg, #6a55c4, #46378f); color: #fff; font-size: .74rem; font-weight: 700; letter-spacing: .02em;
 }
-.graph-count { flex: none; padding: 1px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: .85rem; font-weight: 600; }
+.graph-count { flex: 0 1 auto; padding: 1px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: .85rem; font-weight: 600; }
 .pub-graph > .topic-paper-meta { margin: 12px 0 0; }
 .graph-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .graph-panel .graph-acts .graph-open { margin: 0; }

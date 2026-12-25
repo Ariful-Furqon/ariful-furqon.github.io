@@ -631,9 +631,12 @@
   if (stage.clientWidth < 560) methodsOn.checked = false;
   applyFilters(); // a browser may restore earlier choices
   select(null); root.classList.add('is-ready'); fit();
-  // Topic pages link here as #nlp, #health, ...: open with that topic selected.
+  // Topic pages link here as #nlp, #games, ...: open with that topic selected.
+  // The first three names are of topics that were merged into others.
   const fromHash = () => {
-    const n = topics.find((t) => t.id && '#' + t.id === location.hash);
+    const old = { agriculture: 'knowledge_graph', graph_learning: 'knowledge_graph', health: 'machine_learning' };
+    const id = location.hash.slice(1);
+    const n = topics.find((t) => t.id && t.id === (old[id] || id));
     if (n) { select(n); root.scrollIntoView({ behavior: 'instant' }); }
   };
   fromHash();

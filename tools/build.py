@@ -514,6 +514,7 @@ GRAPH_MAIN = """      <p class="topic-back"><a href="{back_href}">{back}</a></p>
 
 # Line icons for the section cards (24x24, drawn with currentColor).
 TOPIC_ICONS = {
+    "chip": '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/><rect x="10" y="10" width="4" height="4" rx=".8"/><path d="M9.5 6V3M14.5 6V3M9.5 21v-3M14.5 21v-3M6 9.5H3M6 14.5H3M21 9.5h-3M21 14.5h-3"/></svg>',
     "leaf": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z"/><path d="M5 19l8-8"/></svg>',
     "chart": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-3M12 16V9M17 16V6"/><path d="M5 10l5-4 4 3 6-5"/></svg>',
     "graph": '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><circle cx="19" cy="17" r="1.8"/><path d="M8.3 6.4l7.2.4M7.3 8.2l3.6 7.6M16.9 9.2l-3.8 6.6M14.5 18l2.7-.7"/></svg>',
@@ -602,6 +603,16 @@ def topic_records(topic, lang, dictionary, index, home_html):
     return ('      <section aria-labelledby="records-heading">\n        <h2 id="records-heading">%s</h2>\n'
             '        <div class="topic-grid">\n%s\n        </div>\n      </section>\n'
             % (esc(index[lang]["records_h"]) if len(lists) > 1 else lists[0][0], cards))
+
+
+def moved_page(lang, base, path, title):
+    """The page left at the old address of a topic. It leads to the new one, which search
+    engines read as a permanent move; a "#..." in the address is kept."""
+    return ('<!doctype html>\n<html lang="%s">\n  <head>\n    <meta charset="utf-8" />\n    <title>%s</title>\n'
+            '    <link rel="canonical" href="%s" />\n    <script>location.replace("/%s" + location.hash);</script>\n'
+            '    <meta http-equiv="refresh" content="0; url=/%s" />\n'
+            '    <meta name="viewport" content="width=device-width, initial-scale=1" />\n  </head>\n'
+            '  <body><p><a href="/%s">%s</a></p></body>\n</html>\n' % (lang, esc(title), base + path, path, path, path, esc(title)))
 
 
 def cite_dialog(home_html, dictionary):
@@ -722,7 +733,11 @@ def build_topic(key, topics, lang, base, langs, home_html, pubs, orcid, index, g
     # Indexing labels are written here; script.js adds citations, PDF and Cite to the same row,
     # because the citation counts change weekly without a rebuild.
     details = graph_details(pubs)
-    papers = [item.replace("</li>", '<span class="paper-acts">%s</span></li>' % " ".join(
+    def fields(link):
+        names = [a[lang] for a in index["applications"] if link in a["papers"]]
+        return '<span class="topic-paper-meta">%s</span>' % esc(index[lang]["applied"].format(names=", ".join(names))) if names else ""
+
+    papers = [item.replace("</li>", fields(link) + '<span class="paper-acts">%s</span></li>' % " ".join(
         '<span class="idx-badge idx-%s">%s</span>' % (label.split()[0].lower(), esc(label))
         for label in details[link].get("i", []))) for item, link in zip(papers, topic["papers"])]
 
@@ -892,6 +907,8 @@ def build_graph(graph, index, topics, lang, base, langs, home_html, pubs, orcid)
     for group, links in zip(graph["groups"], members):
         if group.get("rest"):
             links.update(link for link in known if link not in listed)
+    shown = [(g, m) for g, m in zip(graph["groups"], members) if m]  # an empty "rest" group is left out
+    graph, members = {**graph, "groups": [g for g, _ in shown]}, [m for _, m in shown]
     people_of = coauthors(pubs, graph["aliases"])
     people = sorted({n for names in people_of.values() for n in names})
     at = {n: i for i, n in enumerate(people)}
@@ -1114,6 +1131,7 @@ def main():
     topics = {k: v for k, v in json.loads(read("topics.json")).items() if not k.startswith("_")}
     index = topics.pop("index")
     graph = topics.pop("graph")
+    moved = topics.pop("moved")
 
     # The topic cards under "Research Interests" come from topics.json; each language gets its own
     # text and the address of the topic page in the same language.
@@ -1182,6 +1200,11 @@ def main():
     for path, html in pages.items():
         write(path + "index.html", html)
         print("built %sindex.html" % path)
+
+    for old in moved.values():
+        to = topics[old["to"]]
+        for lang in langs:
+            write(old["paths"][lang] + "index.html", moved_page(lang, base, to["paths"][lang], to[lang]["title"]))
 
     # The 404 page is written by hand; only its stylesheet version follows the site.
     stylesheet = re.search(r'href="(style\.css\?v=\d+)"', source).group(1)

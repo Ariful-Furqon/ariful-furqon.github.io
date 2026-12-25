@@ -66,6 +66,7 @@ def cards():
     """{name: html} for every research page in every language."""
     topics = {k: v for k, v in json.loads(read("topics.json")).items() if not k.startswith("_")}
     index, graph = topics.pop("index"), topics.pop("graph")
+    topics.pop("moved")
     out = {}
 
     def card(key, lang, title, lead, extra, art, wide=""):

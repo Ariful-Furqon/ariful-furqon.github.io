@@ -106,61 +106,31 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://ariful-furqon.github.io/riset/pertanian/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://ariful-furqon.github.io/riset/pertanian/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://ariful-furqon.github.io/en/research/agriculture/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://ariful-furqon.github.io/ja/research/agriculture/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ariful-furqon.github.io/en/research/agriculture/" />
+    <loc>https://ariful-furqon.github.io/riset/knowledge-graph/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ariful-furqon.github.io/riset/knowledge-graph/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ariful-furqon.github.io/en/research/knowledge-graph/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ariful-furqon.github.io/ja/research/knowledge-graph/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ariful-furqon.github.io/en/research/knowledge-graph/" />
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ariful-furqon.github.io/en/research/agriculture/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://ariful-furqon.github.io/riset/pertanian/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://ariful-furqon.github.io/en/research/agriculture/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://ariful-furqon.github.io/ja/research/agriculture/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ariful-furqon.github.io/en/research/agriculture/" />
+    <loc>https://ariful-furqon.github.io/en/research/knowledge-graph/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ariful-furqon.github.io/riset/knowledge-graph/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ariful-furqon.github.io/en/research/knowledge-graph/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ariful-furqon.github.io/ja/research/knowledge-graph/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ariful-furqon.github.io/en/research/knowledge-graph/" />
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://ariful-furqon.github.io/ja/research/agriculture/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://ariful-furqon.github.io/riset/pertanian/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://ariful-furqon.github.io/en/research/agriculture/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://ariful-furqon.github.io/ja/research/agriculture/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ariful-furqon.github.io/en/research/agriculture/" />
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ariful-furqon.github.io/riset/graph-learning/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://ariful-furqon.github.io/riset/graph-learning/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://ariful-furqon.github.io/en/research/graph-learning/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://ariful-furqon.github.io/ja/research/graph-learning/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ariful-furqon.github.io/en/research/graph-learning/" />
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://ariful-furqon.github.io/en/research/graph-learning/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://ariful-furqon.github.io/riset/graph-learning/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://ariful-furqon.github.io/en/research/graph-learning/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://ariful-furqon.github.io/ja/research/graph-learning/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ariful-furqon.github.io/en/research/graph-learning/" />
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ariful-furqon.github.io/ja/research/graph-learning/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://ariful-furqon.github.io/riset/graph-learning/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://ariful-furqon.github.io/en/research/graph-learning/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://ariful-furqon.github.io/ja/research/graph-learning/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ariful-furqon.github.io/en/research/graph-learning/" />
+    <loc>https://ariful-furqon.github.io/ja/research/knowledge-graph/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ariful-furqon.github.io/riset/knowledge-graph/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ariful-furqon.github.io/en/research/knowledge-graph/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ariful-furqon.github.io/ja/research/knowledge-graph/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ariful-furqon.github.io/en/research/knowledge-graph/" />
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -196,6 +166,36 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://ariful-furqon.github.io/riset/machine-learning/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ariful-furqon.github.io/riset/machine-learning/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ariful-furqon.github.io/en/research/machine-learning/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ariful-furqon.github.io/ja/research/machine-learning/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ariful-furqon.github.io/en/research/machine-learning/" />
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ariful-furqon.github.io/en/research/machine-learning/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ariful-furqon.github.io/riset/machine-learning/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ariful-furqon.github.io/en/research/machine-learning/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ariful-furqon.github.io/ja/research/machine-learning/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ariful-furqon.github.io/en/research/machine-learning/" />
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ariful-furqon.github.io/ja/research/machine-learning/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ariful-furqon.github.io/riset/machine-learning/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ariful-furqon.github.io/en/research/machine-learning/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ariful-furqon.github.io/ja/research/machine-learning/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ariful-furqon.github.io/en/research/machine-learning/" />
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://ariful-furqon.github.io/riset/peramalan/</loc>
     <xhtml:link rel="alternate" hreflang="id" href="https://ariful-furqon.github.io/riset/peramalan/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://ariful-furqon.github.io/en/research/forecasting/" />
@@ -221,36 +221,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ariful-furqon.github.io/en/research/forecasting/" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://ariful-furqon.github.io/ja/research/forecasting/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ariful-furqon.github.io/en/research/forecasting/" />
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ariful-furqon.github.io/riset/kesehatan/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://ariful-furqon.github.io/riset/kesehatan/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://ariful-furqon.github.io/en/research/health/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://ariful-furqon.github.io/ja/research/health/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ariful-furqon.github.io/en/research/health/" />
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://ariful-furqon.github.io/en/research/health/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://ariful-furqon.github.io/riset/kesehatan/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://ariful-furqon.github.io/en/research/health/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://ariful-furqon.github.io/ja/research/health/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ariful-furqon.github.io/en/research/health/" />
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ariful-furqon.github.io/ja/research/health/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://ariful-furqon.github.io/riset/kesehatan/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://ariful-furqon.github.io/en/research/health/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://ariful-furqon.github.io/ja/research/health/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ariful-furqon.github.io/en/research/health/" />
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
