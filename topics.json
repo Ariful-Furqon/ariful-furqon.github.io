@@ -3048,12 +3048,13 @@
         "Rekan penulis"
       ],
       "legend_about": [
-        "Topik riset. Angka di dalamnya adalah jumlah publikasi.",
-        "Satu publikasi. Makin besar titiknya, makin banyak sitasinya.",
-        "Metode yang dipakai di dua publikasi atau lebih.",
-        "Penulis lain yang menulis publikasi bersama saya."
+        "Topik riset saya. Angkanya menunjukkan jumlah publikasi di topik itu.",
+        "Publikasi saya. Titik yang lebih besar lebih banyak disitasi.",
+        "Metode yang saya pakai di minimal dua publikasi.",
+        "Orang yang pernah menulis publikasi bersama saya."
       ],
-      "tips": "Angka di dalam titik topik adalah jumlah publikasinya. Di ponsel, cubit dengan dua jari atau ketuk dua kali untuk memperbesar. Di komputer, pakai tombol + atau Ctrl + scroll; titik juga bisa diseret.",
+      "tips": "Gunakan tombol + dan − atau Ctrl + scroll untuk memperbesar dan memperkecil. Titik bisa digeser.",
+      "tips_touch": "Cubit layar atau ketuk dua kali untuk memperbesar.",
       "noscript": "Graf ini memerlukan JavaScript. Daftar lengkapnya ada di bawah.",
       "list_h": "Daftar publikasi per topik",
       "note": "Sumber: data BibTeX di situs ini dan jumlah sitasi dari OpenAlex. Metode dirangkum dari judul dan abstrak; yang tampil sebagai titik hanya metode yang dipakai di dua publikasi atau lebih. Beberapa publikasi belum memiliki data penulis lengkap, sehingga rekan penulisnya tidak muncul.",
@@ -3143,12 +3144,13 @@
         "Co-author"
       ],
       "legend_about": [
-        "A research topic. The number inside is its number of publications.",
-        "One publication. The larger the point, the more citations.",
-        "A method used in two or more publications.",
-        "Someone who has written a publication with me."
+        "My research topics. The number shows how many publications each one has.",
+        "My publications. Bigger points have more citations.",
+        "Methods I have used in at least two publications.",
+        "People I have written publications with."
       ],
-      "tips": "The number inside a topic is its number of publications. On a phone, pinch with two fingers or double-tap to zoom. On a computer, use the + button or Ctrl + scroll; points can also be dragged.",
+      "tips": "Zoom with the + and − buttons or Ctrl + scroll. Drag a point to move it.",
+      "tips_touch": "Pinch or double-tap to zoom in.",
       "noscript": "This graph needs JavaScript. The full list is below.",
       "list_h": "Publications by topic",
       "note": "Source: this site's BibTeX data, with citation counts from OpenAlex. Methods are taken from titles and abstracts; only methods used in two or more publications appear as points. Some publications have no complete author data yet, so their co-authors are not shown.",
@@ -3238,12 +3240,13 @@
         "共著者"
       ],
       "legend_about": [
-        "研究テーマです。中の数字は論文数です。",
-        "1つの点が1本の論文です。点が大きいほど被引用数が多い論文です。",
-        "2本以上の論文で使われた手法です。",
-        "私と一緒に論文を書いた共著者です。"
+        "私の研究テーマです。数字は論文数を表します。",
+        "私の論文です。大きい点は被引用数が多い論文です。",
+        "2本以上の論文で使った手法です。",
+        "一緒に論文を書いた方々です。"
       ],
-      "tips": "テーマの中の数字は論文数です。スマートフォンでは2本指のピンチまたはダブルタップで拡大できます。パソコンではボタンまたはCtrl＋スクロールで拡大・縮小でき、点はドラッグで動かせます。",
+      "tips": "＋・−ボタンまたはCtrl＋スクロールで拡大・縮小できます。点はドラッグで動かせます。",
+      "tips_touch": "ピンチまたはダブルタップで拡大できます。",
       "noscript": "このグラフの表示にはJavaScriptが必要です。全論文の一覧は下にあります。",
       "list_h": "テーマ別の論文一覧",
       "note": "出典：本サイトのBibTeXデータ、被引用数はOpenAlex。手法は論文名と要旨からまとめたもので、2件以上の論文で使われた手法だけを点で示しています。著者データが揃っていない論文では、共著者が表示されません。",

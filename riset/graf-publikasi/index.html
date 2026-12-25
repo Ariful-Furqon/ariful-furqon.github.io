@@ -33,7 +33,7 @@
     <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og/graph-id.jpg" />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-sans-3-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-latin.woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css?v=71" />
+    <link rel="stylesheet" href="/style.css?v=72" />
     <script>
       (function () {
         var t = null;
@@ -564,10 +564,10 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
           </div>
           <div class="graph-canvas">
             <ul class="graph-legend">
-              <li><button type="button" aria-describedby="about-topic"><span class="graph-key key-topic"></span>Topik</button><span id="about-topic" hidden>Topik riset. Angka di dalamnya adalah jumlah publikasi.</span></li>
-              <li><button type="button" aria-describedby="about-pub"><span class="graph-key key-pub"></span>Publikasi</button><span id="about-pub" hidden>Satu publikasi. Makin besar titiknya, makin banyak sitasinya.</span></li>
-              <li><button type="button" aria-describedby="about-method"><span class="graph-key key-method"></span>Metode</button><span id="about-method" hidden>Metode yang dipakai di dua publikasi atau lebih.</span></li>
-              <li><button type="button" aria-describedby="about-person"><span class="graph-key key-person"></span>Rekan penulis</button><span id="about-person" hidden>Penulis lain yang menulis publikasi bersama saya.</span></li>
+              <li><button type="button" aria-describedby="about-topic"><span class="graph-key key-topic"></span>Topik</button><span id="about-topic" hidden>Topik riset saya. Angkanya menunjukkan jumlah publikasi di topik itu.</span></li>
+              <li><button type="button" aria-describedby="about-pub"><span class="graph-key key-pub"></span>Publikasi</button><span id="about-pub" hidden>Publikasi saya. Titik yang lebih besar lebih banyak disitasi.</span></li>
+              <li><button type="button" aria-describedby="about-method"><span class="graph-key key-method"></span>Metode</button><span id="about-method" hidden>Metode yang saya pakai di minimal dua publikasi.</span></li>
+              <li><button type="button" aria-describedby="about-person"><span class="graph-key key-person"></span>Rekan penulis</button><span id="about-person" hidden>Orang yang pernah menulis publikasi bersama saya.</span></li>
             </ul>
             <div class="graph-stage">
               <svg role="img" aria-label="Graf yang menghubungkan publikasi dengan topik, metode, dan rekan penulis. Isi yang sama tersedia sebagai daftar di bawah."></svg>
@@ -582,7 +582,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
           </div>
           <div class="graph-panel" id="graph-panel" tabindex="-1" aria-live="polite"></div>
         </div>
-        <p class="topic-paper-meta">Angka di dalam titik topik adalah jumlah publikasinya. Di ponsel, cubit dengan dua jari atau ketuk dua kali untuk memperbesar. Di komputer, pakai tombol + atau Ctrl + scroll; titik juga bisa diseret.</p>
+        <p class="topic-paper-meta"><span class="for-mouse">Gunakan tombol + dan − atau Ctrl + scroll untuk memperbesar dan memperkecil. Titik bisa digeser.</span><span class="for-touch">Cubit layar atau ketuk dua kali untuk memperbesar.</span></p>
       </section>
       <section aria-labelledby="list-heading">
         <h2 id="list-heading">Daftar publikasi per topik</h2>

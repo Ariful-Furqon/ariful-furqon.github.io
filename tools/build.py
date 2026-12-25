@@ -500,7 +500,7 @@ GRAPH_MAIN = """      <p class="topic-back"><a href="{back_href}">{back}</a></p>
           </div>
           <div class="graph-panel" id="graph-panel" tabindex="-1" aria-live="polite"></div>
         </div>
-        <p class="topic-paper-meta">{tips}</p>
+        <p class="topic-paper-meta"><span class="for-mouse">{tips}</span><span class="for-touch">{tips_touch}</span></p>
       </section>
       <section aria-labelledby="list-heading">
         <h2 id="list-heading">{list_h}</h2>
@@ -917,7 +917,7 @@ def build_graph(graph, index, topics, lang, base, langs, home_html, pubs, orcid)
         version=hashlib.md5(read("graph.js").encode("utf-8")).hexdigest()[:8],
         **{k: esc(t[k]) for k in ("title", "lead", "stats_h", "graph_h", "noscript", "search", "show_people", "show_methods",
                                   "full", "exit_full", "kind_l", "index_l", "from_l", "to_l", "f_index", "f_years", "f_clear",
-                                  "zoom_in", "zoom_out", "reset", "aria", "tips", "list_h", "note")})
+                                  "zoom_in", "zoom_out", "reset", "aria", "tips", "tips_touch", "list_h", "note")})
     return topic_page("graph", t, graph["paths"], lang, base, langs, home_html, main, jsonld, index)
 
 

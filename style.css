@@ -1176,6 +1176,9 @@ footer a { color: var(--muted); }
 .graph-tip span { margin-top: 3px; color: var(--muted); }
 .graph-tip span:first-child { margin-top: 0; color: var(--ink); }
 .graph-tip[hidden] { display: none; }
+/* The zoom hint names only what this device can do. */
+.for-touch { display: none; }
+@media (hover: none) and (pointer: coarse) { .for-mouse { display: none; } .for-touch { display: inline; } }
 
 .graph-panel { height: 0; min-height: 100%; overflow-y: auto; padding: 22px 20px; font-size: .94rem; outline: none; }
 .graph-panel h3 { margin: 0 0 6px; font-size: 1.12rem; line-height: 1.4; }

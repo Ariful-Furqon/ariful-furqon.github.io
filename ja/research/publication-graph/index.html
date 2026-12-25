@@ -33,7 +33,7 @@
     <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og/graph-ja.jpg" />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-sans-3-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-latin.woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css?v=71" />
+    <link rel="stylesheet" href="/style.css?v=72" />
     <script>
       (function () {
         var t = null;
@@ -564,10 +564,10 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
           </div>
           <div class="graph-canvas">
             <ul class="graph-legend">
-              <li><button type="button" aria-describedby="about-topic"><span class="graph-key key-topic"></span>テーマ</button><span id="about-topic" hidden>研究テーマです。中の数字は論文数です。</span></li>
-              <li><button type="button" aria-describedby="about-pub"><span class="graph-key key-pub"></span>論文</button><span id="about-pub" hidden>1つの点が1本の論文です。点が大きいほど被引用数が多い論文です。</span></li>
-              <li><button type="button" aria-describedby="about-method"><span class="graph-key key-method"></span>手法</button><span id="about-method" hidden>2本以上の論文で使われた手法です。</span></li>
-              <li><button type="button" aria-describedby="about-person"><span class="graph-key key-person"></span>共著者</button><span id="about-person" hidden>私と一緒に論文を書いた共著者です。</span></li>
+              <li><button type="button" aria-describedby="about-topic"><span class="graph-key key-topic"></span>テーマ</button><span id="about-topic" hidden>私の研究テーマです。数字は論文数を表します。</span></li>
+              <li><button type="button" aria-describedby="about-pub"><span class="graph-key key-pub"></span>論文</button><span id="about-pub" hidden>私の論文です。大きい点は被引用数が多い論文です。</span></li>
+              <li><button type="button" aria-describedby="about-method"><span class="graph-key key-method"></span>手法</button><span id="about-method" hidden>2本以上の論文で使った手法です。</span></li>
+              <li><button type="button" aria-describedby="about-person"><span class="graph-key key-person"></span>共著者</button><span id="about-person" hidden>一緒に論文を書いた方々です。</span></li>
             </ul>
             <div class="graph-stage">
               <svg role="img" aria-label="論文を研究テーマ・手法・共著者に結びつけたグラフ。同じ内容を下の一覧でも確認できます。"></svg>
@@ -582,7 +582,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
           </div>
           <div class="graph-panel" id="graph-panel" tabindex="-1" aria-live="polite"></div>
         </div>
-        <p class="topic-paper-meta">テーマの中の数字は論文数です。スマートフォンでは2本指のピンチまたはダブルタップで拡大できます。パソコンではボタンまたはCtrl＋スクロールで拡大・縮小でき、点はドラッグで動かせます。</p>
+        <p class="topic-paper-meta"><span class="for-mouse">＋・−ボタンまたはCtrl＋スクロールで拡大・縮小できます。点はドラッグで動かせます。</span><span class="for-touch">ピンチまたはダブルタップで拡大できます。</span></p>
       </section>
       <section aria-labelledby="list-heading">
         <h2 id="list-heading">テーマ別の論文一覧</h2>

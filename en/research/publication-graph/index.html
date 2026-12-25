@@ -33,7 +33,7 @@
     <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og/graph-en.jpg" />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-sans-3-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-latin.woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css?v=71" />
+    <link rel="stylesheet" href="/style.css?v=72" />
     <script>
       (function () {
         var t = null;
@@ -564,10 +564,10 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
           </div>
           <div class="graph-canvas">
             <ul class="graph-legend">
-              <li><button type="button" aria-describedby="about-topic"><span class="graph-key key-topic"></span>Topic</button><span id="about-topic" hidden>A research topic. The number inside is its number of publications.</span></li>
-              <li><button type="button" aria-describedby="about-pub"><span class="graph-key key-pub"></span>Publication</button><span id="about-pub" hidden>One publication. The larger the point, the more citations.</span></li>
-              <li><button type="button" aria-describedby="about-method"><span class="graph-key key-method"></span>Method</button><span id="about-method" hidden>A method used in two or more publications.</span></li>
-              <li><button type="button" aria-describedby="about-person"><span class="graph-key key-person"></span>Co-author</button><span id="about-person" hidden>Someone who has written a publication with me.</span></li>
+              <li><button type="button" aria-describedby="about-topic"><span class="graph-key key-topic"></span>Topic</button><span id="about-topic" hidden>My research topics. The number shows how many publications each one has.</span></li>
+              <li><button type="button" aria-describedby="about-pub"><span class="graph-key key-pub"></span>Publication</button><span id="about-pub" hidden>My publications. Bigger points have more citations.</span></li>
+              <li><button type="button" aria-describedby="about-method"><span class="graph-key key-method"></span>Method</button><span id="about-method" hidden>Methods I have used in at least two publications.</span></li>
+              <li><button type="button" aria-describedby="about-person"><span class="graph-key key-person"></span>Co-author</button><span id="about-person" hidden>People I have written publications with.</span></li>
             </ul>
             <div class="graph-stage">
               <svg role="img" aria-label="A graph linking publications to topics, methods and co-authors. The same content is available as a list below."></svg>
@@ -582,7 +582,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
           </div>
           <div class="graph-panel" id="graph-panel" tabindex="-1" aria-live="polite"></div>
         </div>
-        <p class="topic-paper-meta">The number inside a topic is its number of publications. On a phone, pinch with two fingers or double-tap to zoom. On a computer, use the + button or Ctrl + scroll; points can also be dragged.</p>
+        <p class="topic-paper-meta"><span class="for-mouse">Zoom with the + and − buttons or Ctrl + scroll. Drag a point to move it.</span><span class="for-touch">Pinch or double-tap to zoom in.</span></p>
       </section>
       <section aria-labelledby="list-heading">
         <h2 id="list-heading">Publications by topic</h2>
