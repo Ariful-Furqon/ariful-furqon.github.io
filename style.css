@@ -632,23 +632,26 @@ li:last-child { margin-bottom: 0; }
   .two-lists li { position: relative; flex-direction: column; gap: 2px; margin: 0; padding: 0 0 20px 26px; }
   .two-lists li:last-child { padding-bottom: 0; }
   .two-lists li::before {
-    content: ""; position: absolute; left: 0; top: .42em; width: 13px; height: 13px; border-radius: 50%;
+    content: ""; position: absolute; left: 0; top: .38em; box-sizing: border-box; width: 15px; height: 15px; border-radius: 50%;
     border: 3px solid var(--accent); background: var(--paper);
   }
   .two-lists li:first-child::before { background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
   .two-lists li:not(:last-child)::after {
-    content: ""; position: absolute; left: 5.5px; top: calc(.42em + 17px); bottom: -.1em; width: 2px; background: var(--line);
+    content: ""; position: absolute; left: 6.5px; top: calc(.38em + 19px); bottom: 0; width: 2px; background: var(--line);
   }
   .two-lists .yr { min-width: 0; font-size: .9rem; }
   /* Publications by year, grants and intellectual property: rows in a card. */
   #pub-list, .grant-list { padding: 12px 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); }
   #pub-list { padding: 18px 14px 14px 20px; }
+  /* While filtering, the first year still showing has no line above it, and an empty card goes. */
+  .pub-group:nth-child(1 of :not(.is-out)) { margin-top: 0; padding-top: 0; border-top: none; }
+  #pub-list:not(:has(> .pub-group:not(.is-out))) { display: none; }
   .grant-list li + li { margin-top: 0; }
-  #publications > .topic-link a {
+  .page section > .topic-link a {
     display: inline-block; padding: 8px 20px; border: 1px solid var(--accent); border-radius: 999px; background: var(--paper);
     transition: background .15s ease, color .15s ease;
   }
-  #publications > .topic-link a:hover { background: var(--accent); color: var(--on-accent); }
+  .page section > .topic-link a:hover { background: var(--accent); color: var(--on-accent); }
 }
 @media screen and (max-width: 860px) {
   .two-lists { grid-template-columns: minmax(0, 1fr); gap: 48px; }
@@ -979,7 +982,7 @@ footer a { color: var(--muted); }
 .topic-card .topic-more { margin: auto 0 16px; font-weight: 600; }
 .topic-card > .topic-details { margin: 0 -28px -26px; padding: 14px 28px; border-top: 1px solid var(--line); }
 .topic-details summary { cursor: pointer; font-size: .92rem; font-weight: 600; color: var(--muted); }
-.topic-details .topic-papers { margin: 12px 0 0; padding-left: 1.2em; font-size: .95rem; }
+.topic-details .topic-papers { margin: 12px 0 0; font-size: .95rem; }
 /* Publication graph (riset/graf-publikasi/, drawn by graph.js). The drawing stands on a dark
    canvas in both themes, like the hero. Node colours were checked for colour-blind readers
    on both ends of its gradient; shape and size differ too. */
@@ -1103,12 +1106,14 @@ footer a { color: var(--muted); }
 .graph-group:hover, .graph-group[open] { border-color: var(--accent); }
 .graph-group + .topic-paper-meta { margin-top: 16px; }
 .graph-group summary { display: flex; align-items: center; gap: 12px; padding: 12px 18px; font-size: 1rem; color: var(--ink); list-style: none; border-radius: 14px; }
-.graph-group summary::-webkit-details-marker { display: none; }
-.graph-group summary::after {
+.topic-details summary { list-style: none; }
+.topic-details summary::-webkit-details-marker { display: none; }
+.topic-card .topic-details summary { display: flex; align-items: center; gap: 12px; min-height: 24px; }
+.topic-details summary::after {
   content: ""; flex: none; width: 8px; height: 8px; margin: -4px 3px 0 auto; border: solid var(--muted); border-width: 0 2px 2px 0;
   transform: rotate(45deg); transition: transform .2s ease;
 }
-.graph-group[open] summary::after { transform: translateY(4px) rotate(225deg); }
+.topic-details[open] summary::after { transform: translateY(4px) rotate(225deg); }
 .graph-group .topic-papers { margin: 0; padding: 4px 20px 16px 2.6em; }
 @media (max-width: 860px) {
   .graph-body { grid-template-columns: minmax(0, 1fr); }
@@ -1142,4 +1147,26 @@ footer a { color: var(--muted); }
   .topic-others { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .graph-banner { padding: 22px 20px; }
   .graph-banner svg { display: none; }
+}
+
+/* Research pages on paper: plain text and thin frames, nothing cut between two sheets. */
+@media print {
+  .topic-back, .graph-banner, .topic-icon, .topic-details summary::after { display: none !important; }
+  .topic-hero { display: block; }
+  .topic-hero .topic-lead { max-width: none; font-size: 11pt; color: #333; }
+  .topic-stats { grid-template-columns: repeat(4, 1fr); box-shadow: none; break-inside: avoid; }
+  .topic-stats li { padding: 10px 12px; }
+  .topic-stats strong { font-size: 15pt; }
+  .topic-grid { display: block; margin: 0; }
+  .topic-card { display: block; margin: 0 0 14px; padding: 0; border: none; break-inside: avoid; }
+  .topic-card > .topic-details { margin: 0; padding: 0; border: none; }
+  .topic-card .topic-more { display: none; }
+  .topic-papers-card { padding: 0; border: none; }
+  .topic-papers-card li { padding: 6px 0 6px 28px; break-inside: avoid; }
+  .topic-papers-card li::before { top: 6px; width: auto; height: auto; background: none; }
+  .topic-papers-card a::after { content: none; }
+  .topic-others { display: block; }
+  .topic-others a { display: inline; padding: 0; border: none; font-weight: 400; }
+  .graph-group { border: none; break-inside: avoid; }
+  .graph-group summary { padding: 4px 0; }
 }

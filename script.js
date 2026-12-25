@@ -362,7 +362,12 @@ if (navLinks.length) {
   let shown = null;
   const setCurrent = () => {
     let current = null;
-    sections.forEach((s) => { if (s.getBoundingClientRect().top <= LINE) current = s; });
+    // Sections side by side share a top: the first counts, unless the other was clicked.
+    const topOf = (s) => Math.round(s.getBoundingClientRect().top);
+    sections.forEach((s) => {
+      if (topOf(s) > LINE) return;
+      if (!current || topOf(s) !== topOf(current) || '#' + s.id === location.hash) current = s;
+    });
     const page = document.documentElement;
     if (window.scrollY > 0 && window.innerHeight + window.scrollY >= page.scrollHeight - 4) {
       const target = sections.find((s) => '#' + s.id === location.hash);
