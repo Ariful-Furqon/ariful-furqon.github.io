@@ -682,7 +682,7 @@ def build_topic(key, topics, lang, base, langs, home_html, pubs, orcid, index, g
         sections.append('        <section class="topic-card" aria-labelledby="s%d-heading">\n'
                         '          <h2 id="s%d-heading"><span class="topic-icon">%s</span>%s</h2>\n%s\n'
                         "        </section>" % (i, i, TOPIC_ICONS[sec["icon"]], esc(sec["h"]), paras))
-    stats = "\n".join('          <li><strong>%s</strong><span>%s</span></li>' % (esc(x["n"]), esc(x["label"]))
+    stats = "\n".join('          <li><strong>%s</strong><span>%s</span></li>' % (esc(x["n"]), esc(x["label"]).replace("COVID-19", '<span class="keep">COVID-19</span>'))
                        for x in t["stats"])
 
     papers, mentions = topic_papers(key, topic["papers"], pubs)
