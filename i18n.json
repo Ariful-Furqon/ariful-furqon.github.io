@@ -376,7 +376,7 @@
       "locale": "ja_JP",
       "meta": {
         "title": "Muhammad Ariful Furqon — ジェンベル大学 情報学 / JAIST",
-        "description": "Muhammad Ariful Furqon — ジェンベル大学情報学プログラム助教、北陸先端科学技術大学院大学（JAIST）博士後期課程。ナレッジグラフ、機械学習、深層学習、自然言語処理の研究。",
+        "description": "Muhammad Ariful Furqon — ジェンベル大学情報学プログラム助教、北陸先端科学技術大学院大学（JAIST）博士後期課程。知識グラフ、機械学習、深層学習、自然言語処理の研究。",
         "og_description": "ジェンベル大学情報学科助教、JAIST博士課程在学。知識グラフ、機械学習、自然言語処理の研究。",
         "keywords": "Muhammad Ariful Furqon, ムハンマド・アリフル・フルコン, ジェンベル大学, JAIST, 知識グラフ, 機械学習, 深層学習, 自然言語処理, グラフニューラルネットワーク, エキスパートシステム",
         "image_alt": "ジェンベル大学情報学科助教 Muhammad Ariful Furqon の写真",
@@ -438,7 +438,7 @@
         "cites_label": "被引用 {n}",
         "cites_one": "被引用 1",
         "hero_cv": "CV をダウンロード",
-        "hero_tagline": "インドネシアの農業を支えるAIとナレッジグラフ",
+        "hero_tagline": "インドネシアの農業を支えるAIと知識グラフ",
         "stat_pubs": "論文",
         "stat_cites": "被引用数",
         "stat_h": "h-index",
