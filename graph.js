@@ -466,6 +466,7 @@
     if (!n) return;
     html('strong', n.name, tip);
     html('span', meta(n), tip);
+    if (n.kind === 'pub') html('span', S.size_note, tip, 'graph-note');
     const w = stage.clientWidth;
     tip.style.left = Math.max(8, Math.min(w - tip.offsetWidth - 8, n.sx - tip.offsetWidth / 2)) + 'px';
     const above = n.sy - n.r - tip.offsetHeight - 12;

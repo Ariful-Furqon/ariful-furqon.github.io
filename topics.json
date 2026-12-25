@@ -3043,7 +3043,7 @@
       "reset": "Atur ulang",
       "legend": [
         "Topik",
-        "Publikasi (makin besar, makin banyak sitasi)",
+        "Publikasi",
         "Metode",
         "Rekan penulis"
       ],
@@ -3085,7 +3085,8 @@
         "save": "Unduh .bib",
         "cite_err": "BibTeX untuk publikasi ini belum tersedia.",
         "close": "Tutup",
-        "cite_one": "1 sitasi"
+        "cite_one": "1 sitasi",
+        "size_note": "Makin besar titiknya, makin banyak sitasinya."
       },
       "see_topic": "Lihat topik ini di graf publikasi →",
       "banner": "Lihat hubungan antara publikasi, topik, dan rekan penulis saya.",
@@ -3132,7 +3133,7 @@
       "reset": "Reset",
       "legend": [
         "Topic",
-        "Publication (larger means more citations)",
+        "Publication",
         "Method",
         "Co-author"
       ],
@@ -3174,7 +3175,8 @@
         "save": "Download .bib",
         "cite_err": "BibTeX for this publication is not available yet.",
         "close": "Close",
-        "cite_one": "1 citation"
+        "cite_one": "1 citation",
+        "size_note": "The larger the point, the more citations."
       },
       "see_topic": "See this topic in the publication graph →",
       "banner": "See how my publications, topics and co-authors are connected.",
@@ -3221,7 +3223,7 @@
       "reset": "リセット",
       "legend": [
         "テーマ",
-        "論文（大きいほど被引用数が多い）",
+        "論文",
         "手法",
         "共著者"
       ],
@@ -3263,7 +3265,8 @@
         "save": ".bibを保存",
         "cite_err": "この論文のBibTeXはまだありません。",
         "close": "閉じる",
-        "cite_one": "被引用数1"
+        "cite_one": "被引用数1",
+        "size_note": "点が大きいほど被引用数が多い論文です。"
       },
       "see_topic": "このテーマを論文グラフで見る →",
       "banner": "論文・研究テーマ・共著者のつながりをご覧いただけます。",
@@ -3289,20 +3292,6 @@
       "uses": "手法：{names}"
     },
     "methods": [
-      {
-        "id": "Tinjauan literatur",
-        "en": "Literature review",
-        "ja": "文献レビュー",
-        "papers": [
-          "https://doi.org/10.2139/ssrn.7782600",
-          "https://doi.org/10.37595/mediainfo.v25i2.496",
-          "https://doi.org/10.35143/jkt.v8i1.5373",
-          "https://doi.org/10.30630/JOIV.5.3.479",
-          "https://doi.org/10.31937/TI.V12I2.1836",
-          "https://doi.org/10.1109/ICITISEE.2018.8720984",
-          "https://doi.org/10.5281/zenodo.21733734"
-        ]
-      },
       {
         "id": "Knowledge graph",
         "en": "Knowledge graph",
