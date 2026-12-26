@@ -949,7 +949,7 @@ html:not([data-theme]) :is(#theme-toggle, #pub-toggle) { display: none; }
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; overflow: hidden;
   border: 1px solid var(--line); border-radius: 16px; background: var(--line); box-shadow: var(--shadow);
 }
-.topic-stats li { margin: 0; min-width: 0; overflow-wrap: anywhere; padding: 22px 22px 20px; background: var(--paper); }
+.topic-stats li { margin: 0; min-width: 0; overflow-wrap: anywhere; padding: 22px 22px 20px; background: var(--paper); text-align: center; text-wrap: balance; }
 .topic-stats strong {
   display: block; font-family: "Source Serif 4", "Serif Stand-in", Georgia, serif; font-size: 2rem;
   line-height: 1.15; color: var(--accent);
