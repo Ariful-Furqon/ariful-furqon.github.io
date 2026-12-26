@@ -2407,6 +2407,13 @@
           "icon": "text"
         },
         {
+          "h": "Game web klasifikasi makhluk hidup",
+          "p": [
+            "Game edukasi berbasis web untuk materi klasifikasi makhluk hidup, dikembangkan dengan metode MDLC. Ciri tiap kingdom digambarkan melalui perilaku musuh di dalam game. Rata-rata nilai siswa naik dari 67 menjadi 85 setelah menggunakannya."
+          ],
+          "icon": "leaf"
+        },
+        {
           "h": "Game pemrograman visual berbasis flowchart",
           "p": [
             "Dalam game ini, pemain menyusun flowchart untuk mengendalikan unit permainan. Flowchart tersebut diterjemahkan menjadi FSM. Pada pengujian alpha, unit bergerak sesuai dengan kondisi yang disusun pemain."
@@ -2487,10 +2494,20 @@
             "Relevansi",
             "Daya tarik"
           ]
+        },
+        {
+          "h": "Usability game klasifikasi makhluk hidup",
+          "note": "Hasil pengujian usability dengan skala Likert.",
+          "labels": [
+            "Efektivitas",
+            "Efisiensi",
+            "Kepuasan pengguna"
+          ]
         }
       ],
       "notes": [
         "Pengujian Vocab. Me baru dilakukan pada siswa kelas 4 di satu sekolah.",
+        "Efektivitas dan efisiensi game klasifikasi makhluk hidup diuji pada 35 siswa. Peningkatan nilai siswa tergolong sedang (N‑gain 0,55).",
         "Game berbasis flowchart belum melalui pengujian beta.",
         "The 5 Levels of Leadership terdiri atas position, permission, production, people development, dan pinnacle."
       ],
@@ -2525,6 +2542,13 @@
             "Vocab. Me is an Android game for fourth-grade pupils, developed using the Multimedia Development Life Cycle (MDLC). It was tested at SD Negeri Tamanan 1, a primary school in Bondowoso, where pupils' results improved after using it."
           ],
           "icon": "text"
+        },
+        {
+          "h": "Web game on classifying living things",
+          "p": [
+            "A web-based educational game for the science topic of classifying living things, developed using the MDLC method. The traits of each kingdom are shown through the behaviour of enemies in the game. Students' average score rose from 67 to 85 after using it."
+          ],
+          "icon": "leaf"
         },
         {
           "h": "Flowchart-based visual programming game",
@@ -2607,10 +2631,20 @@
             "Relevance",
             "Attractiveness"
           ]
+        },
+        {
+          "h": "Usability of the living things game",
+          "note": "Usability test results on a Likert scale.",
+          "labels": [
+            "Effectiveness",
+            "Efficiency",
+            "User satisfaction"
+          ]
         }
       ],
       "notes": [
         "Vocab. Me has only been tested with fourth-grade pupils at one school.",
+        "The effectiveness and efficiency of the living things game were tested with 35 students. The gain in their scores was medium (N‑gain 0.55).",
         "The flowchart-based game has not yet been through beta testing.",
         "The 5 Levels of Leadership are position, permission, production, people development and pinnacle."
       ],
@@ -2645,6 +2679,13 @@
             "Vocab. Meは、Multimedia Development Life Cycle（MDLC）に沿って開発した、小学4年生向けのAndroidゲームです。ボンドウォソの小学校（SD Negeri Tamanan 1）でテストを行い、使用後に児童の成績が向上しました。"
           ],
           "icon": "text"
+        },
+        {
+          "h": "生物の分類を学ぶWebゲーム",
+          "p": [
+            "理科の「生物の分類」を学ぶためのWeb教育ゲームで、MDLCに沿って開発しました。各界の生物の特徴を、ゲーム内の敵の動きで表現しています。使用後、生徒の平均点は67点から85点に上がりました。"
+          ],
+          "icon": "leaf"
         },
         {
           "h": "フローチャート型のビジュアルプログラミングゲーム",
@@ -2689,7 +2730,7 @@
         }
       ],
       "method": {
-        "h": "MDLCによるVocab. Meの開発",
+        "h": "Vocab. Meの開発（MDLC）",
         "steps": [
           {
             "h": "コンセプト",
@@ -2727,10 +2768,20 @@
             "関連性",
             "魅力"
           ]
+        },
+        {
+          "h": "生物分類ゲームのユーザビリティ",
+          "note": "リッカート尺度によるユーザビリティテストの結果。",
+          "labels": [
+            "有効性",
+            "効率性",
+            "満足度"
+          ]
         }
       ],
       "notes": [
         "Vocab. Meのテストは、1つの小学校の4年生のみを対象としています。",
+        "生物分類ゲームの有効性と効率性は、35人の生徒を対象にテストしました。成績の伸びは中程度です（N‑gain 0.55）。",
         "フローチャート型のゲームは、まだベータテストを行っていません。",
         "The 5 Levels of Leadershipは、position、permission、production、people development、pinnacleの5段階です。"
       ],
@@ -2770,6 +2821,21 @@
           1,
           2,
           3
+        ]
+      },
+      {
+        "paper": "https://doi.org/10.21512/jggag.v11i3.13847",
+        "unit": "%",
+        "max": 100,
+        "values": [
+          "92",
+          "91",
+          "71"
+        ],
+        "main": [
+          0,
+          1,
+          2
         ]
       }
     ]
@@ -3453,6 +3519,7 @@
         "en": "Multimedia development life cycle",
         "ja": "マルチメディア開発ライフサイクル",
         "papers": [
+          "https://doi.org/10.21512/jggag.v11i3.13847",
           "https://doi.org/10.24821/jags.v12i1.13952"
         ]
       },

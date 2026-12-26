@@ -1029,6 +1029,7 @@ html:not([data-theme]) :is(#theme-toggle, #pub-toggle) { display: none; }
 .topic-notes ul { margin: 8px 0 0; padding-left: 1.15em; list-style: disc; }
 .topic-notes li { margin: 0 0 10px; line-height: 1.6; }
 .topic-notes.is-wide ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 40px; }
+.topic-notes.is-wide ul:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(2, 1fr); }
 .topic-notes li::marker { color: var(--accent); }
 .topic-terms dl { margin: 8px 0 0; }
 .topic-terms.is-wide dl { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 36px; }
