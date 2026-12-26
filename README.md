@@ -40,7 +40,7 @@ After a change to `assets/style.css` or `assets/script.js`, raise the `?v=` numb
 
 ## Automatic updates
 
-- **Every Monday:** citation counts are refreshed, new publications are proposed in a pull request, and broken links are reported in an issue.
+- **Every Monday:** citation counts are refreshed, new publications are proposed in a pull request (with a topic and methods for the publication graph, chosen from the title), and broken links are reported in an issue.
 - **After every deployment:** changed pages are reported to Bing and other search engines through IndexNow.
 
 ## License

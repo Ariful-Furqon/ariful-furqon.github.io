@@ -13,7 +13,8 @@ follow. New IP records go to the top of their year in the Kekayaan Intelektual
 list. Titles that are near-duplicates of what is already
 on the page are skipped, and so is any title listed in tools/pubs-ignore.txt
 (one title per line, # for comments). Use that file for false positives you
-rejected in a PR, or they come back.
+rejected in a PR, or they come back. Each new publication also gets its topic
+and methods in data/topics.json, guessed from the title (tools/classify.py).
 
 Run tools/build.py afterwards. The weekly workflow pushes metric changes
 straight to main and opens a PR for new publications and IP records.
@@ -187,6 +188,14 @@ def pub_region(page):
     return start, page.index('id="pub-toggle"', start)
 
 
+def pub_years(page):
+    """[(year, link)] for every publication on the page, links as written in the HTML."""
+    start, end = pub_region(page)
+    parts = PUB_GROUP.split(page[start:end])
+    return [(year, link) for year, body in zip(parts[1::2], parts[2::2])
+            for link in re.findall(r'<li><a href="([^"]*)"', body)]
+
+
 def link_for(pub):
     if pub["doi"]:
         return "https://doi.org/" + pub["doi"]
@@ -350,10 +359,21 @@ def main():
     if args.only != "metrics":
         known = {norm(m.group(1)) for m in PUB_LI.finditer(page, *pub_region(page))} | ignored
         new = collect((("ORCID", from_orcid), ("Semantic Scholar", from_semantic_scholar)), known)
+        if new:
+            import classify
+            topics = json.loads(read(classify.TOPICS_JSON))
+            years = {html.unescape(link): int(year) for year, link in pub_years(page)}
         for pub in sorted(new, key=lambda p: p["year"]):
             page = insert_pub(page, pub)
             report.append("- New publication (%s): **%s**. %s, %d. %s"
                           % (pub["src"], pub["title"], pub["venue"] or "(no venue)", pub["year"], link_for(pub)))
+            topic, methods = classify.add(topics, link_for(pub), pub["title"], pub["venue"], pub["year"], years)
+            years[link_for(pub)] = pub["year"]
+            report.append("  - Topic: %s. Methods: %s. Chosen from the title; to change them, edit `papers` in `%s`."
+                          % (topic or "Others (no topic fits the title)", ", ".join(methods) or "none found",
+                             classify.TOPICS_JSON))
+        if new and not args.dry_run:
+            write(classify.TOPICS_JSON, json.dumps(topics, ensure_ascii=False, indent=2) + "\n")
 
         known = {norm(ip_title(m.group(1))) for m in IP_LI.finditer(page, *ip_region(page))} | ignored
         new_ips = sorted(collect((("SINTA", from_sinta),), known), key=lambda i: i["year"])

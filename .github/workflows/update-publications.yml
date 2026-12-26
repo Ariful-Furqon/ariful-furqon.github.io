@@ -92,7 +92,7 @@ jobs:
 
             ${{ steps.pubs.outputs.warnings }}
 
-            Check titles and venues before merging. To reject an entry for good,
+            Check titles, venues and topics before merging. To reject an entry for good,
             add its title to `tools/pubs-ignore.txt` and close this PR.
 
   # ---- 3. Broken links: keep one issue up to date ------------------------
