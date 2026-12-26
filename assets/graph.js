@@ -380,6 +380,7 @@
       if (n.url) act(n.kind === 'topic' ? S.open_topic : S.open_paper, n.url, 'graph-open');
       if (n.kind === 'pub') {
         if (n.pdf) act(S.pdf, n.pdf, 'graph-act');
+        if (n.code) act(S.code, n.code, 'graph-act');
         const holder = html('div', null, panel);
         const b = html('button', S.cite, acts, 'graph-act');
         b.type = 'button'; b.setAttribute('aria-expanded', 'false');
@@ -642,7 +643,7 @@
   fromHash();
   window.addEventListener('hashchange', fromHash);
   fetch('/data/pubmeta.json').then((r) => r.json()).then((m) => {
-    pubs.forEach((n) => { n.cites = (m[n.url] && m[n.url].cites) || 0; n.pdf = m[n.url] && m[n.url].pdf; });
+    pubs.forEach((n) => { n.cites = (m[n.url] && m[n.url].cites) || 0; n.pdf = m[n.url] && m[n.url].pdf; n.code = m[n.url] && m[n.url].code; });
     size(); draw(); if (selected) select(selected);
   }).catch(() => {});
 })();
