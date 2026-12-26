@@ -78,6 +78,7 @@ section:last-child {{ break-inside: avoid; }}
 h2 {{ font: 600 12.4pt/1.3 "CV Serif", {cjk}; color: #0f6e6a; border-bottom: .6pt solid #b9c6c9; padding-bottom: .8mm; margin-bottom: 2mm; break-after: avoid; }}
 h3 {{ font-size: 10pt; font-weight: 700; margin: 3.2mm 0 1.2mm; break-after: avoid; }}
 .rows div {{ display: grid; grid-template-columns: {yearcol} 1fr; gap: 3mm; padding: .55mm 0; break-inside: avoid; }}
+.rows div:nth-last-child(-n+2):not(:first-child) {{ break-before: avoid; }}  /* never one row alone on a page */
 .short div {{ grid-template-columns: 11mm 1fr; }}
 dt {{ color: #5b6670; }}
 .kind {{ color: #5b6670; }}
