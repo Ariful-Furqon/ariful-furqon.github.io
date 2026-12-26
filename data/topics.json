@@ -259,7 +259,7 @@
     ],
     "id": {
       "title": "Knowledge Graph dan Representasi Pengetahuan",
-      "meta_title": "Knowledge Graph dan Representasi Pengetahuan — Muhammad Ariful Furqon",
+      "meta_title": "Knowledge Graph untuk Pertanian dan Penyakit Tanaman — Muhammad Ariful Furqon",
       "description": "Riset knowledge graph, graph neural network, dan sistem pakar, terutama untuk diagnosis penyakit tanaman dan peramalan hasil panen di Indonesia.",
       "lead": "Topik ini merupakan fokus utama penelitian saya. Pembahasannya meliputi pembangunan knowledge graph, pembelajaran model pada graf, dan sistem pakar. Sebagian besar penerapannya di bidang pertanian.",
       "sections": [
@@ -417,7 +417,7 @@
     },
     "en": {
       "title": "Knowledge Graphs and Knowledge Representation",
-      "meta_title": "Knowledge Graphs and Knowledge Representation — Muhammad Ariful Furqon",
+      "meta_title": "Knowledge Graphs for Agriculture and Plant Disease Diagnosis — Muhammad Ariful Furqon",
       "description": "Research on knowledge graphs, graph neural networks and expert systems, mainly for plant disease diagnosis and crop yield forecasting in Indonesia.",
       "lead": "This topic is the main focus of my research. It covers knowledge graph construction, learning on graphs, and expert systems, with most applications in agriculture.",
       "sections": [
@@ -575,7 +575,7 @@
     },
     "ja": {
       "title": "知識グラフと知識表現",
-      "meta_title": "知識グラフと知識表現 — Muhammad Ariful Furqon",
+      "meta_title": "農業と植物病害診断のための知識グラフ — Muhammad Ariful Furqon",
       "description": "知識グラフ、グラフニューラルネットワーク、エキスパートシステムの研究。主な応用は、インドネシアにおける作物の病害診断と収穫量予測です。",
       "lead": "私の研究の中心となるテーマです。知識グラフの構築、グラフ上での学習、エキスパートシステムを扱い、主に農業分野に応用しています。",
       "sections": [
@@ -825,7 +825,7 @@
     ],
     "id": {
       "title": "Natural Language Processing",
-      "meta_title": "Pemrosesan Bahasa Alami (NLP) — Muhammad Ariful Furqon",
+      "meta_title": "NLP Bahasa Indonesia: Deteksi Hoaks dan Analisis Sentimen — Muhammad Ariful Furqon",
       "description": "Riset NLP bahasa Indonesia: deteksi berita hoaks dengan 1D-CNN dan ME-Net, analisis sentimen, rekomendasi musik dengan IndoBERT, dan chatbot panduan skripsi.",
       "lead": "Penelitian NLP saya sebagian besar menggunakan data berbahasa Indonesia, seperti berita, cuitan, ulasan aplikasi, dan lirik lagu.",
       "sections": [
@@ -953,7 +953,7 @@
     },
     "en": {
       "title": "Natural Language Processing",
-      "meta_title": "Natural Language Processing — Muhammad Ariful Furqon",
+      "meta_title": "Indonesian NLP: Hoax Detection and Sentiment Analysis — Muhammad Ariful Furqon",
       "description": "Indonesian NLP research: hoax detection with a 1D-CNN and ME-Net, sentiment analysis, IndoBERT music recommendation, and a chatbot for thesis guidelines.",
       "lead": "Most of my NLP research uses Indonesian-language data, such as news articles, tweets, app reviews and song lyrics.",
       "sections": [
@@ -1081,7 +1081,7 @@
     },
     "ja": {
       "title": "自然言語処理",
-      "meta_title": "自然言語処理 — Muhammad Ariful Furqon",
+      "meta_title": "インドネシア語NLP：フェイクニュース検出と感情分析 — Muhammad Ariful Furqon",
       "description": "インドネシア語の自然言語処理の研究：1D-CNNとME-Netによるフェイクニュース検出、感情分析、IndoBERTによる音楽推薦、論文執筆ガイドのチャットボット。",
       "lead": "自然言語処理の研究では、ニュース、ツイート、アプリのレビュー、歌詞など、主にインドネシア語のデータを扱っています。",
       "sections": [
@@ -1286,7 +1286,7 @@
     ],
     "id": {
       "title": "Machine Learning dan Analisis Data",
-      "meta_title": "Machine Learning dan Analisis Data — Muhammad Ariful Furqon",
+      "meta_title": "Machine Learning: Klasifikasi Kanker Payudara dan Prediksi Cacat Perangkat Lunak — Muhammad Ariful Furqon",
       "description": "Riset machine learning dan analisis data: klasifikasi kanker payudara, prediksi cacat perangkat lunak, faktor risiko stroke, hasil panen, dan data UMKM.",
       "lead": "Topik ini mencakup penerapan machine learning untuk klasifikasi dan prediksi, serta analisis data di bidang kesehatan, pertanian, perangkat lunak, dan usaha kecil.",
       "sections": [
@@ -1430,7 +1430,7 @@
     },
     "en": {
       "title": "Machine Learning and Data Analysis",
-      "meta_title": "Machine Learning and Data Analysis — Muhammad Ariful Furqon",
+      "meta_title": "Machine Learning: Breast Cancer Classification and Software Defect Prediction — Muhammad Ariful Furqon",
       "description": "Research on machine learning and data analysis: breast cancer classification, software defect prediction, stroke risk factors, crop yields and small businesses.",
       "lead": "This topic covers machine learning for classification and prediction, and data analysis in healthcare, agriculture, software and small businesses.",
       "sections": [
@@ -1574,7 +1574,7 @@
     },
     "ja": {
       "title": "機械学習とデータ分析",
-      "meta_title": "機械学習とデータ分析 — Muhammad Ariful Furqon",
+      "meta_title": "機械学習：乳がんの分類とソフトウェア欠陥の予測 — Muhammad Ariful Furqon",
       "description": "機械学習とデータ分析の研究：乳がんの分類、ソフトウェア欠陥の予測、脳卒中のリスク要因、収穫量予測、中小企業データの可視化。",
       "lead": "分類や予測のための機械学習と、医療、農業、中小企業、ソフトウェアに関するデータ分析を扱うテーマです。",
       "sections": [
@@ -1786,7 +1786,7 @@
     ],
     "id": {
       "title": "Peramalan Deret Waktu",
-      "meta_title": "Peramalan Deret Waktu — Muhammad Ariful Furqon",
+      "meta_title": "Peramalan Deret Waktu: Harga Pangan, Penjualan, dan Inflasi — Muhammad Ariful Furqon",
       "description": "Riset peramalan deret waktu untuk penjualan kopi dan obat, harga cabai dan minyak goreng, inflasi, wisata Kawah Ijen, dan kasus tuberkulosis.",
       "lead": "Topik ini menerapkan metode peramalan deret waktu pada berbagai kasus, mulai dari penjualan usaha kecil di Bondowoso hingga harga pangan dan inflasi di Indonesia.",
       "sections": [
@@ -1959,7 +1959,7 @@
     },
     "en": {
       "title": "Time-Series Forecasting",
-      "meta_title": "Time-Series Forecasting — Muhammad Ariful Furqon",
+      "meta_title": "Time-Series Forecasting: Food Prices, Sales and Inflation — Muhammad Ariful Furqon",
       "description": "Time-series forecasting research on coffee and drug sales, chili and cooking-oil prices, inflation, visitors to Kawah Ijen, and tuberculosis cases.",
       "lead": "This topic applies time-series forecasting to a range of cases, from small-business sales in Bondowoso to food prices and inflation in Indonesia.",
       "sections": [
@@ -2132,7 +2132,7 @@
     },
     "ja": {
       "title": "時系列予測",
-      "meta_title": "時系列予測 — Muhammad Ariful Furqon",
+      "meta_title": "時系列予測：食料価格・売上・インフレ率 — Muhammad Ariful Furqon",
       "description": "コーヒーや医薬品の売上、唐辛子や食用油の価格、インフレ率、イジェン火口の観光客数、結核症例数を対象とした時系列予測の研究。",
       "lead": "ボンドウォソの小規模事業者の売上から、インドネシアの食品価格やインフレ率まで、さまざまな事例に時系列予測の手法を適用しています。",
       "sections": [
@@ -2394,7 +2394,7 @@
     ],
     "id": {
       "title": "Pengembangan Game",
-      "meta_title": "Pengembangan Game — Muhammad Ariful Furqon",
+      "meta_title": "Pengembangan Game Edukasi dan NPC dengan Finite State Machine — Muhammad Ariful Furqon",
       "description": "Riset pengembangan game: game edukasi Vocab. Me untuk siswa SD, game pemrograman visual berbasis flowchart, dan perilaku NPC dengan finite state machine.",
       "lead": "Topik ini mencakup pengembangan game edukasi serta penerapan finite state machine (FSM) untuk mengatur perilaku karakter di dalam game.",
       "sections": [
@@ -2531,7 +2531,7 @@
     },
     "en": {
       "title": "Game Development",
-      "meta_title": "Game Development — Muhammad Ariful Furqon",
+      "meta_title": "Educational Game Development and NPCs with Finite State Machines — Muhammad Ariful Furqon",
       "description": "Game development research: the Vocab. Me educational game for primary pupils, a flowchart-based programming game, and NPC behaviour with state machines.",
       "lead": "This topic covers the development of educational games and the use of finite state machines (FSMs) to control character behaviour.",
       "sections": [
@@ -2668,7 +2668,7 @@
     },
     "ja": {
       "title": "ゲーム開発",
-      "meta_title": "ゲーム開発 — Muhammad Ariful Furqon",
+      "meta_title": "教育用ゲームの開発と有限状態機械によるNPC制御 — Muhammad Ariful Furqon",
       "description": "ゲーム開発の研究：小学生向けの英単語学習ゲーム「Vocab. Me」、フローチャート型プログラミングゲーム、有限状態機械によるNPCの行動制御。",
       "lead": "教育ゲームの開発と、有限状態機械（FSM）によるキャラクターの行動制御に取り組んでいます。",
       "sections": [

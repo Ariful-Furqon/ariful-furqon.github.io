@@ -360,6 +360,10 @@ li:last-child { margin-bottom: 0; }
 .home-topics.code-list li { grid-template-rows: auto 1fr auto; align-content: stretch; }
 .home-topics.code-list li:first-child { grid-column: auto; }
 .home-topics.code-list p { align-self: start; }
+/* On a topic page: two in a row, or one across the page. */
+.topic-code .code-list { grid-template-columns: repeat(2, 1fr); }
+.topic-code .code-list.is-one { grid-template-columns: 1fr; }
+@media (max-width: 560px) { .topic-code .code-list { grid-template-columns: 1fr; } }
 .code-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: .8rem; color: var(--muted); }
 .code-kind { padding: 1px 10px; border-radius: 999px; font-weight: 600; color: var(--link); background: var(--accent-soft); }
 .code-foot a { position: relative; z-index: 1; margin-left: auto; padding: 3px 0; font-weight: 600; }
@@ -844,7 +848,7 @@ footer a { color: var(--muted); }
   /* Interactive chrome has no meaning on paper. */
   .skip-link, .lang-offer, .graph-promo, .site-nav, .theme-toggle, .lang-toggle, .list-toggle,
   .pub-selected, .pub-tools, .cite-btn, .cite-dialog, .cite-all, .cites, .pdf-btn,
-  #news, #code, .topic-link, .home-topics .topic-icon, .home-topics p, .hero-actions, .hero-tagline, .hero-stats, .topic-art, .hero-text svg,
+  #news, #code, .topic-code, .topic-link, .home-topics .topic-icon, .home-topics p, .hero-actions, .hero-tagline, .hero-stats, .topic-art, .hero-text svg,
   .profile-link-card .badge, header::after { display: none !important; }
   /* On paper the topics are one line of names. */
   .home-topics { display: block; }

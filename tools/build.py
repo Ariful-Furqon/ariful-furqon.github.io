@@ -413,7 +413,7 @@ TOPIC_MAIN = """      <p class="topic-back"><a href="{back_href}">{back}</a></p>
 {papers}
         </ol>
       </section>
-{records}{cite_dialog}
+{code}{records}{cite_dialog}
       <div class="graph-banner">
         <div>
           <h2>{graph_title}</h2>
@@ -846,7 +846,7 @@ def build_topic(key, topics, lang, base, langs, home_html, pubs, orcid, index, g
         back_href="/" + index["paths"][lang], back=esc(index[lang]["topic_back"]),
         title=esc(t["title"]), lead=esc(t["lead"]), papers_h=esc(t["papers_h"]),
         sections="\n".join(sections), papers="\n".join(papers),
-        records=topic_records(topic, lang, cfg["dict"], index, home_html), cite_dialog=cite_dialog(home_html, cfg["dict"]),
+        code=topic_code(key, lang, cfg["dict"]), records=topic_records(topic, lang, cfg["dict"], index, home_html), cite_dialog=cite_dialog(home_html, cfg["dict"]),
         stats=stats, stats_h=esc(t["stats_h"]), illustration=topic_art(key))
     return topic_page(key, t, topic["paths"], lang, base, langs, home_html, main, jsonld, index)
 
@@ -1157,30 +1157,47 @@ def sync_topic_cards(html, home_topics):
     return sync_block(html, "topic cards", '        <ul class="home-topics">\n%s\n        </ul>' % cards)
 
 
-def sync_code_cards(html, langs):
-    """Write the repository cards of data/code.json into index.html, and their text into each
-    language's dictionary."""
-    cards = []
-    for repo in json.loads(read("data/code.json"))["repos"]:
-        key = "code_" + re.sub(r"\W+", "_", repo["name"].lower())
-        for lang, cfg in langs.items():
-            cfg["dict"][key] = repo[lang]
-        words = langs[SOURCE_LANG]["dict"]
-        tag = "code_kind_" + repo["kind"]
-        foot = '<span class="code-kind" data-i18n="%s">%s</span>' % (tag, esc(words[tag]))
-        if repo["license"]:
-            foot += '<span>%s</span>' % esc(repo["license"])
-        if repo.get("more"):
-            what, url = repo["more"]
-            foot += '<a href="%s" target="_blank" rel="noreferrer" data-i18n="code_more_%s">%s</a>' % (
-                esc(url), what, esc(words["code_more_" + what]))
-        cards.append(
-            '          <li><span class="topic-icon" aria-hidden="true">%s</span>'
+def code_card(repo, lang, words):
+    """One repository of data/code.json as a card."""
+    key = "code_" + re.sub(r"\W+", "_", repo["name"].lower())
+    tag = "code_kind_" + repo["kind"]
+    foot = '<span class="code-kind" data-i18n="%s">%s</span>' % (tag, esc(words[tag]))
+    if repo["license"]:
+        foot += '<span>%s</span>' % esc(repo["license"])
+    if repo.get("more"):
+        what, url = repo["more"]
+        foot += '<a href="%s" target="_blank" rel="noreferrer" data-i18n="code_more_%s">%s</a>' % (
+            esc(url), what, esc(words["code_more_" + what]))
+    return ('          <li><span class="topic-icon" aria-hidden="true">%s</span>'
             '<h3><a href="https://github.com/Ariful-Furqon/%s" target="_blank" rel="noreferrer">%s</a></h3>'
             '<p data-i18n="%s">%s</p><div class="code-foot">%s</div></li>' % (
                 TOPIC_ICONS.get(repo["icon"]) or '<svg viewBox="0 0 24 24" aria-hidden="true">%s</svg>' % ART_ICONS[repo["icon"]],
-                repo["repo"], esc(repo["name"]), key, esc(repo[SOURCE_LANG]), foot))
-    return sync_block(html, "code cards", '        <ul class="home-topics code-list">\n%s\n        </ul>' % "\n".join(cards))
+                repo["repo"], esc(repo["name"]), key, esc(repo[lang]), foot))
+
+
+def code_repos():
+    return json.loads(read("data/code.json"))["repos"]
+
+
+def topic_code(key, lang, words):
+    """The section with the repositories that belong to a topic, or nothing."""
+    cards = [code_card(repo, lang, words) for repo in code_repos() if repo.get("topic") == key]
+    if not cards:
+        return ""
+    return ('      <section class="topic-code" aria-labelledby="code-heading">\n        <h2 id="code-heading">%s</h2>\n'
+            '        <ul class="home-topics code-list%s">\n%s\n        </ul>\n      </section>\n'
+            % (esc(words["h_code"]), " is-one" if len(cards) == 1 else "", "\n".join(cards)))
+
+
+def sync_code_cards(html, langs):
+    """Write the repository cards into index.html, and their text into each language's dictionary."""
+    repos = code_repos()
+    for repo in repos:
+        key = "code_" + re.sub(r"\W+", "_", repo["name"].lower())
+        for lang, cfg in langs.items():
+            cfg["dict"][key] = repo[lang]
+    cards = "\n".join(code_card(repo, SOURCE_LANG, langs[SOURCE_LANG]["dict"]) for repo in repos)
+    return sync_block(html, "code cards", '        <ul class="home-topics code-list">\n%s\n        </ul>' % cards)
 
 
 def sync_hero(html, words):
