@@ -2,7 +2,7 @@
 """Make the downloadable CVs, cv/Muhammad-Ariful-Furqon-CV-<lang>.pdf.
 
 Everything comes from the generated home pages (index.html, en/, ja/) plus
-bibtex.json (authors, volume, pages, DOI) and courses.json (teaching history), so
+data/bibtex.json (authors, volume, pages, DOI) and data/courses.json (teaching history), so
 there is no separate CV text to maintain. Run it after tools/build.py:
 
     python tools/make_cv.py            # remake the PDFs whose content changed
@@ -54,9 +54,9 @@ PAGE = """<!DOCTYPE html>
 <title>{title}</title>
 <meta name="author" content="Muhammad Ariful Furqon">
 <style>
-@font-face {{ font-family: "CV Sans"; font-weight: 400 700; font-display: block; src: url(fonts/source-sans-3-latin.woff2); unicode-range: U+0000-00FF, U+2000-206F; }}
-@font-face {{ font-family: "CV Sans"; font-weight: 400 700; font-display: block; src: url(fonts/source-sans-3-latin-ext.woff2); unicode-range: U+0100-02FF, U+1E00-1EFF; }}
-@font-face {{ font-family: "CV Serif"; font-weight: 500 700; font-display: block; src: url(fonts/source-serif-4-latin.woff2); unicode-range: U+0000-00FF, U+2000-206F; }}
+@font-face {{ font-family: "CV Sans"; font-weight: 400 700; font-display: block; src: url(assets/fonts/source-sans-3-latin.woff2); unicode-range: U+0000-00FF, U+2000-206F; }}
+@font-face {{ font-family: "CV Sans"; font-weight: 400 700; font-display: block; src: url(assets/fonts/source-sans-3-latin-ext.woff2); unicode-range: U+0100-02FF, U+1E00-1EFF; }}
+@font-face {{ font-family: "CV Serif"; font-weight: 500 700; font-display: block; src: url(assets/fonts/source-serif-4-latin.woff2); unicode-range: U+0000-00FF, U+2000-206F; }}
 @page {{
   size: A4; margin: 14mm 16mm 16mm;
   @bottom-left {{ content: "{footer}"; font: 8pt "CV Sans", {cjk}; color: #5b6670; }}
@@ -215,7 +215,7 @@ def cv_html(lang, cfg, pubs, bibs):
     affil = "\n".join("<p>%s</p>" % esc(words[a] + words[b])
                       for a, b in (("role_unej", "org_unej"), ("role_jaist", "org_jaist")))
     interests = [text for key, text in words.items() if re.fullmatch(r"ri_\d+", key)]  # only the CV shows these
-    courses = [(words[c["name"]], c["years"]) for c in json.loads(read("courses.json"))["courses"]]
+    courses = [(words[c["name"]], c["years"]) for c in json.loads(read("data/courses.json"))["courses"]]
     on_page = [text_of(x) for x in re.findall(r'<li data-i18n="course_\d+">(.*?)</li>', section("teaching"))]
     sep = "、" if lang == "ja" else ", "
     year, month = DATE_MODIFIED.search(read("index.html")).group(2)[:7].split("-")
@@ -240,7 +240,7 @@ def cv_html(lang, cfg, pubs, bibs):
         if made != section(key).count(tag):
             sys.exit("make_cv: %s has %d entries on the page but %d in the CV" % (key, section(key).count(tag), made))
     if not interests or not on_page or set(on_page) - {name for name, _ in courses}:
-        sys.exit("make_cv: no research interests, or a course on the page is missing from courses.json")
+        sys.exit("make_cv: no research interests, or a course on the page is missing from data/courses.json")
 
     return PAGE.format(
         lang=lang, root="{root}", title=esc(cv["title"]), sections=sections, affil=affil,
@@ -253,7 +253,7 @@ def cv_html(lang, cfg, pubs, bibs):
 
 
 def read_config():
-    return json.loads(read("i18n.json"))
+    return json.loads(read("data/i18n.json"))
 
 
 def find_chrome():
@@ -295,7 +295,7 @@ def main():
     ap.add_argument("--check", action="store_true", help="exit 1 if a PDF is out of date")
     args = ap.parse_args()
 
-    pubs, bibs = update_bib.page_pubs(), json.loads(read("bibtex.json"))
+    pubs, bibs = update_bib.page_pubs(), json.loads(read("data/bibtex.json"))
     old = json.loads(read(HASHES)) if os.path.exists(os.path.join(ROOT, HASHES)) else {}
     new, stale = {}, []
     for lang, cfg in read_config()["languages"].items():

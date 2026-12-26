@@ -1,5 +1,5 @@
 {
-  "_comment": "Teaching history for the CV (tools/make_cv.py), from PDDikti. Names are in i18n.json; the home page lists only the latest academic year.",
+  "_comment": "Teaching history for the CV (tools/make_cv.py), from PDDikti. Names are in data/i18n.json; the home page lists only the latest academic year.",
   "courses": [
     {"name": "course_6", "years": "2020/21–2025/26"},
     {"name": "course_1", "years": "2022/23–2025/26"},

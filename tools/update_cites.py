@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Citation counts and open-access PDF links for every publication on the page.
 
-Writes pubmeta.json, {publication link: {"cites": n, "pdf": url}}, which script.js
+Writes data/pubmeta.json, {publication link: {"cites": n, "pdf": url}}, which script.js
 reads to show a citation badge and a "PDF" button next to each paper. Both come
 from OpenAlex (free, no key): the paper is found by its DOI, or by exact title
 (with the owner among the authors) when the page does not link a DOI.
 
 Counts are OpenAlex's, so they are usually a little lower than Google Scholar's.
-A paper OpenAlex does not know keeps whatever pubmeta.json already had.
+A paper OpenAlex does not know keeps whatever data/pubmeta.json already had.
 
     python tools/update_cites.py
 
@@ -27,7 +27,7 @@ import check_links as CL  # noqa: E402  (which HTTP answers mean "robots not wel
 import update_bib as B  # noqa: E402  (page parsing, the DOI of a link)
 import update_pubs as U  # noqa: E402
 
-META_JSON = "pubmeta.json"
+META_JSON = "data/pubmeta.json"
 SELECT = "title,cited_by_count,best_oa_location,authorships"
 
 

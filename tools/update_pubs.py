@@ -284,7 +284,7 @@ def insert_ip(page, cfg, ip):
     """Insert one IP record at the top of its year and give it i18n entries.
 
     SINTA only has the Indonesian title, so the English and Japanese pages show
-    it untranslated until someone edits i18n.json (the PR says so).
+    it untranslated until someone edits data/i18n.json (the PR says so).
     """
     start, end = ip_region(page)
     items = list(IP_LI.finditer(page, start, end))
@@ -324,7 +324,7 @@ def main():
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8")
 
-    page, i18n = read("index.html"), read("i18n.json")
+    page, i18n = read("index.html"), read("data/i18n.json")
     ignored = ignored_titles()
     report = []
     warnings = []  # shown in the run summary and the PR, not only in the log
@@ -361,7 +361,7 @@ def main():
             cfg = json.loads(i18n)
             for ip in new_ips:
                 page = insert_ip(page, cfg, ip)
-                report.append("- New IP record (%s): **%s**. %s, %d. Translate `%s` in i18n.json (en, ja)."
+                report.append("- New IP record (%s): **%s**. %s, %d. Translate `%s` in data/i18n.json (en, ja)."
                               % (ip["src"], ip["title"], ip["kind"], ip["year"], ip_key(ip["title"].rstrip(".") + ".")))
             i18n = json.dumps(cfg, ensure_ascii=False, indent=2) + "\n"
 
@@ -386,7 +386,7 @@ def main():
     print("\n".join(report) if report else "No changes.")
     if report and not args.dry_run:
         write("index.html", page)
-        write("i18n.json", i18n)
+        write("data/i18n.json", i18n)
     out = os.environ.get("GITHUB_OUTPUT")
     if out:
         with io.open(out, "a", encoding="utf-8") as fh:

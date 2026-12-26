@@ -2,8 +2,8 @@
 """Keep a BibTeX entry for every publication on the page.
 
 Writes two files that the site serves:
-  * bibtex.json       - {publication link: BibTeX entry}, read by the "Cite" button
-  * publications.bib  - every entry in page order, for "Download all (.bib)"
+  * data/bibtex.json       - {publication link: BibTeX entry}, read by the "Cite" button
+  * data/publications.bib  - every entry in page order, for "Download all (.bib)"
 
 Entries come from the DOI's registration agency (Crossref, DataCite, ...) by
 content negotiation on doi.org, so the author list and venue are the publisher's.
@@ -11,9 +11,9 @@ A publication that the page links somewhere other than doi.org is matched by
 exact title on OpenAlex to find its DOI. Without any DOI, the entry is built from
 the page and OpenAlex's author list (or, failing that, only the owner's name).
 
-Entries already in bibtex.json are kept as they are, so a hand-corrected entry
+Entries already in data/bibtex.json are kept as they are, so a hand-corrected entry
 stays put; entries whose publication left the page are dropped. To fetch one
-again, delete its line from bibtex.json (or pass --refresh to redo them all).
+again, delete its line from data/bibtex.json (or pass --refresh to redo them all).
 
     python tools/update_bib.py            # fetch only what is missing
     python tools/update_bib.py --refresh  # fetch everything again
@@ -33,8 +33,8 @@ sys.path.insert(0, __import__("os").path.dirname(__file__))
 import update_pubs as U  # noqa: E402  (shared fetch/read/write and page parsing)
 
 OWNER = "Furqon, Muhammad Ariful"
-BIB_JSON = "bibtex.json"
-BIB_FILE = "publications.bib"
+BIB_JSON = "data/bibtex.json"
+BIB_FILE = "data/publications.bib"
 FIELD_ORDER = ["author", "title", "journal", "booktitle", "school", "institution", "publisher",
                "year", "month", "volume", "number", "pages", "doi", "url", "note"]
 # Same rules as the type filter in script.js, to pick an entry type without a DOI.

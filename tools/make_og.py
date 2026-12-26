@@ -2,7 +2,7 @@
 """Make the preview pictures of the research pages, img/og/<page>-<lang>.jpg.
 
 These are what WhatsApp, LinkedIn and others show when a page is shared. The text
-comes from topics.json. Run it before tools/build.py when a title, a card text or
+comes from data/topics.json. Run it before tools/build.py when a title, a card text or
 one of the first two key numbers changes:
 
     python tools/make_og.py            # remake the pictures whose content changed
@@ -31,8 +31,8 @@ SITE = "ariful-furqon.github.io"
 
 CARD = """<!doctype html>
 <html lang="{lang}"><meta charset="utf-8"><style>
-@font-face {{ font-family: SiteSans; font-weight: 400 700; src: url({{root}}fonts/source-sans-3-latin.woff2); }}
-@font-face {{ font-family: SiteSerif; font-weight: 500 700; src: url({{root}}fonts/source-serif-4-latin.woff2); }}
+@font-face {{ font-family: SiteSans; font-weight: 400 700; src: url({{root}}assets/fonts/source-sans-3-latin.woff2); }}
+@font-face {{ font-family: SiteSerif; font-weight: 500 700; src: url({{root}}assets/fonts/source-serif-4-latin.woff2); }}
 * {{ box-sizing: border-box; margin: 0; }}
 body {{ position: relative; width: 1200px; height: 630px; overflow: hidden; padding: 50px 64px; color: #fff;
   font: 27px/1.38 SiteSans, "Yu Gothic UI", "Noto Sans CJK JP", sans-serif;
@@ -64,7 +64,7 @@ h1::after {{ content: ""; display: block; width: 90px; height: 5px; margin: 22px
 
 def cards():
     """{name: html} for every research page in every language."""
-    topics = {k: v for k, v in json.loads(read("topics.json")).items() if not k.startswith("_")}
+    topics = {k: v for k, v in json.loads(read("data/topics.json")).items() if not k.startswith("_")}
     index, graph = topics.pop("index"), topics.pop("graph")
     topics.pop("moved")
     out = {}

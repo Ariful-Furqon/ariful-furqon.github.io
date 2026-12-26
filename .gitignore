@@ -1,4 +1,5 @@
 __pycache__/
 *.pyc
-scimagojr*.csv
-wikidata-papers.txt
+
+# Downloads and one-off output that stay on this computer
+local/

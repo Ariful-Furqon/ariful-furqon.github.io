@@ -10,8 +10,8 @@ Papers whose DOI is already on Wikidata are skipped, so it is safe to rerun.
 """
 import json, re, sys, urllib.request, urllib.parse
 ME = "Q142761096"  # the owner's Wikidata item
-d = json.load(open("bibtex.json", encoding="utf-8"))
-idx = json.load(open("pubindex.json", encoding="utf-8"))
+d = json.load(open("data/bibtex.json", encoding="utf-8"))
+idx = json.load(open("data/pubindex.json", encoding="utf-8"))
 MON = {m: i + 1 for i, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split())}
 ID_WORDS = set("dan yang untuk dengan pada di sistem berbasis menggunakan analisis penerapan metode pengembangan terhadap dalam pelatihan masyarakat aplikasi klasifikasi deteksi prediksi berdasarkan melalui desa peningkatan pemberdayaan menganalisis keterbukaan".split())
 

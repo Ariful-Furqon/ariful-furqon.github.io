@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Indexing labels (Scopus quartile, SINTA rank) for the venues on the page.
 
-Writes pubindex.json, which script.js reads to show "Scopus Q2" / "SINTA 3"
+Writes data/pubindex.json, which script.js reads to show "Scopus Q2" / "SINTA 3"
 badges and the Scopus/SINTA filter. It is keyed by venue, exactly as the venue
 is written on the page, so every paper in the same journal shares its labels:
 
@@ -21,7 +21,7 @@ What the script does:
     SCImago only lists sources indexed in Scopus, so a match also means
     "indexed in Scopus". Download the file in a browser from
     https://www.scimagojr.com/journalrank.php ("Download data"), then run
-        python tools/update_index.py --sjr scimagojr.csv
+        python tools/update_index.py --sjr "local/scimagojr 2025.csv"
 
   * with --sinta, fills "sinta" from SINTA's journal search
     (https://sinta.kemdiktisaintek.go.id/journals). A result counts only if one
@@ -52,7 +52,7 @@ import update_bib as B  # noqa: E402  (page parsing)
 import update_cites as C  # noqa: E402  (DOI of a link)
 import update_pubs as U  # noqa: E402
 
-INDEX_JSON = "pubindex.json"
+INDEX_JSON = "data/pubindex.json"
 # Not a journal or proceedings: nothing to rank.
 NO_VENUE = ("preprint", "arxiv", "ssrn", "skripsi", "tesis", "thesis")
 
@@ -181,7 +181,7 @@ def main():
                 print("  not in SINTA: %s" % venue[:70])
 
     U.write(INDEX_JSON, json.dumps(dict(sorted(index.items())), ensure_ascii=False, indent=1) + "\n")
-    print("pubindex.json: %d venues (%d new), %d Scopus labels set from SJR, %d SINTA ranks set; "
+    print("data/pubindex.json: %d venues (%d new), %d Scopus labels set from SJR, %d SINTA ranks set; "
           "%d with a Scopus label, %d with a SINTA rank"
           % (len(index), added, filled, ranked, sum(1 for e in index.values() if e["scopus"]),
              sum(1 for e in index.values() if e["sinta"])))

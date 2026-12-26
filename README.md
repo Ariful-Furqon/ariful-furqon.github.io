@@ -1,3 +1,48 @@
 # ariful-furqon.github.io
 
-Personal academic website for Muhammad Ariful Furqon — Dosen (Asisten Ahli) Program Studi Informatika, Universitas Jember, dan Mahasiswa Doktoral (PhD) di Japan Advanced Institute of Science and Technology (JAIST).
+Personal academic website of Muhammad Ariful Furqon, lecturer in Informatics at Universitas Jember and PhD student at the Japan Advanced Institute of Science and Technology (JAIST).
+
+**Live site:** https://ariful-furqon.github.io/ (Indonesian) · [English](https://ariful-furqon.github.io/en/) · [日本語](https://ariful-furqon.github.io/ja/)
+
+A static site on GitHub Pages: plain HTML, CSS and JavaScript, with a few Python scripts that generate the translated and research pages.
+
+## Structure
+
+| Path | Contents | Edit by hand? |
+|---|---|---|
+| `index.html` | Home page in Indonesian, the source for the other languages | Yes |
+| `data/i18n.json` | Text of the home page in three languages | Yes |
+| `data/topics.json` | Text of the research topic pages and the publication graph | Yes |
+| `data/courses.json` | Teaching history for the CV | Yes |
+| `data/` (other files) | BibTeX, citation counts and indexing labels | Updated by `tools/` |
+| `assets/` | Stylesheet, scripts and fonts | Yes |
+| `img/` | Portrait, icons and logos; `img/og/` holds the link previews | `img/og/` is generated |
+| `en/`, `ja/`, `riset/`, `sitemap.xml` | Translated pages and research pages | No, generated |
+| `cv/` | CV as PDF in three languages | No, generated |
+| `tools/` | Python scripts that build and update the site | Yes |
+
+`404.html`, `robots.txt`, `favicon.ico`, `site.webmanifest` and the two verification files (`google….html` for Search Console, `<32 characters>.txt` for IndexNow) have to stay in the top folder.
+
+## Making a change
+
+1. Edit `index.html` or a file in `data/`.
+2. Rebuild:
+
+   ```
+   python tools/make_og.py              # link preview pictures (needs Chrome and Pillow)
+   python tools/build.py --stamp-date   # pages and sitemap
+   python tools/make_cv.py              # CV PDFs (needs Chrome)
+   ```
+
+3. Commit everything, including the generated files. A check on GitHub fails if they are out of date.
+
+After a change to `assets/style.css` or `assets/script.js`, raise the `?v=` number in `index.html` so browsers fetch the new file.
+
+## Automatic updates
+
+- **Every Monday:** citation counts are refreshed, new publications are proposed in a pull request, and broken links are reported in an issue.
+- **After every deployment:** changed pages are reported to Bing and other search engines through IndexNow.
+
+## License
+
+See [LICENSE](LICENSE). The fonts have their own licenses in `assets/fonts/`.

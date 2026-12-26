@@ -88,7 +88,7 @@ const topicItems = [...document.querySelectorAll('.topic-papers-card > li')];
 const actsOf = (li) => li.querySelector('.paper-acts') || li;
 
 // "Cite" button on every paper (the selected copies below inherit it). The
-// BibTeX lives in /bibtex.json, keyed by the paper's link, made by
+// BibTeX lives in /data/bibtex.json, keyed by the paper's link, made by
 // tools/update_bib.py; it is fetched on the first click only.
 const citeDialog = document.getElementById('cite-dialog');
 if (citeDialog && (pubItems.length || topicItems.length) && typeof citeDialog.showModal === 'function') {
@@ -107,7 +107,7 @@ if (citeDialog && (pubItems.length || topicItems.length) && typeof citeDialog.sh
   const download = document.getElementById('cite-download');
   let bibs = null;
   let downloadUrl = null;
-  const loadBibs = () => bibs || (bibs = fetch('/bibtex.json').then((r) => {
+  const loadBibs = () => bibs || (bibs = fetch('/data/bibtex.json').then((r) => {
     if (!r.ok) throw new Error(r.status);
     return r.json();
   }).catch(() => { bibs = null; return {}; }));
@@ -167,12 +167,12 @@ if (pubSelected && pubItems.length) {
   if (target.children.length) pubSelected.hidden = false;
 }
 
-// Citation count and open-access PDF for each paper, from /pubmeta.json (made
+// Citation count and open-access PDF for each paper, from /data/pubmeta.json (made
 // weekly by tools/update_cites.py from OpenAlex). Added to the full list and to
 // the selected copies; a paper without data simply gets neither.
 const tplText = (id) => (document.getElementById(id) || {}).textContent || '';
 if ((pubItems.length || topicItems.length) && document.getElementById('cites-tpl')) {
-  fetch('/pubmeta.json').then((r) => (r.ok ? r.json() : {})).then((meta) => {
+  fetch('/data/pubmeta.json').then((r) => (r.ok ? r.json() : {})).then((meta) => {
     const citesLabel = tplText('cites-tpl');
     const citesOne = tplText('cites-one-tpl');
     const citesTitle = tplText('cites-title-tpl');
@@ -209,11 +209,11 @@ if ((pubItems.length || topicItems.length) && document.getElementById('cites-tpl
   }).catch(() => {});
 }
 
-// Indexing labels ("Scopus Q2", "SINTA 3") per venue, from /pubindex.json
+// Indexing labels ("Scopus Q2", "SINTA 3") per venue, from /data/pubindex.json
 // (tools/update_index.py, values checked by hand). Each paper gets badges right
 // after its venue, and data-idx for the Scopus/SINTA filter.
 if (pubItems.length) {
-  fetch('/pubindex.json').then((r) => (r.ok ? r.json() : {})).then((index) => {
+  fetch('/data/pubindex.json').then((r) => (r.ok ? r.json() : {})).then((index) => {
     document.querySelectorAll('#pub-list .pub-list li, #pub-selected li').forEach((li) => {
       const venue = li.querySelector('.venue');
       const info = venue && index[venue.textContent];
@@ -296,7 +296,7 @@ if (pubTools && pubItems.length) {
     idxChips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
     apply();
   }));
-  // The indexing labels arrive later (pubindex.json); count them then.
+  // The indexing labels arrive later (data/pubindex.json); count them then.
   document.addEventListener('pubindex-ready', () => {
     let any = false;
     idxChips.forEach((chip) => {

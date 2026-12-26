@@ -3,7 +3,6 @@ Allow: /
 
 # Izinkan perayapan aset agar Google dapat merender halaman sepenuhnya
 Allow: /img/
-Allow: /style.css
-Allow: /script.js
+Allow: /assets/
 
 Sitemap: https://ariful-furqon.github.io/sitemap.xml

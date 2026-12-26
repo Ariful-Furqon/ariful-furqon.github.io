@@ -1,7 +1,7 @@
 name: Check generated files
 
 # en/index.html, ja/index.html and sitemap.xml are generated from index.html and
-# i18n.json. This fails the build if someone edits the source and forgets to run
+# data/i18n.json. This fails the build if someone edits the source and forgets to run
 # the generator, which would silently leave the English/Japanese pages stale.
 
 on:

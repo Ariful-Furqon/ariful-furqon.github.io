@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """Generate the English and Japanese pages from index.html, and the research
-topic pages and their list (all three languages) from topics.json.
+topic pages and their list (all three languages) from data/topics.json.
 
 index.html is the Indonesian source of truth. Every translatable string is
-marked with data-i18n="<key>" in the markup, and the values live in i18n.json.
+marked with data-i18n="<key>" in the markup, and the values live in data/i18n.json.
 This script rewrites those strings plus the per-language head metadata and the
 JSON-LD graph, then writes en/index.html and ja/index.html.
 
 It first rebuilds the publication list's JSON-LD in index.html itself from the
-visible list, bibtex.json and pubindex.json (see sync_publications_jsonld).
+visible list, data/bibtex.json and data/pubindex.json (see sync_publications_jsonld).
 
-Run after any edit to index.html or i18n.json:
+Run after any edit to index.html or data/i18n.json:
 
     python tools/build.py
 """
@@ -197,8 +197,8 @@ def build(lang, cfg, source, base, langs):
                         (link % (cfg["path"], lang, lang, lang)) + active, "%s language link" % lang)
 
     # These pages live one directory down, so root-relative asset paths.
-    for old, new in [('href="style.css', 'href="/style.css'),
-                     ('src="script.js', 'src="/script.js'),
+    for old, new in [('href="assets/style.css', 'href="/assets/style.css'),
+                     ('src="assets/script.js', 'src="/assets/script.js'),
                      ('href="img/', 'href="/img/'),
                      ('src="img/', 'src="/img/'),
                      ('srcset="img/', 'srcset="/img/')]:
@@ -326,8 +326,8 @@ TOPIC_PAGE = """<!doctype html>
     <meta name="twitter:title" content="{meta_title}" />
     <meta name="twitter:description" content="{description}" />
     <meta name="twitter:image" content="{og_image}" />
-    <link rel="preload" as="font" type="font/woff2" href="/fonts/source-sans-3-latin.woff2" crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-latin.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/source-sans-3-latin.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/source-serif-4-latin.woff2" crossorigin />
     <link rel="stylesheet" href="{stylesheet}" />
     <script>
       (function () {{
@@ -508,7 +508,7 @@ GRAPH_MAIN = """      <header class="topic-hero">
         <p class="topic-paper-meta">{note}</p>
       </section>
       <script type="application/json" id="graph-data">{data}</script>
-      <script src="/graph.js?v={version}" defer></script>"""
+      <script src="/assets/graph.js?v={version}" defer></script>"""
 
 
 # Line icons for the section cards (24x24, drawn with currentColor).
@@ -579,8 +579,8 @@ def topic_papers(key, links, pubs):
 
 
 def topic_records(topic, lang, dictionary, index, home_html):
-    """The grants and IP records listed under "records" in topics.json, by their keys in
-    i18n.json; titles come from there and years from the lists on the home page."""
+    """The grants and IP records listed under "records" in data/topics.json, by their keys in
+    data/i18n.json; titles come from there and years from the lists on the home page."""
     lists = []
     for name, heading in (("grants", "h_grants"), ("ip", "h_patents")):
         rows = []
@@ -588,7 +588,7 @@ def topic_records(topic, lang, dictionary, index, home_html):
             row = re.search(r'<li>(?:(?!</li>).)*data-i18n="%s"(?:(?!</li>).)*<span class="year">(\d{4})</span></li>' % re.escape(key),
                             home_html, re.S)
             if not row or key not in dictionary:
-                sys.exit("build: topics.json lists a record that is not on the home page: %s" % key)
+                sys.exit("build: data/topics.json lists a record that is not on the home page: %s" % key)
             rows.append((int(row.group(1)), '              <li><span class="item-title">%s</span><span class="year">%s</span></li>'
                          % (esc(dictionary[key].rstrip(".。")), row.group(1))))
         if rows:
@@ -621,7 +621,7 @@ def cite_dialog(home_html, dictionary):
 
 
 def number(text, lang):
-    """A number written the English way in topics.json, in the page's own style."""
+    """A number written the English way in data/topics.json, in the page's own style."""
     return text.translate(str.maketrans(".,", ",.")) if lang == "id" else text
 
 
@@ -635,7 +635,7 @@ def topic_results(topic, lang, index, pubs):
 
     def source(link):
         if link not in titles:
-            sys.exit("build: topics.json cites a paper that is not on the page: %s" % link)
+            sys.exit("build: data/topics.json cites a paper that is not on the page: %s" % link)
         return '%s <a href="%s" target="_blank" rel="noreferrer">%s</a>' % (
             esc(words["source"]), esc(link), esc(titles[link]))
 
@@ -723,7 +723,7 @@ def topic_page(key, t, paths, lang, base, langs, home_html, main, jsonld, index)
 
 
 def build_topic(key, topics, lang, base, langs, home_html, pubs, orcid, index, graph):
-    """One research topic page, generated whole from topics.json (no source HTML)."""
+    """One research topic page, generated whole from data/topics.json (no source HTML)."""
     topic = topics[key]
     t = topic[lang]
     cfg = langs[lang]
@@ -835,13 +835,13 @@ def build_topic_index(index, topics, lang, base, langs, home_html, pubs, orcid, 
 # --------------------------------------------------------------------------- publication graph
 
 def coauthors(pubs, aliases):
-    """{publication link: [co-author, ...]} from bibtex.json, without the owner.
+    """{publication link: [co-author, ...]} from data/bibtex.json, without the owner.
 
     One person is often spelled in several ways: the word order is ignored, and
-    aliases (topics.json) joins the rest. The most common spelling is shown.
+    aliases (data/topics.json) joins the rest. The most common spelling is shown.
     """
     import update_bib
-    bibs = json.loads(read("bibtex.json"))
+    bibs = json.loads(read("data/bibtex.json"))
     spellings, found = {}, {}
     for link, _title, _venue, _year in pubs:
         keys = []
@@ -878,7 +878,7 @@ def graph_details(pubs):
     """{publication link: type, index labels, volume, number, pages, publisher and DOI}, for the
     graph's filters and side panel; empty values are left out."""
     import update_bib
-    bibs, index = json.loads(read("bibtex.json")), json.loads(read("pubindex.json"))
+    bibs, index = json.loads(read("data/bibtex.json")), json.loads(read("data/pubindex.json"))
     found = {}
     for link, _title, venue, year in pubs:
         try:
@@ -985,7 +985,7 @@ def build_graph(graph, index, topics, lang, base, langs, home_html, pubs, orcid)
         from_options=options(span, min(years)), to_options=options(reversed(span), max(years)),
         illustration=topic_art("graph"), stats=stats, legend=legend, groups="\n".join(groups),
         data=json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"),
-        version=hashlib.md5(read("graph.js").encode("utf-8")).hexdigest()[:8],
+        version=hashlib.md5(read("assets/graph.js").encode("utf-8")).hexdigest()[:8],
         **{k: esc(t[k]) for k in ("title", "lead", "stats_h", "graph_h", "noscript", "search", "show_people", "show_methods",
                                   "full", "exit_full", "kind_l", "index_l", "from_l", "to_l", "f_index", "f_years", "f_clear",
                                   "zoom_in", "zoom_out", "reset", "aria", "tips", "tips_touch", "list_h", "note")})
@@ -1001,8 +1001,8 @@ MONTHS = {m: i for i, m in enumerate(
 def sync_publications_jsonld():
     """Rebuild the JSON-LD ItemList in index.html from the visible publication list.
 
-    The list on the page is the source of truth; bibtex.json (tools/update_bib.py)
-    adds the full author list, DOI, month and publisher, and pubindex.json
+    The list on the page is the source of truth; data/bibtex.json (tools/update_bib.py)
+    adds the full author list, DOI, month and publisher, and data/pubindex.json
     (tools/update_index.py) the journal's ISSNs. Co-authors are named, the owner is
     the Person node itself (his ORCID @id), which ties the graph together.
     """
@@ -1011,11 +1011,11 @@ def sync_publications_jsonld():
 
     html = read("index.html")
     try:
-        bibs = json.loads(read("bibtex.json"))
+        bibs = json.loads(read("data/bibtex.json"))
     except (IOError, OSError, ValueError):
         bibs = {}
     try:
-        index = json.loads(read("pubindex.json"))
+        index = json.loads(read("data/pubindex.json"))
     except (IOError, OSError, ValueError):
         index = {}
     graph_start = html.index('<script type="application/ld+json">')
@@ -1105,7 +1105,7 @@ def sync_hero(html, words):
 def lang_offer():
     """lang-offer.js as an inline script. It has to run before the page is first painted, so it
     cannot be a separate file; the comments stay in the source."""
-    code = "\n".join(line for line in read("lang-offer.js").splitlines() if not line.lstrip().startswith("//"))
+    code = "\n".join(line for line in read("assets/lang-offer.js").splitlines() if not line.lstrip().startswith("//"))
     return "    <script>\n%s\n    </script>" % code.strip()
 
 
@@ -1132,15 +1132,15 @@ def main():
 
     sync_publications_jsonld()
 
-    config = json.loads(read("i18n.json"))
+    config = json.loads(read("data/i18n.json"))
     base, langs = config["base"], config["languages"]
     source = read("index.html")
-    topics = {k: v for k, v in json.loads(read("topics.json")).items() if not k.startswith("_")}
+    topics = {k: v for k, v in json.loads(read("data/topics.json")).items() if not k.startswith("_")}
     index = topics.pop("index")
     graph = topics.pop("graph")
     moved = topics.pop("moved")
 
-    # The topic cards under "Research Interests" come from topics.json; each language gets its own
+    # The topic cards under "Research Interests" come from data/topics.json; each language gets its own
     # text and the address of the topic page in the same language.
     home_topics = [(theme["topic"], theme, topics[theme["topic"]]) for theme in index["themes"]]
     for key, theme, _topic in home_topics:
@@ -1164,7 +1164,7 @@ def main():
     visible = re.sub(r"<!--.*?-->", "", source, flags=re.S)
     for key, text in re.findall(r'data-i18n="([^"]+)"[^>]*>([^<]*)<', visible):
         if html_unescape(text) != langs[SOURCE_LANG]["dict"].get(key):
-            sys.exit("build: %s differs between index.html and i18n.json:\n  %s\n  %s"
+            sys.exit("build: %s differs between index.html and data/i18n.json:\n  %s\n  %s"
                      % (key, text, langs[SOURCE_LANG]["dict"].get(key)))
 
     for lang, cfg in langs.items():
@@ -1214,8 +1214,8 @@ def main():
             write(old["paths"][lang] + "index.html", moved_page(lang, base, to["paths"][lang], to[lang]["title"]))
 
     # The 404 page is written by hand; only its stylesheet version follows the site.
-    stylesheet = re.search(r'href="(style\.css\?v=\d+)"', source).group(1)
-    write("404.html", re.sub(r'href="/style\.css\?v=\d+"', 'href="/%s"' % stylesheet, read("404.html")))
+    stylesheet = re.search(r'href="(assets/style\.css\?v=\d+)"', source).group(1)
+    write("404.html", re.sub(r'href="/assets/style\.css\?v=\d+"', 'href="/%s"' % stylesheet, read("404.html")))
 
     # The sitemap points image search at the portrait, not the social share card.
     image = re.search(r'"image": "([^"]+)"', source).group(1)

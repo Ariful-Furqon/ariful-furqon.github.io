@@ -42,9 +42,9 @@
     <meta name="twitter:description" content="Asisten Ahli, Program Studi Informatika, Universitas Jember. Mahasiswa doktoral (PhD) di JAIST. Riset Knowledge Graph, Machine Learning, dan NLP." />
     <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og-card.jpg" />
     <meta name="twitter:image:alt" content="Kartu profil Muhammad Ariful Furqon" />
-    <link rel="preload" as="font" type="font/woff2" href="/fonts/source-sans-3-latin.woff2" crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-latin.woff2" crossorigin />
-    <link rel="stylesheet" href="style.css?v=78" />
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/source-sans-3-latin.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/source-serif-4-latin.woff2" crossorigin />
+    <link rel="stylesheet" href="assets/style.css?v=78" />
     <script>
       (function () {
         var t = null;
@@ -2603,7 +2603,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
            data-i18n="nav_grants" ("Hibah") instead of "h_grants". -->
       <section id="news" aria-labelledby="news-heading" hidden>
         <h2 id="news-heading" data-i18n="h_news">Kabar Terbaru</h2>
-        <!-- Newest first. Each item needs its text in i18n.json (id/en/ja); dates without a
+        <!-- Newest first. Each item needs its text in data/i18n.json (id/en/ja); dates without a
              known month are plain years and need no translation. -->
         <ul class="plain-list news-list">
           <li><span class="yr">2026</span><span><span data-i18n="news_1">Empat hibah penelitian tahun 2026 diterima, dengan saya sebagai anggota tim, antara lain Graph RAG untuk manajemen big data pertanian (Hibah Kerja Sama Internasional) dan sistem pakar hybrid GNN-CNN untuk deteksi dini penyakit VSD pada kakao (PRGB).</span> <a href="#grants" data-i18n="news_grants_link">Lihat daftar hibah</a></span></li>
@@ -2617,7 +2617,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
 
       <section id="research" aria-labelledby="research-heading">
         <h2 id="research-heading" data-i18n="h_research">Minat Riset</h2>
-        <!-- topic cards: written by tools/build.py from topics.json -->
+        <!-- topic cards: written by tools/build.py from data/topics.json -->
         <ul class="home-topics">
           <li><span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><circle cx="19" cy="17" r="1.8"/><path d="M8.3 6.4l7.2.4M7.3 8.2l3.6 7.6M16.9 9.2l-3.8 6.6M14.5 18l2.7-.7"/></svg></span><h3><a href="/riset/knowledge-graph/" data-i18n="topic_knowledge_graph_h">Knowledge Graph dan Representasi Pengetahuan</a></h3><p data-i18n="topic_knowledge_graph_p">Pembangunan knowledge graph, graph neural network, dan sistem pakar, terutama untuk diagnosis penyakit tanaman dan peramalan hasil panen.</p></li>
           <li><span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M8 9h8M8 12.5h5"/></svg></span><h3><a href="/riset/nlp/" data-i18n="topic_nlp_h">Natural Language Processing</a></h3><p data-i18n="topic_nlp_p">Deteksi hoaks berbahasa Indonesia, analisis sentimen, rekomendasi musik berbasis BERT, dan asisten virtual untuk pedoman skripsi.</p></li>
@@ -2669,7 +2669,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
             <button type="button" class="chip" data-kind="preprint" aria-pressed="false"><span data-i18n="pub_f_preprint">Preprint</span> <span class="chip-n"></span></button>
             <button type="button" class="chip" data-kind="thesis" aria-pressed="false"><span data-i18n="pub_f_thesis">Tesis &amp; Skripsi</span> <span class="chip-n"></span></button>
           </div>
-          <!-- Shown once pubindex.json (tools/update_index.py) has any labels. -->
+          <!-- Shown once data/pubindex.json (tools/update_index.py) has any labels. -->
           <div class="pub-filters idx-filters" id="idx-filters" role="group" aria-labelledby="idx-filter-label" hidden>
             <span class="visually-hidden" id="idx-filter-label" data-i18n="idx_filter_label">Pengindeksan</span>
             <button type="button" class="chip" data-idx="all" aria-pressed="true"><span data-i18n="idx_all">Semua indeks</span></button>
@@ -2792,7 +2792,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
         <div class="pub-foot">
           <button type="button" class="list-toggle" id="pub-toggle" aria-expanded="false" aria-controls="pub-list" data-show="Tampilkan semua 57 publikasi ▾" data-hide="Tampilkan lebih sedikit ▴">Tampilkan semua 57 publikasi ▾</button>
           <p class="meta"><a href="https://scholar.google.com/citations?user=IkUbP6sAAAAJ&hl=en" target="_blank" rel="noreferrer">Google Scholar</a> — h-index 8 · i10-index 7 · 309 <span data-i18n="lbl_citations">sitasi</span>.</p>
-          <p class="meta cite-all"><a href="/publications.bib" download data-i18n="cite_all">Unduh semua BibTeX</a></p>
+          <p class="meta cite-all"><a href="/data/publications.bib" download data-i18n="cite_all">Unduh semua BibTeX</a></p>
         </div>
         <p class="topic-link"><a href="/riset/graf-publikasi/" data-i18n="graph_link">Jelajahi publikasi sebagai graf →</a></p>
         <dialog class="cite-dialog" id="cite-dialog" aria-labelledby="cite-title">
@@ -2873,43 +2873,43 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
         <p data-i18n="contact_text">Terbuka untuk kolaborasi riset dan bimbingan mahasiswa seputar Knowledge Graph, Machine Learning &amp; NLP.</p>
         <div class="profile-links-grid">
           <a class="profile-link-card" rel="me noopener noreferrer" href="https://scholar.google.com/citations?user=IkUbP6sAAAAJ&hl=en" target="_blank">
-            <img class="badge" src="img/Google_Scholar_logo.svg.png" alt="" width="36" height="36" loading="lazy" />
+            <img class="badge" src="img/logos/google-scholar.png" alt="" width="36" height="36" loading="lazy" />
             <span class="profile-link-text"><strong>Google Scholar</strong><span class="profile-link-url" data-i18n="link_scholar">Sitasi &amp; metrik</span></span>
           </a>
           <a class="profile-link-card" rel="me noopener noreferrer" href="https://github.com/Ariful-Furqon" target="_blank">
-            <img class="badge" src="img/Octicons-mark-github.svg" alt="" width="36" height="36" loading="lazy" />
+            <img class="badge" src="img/logos/github.svg" alt="" width="36" height="36" loading="lazy" />
             <span class="profile-link-text"><strong>GitHub</strong><span class="profile-link-url">Ariful-Furqon</span></span>
           </a>
           <a class="profile-link-card" rel="me noopener noreferrer" href="https://www.scopus.com/authid/detail.uri?authorId=57209270001" target="_blank">
-            <img class="badge" src="img/Scopus_logo.svg.png" alt="" width="36" height="36" loading="lazy" />
+            <img class="badge" src="img/logos/scopus.png" alt="" width="36" height="36" loading="lazy" />
             <span class="profile-link-text"><strong>Scopus ID</strong><span class="profile-link-url">57209270001</span></span>
           </a>
           <a class="profile-link-card" rel="me noopener noreferrer" href="https://www.researchgate.net/profile/Muhammad-Furqon-2" target="_blank">
-            <img class="badge" src="img/ResearchGate_icon_SVG.svg.png" alt="" width="36" height="36" loading="lazy" />
+            <img class="badge" src="img/logos/researchgate.png" alt="" width="36" height="36" loading="lazy" />
             <span class="profile-link-text"><strong>ResearchGate</strong><span class="profile-link-url" data-i18n="link_researchgate">Jejaring riset</span></span>
           </a>
           <a class="profile-link-card" rel="me noopener noreferrer" href="https://www.webofscience.com/wos/author/record/HSH-7307-2023" target="_blank">
-            <img class="badge" src="img/WoS.jpg" alt="" width="36" height="36" loading="lazy" />
+            <img class="badge" src="img/logos/web-of-science.jpg" alt="" width="36" height="36" loading="lazy" />
             <span class="profile-link-text"><strong>Web of Science</strong><span class="profile-link-url">HSH-7307-2023</span></span>
           </a>
           <a class="profile-link-card" rel="me noopener noreferrer" href="https://www.linkedin.com/in/muhammad-ariful-furqon-669519133/" target="_blank">
-            <img class="badge" src="img/linkedin.jpg" alt="" width="36" height="36" loading="lazy" />
+            <img class="badge" src="img/logos/linkedin.jpg" alt="" width="36" height="36" loading="lazy" />
             <span class="profile-link-text"><strong>LinkedIn</strong><span class="profile-link-url" data-i18n="link_linkedin">Profil profesional</span></span>
           </a>
           <a class="profile-link-card" rel="me noopener noreferrer" href="https://sinta.kemdiktisaintek.go.id/authors/profile/6757022" target="_blank">
-            <img class="badge" src="img/SINTA%20Logo.png" alt="" width="36" height="36" loading="lazy" />
+            <img class="badge" src="img/logos/sinta.png" alt="" width="36" height="36" loading="lazy" />
             <span class="profile-link-text"><strong>SINTA</strong><span class="profile-link-url">ID 6757022</span></span>
           </a>
           <a class="profile-link-card" rel="me noopener noreferrer" href="https://www.youtube.com/c/MuhammadArifulFurqon" target="_blank">
-            <img class="badge" src="img/youtube-logo-youtube-logo-transparent-youtube-icon-transparent-free-free-png.png" alt="" width="36" height="36" loading="lazy" />
+            <img class="badge" src="img/logos/youtube.png" alt="" width="36" height="36" loading="lazy" />
             <span class="profile-link-text"><strong>YouTube</strong><span class="profile-link-url" data-i18n="link_youtube">Kanal video</span></span>
           </a>
           <a class="profile-link-card" rel="me noopener noreferrer" href="https://orcid.org/0000-0002-1031-3567" target="_blank">
-            <img class="badge" src="img/ORCID_full_logo.png" alt="" width="36" height="36" loading="lazy" />
+            <img class="badge" src="img/logos/orcid.png" alt="" width="36" height="36" loading="lazy" />
             <span class="profile-link-text"><strong>ORCID</strong><span class="profile-link-url">0000-0002-1031-3567</span></span>
           </a>
           <a class="profile-link-card" rel="me noopener noreferrer" href="https://www.semanticscholar.org/author/Muhammad-Ariful-Furqon/121460337" target="_blank">
-            <img class="badge" src="img/semantic-scholar.png" alt="" width="36" height="36" loading="lazy" />
+            <img class="badge" src="img/logos/semantic-scholar.png" alt="" width="36" height="36" loading="lazy" />
             <span class="profile-link-text"><strong>Semantic Scholar</strong><span class="profile-link-url">ID 121460337</span></span>
           </a>
         </div>
@@ -2920,6 +2920,6 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       <div>© <span id="year"></span> Muhammad&nbsp;Ariful&nbsp;Furqon&nbsp;— <span data-i18n="org_unej">Universitas Jember</span> · JAIST</div>
       <div class="print-url">https://ariful-furqon.github.io/</div>
     </footer>
-    <script src="script.js?v=39"></script>
+    <script src="assets/script.js?v=39"></script>
   </body>
 </html>
