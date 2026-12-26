@@ -29,6 +29,9 @@
   "cites": 0,
   "pdf": "https://ejournal.undip.ac.id/index.php/jmasif/article/download/87838/33664"
  },
+ "https://doi.org/10.17933/jppi.v9i2.167": {
+  "cites": 10
+ },
  "https://doi.org/10.19184/papuma.v2i02.1377": {
   "cites": 0
  },
@@ -37,7 +40,8 @@
   "pdf": "https://www.preprints.org/frontend/manuscript/ded058b9c0ee709691aec40b156d5633/download_pub"
  },
  "https://doi.org/10.20944/preprints202609.1369.v1": {
-  "cites": 0
+  "cites": 0,
+  "code": "https://github.com/Ariful-Furqon/ME-Net"
  },
  "https://doi.org/10.2139/ssrn.7782600": {
   "cites": 0
@@ -185,9 +189,6 @@
  "https://ijair.id/index.php/ijair/article/view/1022": {
   "cites": 6,
   "pdf": "https://ijair.id/index.php/ijair/article/download/1022/pdf"
- },
- "https://doi.org/10.17933/jppi.v9i2.167": {
-  "cites": 10
  },
  "https://repository.um.ac.id/cgi/search/simple?q=%22pengalamatan+jaringan%22+Lumajang+Furqon": {
   "cites": 0

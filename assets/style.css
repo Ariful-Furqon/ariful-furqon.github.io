@@ -356,6 +356,14 @@ li { margin-bottom: 9px; }
 li:last-child { margin-bottom: 0; }
 .meta { color: var(--muted); font-size: .9rem; margin-top: 12px; }
 
+/* Repository cards ("Data and Code"): topic cards with a line of facts at the bottom. */
+.home-topics.code-list li { grid-template-rows: auto 1fr auto; align-content: stretch; }
+.home-topics.code-list li:first-child { grid-column: auto; }
+.home-topics.code-list p { align-self: start; }
+.code-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: .8rem; color: var(--muted); }
+.code-kind { padding: 1px 10px; border-radius: 999px; font-weight: 600; color: var(--link); background: var(--accent-soft); }
+.code-foot a { position: relative; z-index: 1; margin-left: auto; padding: 3px 0; font-weight: 600; }
+
 /* Topic cards: the title is the link, stretched over its whole card. */
 .home-topics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .home-topics li {
@@ -836,7 +844,7 @@ footer a { color: var(--muted); }
   /* Interactive chrome has no meaning on paper. */
   .skip-link, .lang-offer, .graph-promo, .site-nav, .theme-toggle, .lang-toggle, .list-toggle,
   .pub-selected, .pub-tools, .cite-btn, .cite-dialog, .cite-all, .cites, .pdf-btn,
-  #news, .topic-link, .home-topics .topic-icon, .home-topics p, .hero-actions, .hero-tagline, .hero-stats, .topic-art, .hero-text svg,
+  #news, #code, .topic-link, .home-topics .topic-icon, .home-topics p, .hero-actions, .hero-tagline, .hero-stats, .topic-art, .hero-text svg,
   .profile-link-card .badge, header::after { display: none !important; }
   /* On paper the topics are one line of names. */
   .home-topics { display: block; }

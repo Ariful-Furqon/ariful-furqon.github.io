@@ -1,0 +1,44 @@
+{
+ "_comment": "The cards under \"Data and Code\" on the home page, in this order. icon: a name from TOPIC_ICONS or ART_ICONS in tools/build.py. kind: data, code or both. more: an optional second link (paper = related publication, zenodo = archived copy).",
+ "repos": [
+  {
+   "repo": "Rice-Multimodal-Knowledge-Graph", "name": "Rice MMKG", "icon": "database", "kind": "data", "license": "CC BY 4.0, MIT",
+   "id": "Ontologi OWL 2 dan knowledge graph tentang penyakit, hama, gejala, dan pengendalian pada padi, dilengkapi data gambar, sensor, dan teks.",
+   "en": "An OWL 2 ontology and knowledge graph of rice diseases, pests, symptoms and treatments, with image, sensor and text data.",
+   "ja": "イネの病気・害虫・症状・防除を扱うOWL 2オントロジーと知識グラフ。画像、センサー、テキストのデータを含みます。"
+  },
+  {
+   "repo": "RiceKG-Expert-System", "name": "RiceKG", "icon": "flow", "kind": "code", "license": "MIT",
+   "id": "Sistem pakar diagnosis penyakit padi dengan ontologi OWL 2 dan aturan SWRL, disertai antarmuka web.",
+   "en": "An expert system for diagnosing rice diseases with an OWL 2 ontology and SWRL rules, including a web interface.",
+   "ja": "OWL 2オントロジーとSWRLルールでイネの病気を診断するエキスパートシステム。Web画面も含みます。"
+  },
+  {
+   "repo": "KG-GCN", "name": "KG-GCN", "icon": "graph", "kind": "code", "license": "MIT",
+   "id": "Graph convolutional network pada knowledge graph hama dan penyakit padi untuk membedakan hama atau penyakit dari gejalanya.",
+   "en": "A graph convolutional network on a rice pest and disease knowledge graph that separates pests and diseases from their symptoms.",
+   "ja": "イネの病害虫の知識グラフにグラフ畳み込みネットワークを適用し、病害虫と症状を分類します。"
+  },
+  {
+   "repo": "ME-Net", "name": "ME-Net", "icon": "news", "kind": "code", "license": "MIT",
+   "id": "Model deteksi hoaks berbahasa Indonesia yang menggabungkan 1D-CNN dengan 13 ciri linguistik.",
+   "en": "A model for detecting hoaxes in Indonesian that combines a 1D-CNN with 13 linguistic features.",
+   "ja": "1D-CNNと13種類の言語的特徴を組み合わせた、インドネシア語のフェイクニュース検出モデル。",
+   "more": ["paper", "https://doi.org/10.20944/preprints202609.1369.v1"]
+  },
+  {
+   "repo": "PHQ9-LLM", "name": "PHQ9-LLM", "icon": "pulse", "kind": "code", "license": "MIT",
+   "id": "Perbandingan tiga sumber data kuesioner depresi PHQ-9: simulasi LLM, data dari populasi lain, dan sampel lokal kecil.",
+   "en": "A comparison of three data sources for the PHQ-9 depression questionnaire: LLM simulation, data from other populations and small local samples.",
+   "ja": "うつ病質問票PHQ-9のデータ源を比較：LLMによるシミュレーション、他集団のデータ、少数の現地サンプル。",
+   "more": ["zenodo", "https://doi.org/10.5281/zenodo.25172939"]
+  },
+  {
+   "repo": "Cocoa-Vascular-Streak-Dieback-Classification", "name": "Cocoa VSD", "icon": "leaf", "kind": "both", "license": "",
+   "id": "Klasifikasi penyakit vascular streak dieback (VSD) dari 1.250 gambar daun kakao dengan GNN, CNN, ANN, SVM, dan random forest.",
+   "en": "Classification of vascular streak dieback (VSD) from 1,250 cocoa leaf images with GNN, CNN, ANN, SVM and random forest.",
+   "ja": "カカオの葉の画像1,250枚からVSD（vascular streak dieback）を分類。GNN、CNN、ANN、SVM、ランダムフォレストを使用。",
+   "more": ["paper", "https://doi.org/10.11591/ijeecs.v42.i1.pp194-204"]
+  }
+ ]
+}

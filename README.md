@@ -13,6 +13,7 @@ A static site on GitHub Pages: plain HTML, CSS and JavaScript, with a few Python
 | `index.html` | Home page in Indonesian, the source for the other languages | Yes |
 | `data/i18n.json` | Text of the home page in three languages | Yes |
 | `data/topics.json` | Text of the research topic pages and the publication graph | Yes |
+| `data/code.json` | Repositories under "Data and Code" | Yes |
 | `data/courses.json` | Teaching history for the CV | Yes |
 | `data/` (other files) | BibTeX, citation counts and indexing labels | Updated by `tools/` |
 | `assets/` | Stylesheet, scripts and fonts | Yes |

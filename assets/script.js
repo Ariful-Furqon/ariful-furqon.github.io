@@ -178,6 +178,8 @@ if ((pubItems.length || topicItems.length) && document.getElementById('cites-tpl
     const citesTitle = tplText('cites-title-tpl');
     const pdfLabel = tplText('pdf-btn-tpl');
     const pdfTitle = tplText('pdf-title-tpl');
+    const codeLabel = tplText('code-btn-tpl');
+    const codeTitle = tplText('code-title-tpl');
     document.querySelectorAll('#pub-list .pub-list li, #pub-selected li, .topic-papers-card > li').forEach((li) => {
       const info = meta[li.querySelector('a').getAttribute('href')];
       if (!info) return;
@@ -204,6 +206,17 @@ if ((pubItems.length || topicItems.length) && document.getElementById('cites-tpl
         pdf.textContent = pdfLabel;
         pdf.setAttribute('aria-label', pdfLabel + ': ' + pubTitleOf(li));
         add(pdf);
+      }
+      if (info.code && codeLabel) {
+        const code = document.createElement('a');
+        code.className = 'pdf-btn';
+        code.href = info.code;
+        code.target = '_blank';
+        code.rel = 'noreferrer';
+        code.title = codeTitle;
+        code.textContent = codeLabel;
+        code.setAttribute('aria-label', codeLabel + ': ' + pubTitleOf(li));
+        add(code);
       }
     });
   }).catch(() => {});

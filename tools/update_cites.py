@@ -111,6 +111,8 @@ def main():
         pdf = (work.get("best_oa_location") or {}).get("pdf_url")
         if pdf and pdf.startswith("http") and pdf != link:
             entry["pdf"] = pdf
+        if old.get(link, {}).get("code"):  # the repository of the paper, set by hand
+            entry["code"] = old[link]["code"]
         out[link] = entry
 
     candidates = [e for e in out.values() if e.get("pdf")]

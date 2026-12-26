@@ -1157,6 +1157,32 @@ def sync_topic_cards(html, home_topics):
     return sync_block(html, "topic cards", '        <ul class="home-topics">\n%s\n        </ul>' % cards)
 
 
+def sync_code_cards(html, langs):
+    """Write the repository cards of data/code.json into index.html, and their text into each
+    language's dictionary."""
+    cards = []
+    for repo in json.loads(read("data/code.json"))["repos"]:
+        key = "code_" + re.sub(r"\W+", "_", repo["name"].lower())
+        for lang, cfg in langs.items():
+            cfg["dict"][key] = repo[lang]
+        words = langs[SOURCE_LANG]["dict"]
+        tag = "code_kind_" + repo["kind"]
+        foot = '<span class="code-kind" data-i18n="%s">%s</span>' % (tag, esc(words[tag]))
+        if repo["license"]:
+            foot += '<span>%s</span>' % esc(repo["license"])
+        if repo.get("more"):
+            what, url = repo["more"]
+            foot += '<a href="%s" target="_blank" rel="noreferrer" data-i18n="code_more_%s">%s</a>' % (
+                esc(url), what, esc(words["code_more_" + what]))
+        cards.append(
+            '          <li><span class="topic-icon" aria-hidden="true">%s</span>'
+            '<h3><a href="https://github.com/Ariful-Furqon/%s" target="_blank" rel="noreferrer">%s</a></h3>'
+            '<p data-i18n="%s">%s</p><div class="code-foot">%s</div></li>' % (
+                TOPIC_ICONS.get(repo["icon"]) or '<svg viewBox="0 0 24 24" aria-hidden="true">%s</svg>' % ART_ICONS[repo["icon"]],
+                repo["repo"], esc(repo["name"]), key, esc(repo[SOURCE_LANG]), foot))
+    return sync_block(html, "code cards", '        <ul class="home-topics code-list">\n%s\n        </ul>' % "\n".join(cards))
+
+
 def sync_hero(html, words):
     """Write the drawing and the numbers of the home page's hero into index.html. The numbers
     are counted from the page itself; citations and h-index come from its Google Scholar line."""
@@ -1216,6 +1242,7 @@ def main():
             cfg["dict"]["topic_%s_h" % key] = theme[lang]["h"]
             cfg["dict"]["topic_%s_p" % key] = theme[lang]["p"]
     source = sync_topic_cards(source, home_topics)
+    source = sync_code_cards(source, langs)
     source = sync_hero(source, langs[SOURCE_LANG]["dict"])
     source = sync_block(source, "language offer", lang_offer())
 
