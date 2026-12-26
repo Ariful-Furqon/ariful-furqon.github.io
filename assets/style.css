@@ -284,7 +284,7 @@ header h1 {
 .home-hero source { display: none; } /* else it is an empty flex item with its own gap */
 .home-hero .avatar { width: 160px; height: 160px; box-shadow: 0 0 0 7px rgba(255, 255, 255, .12), 0 10px 26px rgba(0, 0, 0, .28); }
 .hero-text { flex: 1; min-width: 0; }
-.home-hero .topic-art { width: 156px; opacity: .92; }
+.home-hero .topic-art { width: 212px; margin: -12px -26px -12px -24px; }
 .home-hero h1 { margin-bottom: 4px; }
 .hero-tagline { margin: 0 0 14px; font-size: 1.12rem; font-weight: 600; line-height: 1.45; color: #a5ebe3; text-wrap: balance; word-break: auto-phrase; }
 .home-hero .affil { margin-bottom: 12px; font-size: 1rem; }

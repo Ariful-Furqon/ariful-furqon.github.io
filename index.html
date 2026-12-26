@@ -44,7 +44,7 @@
     <meta name="twitter:image:alt" content="Kartu profil Muhammad Ariful Furqon" />
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/source-sans-3-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/source-serif-4-latin.woff2" crossorigin />
-    <link rel="stylesheet" href="assets/style.css?v=79" />
+    <link rel="stylesheet" href="assets/style.css?v=80" />
     <script>
       (function () {
         var t = null;
@@ -2603,17 +2603,40 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
           </p>
         </div>
         <!-- hero extras: drawing and numbers, written by tools/build.py -->
-        <svg class="topic-art" viewBox="0 0 260 200" aria-hidden="true">
-          <g stroke="rgba(255,255,255,.45)" stroke-width="2" fill="none">
-            <path d="M130 100 60 45M130 100 205 40M130 100 222 120M130 100 160 175M130 100 48 150M130 100 30 92"/>
-            <path d="M60 45 30 92M205 40 222 120M160 175 222 120M48 150 30 92" stroke-dasharray="4 5"/>
+        <svg class="topic-art" viewBox="0 0 320 256" aria-hidden="true">
+          <defs><marker id="art-arrow" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0 6 3 0 6z" fill="#fff" fill-opacity=".6"/></marker></defs>
+          <g stroke="#fff" fill="none">
+            <path d="M49 50 24 33M81 47 109 21M191 27 221 19M280 68 302 53M276 96 301 126M275 198 298 219M243 200 215 233M137 231 99 237M39 192 19 212M38 160 17 139" stroke-width="1.2" stroke-opacity=".3"/>
+            <path d="M128 106 87 77" stroke-width="1.8" stroke-opacity=".5" marker-end="url(#art-arrow)"/>
+            <path d="M165 89 169 57" stroke-width="1.8" stroke-opacity=".5" marker-end="url(#art-arrow)"/>
+            <path d="M195 112 241 90" stroke-width="1.8" stroke-opacity=".5" marker-end="url(#art-arrow)"/>
+            <path d="M194 147 235 171" stroke-width="1.8" stroke-opacity=".5" marker-end="url(#art-arrow)"/>
+            <path d="M158 167 157 204" stroke-width="1.8" stroke-opacity=".5" marker-end="url(#art-arrow)"/>
+            <path d="M124 144 79 165" stroke-width="1.8" stroke-opacity=".5" marker-end="url(#art-arrow)"/>
+            <path d="M63 86 57 149" stroke-width="1.5" stroke-opacity=".42" stroke-dasharray="4 5" marker-end="url(#art-arrow)"/>
+            <path d="M192 43 242 68" stroke-width="1.5" stroke-opacity=".42" stroke-dasharray="4 5" marker-end="url(#art-arrow)"/>
+            <path d="M263 103 260 157" stroke-width="1.5" stroke-opacity=".42" stroke-dasharray="4 5" marker-end="url(#art-arrow)"/>
+            <path d="M136 218 78 188" stroke-width="1.5" stroke-opacity=".42" stroke-dasharray="4 5" marker-end="url(#art-arrow)"/>
+            <path d="M150 38 91 55" stroke-width="1.5" stroke-opacity=".42" stroke-dasharray="4 5" marker-end="url(#art-arrow)"/>
           </g>
-          <circle cx="130" cy="100" r="30" fill="#5ecfc4"/>
-          <g transform="translate(109.2 79.2) scale(1.733)" fill="none" stroke="#0e3b3f" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z"/><path d="M5 19l8-8"/></g>
-          <g fill="#ffffff"><circle cx="60" cy="45" r="15"/><circle cx="205" cy="40" r="13"/><circle cx="222" cy="120" r="16"/></g>
-          <g fill="#ffd27a"><circle cx="160" cy="175" r="13"/><circle cx="48" cy="150" r="14"/></g>
-          <circle cx="30" cy="92" r="10" fill="#9fe3dc"/>
-          <g fill="rgba(255,255,255,.3)"><circle cx="245" cy="170" r="5"/><circle cx="100" cy="20" r="4"/><circle cx="12" cy="40" r="4"/></g>
+          <g fill="#fff" fill-opacity=".45"><circle cx="20" cy="30" r="5"/><circle cx="112" cy="18" r="4.5"/><circle cx="226" cy="18" r="5"/><circle cx="306" cy="50" r="5"/><circle cx="304" cy="130" r="4.5"/><circle cx="302" cy="222" r="5"/><circle cx="212" cy="236" r="4.5"/><circle cx="94" cy="238" r="5"/><circle cx="16" cy="216" r="5"/><circle cx="14" cy="136" r="4.5"/></g>
+          <circle cx="160" cy="128" r="46" fill="#5ecfc4" fill-opacity=".16"/>
+          <circle cx="160" cy="128" r="37" fill="#5ecfc4"/>
+          <circle cx="66" cy="62" r="21" fill="#ffffff"/>
+          <circle cx="172" cy="32" r="20" fill="#9fe3dc"/>
+          <circle cx="264" cy="80" r="20" fill="#ffffff"/>
+          <circle cx="258" cy="184" r="22" fill="#ffd27a"/>
+          <circle cx="156" cy="228" r="19" fill="#ffd27a"/>
+          <circle cx="54" cy="176" r="22" fill="#ffffff"/>
+          <g fill="none" stroke="#0e3b3f" stroke-linecap="round" stroke-linejoin="round">
+            <g transform="translate(130.0 98.0) scale(2.50)" stroke-width="1.05"><path d="M12 21.5V8M12 8.2c-1.9-1.5-1.9-4 0-5.9 1.9 1.9 1.9 4.4 0 5.9z"/><path d="M12 11.8c-2.9.1-4.6-1.4-4.8-4 2.8-.1 4.6 1.4 4.8 4zM12 11.8c2.9.1 4.6-1.4 4.8-4-2.8-.1-4.6 1.4-4.8 4z"/><path d="M12 15.4c-2.9.1-4.6-1.4-4.8-4 2.8-.1 4.6 1.4 4.8 4zM12 15.4c2.9.1 4.6-1.4 4.8-4-2.8-.1-4.6 1.4-4.8 4z"/><path d="M12 19c-2.9.1-4.6-1.4-4.8-4 2.8-.1 4.6 1.4 4.8 4zM12 19c2.9.1 4.6-1.4 4.8-4-2.8-.1-4.6 1.4-4.8 4z"/></g>
+            <g transform="translate(48.0 44.0) scale(1.50)" stroke-width="1.55"><ellipse cx="12" cy="13.8" rx="4" ry="5.4"/><path d="M9.6 9.2a2.5 2.5 0 0 1 4.8 0M12 9.2v10M8 12.4H4.6M8.2 16l-3 2M16 12.4h3.4M15.8 16l3 2M8.8 10.2 6.4 7.6M15.2 10.2l2.4-2.6M10.4 6.9 9 4.8M13.6 6.9 15 4.8"/></g>
+            <g transform="translate(155.2 15.2) scale(1.40)" stroke-width="1.55"><path d="M7.4 15.5h9a3.3 3.3 0 0 0 .4-6.5 5 5 0 0 0-9.5.8 2.9 2.9 0 0 0 .1 5.7zM9 18.2l-.8 1.8M12.4 18.2l-.8 1.8M15.8 18.2l-.8 1.8"/></g>
+            <g transform="translate(247.2 63.2) scale(1.40)" stroke-width="1.55"><path d="M12 3.8c3.4 4.1 5.3 6.9 5.3 9.8a5.3 5.3 0 0 1-10.6 0c0-2.9 1.9-5.7 5.3-9.8zM9.6 14a2.6 2.6 0 0 0 2.2 2.5"/></g>
+            <g transform="translate(240.0 166.0) scale(1.50)" stroke-width="1.55"><path d="M4.5 19.5h15M7.5 16.5v-3.5M12 16.5V10M16.5 16.5V7.5"/></g>
+            <g transform="translate(139.2 211.2) scale(1.40)" stroke-width="1.55"><path d="M12 3.8l6.6 2.4v5.3c0 4.1-2.8 7-6.6 8.6-3.8-1.6-6.6-4.5-6.6-8.6V6.2zM9 12l2.2 2.2L15.2 10"/></g>
+            <g transform="translate(36.0 158.0) scale(1.50)" stroke-width="1.55"><path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14zM5 19l7.5-7.5"/><g fill="#0e3b3f" stroke="none"><circle cx="15.8" cy="8.6" r="1.3"/><circle cx="10.4" cy="10.2" r="1"/><circle cx="13.6" cy="13.6" r="1.1"/></g></g>
+          </g>
         </svg>
         <ul class="hero-stats">
           <li><strong>58</strong><span data-i18n="stat_pubs">Publikasi</span></li>
