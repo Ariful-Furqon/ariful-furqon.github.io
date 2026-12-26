@@ -146,7 +146,7 @@
   "pdf": "https://unars.ac.id/ojs/index.php/integritas/article/download/6075/4967"
  },
  "https://doi.org/10.37595/mediainfo.v25i2.496": {
-  "cites": 1,
+  "cites": 0,
   "pdf": "https://journal.likmi.ac.id/index.php/media-informatika/article/download/496/168"
  },
  "https://doi.org/10.38027/iccaua2021139n7": {
@@ -196,6 +196,7 @@
   "cites": 3
  },
  "https://www.semanticscholar.org/paper/94ad3816246e52c4c876690efb90ebdaa32a16e7": {
-  "cites": 3
+  "cites": 3,
+  "pdf": "https://abdiformatika.org/index.php/home/article/download/211/48"
  }
 }
