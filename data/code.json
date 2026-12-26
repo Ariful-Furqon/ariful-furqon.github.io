@@ -34,7 +34,7 @@
    "more": ["zenodo", "https://doi.org/10.5281/zenodo.25172939"]
   },
   {
-   "repo": "Cocoa-Vascular-Streak-Dieback-Classification", "topic": "knowledge_graph", "name": "Cocoa VSD", "icon": "leaf", "kind": "both", "license": "",
+   "repo": "Cocoa-Vascular-Streak-Dieback-Classification", "topic": "knowledge_graph", "name": "Cocoa VSD", "icon": "leaf", "kind": "both", "license": "CC BY 4.0, MIT",
    "id": "Klasifikasi penyakit vascular streak dieback (VSD) dari 1.250 gambar daun kakao dengan GNN, CNN, ANN, SVM, dan random forest.",
    "en": "Classification of vascular streak dieback (VSD) from 1,250 cocoa leaf images with GNN, CNN, ANN, SVM and random forest.",
    "ja": "カカオの葉の画像1,250枚からVSD（vascular streak dieback）を分類。GNN、CNN、ANN、SVM、ランダムフォレストを使用。",
