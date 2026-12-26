@@ -2400,9 +2400,9 @@
       "lead": "Topik ini mencakup pengembangan game edukasi serta penerapan finite state machine (FSM) untuk mengatur perilaku karakter di dalam game.",
       "sections": [
         {
-          "h": "Vocab. Me, game kosakata bahasa Inggris",
+          "h": "Vocab. Me, game kosakata bahasa Inggris",
           "p": [
-            "Vocab. Me adalah game Android untuk siswa kelas 4 SD yang dikembangkan dengan metode Multimedia Development Life Cycle (MDLC). Game ini diuji di SD Negeri Tamanan 1, Bondowoso, dan hasil belajar siswa meningkat setelah menggunakannya."
+            "Vocab. Me adalah game Android untuk siswa kelas 4 SD yang dikembangkan dengan metode Multimedia Development Life Cycle (MDLC). Game ini diuji di SD Negeri Tamanan 1, Bondowoso, dan hasil belajar siswa meningkat setelah menggunakannya."
           ],
           "icon": "text"
         },
@@ -2440,7 +2440,7 @@
       "stats": [
         {
           "n": "96,33%",
-          "label": "skor evaluasi keseluruhan Vocab. Me"
+          "label": "skor evaluasi keseluruhan Vocab. Me"
         },
         {
           "n": "9,70%",
@@ -2456,7 +2456,7 @@
         }
       ],
       "method": {
-        "h": "pengembangan Vocab. Me dengan MDLC",
+        "h": "pengembangan Vocab. Me dengan MDLC",
         "steps": [
           {
             "h": "Konsep",
@@ -2486,7 +2486,7 @@
       },
       "charts": [
         {
-          "h": "Penilaian siswa terhadap Vocab. Me",
+          "h": "Penilaian siswa terhadap Vocab. Me",
           "note": "Hasil User Acceptance Test.",
           "labels": [
             "Kepuasan",
@@ -2506,7 +2506,7 @@
         }
       ],
       "notes": [
-        "Pengujian Vocab. Me baru dilakukan pada siswa kelas 4 di satu sekolah.",
+        "Pengujian Vocab. Me baru dilakukan pada siswa kelas 4 di satu sekolah.",
         "Efektivitas dan efisiensi game klasifikasi makhluk hidup diuji pada 35 siswa. Peningkatan nilai siswa tergolong sedang (N‑gain 0,55).",
         "Game berbasis flowchart belum melalui pengujian beta.",
         "The 5 Levels of Leadership terdiri atas position, permission, production, people development, dan pinnacle."
@@ -2537,9 +2537,9 @@
       "lead": "This topic covers the development of educational games and the use of finite state machines (FSMs) to control character behaviour.",
       "sections": [
         {
-          "h": "Vocab. Me, an English vocabulary game",
+          "h": "Vocab. Me, an English vocabulary game",
           "p": [
-            "Vocab. Me is an Android game for fourth-grade pupils, developed using the Multimedia Development Life Cycle (MDLC). It was tested at SD Negeri Tamanan 1, a primary school in Bondowoso, where pupils' results improved after using it."
+            "Vocab. Me is an Android game for fourth-grade pupils, developed using the Multimedia Development Life Cycle (MDLC). It was tested at SD Negeri Tamanan 1, a primary school in Bondowoso, where pupils' results improved after using it."
           ],
           "icon": "text"
         },
@@ -2577,7 +2577,7 @@
       "stats": [
         {
           "n": "96.33%",
-          "label": "overall evaluation score of Vocab. Me"
+          "label": "overall evaluation score of Vocab. Me"
         },
         {
           "n": "9.70%",
@@ -2593,7 +2593,7 @@
         }
       ],
       "method": {
-        "h": "developing Vocab. Me with MDLC",
+        "h": "developing Vocab. Me with MDLC",
         "steps": [
           {
             "h": "Concept",
@@ -2623,7 +2623,7 @@
       },
       "charts": [
         {
-          "h": "Pupils' ratings of Vocab. Me",
+          "h": "Pupils' ratings of Vocab. Me",
           "note": "User Acceptance Test results.",
           "labels": [
             "Satisfaction",
@@ -2643,7 +2643,7 @@
         }
       ],
       "notes": [
-        "Vocab. Me has only been tested with fourth-grade pupils at one school.",
+        "Vocab. Me has only been tested with fourth-grade pupils at one school.",
         "The effectiveness and efficiency of the living things game were tested with 35 students. The gain in their scores was medium (N‑gain 0.55).",
         "The flowchart-based game has not yet been through beta testing.",
         "The 5 Levels of Leadership are position, permission, production, people development and pinnacle."
@@ -2674,9 +2674,9 @@
       "lead": "教育ゲームの開発と、有限状態機械（FSM）によるキャラクターの行動制御に取り組んでいます。",
       "sections": [
         {
-          "h": "英単語学習ゲーム「Vocab. Me」",
+          "h": "英単語学習ゲーム「Vocab. Me」",
           "p": [
-            "Vocab. Meは、Multimedia Development Life Cycle（MDLC）に沿って開発した、小学4年生向けのAndroidゲームです。ボンドウォソの小学校（SD Negeri Tamanan 1）でテストを行い、使用後に児童の成績が向上しました。"
+            "Vocab. Meは、Multimedia Development Life Cycle（MDLC）に沿って開発した、小学4年生向けのAndroidゲームです。ボンドウォソの小学校（SD Negeri Tamanan 1）でテストを行い、使用後に児童の成績が向上しました。"
           ],
           "icon": "text"
         },
@@ -2714,7 +2714,7 @@
       "stats": [
         {
           "n": "96.33%",
-          "label": "Vocab. Meの総合評価"
+          "label": "Vocab. Meの総合評価"
         },
         {
           "n": "9.70%",
@@ -2730,7 +2730,7 @@
         }
       ],
       "method": {
-        "h": "Vocab. Meの開発（MDLC）",
+        "h": "Vocab. Meの開発（MDLC）",
         "steps": [
           {
             "h": "コンセプト",
@@ -2760,7 +2760,7 @@
       },
       "charts": [
         {
-          "h": "児童によるVocab. Meの評価",
+          "h": "児童によるVocab. Meの評価",
           "note": "ユーザー受け入れテストの結果。",
           "labels": [
             "満足感",
@@ -2780,7 +2780,7 @@
         }
       ],
       "notes": [
-        "Vocab. Meのテストは、1つの小学校の4年生のみを対象としています。",
+        "Vocab. Meのテストは、1つの小学校の4年生のみを対象としています。",
         "生物分類ゲームの有効性と効率性は、35人の生徒を対象にテストしました。成績の伸びは中程度です（N‑gain 0.55）。",
         "フローチャート型のゲームは、まだベータテストを行っていません。",
         "The 5 Levels of Leadershipは、position、permission、production、people development、pinnacleの5段階です。"
