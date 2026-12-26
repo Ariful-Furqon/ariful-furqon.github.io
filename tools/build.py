@@ -527,23 +527,6 @@ TOPIC_ICONS = {
     "people": '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.3"/><path d="M15.8 14.2c2.4-.3 4.3 1.2 4.7 4.3"/></svg>',
 }
 
-# Decorative knowledge-graph drawing for the topic hero: an entity in the middle,
-# related entities around it, a few second-hop links. No text, so one for all languages;
-# {icon} is the topic's own icon, drawn on the middle entity.
-TOPIC_ILLUSTRATION = """        <svg class="topic-art" viewBox="0 0 260 200" aria-hidden="true">
-          <g stroke="rgba(255,255,255,.45)" stroke-width="2" fill="none">
-            <path d="M130 100 60 45M130 100 205 40M130 100 222 120M130 100 160 175M130 100 48 150M130 100 30 92"/>
-            <path d="M60 45 30 92M205 40 222 120M160 175 222 120M48 150 30 92" stroke-dasharray="4 5"/>
-          </g>
-          <circle cx="130" cy="100" r="30" fill="#5ecfc4"/>
-{icon}
-          <g fill="#ffffff"><circle cx="60" cy="45" r="15"/><circle cx="205" cy="40" r="13"/><circle cx="222" cy="120" r="16"/></g>
-          <g fill="#ffd27a"><circle cx="160" cy="175" r="13"/><circle cx="48" cy="150" r="14"/></g>
-          <circle cx="30" cy="92" r="10" fill="#9fe3dc"/>
-          <g fill="rgba(255,255,255,.3)"><circle cx="245" cy="170" r="5"/><circle cx="100" cy="20" r="4"/><circle cx="12" cy="40" r="4"/></g>
-        </svg>"""
-
-
 # The wider drawing on the banner that leads to the publication graph.
 GRAPH_BANNER_ART = """        <svg viewBox="0 0 300 124" aria-hidden="true">
           <path d="M150 62 108 32M150 62 116 96M150 62 196 36M150 62 188 98M108 32 58 26M108 32 52 68M116 96 52 68M116 96 70 104M196 36 240 58M196 36 188 98M188 98 240 58M240 58 274 92M188 98 232 108" fill="none" stroke="#fff" stroke-width="1.3" opacity=".45"/>
@@ -593,12 +576,58 @@ HOME_ART = """        <svg class="topic-art" viewBox="9 8 302 240" aria-hidden="
         </svg>"""
 
 
-def topic_art(icon):
-    """The hero drawing with one of TOPIC_ICONS in the middle."""
-    shapes = re.search(r"<svg[^>]*>(.*)</svg>", TOPIC_ICONS[icon]).group(1)
-    return TOPIC_ILLUSTRATION.replace("{icon}", (
-        '          <g transform="translate(109.2 79.2) scale(1.733)" fill="none" stroke="#0e3b3f" stroke-width="1.85"'
-        ' stroke-linecap="round" stroke-linejoin="round">%s</g>') % shapes)
+# More line icons, used only in the hero drawings.
+ART_ICONS = {
+    "doc": '<path d="M6.5 3.5h7.5l4 4v13H6.5zM14 3.5v4h4M9.5 11.5h5.5M9.5 14.5h5.5M9.5 17.5h3"/>',
+    "tag": '<path d="M4 4.5h7.5l8.5 8.5-7 7L4.5 11.5z"/><circle cx="8.3" cy="8.6" r="1.4"/>',
+    "flask": '<path d="M9 4h6M10.2 4v5.5L5 18.2c-.6 1 .1 2.3 1.3 2.3h11.4c1.2 0 1.9-1.3 1.3-2.3L13.8 9.5V4M7.5 15h9"/>',
+    "book": '<path d="M12 6.5C10 5 7 4.5 3.5 4.8v13C7 17.5 10 18 12 19.5c2-1.5 5-2 8.5-1.7v-13C17 4.5 14 5 12 6.5zM12 6.5v13"/>',
+    "calendar": '<rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M8 13.5h.01M12 13.5h.01M16 13.5h.01M8 16.8h.01M12 16.8h.01"/>',
+    "quote": '<path d="M10 7.5H5v5.5h5zM10 13c0 2.2-1.2 3.5-3.5 4M19 7.5h-5v5.5h5zM19 13c0 2.2-1.2 3.5-3.5 4"/>',
+    "bug": '<ellipse cx="12" cy="13.8" rx="4" ry="5.4"/><path d="M9.6 9.2a2.5 2.5 0 0 1 4.8 0M12 9.2v10M8 12.4H4.6M8.2 16l-3 2M16 12.4h3.4M15.8 16l3 2M8.8 10.2 6.4 7.6M15.2 10.2l2.4-2.6M10.4 6.9 9 4.8M13.6 6.9 15 4.8"/>',
+    "database": '<ellipse cx="12" cy="6" rx="7" ry="2.7"/><path d="M5 6v12c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7V6M5 12c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7"/>',
+    "image": '<rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M4 17l5-4.5 3.5 3 3-2.5 5 4"/>',
+    "link": '<path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+    "news": '<path d="M4 5h13v14.5H6a2 2 0 0 1-2-2zM17 9h3v8.5a2 2 0 0 1-2 2h-1M7 8.5h7M7 12h3v3.5H7zM12.5 12H14M12.5 15.5H14"/>',
+    "smile": '<circle cx="12" cy="12" r="8"/><path d="M8.5 14c1.8 2.4 5.2 2.4 7 0M9.3 9.5v.6M14.7 9.5v.6"/>',
+    "bot": '<rect x="4.5" y="8.5" width="15" height="10.5" rx="3"/><path d="M12 8.5V5M9.3 12.8v1M14.7 12.8v1M10 16.3h4M2.5 12.5v3M21.5 12.5v3"/><circle cx="12" cy="4" r="1"/>',
+    "phone": '<rect x="7" y="3.5" width="10" height="17" rx="2"/><path d="M11 17.5h2"/>',
+    "ribbon": '<path d="M8 20.5 15 10a3.7 3.7 0 1 0-6 0l7 10.5"/>',
+    "code": '<path d="M8 7.5 3.5 12 8 16.5M16 7.5l4.5 4.5-4.5 4.5M13.7 5.5l-3.4 13"/>',
+    "shop": '<path d="M5 11v8.5h14V11M4 9l1.5-4.5h13L20 9c0 2.7-4 2.7-4 0 0 2.7-4 2.7-4 0 0 2.7-4 2.7-4 0 0 2.7-4 2.7-4 0zM10 19.5V15h4v4.5"/>',
+    "pen": '<path d="M4 20l1-4.5L16 4.5l3.5 3.5-11 11zM13.5 7l3.5 3.5M13 20h7"/>',
+    "coin": '<circle cx="12" cy="12" r="8.7"/><path d="M7.3 15.5V8.3h2.2a2 2 0 0 1 0 4H7.3M9.7 12.3l2 3.2M13.8 17.7v-6M13.8 13.6a1.9 1.9 0 1 1 0 .1"/>',
+    "mountain": '<path d="M2.5 19 9 7.5l3.5 6 2.5-4L21.5 19zM7 11l2 1.5 2-1.5"/>',
+    "shirt": '<path d="M9 4.5 3.5 7.5 5.5 12l2-.8V20h9v-8.8l2 .8 2-4.5L15 4.5c-.8 2.5-5.2 2.5-6 0z"/>',
+    "flow": '<rect x="8.5" y="3.5" width="7" height="4.5" rx="1"/><path d="M12 8v3M12 11l3.5 3L12 17l-3.5-3zM15.5 14H20v5.5M8.5 14H4v5.5"/>',
+    "monitor": '<rect x="3.5" y="5" width="17" height="11" rx="2"/><path d="M12 16v3.5M8.5 19.5h7"/>',
+    "cap": '<path d="M2.5 9.5 12 5l9.5 4.5L12 14zM6.5 11.5V16c3 2.5 8 2.5 11 0v-4.5M21.5 9.5V15"/>',
+}
+
+# What each hero drawing shows: the icon in the middle, then its six neighbours clockwise from
+# the top left (upper left, top, upper right, lower right, bottom, lower left).
+HERO_ART = {
+    "index": ("graph", "text", "chip", "leaf", "chart", "game", "pulse"),  # the topics and where they are applied
+    "graph": ("doc", "tag", "flask", "people", "book", "calendar", "quote"),  # what a publication is linked to
+    "knowledge_graph": ("graph", "bug", "leaf", "database", "link", "image", "pulse"),
+    "nlp": ("text", "news", "smile", "music", "shield", "bot", "phone"),
+    "machine_learning": ("chip", "ribbon", "code", "leaf", "shop", "pen", "pulse"),
+    "forecasting": ("chart", "cup", "calendar", "coin", "mountain", "shirt", "pulse"),
+    "games": ("game", "book", "leaf", "flow", "people", "monitor", "cap"),
+}
+
+
+def topic_art(page):
+    """The hero drawing of a research page: the home page's graph with the icons of HERO_ART."""
+    def shapes(name):
+        return ART_ICONS.get(name) or re.search(r"<svg[^>]*>(.*)</svg>", TOPIC_ICONS[name]).group(1)
+    spots = ((160, 128, 2.05, 1.3), (66, 62, 1.25, 1.75), (172, 32, 1.2, 1.75), (264, 80, 1.2, 1.75),
+             (258, 184, 1.3, 1.7), (156, 228, 1.12, 1.8), (54, 176, 1.3, 1.7))
+    icons = "\n".join('            <g transform="translate(%.1f %.1f) scale(%s)" stroke-width="%s">%s</g>' % (
+        x - 12 * size, y - 12 * size, size, line, shapes(name))
+        for (x, y, size, line), name in zip(spots, HERO_ART[page]))
+    start = HOME_ART.index("\n", HOME_ART.index('<g fill="none" stroke="#0e3b3f"')) + 1
+    return HOME_ART[:start] + icons + "\n          </g>\n        </svg>"
 
 
 def topic_papers(key, links, pubs):
@@ -818,7 +847,7 @@ def build_topic(key, topics, lang, base, langs, home_html, pubs, orcid, index, g
         title=esc(t["title"]), lead=esc(t["lead"]), papers_h=esc(t["papers_h"]),
         sections="\n".join(sections), papers="\n".join(papers),
         records=topic_records(topic, lang, cfg["dict"], index, home_html), cite_dialog=cite_dialog(home_html, cfg["dict"]),
-        stats=stats, stats_h=esc(t["stats_h"]), illustration=topic_art(topic["icon"]))
+        stats=stats, stats_h=esc(t["stats_h"]), illustration=topic_art(key))
     return topic_page(key, t, topic["paths"], lang, base, langs, home_html, main, jsonld, index)
 
 
@@ -865,7 +894,7 @@ def build_topic_index(index, topics, lang, base, langs, home_html, pubs, orcid, 
     ]}
     main = TOPIC_INDEX_MAIN.format(
         title=esc(t["title"]), lead=esc(t["lead"]),
-        illustration=topic_art("graph"), themes="\n".join(themes),
+        illustration=topic_art("index"), themes="\n".join(themes),
         graph_href="/" + graph["paths"][lang], graph_link=esc(graph[lang]["home_link"]),
         graph_title=esc(graph[lang]["title"]), graph_text=esc(graph[lang]["banner"]), graph_art=GRAPH_BANNER_ART)
     return topic_page("index", t, index["paths"], lang, base, langs, home_html, main, jsonld, index)

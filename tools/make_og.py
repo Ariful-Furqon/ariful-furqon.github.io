@@ -24,7 +24,7 @@ import tempfile
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build import GRAPH_BANNER_ART, ROOT, TOPIC_ICONS, esc, read, topic_art, write  # noqa: E402
+from build import ROOT, TOPIC_ICONS, esc, read, topic_art, write  # noqa: E402
 
 HASHES = "img/og/source.json"
 SITE = "ariful-furqon.github.io"
@@ -38,7 +38,6 @@ body {{ position: relative; width: 1200px; height: 630px; overflow: hidden; padd
   font: 27px/1.38 SiteSans, "Yu Gothic UI", "Noto Sans CJK JP", sans-serif;
   background: radial-gradient(rgba(255,255,255,.06) 1.3px, transparent 1.7px) 0 0 / 30px 30px, linear-gradient(130deg, #0f6e6e, #123b52); }}
 .text {{ width: 700px; }}
-.text:has(+ .wide) {{ width: 520px; }}
 h1 {{ font: 700 {size}px/1.14 SiteSerif, "Yu Gothic UI", "Noto Sans CJK JP", serif; text-wrap: balance; word-break: auto-phrase; }}
 h1::after {{ content: ""; display: block; width: 90px; height: 5px; margin: 22px 0 20px; background: #5ecfc4; }}
 .lead {{ color: rgba(255,255,255,.88); word-break: auto-phrase; }}
@@ -50,14 +49,13 @@ h1::after {{ content: ""; display: block; width: 90px; height: 5px; margin: 22px
 .icons svg {{ width: 38px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }}
 .art {{ position: absolute; right: 44px; top: 90px; width: 400px; }}
 .art svg {{ display: block; width: 100%; height: auto; }}
-.art.wide {{ right: -24px; top: 150px; width: 700px; }}
 .who {{ position: absolute; left: 64px; right: 64px; bottom: 40px; display: flex; align-items: center; gap: 18px; font-size: 25px; }}
 .who img {{ width: 66px; height: 66px; border-radius: 50%; border: 3px solid #fff; }}
 .who b {{ flex: 1; }}
 .who span {{ color: #a5ebe3; }}
 </style>
 <div class="text"><h1>{title}</h1><p class="lead">{lead}</p>{extra}</div>
-<div class="art{wide}">{art}</div>
+<div class="art">{art}</div>
 <div class="who"><img src="{{root}}img/avatar.jpg" alt=""><b>Muhammad Ariful Furqon</b><span>{site}</span></div>
 </html>"""
 
@@ -69,24 +67,24 @@ def cards():
     topics.pop("moved")
     out = {}
 
-    def card(key, lang, title, lead, extra, art, wide=""):
+    def card(key, lang, title, lead, extra, art):
         # Japanese characters are about twice as wide as Latin ones.
         length = len(title) * (2 if lang == "ja" else 1)
         out["%s-%s" % (key.replace("_", "-"), lang)] = CARD.format(
-            lang=lang, title=esc(title), lead=esc(lead), extra=extra, art=art, wide=wide, site=SITE,
+            lang=lang, title=esc(title), lead=esc(lead), extra=extra, art=art, site=SITE,
             size=62 if length <= 26 else 52)
 
     for lang in index["paths"]:
         icons = "".join("<span>%s</span>" % TOPIC_ICONS[topics[th["topic"]]["icon"]] for th in index["themes"])
         card("index", lang, index[lang]["title"], index[lang]["og_lead"],
-             '<div class="icons">%s</div>' % icons, topic_art("graph"))
-        card("graph", lang, graph[lang]["title"], graph[lang]["banner"], "", GRAPH_BANNER_ART, " wide")
+             '<div class="icons">%s</div>' % icons, topic_art("index"))
+        card("graph", lang, graph[lang]["title"], graph[lang]["banner"], "", topic_art("graph"))
         for theme in index["themes"]:
             t = topics[theme["topic"]][lang]
             stats = "".join("<div><b>%s</b>%s</div>" % (
                 esc(x["n"]), esc(x["label"]).replace("-", "\u2011").replace("Vocab. Me", "Vocab.\u00a0Me")) for x in t["stats"][:2])
             card(theme["topic"], lang, theme[lang]["h"], theme[lang]["p"], '<div class="stats">%s</div>' % stats,
-                 topic_art(topics[theme["topic"]]["icon"]))
+                 topic_art(theme["topic"]))
     return out
 
 
