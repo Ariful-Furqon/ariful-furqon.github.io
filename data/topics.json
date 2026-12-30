@@ -2399,6 +2399,13 @@
       "lead": "Topik ini mencakup pengembangan game edukasi serta penerapan finite state machine (FSM) untuk mengatur perilaku karakter di dalam game.",
       "sections": [
         {
+          "h": "Congklak, permainan tradisional di browser",
+          "p": [
+            "Versi digital congklak (dakon) yang dapat dimainkan langsung di browser, dalam bahasa Indonesia dan Inggris. Pemain dapat melawan komputer dengan empat tingkat kesulitan atau bermain berdua di satu layar. Langkah komputer ditentukan dengan pencarian alpha-beta."
+          ],
+          "icon": "game"
+        },
+        {
           "h": "Vocab. Me, game kosakata bahasa Inggris",
           "p": [
             "Vocab. Me adalah game Android untuk siswa kelas 4 SD yang dikembangkan dengan metode Multimedia Development Life Cycle (MDLC). Game ini diuji di SD Negeri Tamanan 1, Bondowoso, dan hasil belajar siswa meningkat setelah menggunakannya."
@@ -2536,6 +2543,13 @@
       "lead": "This topic covers the development of educational games and the use of finite state machines (FSMs) to control character behaviour.",
       "sections": [
         {
+          "h": "Congklak, a traditional game in the browser",
+          "p": [
+            "A digital version of Congklak (dakon), a traditional Indonesian mancala game, playable in the browser in Indonesian and English. Players can face the computer at four levels or play with a friend on one screen. The computer chooses its moves with alpha-beta search."
+          ],
+          "icon": "game"
+        },
+        {
           "h": "Vocab. Me, an English vocabulary game",
           "p": [
             "Vocab. Me is an Android game for fourth-grade pupils, developed using the Multimedia Development Life Cycle (MDLC). It was tested at SD Negeri Tamanan 1, a primary school in Bondowoso, where pupils' results improved after using it."
@@ -2672,6 +2686,13 @@
       "description": "ゲーム開発の研究：小学生向けの英単語学習ゲーム「Vocab. Me」、フローチャート型プログラミングゲーム、有限状態機械によるNPCの行動制御。",
       "lead": "教育ゲームの開発と、有限状態機械（FSM）によるキャラクターの行動制御に取り組んでいます。",
       "sections": [
+        {
+          "h": "ブラウザで遊べる伝統ゲーム「チョンクラック」",
+          "p": [
+            "インドネシアの伝統的なマンカラ「チョンクラック（Congklak、ダコン）」のデジタル版です。ブラウザ上で、インドネシア語と英語で遊べます。4段階の強さのコンピュータと対戦するほか、1つの画面で2人でも遊べます。コンピュータの手はアルファベータ探索で決めています。"
+          ],
+          "icon": "game"
+        },
         {
           "h": "英単語学習ゲーム「Vocab. Me」",
           "p": [
