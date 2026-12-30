@@ -1,5 +1,5 @@
 {
- "_comment": "The cards under \"Data and Code\" on the home page, in this order. icon: a name from TOPIC_ICONS or ART_ICONS in tools/build.py. kind: data, code or both. topic: the topic page that shows the card too (optional). more: an optional second link (paper = related publication, zenodo = archived copy, play = playable version).",
+ "_comment": "The cards under \"Data and Code\" on the home page, in this order. icon: a name from TOPIC_ICONS or ART_ICONS in tools/build.py. kind: data, code or both. topic: the topic page that shows the card too (optional). more: an optional second link (paper = related publication, zenodo = archived copy, play = playable version). home: false = only on the topic page.",
  "repos": [
   {
    "repo": "Rice-Multimodal-Knowledge-Graph", "topic": "knowledge_graph", "name": "Rice MMKG", "icon": "database", "kind": "data", "license": "CC BY 4.0, MIT",
@@ -41,7 +41,7 @@
    "more": ["paper", "https://doi.org/10.11591/ijeecs.v42.i1.pp194-204"]
   },
   {
-   "repo": "congklak-game", "topic": "games", "name": "Congklak", "icon": "game", "kind": "code", "license": "PolyForm NC 1.0.0",
+   "repo": "congklak-game", "topic": "games", "home": false, "name": "Congklak", "icon": "game", "kind": "code", "license": "PolyForm NC 1.0.0",
    "id": "Permainan tradisional congklak (dakon) di browser, untuk melawan komputer atau bermain berdua di satu layar.",
    "en": "The traditional Indonesian mancala game Congklak (dakon) in the browser, against the computer or with a friend on one screen.",
    "ja": "インドネシアの伝統的なマンカラ「チョンクラック」のブラウザ版。コンピュータとの対戦や、1つの画面での2人対戦ができます。",

@@ -1191,7 +1191,7 @@ def topic_code(key, lang, words):
 
 def sync_code_cards(html, langs):
     """Write the repository cards into index.html, and their text into each language's dictionary."""
-    repos = code_repos()
+    repos = [repo for repo in code_repos() if repo.get("home", True)]
     for repo in repos:
         key = "code_" + re.sub(r"\W+", "_", repo["name"].lower())
         for lang, cfg in langs.items():
