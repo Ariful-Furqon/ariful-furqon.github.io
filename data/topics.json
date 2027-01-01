@@ -287,7 +287,7 @@
         {
           "h": "GraphRAG untuk penyakit VSD",
           "p": [
-            "Knowledge graph tentang penyakit vascular streak dieback (VSD) disusun dari 34 sumber dan memuat 206 entitas serta 338 klaim. Graf ini menjadi sumber jawaban bagi sistem tanya jawab berbasis GraphRAG.",
+            "Knowledge graph tentang penyakit vascular streak dieback (VSD) disusun dari 34 sumber dan memuat 206 entitas serta 338 klaim. Graf ini menjadi sumber pengetahuan bagi sistem tanya jawab berbasis GraphRAG.",
             "Penelitian ini menguji apakah relasi hasil prediksi dapat melengkapi bagian graf yang masih kosong."
           ],
           "icon": "graph"
@@ -303,7 +303,7 @@
           "h": "Representasi pengetahuan multimodal",
           "p": [
             "Knowledge graph multimodal menggabungkan struktur graf dengan teks, gambar, dan sumber data lain. Survei ini mengelompokkan metode yang ada ke dalam empat paradigma, yaitu embedding, fusi, attention, dan contrastive learning.",
-            "Dari metode yang ditinjau, sebagian besar belum diuji pada modalitas yang terdegradasi dan belum melaporkan biaya komputasi."
+            "Sebagian besar metode yang ditinjau belum diuji pada modalitas yang terdegradasi dan belum melaporkan biaya komputasi."
           ],
           "icon": "text"
         },
@@ -339,10 +339,10 @@
         },
         {
           "n": "194",
-          "label": "metode multimodal ditinjau dalam survei"
+          "label": "metode multimodal yang ditinjau dalam survei"
         }
       ],
-      "stats_h": "Angka kunci",
+      "stats_h": "Angka utama",
       "method": {
         "h": "link prediction pada graf tanaman obat",
         "steps": [
@@ -381,7 +381,7 @@
           "h": "Cakupan evaluasi metode multimodal",
           "note": "Jumlah metode yang ditinjau dalam survei.",
           "labels": [
-            "Semua metode yang disintesis",
+            "Semua metode yang ditinjau",
             "Melaporkan biaya komputasi",
             "Menguji modalitas yang terdegradasi"
           ]
@@ -422,7 +422,7 @@
       "title": "Knowledge Graphs and Knowledge Representation",
       "meta_title": "Knowledge Graphs for Agriculture and Plant Disease Diagnosis — Muhammad Ariful Furqon",
       "description": "Research on knowledge graphs, GraphRAG, link prediction and expert systems, mainly for plant disease diagnosis in Indonesia.",
-      "lead": "My main research focus: knowledge graphs, learning on graphs and expert systems, mostly for agriculture.",
+      "lead": "My main research focus: knowledge graphs, machine learning on graphs and expert systems, mostly for agriculture.",
       "sections": [
         {
           "h": "Crop pest and disease diagnosis",
@@ -434,7 +434,7 @@
         {
           "h": "GraphRAG for vascular streak dieback",
           "p": [
-            "A knowledge graph of vascular streak dieback (VSD) was built from 34 sources and holds 206 entities and 338 claims. It supplies the answers for a question answering system based on GraphRAG.",
+            "A knowledge graph of vascular streak dieback (VSD) was built from 34 sources and holds 206 entities and 338 claims. It serves as the knowledge source for a GraphRAG-based question answering system.",
             "The study tests whether predicted links can fill the gaps in the graph."
           ],
           "icon": "graph"
@@ -489,7 +489,7 @@
           "label": "multimodal methods reviewed in the survey"
         }
       ],
-      "stats_h": "Key results",
+      "stats_h": "Key figures",
       "method": {
         "h": "link prediction on a medicinal plant graph",
         "steps": [
@@ -528,7 +528,7 @@
           "h": "Evaluation coverage of multimodal methods",
           "note": "Number of methods reviewed in the survey.",
           "labels": [
-            "All methods synthesised",
+            "All methods reviewed",
             "Report computational cost",
             "Test degraded modalities"
           ]
@@ -581,7 +581,7 @@
         {
           "h": "VSDを対象としたGraphRAG",
           "p": [
-            "34の情報源から、VSD（vascular streak dieback）に関する知識グラフ（206エンティティ、338の主張）を構築し、GraphRAGによる質問応答の情報源としました。",
+            "34件の情報源から、VSD（vascular streak dieback）に関する知識グラフ（エンティティ206個、主張338件）を構築し、GraphRAGによる質問応答の知識源としました。",
             "予測されたリンクで知識グラフの不足部分を補えるかを検証しました。"
           ],
           "icon": "graph"
@@ -636,13 +636,13 @@
           "label": "サーベイで整理したマルチモーダル手法"
         }
       ],
-      "stats_h": "主な成果",
+      "stats_h": "主な数値",
       "method": {
         "h": "薬用植物グラフにおけるリンク予測",
         "steps": [
           {
             "h": "データ",
-            "p": "薬草99種と効能111種、488の関係からなるグラフを使用しました。"
+            "p": "薬草99種と効能111種、488件の関係からなるグラフを使用しました。"
           },
           {
             "h": "データの分割",
@@ -700,7 +700,7 @@
         },
         {
           "t": "VSD（vascular streak dieback）",
-          "d": "東南アジアで広く発生しているカカオの病気。初期症状は見分けにくいことがあります。"
+          "d": "東南アジアで広く発生しているカカオの病気。初期症状は見分けにくい場合が多いです。"
         },
         {
           "t": "平均逆順位（MRR）",
@@ -795,7 +795,7 @@
       "title": "Natural Language Processing",
       "meta_title": "NLP Bahasa Indonesia: Deteksi Hoaks dan Analisis Sentimen — Muhammad Ariful Furqon",
       "description": "Riset NLP bahasa Indonesia: deteksi berita hoaks dengan 1D-CNN dan ME-Net, analisis sentimen, rekomendasi musik dengan IndoBERT, dan chatbot pedoman skripsi.",
-      "lead": "Riset NLP saya sebagian besar memakai data berbahasa Indonesia, dari berita dan cuitan hingga lirik lagu.",
+      "lead": "Riset NLP saya sebagian besar memakai data berbahasa Indonesia, dari berita dan cuitan hingga ulasan aplikasi dan lirik lagu.",
       "sections": [
         {
           "h": "Deteksi hoaks berbahasa Indonesia",
@@ -830,7 +830,7 @@
         }
       ],
       "papers_h": "Publikasi terkait",
-      "stats_h": "Angka kunci",
+      "stats_h": "Angka utama",
       "stats": [
         {
           "n": "97,74%",
@@ -838,7 +838,7 @@
         },
         {
           "n": "12.151",
-          "label": "artikel berita dalam data latih dan uji hoaks"
+          "label": "artikel berita dalam dataset hoaks"
         },
         {
           "n": "86,3%",
@@ -888,8 +888,8 @@
           "h": "Jumlah data yang digunakan",
           "note": "Jumlah teks pada setiap penelitian.",
           "labels": [
-            "Artikel berita (hoaks)",
-            "Lirik lagu (musik)",
+            "Artikel berita (deteksi hoaks)",
+            "Lirik lagu (rekomendasi musik)",
             "Cuitan (ChatGPT)",
             "Ulasan aplikasi (Sister)"
           ]
@@ -958,7 +958,7 @@
         }
       ],
       "papers_h": "Related publications",
-      "stats_h": "Key results",
+      "stats_h": "Key figures",
       "stats": [
         {
           "n": "97.74%",
@@ -1016,8 +1016,8 @@
           "h": "Size of the datasets",
           "note": "Number of texts used in each study.",
           "labels": [
-            "News articles (hoaxes)",
-            "Song lyrics (music)",
+            "News articles (hoax detection)",
+            "Song lyrics (music recommendation)",
             "Tweets (ChatGPT)",
             "App reviews (Sister)"
           ]
@@ -1086,7 +1086,7 @@
         }
       ],
       "papers_h": "関連論文",
-      "stats_h": "主な成果",
+      "stats_h": "主な数値",
       "stats": [
         {
           "n": "97.74%",
@@ -1094,7 +1094,7 @@
         },
         {
           "n": "12,151",
-          "label": "フェイクニュース研究の記事数"
+          "label": "フェイクニュース検出用データセットの記事数"
         },
         {
           "n": "86.3%",
@@ -1144,7 +1144,7 @@
           "h": "使用したデータの件数",
           "note": "各研究で使用したテキストの数。",
           "labels": [
-            "ニュース記事（フェイクニュース）",
+            "ニュース記事（フェイクニュース検出）",
             "歌詞（音楽推薦）",
             "ツイート（ChatGPT）",
             "アプリのレビュー（Sister）"
@@ -1167,7 +1167,7 @@
         },
         {
           "t": "TF-IDF",
-          "d": "ある文書での出現頻度と、ほかの文書での希少さに基づいて単語に重みをつける手法。"
+          "d": "ある文書での出現頻度と、ほかの文書での希少さに基づいて単語に重みを付ける手法。"
         },
         {
           "t": "Precision@k",
@@ -1296,7 +1296,7 @@
         {
           "h": "Prediksi hasil panen",
           "p": [
-            "Tinjauan literatur sistematis terhadap 20 studi ini membahas prediksi hasil panen dengan data penginderaan jauh. Metode yang paling banyak berkembang adalah deep learning dan model hibrida."
+            "Tinjauan literatur sistematis terhadap 20 studi ini membahas prediksi hasil panen dengan data penginderaan jauh. Metode yang makin dominan adalah deep learning dan model hibrida."
           ],
           "icon": "leaf"
         },
@@ -1331,10 +1331,10 @@
         },
         {
           "n": "92%",
-          "label": "UMKM beromzet paling tinggi Rp25 juta"
+          "label": "UMKM dengan omzet maksimal Rp25 juta"
         }
       ],
-      "stats_h": "Angka kunci",
+      "stats_h": "Angka utama",
       "method": {
         "h": "klasifikasi kanker payudara",
         "steps": [
@@ -1387,7 +1387,7 @@
       "notes": [
         "Model klasifikasi kanker payudara diuji pada dataset publik dan tidak ditujukan untuk diagnosis klinis.",
         "Nilai presisi dan recall deteksi VSD seimbang antara kelas daun sehat dan daun terinfeksi.",
-        "Hubungan antarfaktor pada analisis stroke tidak menunjukkan sebab akibat.",
+        "Hubungan yang ditemukan pada analisis stroke tidak berarti hubungan sebab akibat.",
         "Akurasi 99% pada prediksi cacat perangkat lunak diperoleh pada dataset MC1, satu dari tiga dataset yang diuji."
       ],
       "terms": [
@@ -1475,7 +1475,7 @@
       "stats": [
         {
           "n": "97.37%",
-          "label": "accuracy in classifying breast cancer"
+          "label": "breast cancer classification accuracy"
         },
         {
           "n": "99%",
@@ -1483,14 +1483,14 @@
         },
         {
           "n": "95.2%",
-          "label": "validation accuracy for cocoa VSD recognition"
+          "label": "validation accuracy for cocoa VSD detection"
         },
         {
           "n": "92%",
           "label": "of small businesses with turnover of at most Rp25 million"
         }
       ],
-      "stats_h": "Key results",
+      "stats_h": "Key figures",
       "method": {
         "h": "breast cancer classification",
         "steps": [
@@ -1639,14 +1639,14 @@
         },
         {
           "n": "95.2%",
-          "label": "カカオVSD識別の検証精度"
+          "label": "カカオVSD検出の検証正解率"
         },
         {
           "n": "92%",
           "label": "売上高が2,500万ルピア以下の中小零細企業"
         }
       ],
-      "stats_h": "主な成果",
+      "stats_h": "主な数値",
       "method": {
         "h": "乳がんの分類",
         "steps": [
@@ -1656,11 +1656,11 @@
           },
           {
             "h": "特徴選択",
-            "p": "逐次選択、カイ二乗、埋め込み型の3つの手法で特徴を選択します。"
+            "p": "逐次選択、カイ二乗、埋め込み型の3つの手法で特徴を選択しました。"
           },
           {
             "h": "モデルの調整",
-            "p": "グリッドサーチでランダムフォレストのパラメータを決定します。"
+            "p": "グリッドサーチでランダムフォレストのパラメータを決定しました。"
           },
           {
             "h": "テスト",
@@ -1721,7 +1721,7 @@
         },
         {
           "t": "VSD（vascular streak dieback）",
-          "d": "東南アジアで広く発生しているカカオの病気。初期症状は見分けにくいことがあります。"
+          "d": "東南アジアで広く発生しているカカオの病気。初期症状は見分けにくい場合が多いです。"
         }
       ]
     },
@@ -1843,7 +1843,7 @@
         }
       ],
       "papers_h": "Publikasi terkait",
-      "stats_h": "Angka kunci",
+      "stats_h": "Angka utama",
       "stats": [
         {
           "n": "1,0%",
@@ -1851,7 +1851,7 @@
         },
         {
           "n": "0,314",
-          "label": "RMSE peramalan hasil padi Agri-GNN"
+          "label": "RMSE peramalan hasil panen padi dengan Agri-GNN"
         },
         {
           "n": "6,72%",
@@ -1991,21 +1991,21 @@
     "en": {
       "title": "Time-Series Forecasting",
       "meta_title": "Time-Series Forecasting: Food Prices, Sales and Inflation — Muhammad Ariful Furqon",
-      "description": "Time-series forecasting research on coffee and drug sales, chili and cooking-oil prices, inflation, rice yields, visitors to Kawah Ijen, and tuberculosis cases.",
+      "description": "Time-series forecasting research on coffee and medicine sales, chilli and cooking-oil prices, inflation, rice yields, visitors to Kawah Ijen, and tuberculosis cases.",
       "lead": "Forecasting a range of cases, from small-business sales in Bondowoso to food prices and inflation in Indonesia.",
       "sections": [
         {
           "h": "Business sales and stock",
           "p": [
             "A hybrid of ARIMA and a neural network was used to forecast coffee sales at KOTEM Bondowoso, with more accurate results than ARIMA alone. Ground coffee sales at the Tjap Daoen café were forecast with an Extreme Learning Machine.",
-            "Other studies used single exponential smoothing for drug sales at a pharmacy and a weighted moving average for screen-printed T-shirt stock."
+            "Other studies used single exponential smoothing for medicine sales at a pharmacy and a weighted moving average for screen-printed T-shirt stock."
           ],
           "icon": "cup"
         },
         {
           "h": "Food prices and inflation",
           "p": [
-            "Fuzzy time series methods were applied to three cases: bird's-eye chili prices in East Java (Lee model), bulk cooking oil prices (Chen model) and inflation in Indonesia (Cheng model)."
+            "Fuzzy time series methods were applied to three cases: bird's-eye chilli prices in East Java (Lee model), bulk cooking oil prices (Chen model) and inflation in Indonesia (Cheng model)."
           ],
           "icon": "chart"
         },
@@ -2032,7 +2032,7 @@
         }
       ],
       "papers_h": "Related publications",
-      "stats_h": "Key results",
+      "stats_h": "Key figures",
       "stats": [
         {
           "n": "1.0%",
@@ -2044,7 +2044,7 @@
         },
         {
           "n": "6.72%",
-          "label": "MAPE for green chili prices"
+          "label": "MAPE for green chilli prices"
         },
         {
           "n": "9%",
@@ -2094,7 +2094,7 @@
               "Chen fuzzy time series"
             ],
             [
-              "Green chili",
+              "Green chilli",
               "Lee fuzzy time series"
             ],
             [
@@ -2118,19 +2118,19 @@
               "Extreme Learning Machine"
             ],
             [
-              "Drugs, category 1",
+              "Medicines, category 1",
               "exponential smoothing"
             ],
             [
-              "Red chili",
+              "Red chilli",
               "Lee fuzzy time series"
             ],
             [
-              "Drugs, category 3",
+              "Medicines, category 3",
               "exponential smoothing"
             ],
             [
-              "Drugs, category 2",
+              "Medicines, category 2",
               "exponential smoothing"
             ]
           ]
@@ -2221,7 +2221,7 @@
         }
       ],
       "papers_h": "関連論文",
-      "stats_h": "主な成果",
+      "stats_h": "主な数値",
       "stats": [
         {
           "n": "1.0%",
@@ -2257,11 +2257,11 @@
           },
           {
             "h": "モデルの選択",
-            "p": "RMSEとMAPEが最も小さい乗法型Holt-Wintersを選択しました。"
+            "p": "RMSEとMAPEが最も小さいモデル（乗法型Holt-Winters法）を選択します。"
           },
           {
             "h": "予測",
-            "p": "選択したモデルで、次の期間の症例数を予測します。"
+            "p": "選択したモデルで、以降の期間の症例数を予測します。"
           }
         ]
       },
@@ -2476,7 +2476,7 @@
         {
           "h": "Congklak, permainan tradisional di browser",
           "p": [
-            "Versi digital congklak (dakon) yang dapat dimainkan langsung di browser, dalam bahasa Indonesia dan Inggris. Pemain dapat melawan komputer dengan empat tingkat kesulitan atau bermain berdua di satu layar. Langkah komputer ditentukan dengan pencarian alpha-beta."
+            "Versi digital congklak (dakon) ini dapat dimainkan langsung di browser dalam bahasa Indonesia dan Inggris. Pemain dapat melawan komputer dengan empat tingkat kesulitan atau bermain berdua di satu layar. Langkah komputer ditentukan dengan pencarian alpha-beta."
           ],
           "icon": "game"
         },
@@ -2490,7 +2490,7 @@
         {
           "h": "Game web klasifikasi makhluk hidup",
           "p": [
-            "Game edukasi berbasis web untuk materi klasifikasi makhluk hidup, dikembangkan dengan metode MDLC. Ciri tiap kingdom digambarkan melalui perilaku musuh di dalam game. Rata-rata nilai siswa naik dari 67 menjadi 85 setelah menggunakannya."
+            "Game edukasi berbasis web ini membahas klasifikasi makhluk hidup dan dikembangkan dengan metode MDLC. Ciri tiap kingdom digambarkan melalui perilaku musuh di dalam game. Rata-rata nilai siswa naik dari 67 menjadi 85 setelah menggunakannya."
           ],
           "icon": "leaf"
         },
@@ -2517,7 +2517,7 @@
         }
       ],
       "papers_h": "Publikasi terkait",
-      "stats_h": "Angka kunci",
+      "stats_h": "Angka utama",
       "stats": [
         {
           "n": "96,33%",
@@ -2525,7 +2525,7 @@
         },
         {
           "n": "9,70%",
-          "label": "peningkatan hasil pretest ke posttest"
+          "label": "peningkatan nilai dari pretest ke posttest"
         },
         {
           "n": "3",
@@ -2541,19 +2541,19 @@
         "steps": [
           {
             "h": "Konsep",
-            "p": "Menentukan tujuan dan sasaran pengguna, yaitu siswa kelas 4 SD."
+            "p": "Tujuan game dan pengguna sasarannya (siswa kelas 4 SD) ditentukan."
           },
           {
             "h": "Desain",
-            "p": "Merancang alur dan antarmuka game."
+            "p": "Alur dan antarmuka game dirancang."
           },
           {
             "h": "Pengumpulan materi",
-            "p": "Mengumpulkan bahan yang diperlukan untuk isi game."
+            "p": "Bahan yang diperlukan untuk isi game dikumpulkan."
           },
           {
             "h": "Perakitan",
-            "p": "Menggabungkan semua bahan menjadi game Android."
+            "p": "Semua bahan digabungkan menjadi game Android."
           },
           {
             "h": "Pengujian",
@@ -2620,7 +2620,7 @@
         {
           "h": "Congklak, a traditional game in the browser",
           "p": [
-            "A digital version of Congklak (dakon), a traditional Indonesian mancala game, playable in the browser in Indonesian and English. Players can face the computer at four levels or play with a friend on one screen. The computer chooses its moves with alpha-beta search."
+            "This digital version of Congklak (dakon), a traditional Indonesian mancala game, can be played in the browser in Indonesian and English. Players can take on the computer at four difficulty levels or play with a friend on one screen. The computer chooses its moves with alpha-beta search."
           ],
           "icon": "game"
         },
@@ -2634,7 +2634,7 @@
         {
           "h": "Web game on classifying living things",
           "p": [
-            "A web-based educational game for the science topic of classifying living things, developed using the MDLC method. The traits of each kingdom are shown through the behaviour of enemies in the game. Students' average score rose from 67 to 85 after using it."
+            "This web-based educational game teaches the classification of living things and was developed using the MDLC method. The traits of each kingdom are shown through the behaviour of enemies in the game. Students' average score rose from 67 to 85 after using it."
           ],
           "icon": "leaf"
         },
@@ -2655,13 +2655,13 @@
         {
           "h": "Educational game for vocational students",
           "p": [
-            "My research on educational games started with my undergraduate thesis in 2016, a mobile game about network addressing for vocational high school students."
+            "My research on educational games started with my undergraduate thesis in 2016, which developed a mobile game about network addressing for vocational high school students."
           ],
           "icon": "game"
         }
       ],
       "papers_h": "Related publications",
-      "stats_h": "Key results",
+      "stats_h": "Key figures",
       "stats": [
         {
           "n": "96.33%",
@@ -2685,19 +2685,19 @@
         "steps": [
           {
             "h": "Concept",
-            "p": "Defining the goal and the target users, fourth-grade pupils."
+            "p": "The goal and the target users (fourth-grade pupils) are defined."
           },
           {
             "h": "Design",
-            "p": "Designing the game flow and interface."
+            "p": "The game flow and interface are designed."
           },
           {
             "h": "Material collection",
-            "p": "Collecting the material needed for the game."
+            "p": "The material needed for the game is collected."
           },
           {
             "h": "Assembly",
-            "p": "Combining all the material into an Android game."
+            "p": "All the material is combined into an Android game."
           },
           {
             "h": "Testing",
@@ -2805,7 +2805,7 @@
         }
       ],
       "papers_h": "関連論文",
-      "stats_h": "主な成果",
+      "stats_h": "主な数値",
       "stats": [
         {
           "n": "96.33%",

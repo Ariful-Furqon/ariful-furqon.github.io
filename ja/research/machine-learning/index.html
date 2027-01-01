@@ -265,11 +265,11 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
         <p>医療、農業、ソフトウェア、中小企業などの分野で、分類、予測、データ分析に取り組んでいます。</p>
       </div>
       <section aria-labelledby="stats-heading">
-        <h2 id="stats-heading" class="visually-hidden">主な成果</h2>
+        <h2 id="stats-heading" class="visually-hidden">主な数値</h2>
         <ul class="head-stats is-four">
           <li><strong>97.37%</strong><span>乳がん分類の正解率</span></li>
           <li><strong>99%</strong><span>MC1データセットでのランダムフォレストの正解率</span></li>
-          <li><strong>95.2%</strong><span>カカオVSD識別の検証精度</span></li>
+          <li><strong>95.2%</strong><span>カカオVSD検出の検証正解率</span></li>
           <li><strong>92%</strong><span>売上高が2,500万ルピア以下の中小零細企業</span></li>
         </ul>
       </section>
@@ -340,8 +340,8 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
         <h2 id="method-heading">研究の手順：乳がんの分類</h2>
         <ol class="topic-rows topic-steps">
           <li class="topic-row"><h3>データ</h3><p>Wisconsin Breast Cancerデータセット（569件、30属性）を使用しました。</p></li>
-          <li class="topic-row"><h3>特徴選択</h3><p>逐次選択、カイ二乗、埋め込み型の3つの手法で特徴を選択します。</p></li>
-          <li class="topic-row"><h3>モデルの調整</h3><p>グリッドサーチでランダムフォレストのパラメータを決定します。</p></li>
+          <li class="topic-row"><h3>特徴選択</h3><p>逐次選択、カイ二乗、埋め込み型の3つの手法で特徴を選択しました。</p></li>
+          <li class="topic-row"><h3>モデルの調整</h3><p>グリッドサーチでランダムフォレストのパラメータを決定しました。</p></li>
           <li class="topic-row"><h3>テスト</h3><p>データ分割、交差検証、グリッドサーチを組み合わせた20通りの条件で評価しました。</p></li>
           <li class="topic-row"><h3>結果</h3><p>逐次特徴選択による20の特徴を用いた条件が最も良い結果でした。</p></li>
         </ol>
@@ -381,7 +381,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
           <div class="topic-row"><dt>特徴選択</dt><dd>モデルに用いる有用な属性を選ぶ処理。</dd></div>
           <div class="topic-row"><dt>蟻コロニー最適化（ACO）</dt><dd>アリが最短経路を見つける行動を模した最適化手法。ここでは特徴選択に用いています。</dd></div>
           <div class="topic-row"><dt>探索的データ分析</dt><dd>統計量やグラフを用いて、データの傾向や関係を把握する分析の初期段階。</dd></div>
-          <div class="topic-row"><dt>VSD（vascular streak dieback）</dt><dd>東南アジアで広く発生しているカカオの病気。初期症状は見分けにくいことがあります。</dd></div>
+          <div class="topic-row"><dt>VSD（vascular streak dieback）</dt><dd>東南アジアで広く発生しているカカオの病気。初期症状は見分けにくい場合が多いです。</dd></div>
         </dl>
       </section>
       <section aria-labelledby="papers-heading">

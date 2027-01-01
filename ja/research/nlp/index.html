@@ -248,10 +248,10 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
         <p>ニュース、ツイート、アプリのレビュー、歌詞など、主にインドネシア語のデータを扱っています。</p>
       </div>
       <section aria-labelledby="stats-heading">
-        <h2 id="stats-heading" class="visually-hidden">主な成果</h2>
+        <h2 id="stats-heading" class="visually-hidden">主な数値</h2>
         <ul class="head-stats is-four">
           <li><strong>97.74%</strong><span>1D-CNNによるフェイクニュース検出の正解率</span></li>
-          <li><strong>12,151</strong><span>フェイクニュース研究の記事数</span></li>
+          <li><strong>12,151</strong><span>フェイクニュース検出用データセットの記事数</span></li>
           <li><strong>86.3%</strong><span>ChatGPTに関する感情分析の正解率</span></li>
           <li><strong>8,944</strong><span>音楽推薦の対象楽曲数</span></li>
         </ul>
@@ -330,7 +330,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
             <h3 id="c2-heading">使用したデータの件数</h3>
             <p class="topic-paper-meta">各研究で使用したテキストの数。</p>
             <table role="table" aria-labelledby="c2-heading">
-              <tr role="row"><th scope="row" role="rowheader">ニュース記事（フェイクニュース）</th><td role="cell"><span class="bar-row"><span class="bar" style="width:100.0%"></span><span class="bar-value">12,151</span></span></td></tr>
+              <tr role="row"><th scope="row" role="rowheader">ニュース記事（フェイクニュース検出）</th><td role="cell"><span class="bar-row"><span class="bar" style="width:100.0%"></span><span class="bar-value">12,151</span></span></td></tr>
               <tr role="row"><th scope="row" role="rowheader">歌詞（音楽推薦）</th><td role="cell"><span class="bar-row"><span class="bar" style="width:73.6%"></span><span class="bar-value">8,944</span></span></td></tr>
               <tr role="row"><th scope="row" role="rowheader">ツイート（ChatGPT）</th><td role="cell"><span class="bar-row"><span class="bar" style="width:14.2%"></span><span class="bar-value">1,728</span></span></td></tr>
               <tr role="row"><th scope="row" role="rowheader">アプリのレビュー（Sister）</th><td role="cell"><span class="bar-row"><span class="bar" style="width:9.0%"></span><span class="bar-value">1,097</span></span></td></tr>
@@ -353,7 +353,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
         <dl class="topic-rows">
           <div class="topic-row"><dt>1D-CNN</dt><dd>単語の並びのパターンを捉える1次元の畳み込みニューラルネットワーク。</dd></div>
           <div class="topic-row"><dt>IndoBERT</dt><dd>インドネシア語のテキストで学習した、BERTベースの言語モデル。</dd></div>
-          <div class="topic-row"><dt>TF-IDF</dt><dd>ある文書での出現頻度と、ほかの文書での希少さに基づいて単語に重みをつける手法。</dd></div>
+          <div class="topic-row"><dt>TF-IDF</dt><dd>ある文書での出現頻度と、ほかの文書での希少さに基づいて単語に重みを付ける手法。</dd></div>
           <div class="topic-row"><dt>Precision@k</dt><dd>上位k件の推薦のうち、関連のあるものの割合。</dd></div>
         </dl>
       </section>

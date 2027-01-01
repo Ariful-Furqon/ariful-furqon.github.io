@@ -271,7 +271,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
         <p>ボンドウォソの小規模事業者の売上から、インドネシアの食品価格やインフレ率まで、幅広い事例を予測しています。</p>
       </div>
       <section aria-labelledby="stats-heading">
-        <h2 id="stats-heading" class="visually-hidden">主な成果</h2>
+        <h2 id="stats-heading" class="visually-hidden">主な数値</h2>
         <ul class="head-stats is-four">
           <li><strong>1.0%</strong><span>ARIMA-NNによるコーヒー売上予測のMAPE</span></li>
           <li><strong>0.314</strong><span>Agri-GNNによるコメ収量予測のRMSE</span></li>
@@ -334,8 +334,8 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
           <li class="topic-row"><h3>データの準備</h3><p>症例数を時系列データとして整理します。</p></li>
           <li class="topic-row"><h3>モデルの構築</h3><p>データの70%を用いて、SARIMA、加法型および乗法型のHolt-Wintersモデルを構築します。</p></li>
           <li class="topic-row"><h3>テスト</h3><p>残りの30%のデータと予測結果を比較します。</p></li>
-          <li class="topic-row"><h3>モデルの選択</h3><p>RMSEとMAPEが最も小さい乗法型Holt-Wintersを選択しました。</p></li>
-          <li class="topic-row"><h3>予測</h3><p>選択したモデルで、次の期間の症例数を予測します。</p></li>
+          <li class="topic-row"><h3>モデルの選択</h3><p>RMSEとMAPEが最も小さいモデル（乗法型Holt-Winters法）を選択します。</p></li>
+          <li class="topic-row"><h3>予測</h3><p>選択したモデルで、以降の期間の症例数を予測します。</p></li>
         </ol>
         <p class="topic-paper-meta topic-source">出典： <a href="https://doi.org/10.1109/ICOVET50258.2020.9229889" target="_blank" rel="noreferrer">SARIMA and Holt-Winters Seasonal Methods for Time Series Forecasting in Tuberculosis Case</a></p>
       </section>

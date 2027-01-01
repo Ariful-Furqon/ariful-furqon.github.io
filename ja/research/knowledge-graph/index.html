@@ -270,7 +270,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
         <p>私の研究の中心テーマです。知識グラフ、グラフ学習、エキスパートシステムを、主に農業分野に応用しています。</p>
       </div>
       <section aria-labelledby="stats-heading">
-        <h2 id="stats-heading" class="visually-hidden">主な成果</h2>
+        <h2 id="stats-heading" class="visually-hidden">主な数値</h2>
         <ul class="head-stats is-four">
           <li><strong>84%</strong><span>RiceDKGの診断正解率（25件中21件）</span></li>
           <li><strong>206</strong><span>VSD知識グラフのエンティティ数</span></li>
@@ -304,7 +304,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
           <section class="topic-row" aria-labelledby="s2-heading">
             <h3 id="s2-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><circle cx="19" cy="17" r="1.8"/><path d="M8.3 6.4l7.2.4M7.3 8.2l3.6 7.6M16.9 9.2l-3.8 6.6M14.5 18l2.7-.7"/></svg>VSDを対象としたGraphRAG</h3>
             <div>
-              <p>34の情報源から、VSD（vascular streak dieback）に関する知識グラフ（206エンティティ、338の主張）を構築し、GraphRAGによる質問応答の情報源としました。</p>
+              <p>34件の情報源から、VSD（vascular streak dieback）に関する知識グラフ（エンティティ206個、主張338件）を構築し、GraphRAGによる質問応答の知識源としました。</p>
               <p>予測されたリンクで知識グラフの不足部分を補えるかを検証しました。</p>
             </div>
           </section>
@@ -339,7 +339,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       <section aria-labelledby="method-heading">
         <h2 id="method-heading">研究の手順：薬用植物グラフにおけるリンク予測</h2>
         <ol class="topic-rows topic-steps">
-          <li class="topic-row"><h3>データ</h3><p>薬草99種と効能111種、488の関係からなるグラフを使用しました。</p></li>
+          <li class="topic-row"><h3>データ</h3><p>薬草99種と効能111種、488件の関係からなるグラフを使用しました。</p></li>
           <li class="topic-row"><h3>データの分割</h3><p>関係を学習用70%、検証用15%、テスト用15%に分割しました。</p></li>
           <li class="topic-row"><h3>初期化</h3><p>ノードの初期表現は、ランダムまたはMetaPath2Vecで生成しました。</p></li>
           <li class="topic-row"><h3>集約</h3><p>GraphSAGEの集約関数として、mean、sum、max-pooling、LSTMの4種類を比較しました。</p></li>
@@ -386,7 +386,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
           <div class="topic-row"><dt>知識グラフ</dt><dd>知識をグラフで表現したもの。ノードは病害虫や症状などの対象を、エッジは対象間の関係を表します。</dd></div>
           <div class="topic-row"><dt>グラフニューラルネットワーク（GNN）</dt><dd>グラフデータを扱うニューラルネットワーク。各ノードとその隣接ノードの情報を利用します。</dd></div>
           <div class="topic-row"><dt>リンク予測</dt><dd>グラフに含まれていない関係を予測するタスク。例えば、薬草の別の効能を予測します。</dd></div>
-          <div class="topic-row"><dt>VSD（vascular streak dieback）</dt><dd>東南アジアで広く発生しているカカオの病気。初期症状は見分けにくいことがあります。</dd></div>
+          <div class="topic-row"><dt>VSD（vascular streak dieback）</dt><dd>東南アジアで広く発生しているカカオの病気。初期症状は見分けにくい場合が多いです。</dd></div>
           <div class="topic-row"><dt>平均逆順位（MRR）</dt><dd>0から1の値をとるランキングの評価指標。値が大きいほど、正解が上位に順位付けされています。</dd></div>
           <div class="topic-row"><dt>モダリティ</dt><dd>テキスト、画像、グラフ構造などのデータの種類。</dd></div>
         </dl>
