@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Research on machine learning and data analysis: breast cancer classification, software defect prediction, stroke risk factors, crop yields and small businesses." />
+    <meta name="description" content="Research on machine learning and data analysis: breast cancer classification, cocoa disease detection, software defect prediction, stroke risk factors and small businesses." />
     <meta name="author" content="Muhammad Ariful Furqon" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="theme-color" content="#0f6e6e" />
@@ -21,7 +21,7 @@
     <meta property="og:site_name" content="Muhammad Ariful Furqon" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content="Machine Learning: Breast Cancer Classification and Software Defect Prediction — Muhammad Ariful Furqon" />
-    <meta property="og:description" content="Research on machine learning and data analysis: breast cancer classification, software defect prediction, stroke risk factors, crop yields and small businesses." />
+    <meta property="og:description" content="Research on machine learning and data analysis: breast cancer classification, cocoa disease detection, software defect prediction, stroke risk factors and small businesses." />
     <meta property="og:url" content="https://ariful-furqon.github.io/en/research/machine-learning/" />
     <meta property="og:image" content="https://ariful-furqon.github.io/img/og/machine-learning-en.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -29,7 +29,7 @@
     <meta property="og:image:alt" content="Preview card for the page Machine Learning and Data Analysis, Muhammad Ariful Furqon" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Machine Learning: Breast Cancer Classification and Software Defect Prediction — Muhammad Ariful Furqon" />
-    <meta name="twitter:description" content="Research on machine learning and data analysis: breast cancer classification, software defect prediction, stroke risk factors, crop yields and small businesses." />
+    <meta name="twitter:description" content="Research on machine learning and data analysis: breast cancer classification, cocoa disease detection, software defect prediction, stroke risk factors and small businesses." />
     <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og/machine-learning-en.jpg" />
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/source-sans-3-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/source-serif-4-latin.woff2" crossorigin />
@@ -53,7 +53,7 @@
             "@id": "https://ariful-furqon.github.io/en/research/machine-learning/#webpage",
             "url": "https://ariful-furqon.github.io/en/research/machine-learning/",
             "name": "Machine Learning and Data Analysis",
-            "description": "Research on machine learning and data analysis: breast cancer classification, software defect prediction, stroke risk factors, crop yields and small businesses.",
+            "description": "Research on machine learning and data analysis: breast cancer classification, cocoa disease detection, software defect prediction, stroke risk factors and small businesses.",
             "inLanguage": "en",
             "isPartOf": {
               "@id": "https://ariful-furqon.github.io/#website"
@@ -89,6 +89,11 @@
                 "@type": "Thing",
                 "name": "Data visualization",
                 "sameAs": "https://www.wikidata.org/wiki/Q6504956"
+              },
+              {
+                "@type": "Thing",
+                "name": "Plant disease",
+                "sameAs": "https://www.wikidata.org/wiki/Q2662845"
               }
             ],
             "mentions": [
@@ -102,6 +107,12 @@
                 "@type": "ScholarlyArticle",
                 "name": "Perbandingan Seleksi Fitur Sequential, Chi-Square, dan Embedded Pada Klasifikasi Penyakit Kanker Payudara Menggunakan Algoritma Random Forest",
                 "url": "https://doi.org/10.31284/j.integer.2026.v11i1.7984",
+                "datePublished": "2026"
+              },
+              {
+                "@type": "ScholarlyArticle",
+                "name": "A Graph Neural Network Framework for Vascular Streak Dieback Recognition",
+                "url": "https://doi.org/10.11591/ijeecs.v42.i1.pp194-204",
                 "datePublished": "2026"
               },
               {
@@ -294,7 +305,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
         <ul class="topic-stats">
           <li><strong>97.37%</strong><span>accuracy in classifying breast cancer</span></li>
           <li><strong>99%</strong><span>random forest accuracy on the MC1 dataset</span></li>
-          <li><strong>4</strong><span>factors linked to stroke</span></li>
+          <li><strong>95.2%</strong><span>validation accuracy for cocoa VSD recognition</span></li>
           <li><strong>92%</strong><span>of small businesses with turnover of at most Rp25 million</span></li>
         </ul>
       </section>
@@ -304,25 +315,29 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
           <p>This study compared three feature selection methods on the Wisconsin Breast Cancer dataset. The best results came from combining sequential feature selection with a random forest.</p>
         </section>
         <section class="topic-card" aria-labelledby="s2-heading">
-          <h2 id="s2-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/><rect x="10" y="10" width="4" height="4" rx=".8"/><path d="M9.5 6V3M14.5 6V3M9.5 21v-3M14.5 21v-3M6 9.5H3M6 14.5H3M21 9.5h-3M21 14.5h-3"/></svg></span>Software defect prediction</h2>
-          <p>This study combined Ant Colony Optimization (ACO) feature selection with Gradient Boosting on three NASA datasets. Accuracy improved for all four algorithms tested, with random forest giving the highest result.</p>
+          <h2 id="s2-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z"/><path d="M5 19l8-8"/></svg></span>Detecting VSD in cocoa</h2>
+          <p>For cocoa, I combined a CNN and a GNN to detect vascular streak dieback (VSD) in leaf images.</p>
         </section>
         <section class="topic-card" aria-labelledby="s3-heading">
-          <h2 id="s3-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>Stroke and COVID-19 data analysis</h2>
+          <h2 id="s3-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/><rect x="10" y="10" width="4" height="4" rx=".8"/><path d="M9.5 6V3M14.5 6V3M9.5 21v-3M14.5 21v-3M6 9.5H3M6 14.5H3M21 9.5h-3M21 14.5h-3"/></svg></span>Software defect prediction</h2>
+          <p>This study combined Ant Colony Optimization (ACO) feature selection with Gradient Boosting on three NASA datasets. Accuracy improved for all four algorithms tested, with random forest giving the highest result.</p>
+        </section>
+        <section class="topic-card" aria-labelledby="s4-heading">
+          <h2 id="s4-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>Stroke and COVID-19 data analysis</h2>
           <p>Exploratory data analysis showed that stroke is significantly associated with age, hypertension, heart disease and average glucose level.</p>
           <p>In 2020, I analysed Indonesia's readiness to adopt its new-normal policy. New cases were rising faster than predicted at the time.</p>
           <p>Another study analysed 300 Instagram posts by provincial governments to examine how openly they shared COVID-19 information.</p>
         </section>
-        <section class="topic-card" aria-labelledby="s4-heading">
-          <h2 id="s4-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z"/><path d="M5 19l8-8"/></svg></span>Crop yield prediction</h2>
+        <section class="topic-card" aria-labelledby="s5-heading">
+          <h2 id="s5-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z"/><path d="M5 19l8-8"/></svg></span>Crop yield prediction</h2>
           <p>This systematic review of 20 studies examines crop yield prediction using remote sensing data, a field where deep learning and hybrid models are increasingly dominant.</p>
         </section>
-        <section class="topic-card" aria-labelledby="s5-heading">
-          <h2 id="s5-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M6 9.5V19h12V9.5M3 19h18M10 19v-5h4v5"/></svg></span>Visualising small business data</h2>
+        <section class="topic-card" aria-labelledby="s6-heading">
+          <h2 id="s6-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M6 9.5V19h12V9.5M3 19h18M10 19v-5h4v5"/></svg></span>Visualising small business data</h2>
           <p>Data on small businesses in Jember Regency for 2020–2021 were visualised with scatter plots to examine assets and turnover by sub-district and type of business.</p>
         </section>
-        <section class="topic-card" aria-labelledby="s6-heading">
-          <h2 id="s6-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M8 9h8M8 12.5h5"/></svg></span>Signature image segmentation</h2>
+        <section class="topic-card" aria-labelledby="s7-heading">
+          <h2 id="s7-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M8 9h8M8 12.5h5"/></svg></span>Signature image segmentation</h2>
           <p>This study uses SURF feature points and an artificial neural network to separate signatures from the rest of an image.</p>
         </section>
       </div>
@@ -355,6 +370,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
             <h3 id="notes-heading">Notes</h3>
             <ul>
               <li>The breast cancer model was tested on a public dataset and is not intended for clinical diagnosis.</li>
+              <li>Precision and recall for VSD detection were balanced between the healthy and infected classes.</li>
               <li>The associations found in the stroke analysis do not imply causation.</li>
               <li>The 99% accuracy in software defect prediction was obtained on MC1, one of the three datasets tested.</li>
             </ul>
@@ -366,6 +382,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
               <div><dt>Feature selection</dt><dd>The process of selecting relevant attributes for a model.</dd></div>
               <div><dt>Ant Colony Optimization (ACO)</dt><dd>An optimisation method modelled on how ants find the shortest path. Here it is used to select features.</dd></div>
               <div><dt>Exploratory data analysis</dt><dd>The first stage of an analysis, which looks for patterns and relationships in the data, usually with statistics and plots.</dd></div>
+              <div><dt>Vascular streak dieback (VSD)</dt><dd>A cocoa disease found widely in Southeast Asia. Its early symptoms are often hard to recognise.</dd></div>
             </dl>
           </section>
         </div>
@@ -375,6 +392,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
         <ol class="topic-papers topic-papers-card">
           <li><a href="https://doi.org/10.37595/mediainfo.v25i2.496" target="_blank" rel="noreferrer">Systematic Literature Review: Machine Learning and Deep Learning Approaches for Crop Yield Prediction Using Remote Sensing Data</a><span class="topic-paper-meta">Media Informatika, 2026</span><span class="topic-paper-meta">Application: agriculture</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 4</span></span></li>
           <li><a href="https://doi.org/10.31284/j.integer.2026.v11i1.7984" target="_blank" rel="noreferrer">Perbandingan Seleksi Fitur Sequential, Chi-Square, dan Embedded Pada Klasifikasi Penyakit Kanker Payudara Menggunakan Algoritma Random Forest</a><span class="topic-paper-meta">INTEGER: Journal of Information Technology, 2026</span><span class="topic-paper-meta">Application: healthcare</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 4</span></span></li>
+          <li><a href="https://doi.org/10.11591/ijeecs.v42.i1.pp194-204" target="_blank" rel="noreferrer">A Graph Neural Network Framework for Vascular Streak Dieback Recognition</a><span class="topic-paper-meta">Indonesian Journal of Electrical Engineering and Computer Science (IJEECS), 2026</span><span class="topic-paper-meta">Application: agriculture</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 1</span></span></li>
           <li><a href="https://www.semanticscholar.org/paper/046281c7c1b69107fbdb523f202bbc2561b529ed" target="_blank" rel="noreferrer">Segmentasi Citra Tanda Tangan Menggunakan Fitur Titik SURF dan Klasifikasi Jaringan Syaraf Tiruan</a><span class="topic-paper-meta">INFORMAL: Informatics Journal, 2024</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 3</span></span></li>
           <li><a href="https://doi.org/10.22219/kinetik.v9i4.2038" target="_blank" rel="noreferrer">Improving Software Defect Prediction Using a Combination of Ant Colony Optimization-based Feature Selection and Ensemble Technique</a><span class="topic-paper-meta">Kinetik: Game Technology, Information System, Computer Network, Computing, Electronics, and Control, 2024</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 2</span></span></li>
           <li><a href="https://doi.org/10.35143/jkt.v10i1.6307" target="_blank" rel="noreferrer">Critical Exploratory Data Analysis on Stroke Prediction Dataset</a><span class="topic-paper-meta">Jurnal Komputer Terapan, 2024</span><span class="topic-paper-meta">Application: healthcare</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 4</span></span></li>
@@ -383,11 +401,18 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
           <li><a href="https://doi.org/10.48550/arxiv.2011.07679" target="_blank" rel="noreferrer">Critical Data Analysis of COVID-19 Spreading in Indonesia to Measure the Readiness of New-Normal Policy</a><span class="topic-paper-meta">arXiv preprint, 2020</span><span class="topic-paper-meta">Application: healthcare</span><span class="paper-acts"></span></li>
         </ol>
       </section>
+      <section class="topic-code" aria-labelledby="code-heading">
+        <h2 id="code-heading">Data and Code</h2>
+        <ul class="home-topics code-list is-one">
+          <li><span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z"/><path d="M5 19l8-8"/></svg></span><h3><a href="https://github.com/Ariful-Furqon/Cocoa-Vascular-Streak-Dieback-Classification" target="_blank" rel="noreferrer">Cocoa VSD</a></h3><p data-i18n="code_cocoa_vsd">Classification of vascular streak dieback (VSD) from 1,250 cocoa leaf images with GNN, CNN, ANN, SVM and random forest.</p><div class="code-foot"><span class="code-kind" data-i18n="code_kind_both">Data and code</span><span>CC BY 4.0, MIT</span><a href="https://doi.org/10.11591/ijeecs.v42.i1.pp194-204" target="_blank" rel="noreferrer" data-i18n="code_more_paper">Publication</a></div></li>
+        </ul>
+      </section>
       <section aria-labelledby="records-heading">
         <h2 id="records-heading">Research Grants</h2>
         <div class="topic-grid">
           <div class="topic-card topic-records">
             <ul class="grant-list">
+              <li><span class="item-title">Development of an Expert System Based on a Hybrid GNN-CNN Architecture for Early Detection of Vascular Streak Dieback (VSD) in Cocoa Plants</span><span class="year">2026</span></li>
               <li><span class="item-title">Electronic Nose Signal Analysis for Classifying Coffee Varieties Blended with Areca Nut Based on Aroma Characteristics</span><span class="year">2026</span></li>
               <li><span class="item-title">Signature Image Segmentation Using SURF Feature Extraction and Perceptron Classification with Wrapper-Based Feature Subset Selection</span><span class="year">2022</span></li>
             </ul>

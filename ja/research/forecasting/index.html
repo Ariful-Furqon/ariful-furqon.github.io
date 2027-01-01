@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="コーヒーや医薬品の売上、唐辛子や食用油の価格、インフレ率、イジェン火口の観光客数、結核症例数を対象とした時系列予測の研究。" />
+    <meta name="description" content="コーヒーや医薬品の売上、唐辛子や食用油の価格、インフレ率、コメの収量、イジェン火口の観光客数、結核症例数を対象とした時系列予測の研究。" />
     <meta name="author" content="Muhammad Ariful Furqon" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="theme-color" content="#0f6e6e" />
@@ -21,7 +21,7 @@
     <meta property="og:site_name" content="Muhammad Ariful Furqon" />
     <meta property="og:locale" content="ja_JP" />
     <meta property="og:title" content="時系列予測：食料価格・売上・インフレ率 — Muhammad Ariful Furqon" />
-    <meta property="og:description" content="コーヒーや医薬品の売上、唐辛子や食用油の価格、インフレ率、イジェン火口の観光客数、結核症例数を対象とした時系列予測の研究。" />
+    <meta property="og:description" content="コーヒーや医薬品の売上、唐辛子や食用油の価格、インフレ率、コメの収量、イジェン火口の観光客数、結核症例数を対象とした時系列予測の研究。" />
     <meta property="og:url" content="https://ariful-furqon.github.io/ja/research/forecasting/" />
     <meta property="og:image" content="https://ariful-furqon.github.io/img/og/forecasting-ja.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -29,7 +29,7 @@
     <meta property="og:image:alt" content="「時系列予測」のページのプレビュー画像（Muhammad Ariful Furqon）" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="時系列予測：食料価格・売上・インフレ率 — Muhammad Ariful Furqon" />
-    <meta name="twitter:description" content="コーヒーや医薬品の売上、唐辛子や食用油の価格、インフレ率、イジェン火口の観光客数、結核症例数を対象とした時系列予測の研究。" />
+    <meta name="twitter:description" content="コーヒーや医薬品の売上、唐辛子や食用油の価格、インフレ率、コメの収量、イジェン火口の観光客数、結核症例数を対象とした時系列予測の研究。" />
     <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og/forecasting-ja.jpg" />
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/source-sans-3-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/source-serif-4-latin.woff2" crossorigin />
@@ -53,7 +53,7 @@
             "@id": "https://ariful-furqon.github.io/ja/research/forecasting/#webpage",
             "url": "https://ariful-furqon.github.io/ja/research/forecasting/",
             "name": "時系列予測",
-            "description": "コーヒーや医薬品の売上、唐辛子や食用油の価格、インフレ率、イジェン火口の観光客数、結核症例数を対象とした時系列予測の研究。",
+            "description": "コーヒーや医薬品の売上、唐辛子や食用油の価格、インフレ率、コメの収量、イジェン火口の観光客数、結核症例数を対象とした時系列予測の研究。",
             "inLanguage": "ja",
             "isPartOf": {
               "@id": "https://ariful-furqon.github.io/#website"
@@ -89,6 +89,11 @@
                 "@type": "Thing",
                 "name": "Autoregressive integrated moving average",
                 "sameAs": "https://www.wikidata.org/wiki/Q2566298"
+              },
+              {
+                "@type": "Thing",
+                "name": "Graph neural network",
+                "sameAs": "https://www.wikidata.org/wiki/Q107750691"
               }
             ],
             "mentions": [
@@ -97,6 +102,12 @@
                 "name": "Arabica Coffee Sales Forecasting Using ARIMA Neural Network (Case Study: KOTEM Bondowoso)",
                 "url": "https://doi.org/10.36805/5a61hr55",
                 "datePublished": "2026"
+              },
+              {
+                "@type": "ScholarlyArticle",
+                "name": "Indonesia Rice Yields Forecasting Using Agri-Graph Neural Network",
+                "url": "https://doi.org/10.1109/ICoMMS66553.2025.11200184",
+                "datePublished": "2025"
               },
               {
                 "@type": "ScholarlyArticle",
@@ -299,7 +310,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
         <h2 id="stats-heading" class="visually-hidden">主な成果</h2>
         <ul class="topic-stats">
           <li><strong>1.0%</strong><span>ARIMA-NNによるコーヒー売上予測のMAPE</span></li>
-          <li><strong>4.77%</strong><span>量り売り食用油の価格予測のMAPE</span></li>
+          <li><strong>0.314</strong><span>Agri-GNNによるコメ収量予測のRMSE</span></li>
           <li><strong>6.72%</strong><span>青唐辛子の価格予測のMAPE</span></li>
           <li><strong>9%</strong><span>イジェン火口の観光客数予測のMAPE（2020年を除く）</span></li>
         </ul>
@@ -315,11 +326,15 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
           <p>ファジィ時系列を、東ジャワ州の唐辛子価格（Leeモデル）、量り売り食用油の価格（Chenモデル）、インドネシアのインフレ率（Chengモデル）の3つの事例に適用しました。</p>
         </section>
         <section class="topic-card" aria-labelledby="s3-heading">
-          <h2 id="s3-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.3"/><path d="M15.8 14.2c2.4-.3 4.3 1.2 4.7 4.3"/></svg></span>イジェン火口の観光客数</h2>
-          <p>イジェン火口の観光客数を乗法型Holt-Winters法で予測しました。2020年のデータが結果に大きく影響したため、この年を含む場合と除いた場合の両方で予測を行いました。</p>
+          <h2 id="s3-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z"/><path d="M5 19l8-8"/></svg></span>コメの収量</h2>
+          <p>Agri-GNNは、インドネシアの年間コメ収量を予測するグラフベースのモデルで、予測の不確実性も推定します。</p>
         </section>
         <section class="topic-card" aria-labelledby="s4-heading">
-          <h2 id="s4-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>結核の症例数</h2>
+          <h2 id="s4-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.3"/><path d="M15.8 14.2c2.4-.3 4.3 1.2 4.7 4.3"/></svg></span>イジェン火口の観光客数</h2>
+          <p>イジェン火口の観光客数を乗法型Holt-Winters法で予測しました。2020年のデータが結果に大きく影響したため、この年を含む場合と除いた場合の両方で予測を行いました。</p>
+        </section>
+        <section class="topic-card" aria-labelledby="s5-heading">
+          <h2 id="s5-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>結核の症例数</h2>
           <p>結核の症例数の予測について、SARIMA、加法型Holt-Winters法、乗法型Holt-Winters法を比較しました。RMSEが最も小さかったのは乗法型で、124.60でした。</p>
         </section>
       </div>
@@ -365,7 +380,17 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
             </table>
             <p class="topic-paper-meta topic-source">出典： <a href="https://doi.org/10.24176/simet.v14i2.9549" target="_blank" rel="noreferrer">Implementasi Metode Holt-Winters Multiplicative pada Sistem Peramalan Pengunjung Objek Wisata Kawah Ijen Kabupaten Bondowoso</a></p>
           </section>
-          <section class="topic-card topic-notes" aria-labelledby="notes-heading">
+          <section class="topic-card topic-chart" aria-labelledby="c3-heading">
+            <h3 id="c3-heading">コメ収量予測のRMSE</h3>
+            <p class="topic-paper-meta">値が小さいほど予測精度が高いことを示します。</p>
+            <table role="table" aria-labelledby="c3-heading">
+              <tr role="row"><th scope="row" role="rowheader">Agri-GNN</th><td role="cell"><span class="bar-row"><span class="bar" style="width:54.2%"></span><span class="bar-value">0.314</span></span></td></tr>
+              <tr role="row"><th scope="row" role="rowheader">線形回帰</th><td role="cell"><span class="bar-row"><span class="bar bar-other" style="width:86.0%"></span><span class="bar-value">0.498</span></span></td></tr>
+              <tr role="row"><th scope="row" role="rowheader">ARIMA</th><td role="cell"><span class="bar-row"><span class="bar bar-other" style="width:100.0%"></span><span class="bar-value">0.579</span></span></td></tr>
+            </table>
+            <p class="topic-paper-meta topic-source">出典： <a href="https://doi.org/10.1109/ICoMMS66553.2025.11200184" target="_blank" rel="noreferrer">Indonesia Rice Yields Forecasting Using Agri-Graph Neural Network</a></p>
+          </section>
+          <section class="topic-card topic-notes is-wide" aria-labelledby="notes-heading">
             <h3 id="notes-heading">補足</h3>
             <ul>
               <li>これらの研究の一部では、MAPEが10%未満の場合を「非常に良好」と分類しています。</li>
@@ -388,6 +413,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
         <h2 id="papers-heading">関連論文</h2>
         <ol class="topic-papers topic-papers-card">
           <li><a href="https://doi.org/10.36805/5a61hr55" target="_blank" rel="noreferrer">Arabica Coffee Sales Forecasting Using ARIMA Neural Network (Case Study: KOTEM Bondowoso)</a><span class="topic-paper-meta">Buana Information Technology and Computer Sciences (BIT and CS), 2026</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 4</span></span></li>
+          <li><a href="https://doi.org/10.1109/ICoMMS66553.2025.11200184" target="_blank" rel="noreferrer">Indonesia Rice Yields Forecasting Using Agri-Graph Neural Network</a><span class="topic-paper-meta">9th International Conference on Man-Machine Systems, 2025</span><span class="topic-paper-meta">応用分野：農業</span><span class="paper-acts"><span class="idx-badge idx-scopus">Scopus</span></span></li>
           <li><a href="https://doi.org/10.31284/p.snestik.2025.7066" target="_blank" rel="noreferrer">Prediksi Penjualan Kopi Bubuk Menggunakan Extreme Learning Machine (Studi Kasus: Kafe Tjap Daoen Bondowoso)</a><span class="topic-paper-meta">Seminar Nasional Teknik Elektro, Sistem Informasi, dan Teknik Informatika, 2025</span><span class="paper-acts"></span></li>
           <li><a href="https://doi.org/10.20944/PREPRINTS202501.1769.V1" target="_blank" rel="noreferrer">Forecasting the Average Bulk Cooking Oil Prices in Indonesia Using the Chen Fuzzy Time Series Method</a><span class="topic-paper-meta">Preprints, 2025</span><span class="paper-acts"></span></li>
           <li><a href="https://doi.org/10.34010/komputika.v13i2.12108" target="_blank" rel="noreferrer">Penerapan Metode Fuzzy Time Series Cheng Pada Peramalan Inflasi di Indonesia</a><span class="topic-paper-meta">Komputika: Jurnal Sistem Komputer, 2024</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 4</span></span></li>
@@ -403,6 +429,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
         <div class="topic-grid">
           <div class="topic-card topic-records">
             <ul class="grant-list">
+              <li><span class="item-title">Agri-GNNを用いたインドネシアにおけるイネ収量予測モデル</span><span class="year">2025</span></li>
               <li><span class="item-title">LSTM（Long Short-Term Memory）を用いたWebベースのルピア為替レート予測システム</span><span class="year">2025</span></li>
             </ul>
           </div>

@@ -77,15 +77,15 @@
         "topic": "knowledge_graph",
         "id": {
           "h": "Knowledge Graph dan Representasi Pengetahuan",
-          "p": "Pembangunan knowledge graph, graph neural network, dan sistem pakar, terutama untuk diagnosis penyakit tanaman dan peramalan hasil panen."
+          "p": "Pembangunan knowledge graph, GraphRAG, link prediction, dan sistem pakar, terutama untuk diagnosis penyakit tanaman."
         },
         "en": {
           "h": "Knowledge Graphs and Knowledge Representation",
-          "p": "Knowledge graph construction, graph neural networks and expert systems, mainly for plant disease diagnosis and crop yield forecasting."
+          "p": "Knowledge graph construction, GraphRAG, link prediction and expert systems, mainly for plant disease diagnosis."
         },
         "ja": {
           "h": "知識グラフと知識表現",
-          "p": "知識グラフの構築、グラフニューラルネットワーク、エキスパートシステム。主に作物の病害診断と収穫量予測に応用。"
+          "p": "知識グラフの構築、GraphRAG、リンク予測、エキスパートシステム。主に作物の病害診断に応用しています。"
         }
       },
       {
@@ -107,30 +107,30 @@
         "topic": "machine_learning",
         "id": {
           "h": "Machine Learning dan Analisis Data",
-          "p": "Klasifikasi kanker payudara, prediksi cacat perangkat lunak, serta analisis data stroke, COVID-19, hasil panen, dan UMKM."
+          "p": "Klasifikasi kanker payudara, deteksi penyakit kakao, prediksi cacat perangkat lunak, serta analisis data stroke, COVID-19, dan UMKM."
         },
         "en": {
           "h": "Machine Learning and Data Analysis",
-          "p": "Breast cancer classification, software defect prediction, and analysis of stroke, COVID-19, crop yield and small business data."
+          "p": "Breast cancer classification, cocoa disease detection, software defect prediction, and analysis of stroke, COVID-19 and small business data."
         },
         "ja": {
           "h": "機械学習とデータ分析",
-          "p": "乳がんの分類、ソフトウェア欠陥の予測、脳卒中、COVID-19、収穫量、中小企業に関するデータ分析。"
+          "p": "乳がんの分類、カカオの病害検出、ソフトウェア欠陥の予測、脳卒中・COVID-19・中小企業のデータ分析。"
         }
       },
       {
         "topic": "forecasting",
         "id": {
           "h": "Peramalan Deret Waktu",
-          "p": "Peramalan harga pangan, inflasi, penjualan, kunjungan wisata, dan kasus tuberkulosis dengan metode seperti fuzzy time series, ARIMA, Holt-Winters, dan jaringan saraf."
+          "p": "Peramalan harga pangan, inflasi, penjualan, hasil panen padi, kunjungan wisata, dan kasus tuberkulosis dengan metode seperti fuzzy time series, ARIMA, Holt-Winters, dan jaringan saraf."
         },
         "en": {
           "h": "Time-Series Forecasting",
-          "p": "Forecasting food prices, inflation, sales, tourist visits and tuberculosis cases with methods such as fuzzy time series, ARIMA, Holt-Winters and neural networks."
+          "p": "Forecasting food prices, inflation, sales, rice yields, tourist visits and tuberculosis cases with methods such as fuzzy time series, ARIMA, Holt-Winters and neural networks."
         },
         "ja": {
           "h": "時系列予測",
-          "p": "ファジィ時系列、ARIMA、Holt-Winters法、ニューラルネットワークなどを用いた、食品価格、インフレ率、売上、観光客数、結核症例数の予測。"
+          "p": "ファジィ時系列、ARIMA、Holt-Winters法、ニューラルネットワークなどを用いた、食品価格、インフレ率、売上、コメの収量、観光客数、結核症例数の予測。"
         }
       },
       {
@@ -250,9 +250,7 @@
       "https://informal.jurnal.unej.ac.id/index.php/INFORMAL/article/view/285",
       "https://doi.org/10.2139/ssrn.7782600",
       "https://doi.org/10.14710/jmasif.17.2.87838",
-      "https://doi.org/10.11591/ijeecs.v42.i1.pp194-204",
       "https://doi.org/10.55043/jaast.v10i1.332",
-      "https://doi.org/10.1109/ICoMMS66553.2025.11200184",
       "https://ijair.id/index.php/ijair/article/view/1022",
       "https://doi.org/10.35143/jkt.v8i1.5373",
       "https://doi.org/10.38027/iccaua2021139n7",
@@ -262,7 +260,7 @@
     "id": {
       "title": "Knowledge Graph dan Representasi Pengetahuan",
       "meta_title": "Knowledge Graph untuk Pertanian dan Penyakit Tanaman — Muhammad Ariful Furqon",
-      "description": "Riset knowledge graph, graph neural network, dan sistem pakar, terutama untuk diagnosis penyakit tanaman dan peramalan hasil panen di Indonesia.",
+      "description": "Riset knowledge graph, GraphRAG, link prediction, dan sistem pakar, terutama untuk diagnosis penyakit tanaman di Indonesia.",
       "lead": "Topik ini merupakan fokus utama penelitian saya. Pembahasannya meliputi pembangunan knowledge graph, pembelajaran model pada graf, dan sistem pakar. Sebagian besar penerapannya di bidang pertanian.",
       "sections": [
         {
@@ -273,10 +271,10 @@
           "icon": "leaf"
         },
         {
-          "h": "Graph neural network untuk pertanian",
+          "h": "GraphRAG untuk penyakit VSD",
           "p": [
-            "Pada tanaman kakao, saya menggabungkan CNN dan GNN untuk mendeteksi penyakit vascular streak dieback (VSD) dari citra daun.",
-            "Agri-GNN adalah model berbasis graf untuk meramalkan hasil panen padi tahunan di Indonesia, lengkap dengan estimasi ketidakpastiannya."
+            "Knowledge graph tentang penyakit vascular streak dieback (VSD) disusun dari 34 sumber dan memuat 206 entitas serta 338 klaim. Graf ini menjadi sumber jawaban bagi sistem tanya jawab berbasis GraphRAG.",
+            "Penelitian ini menguji apakah relasi hasil prediksi dapat melengkapi bagian graf yang masih kosong."
           ],
           "icon": "graph"
         },
@@ -318,12 +316,12 @@
           "label": "akurasi diagnosis RiceDKG (21 dari 25 kasus)"
         },
         {
-          "n": "95,2%",
-          "label": "akurasi validasi deteksi VSD pada kakao"
+          "n": "206",
+          "label": "entitas dalam knowledge graph VSD"
         },
         {
-          "n": "0,314",
-          "label": "RMSE peramalan hasil padi Agri-GNN"
+          "n": "867",
+          "label": "artikel dalam analisis bibliometrik"
         },
         {
           "n": "194",
@@ -358,15 +356,6 @@
       },
       "charts": [
         {
-          "h": "RMSE peramalan hasil panen padi",
-          "note": "Nilai RMSE yang lebih kecil menunjukkan hasil peramalan yang lebih baik.",
-          "labels": [
-            "Agri-GNN",
-            "Regresi linear",
-            "ARIMA"
-          ]
-        },
-        {
           "h": "Jumlah parameter model",
           "note": "Kedua aggregator memberikan kinerja yang setara.",
           "labels": [
@@ -386,7 +375,6 @@
       ],
       "notes": [
         "Pengujian RiceDKG masih terbatas pada 25 kasus sehingga perlu dilanjutkan dengan data yang lebih banyak.",
-        "Nilai presisi dan recall deteksi VSD seimbang antara kelas daun sehat dan daun terinfeksi.",
         "Survei multimodal mengidentifikasi lima tantangan, yaitu modalitas yang hilang, noise, ketidakseimbangan modalitas, inkonsistensi semantik, dan skalabilitas."
       ],
       "terms": [
@@ -419,7 +407,7 @@
     "en": {
       "title": "Knowledge Graphs and Knowledge Representation",
       "meta_title": "Knowledge Graphs for Agriculture and Plant Disease Diagnosis — Muhammad Ariful Furqon",
-      "description": "Research on knowledge graphs, graph neural networks and expert systems, mainly for plant disease diagnosis and crop yield forecasting in Indonesia.",
+      "description": "Research on knowledge graphs, GraphRAG, link prediction and expert systems, mainly for plant disease diagnosis in Indonesia.",
       "lead": "This topic is the main focus of my research. It covers knowledge graph construction, learning on graphs, and expert systems, with most applications in agriculture.",
       "sections": [
         {
@@ -430,10 +418,10 @@
           "icon": "leaf"
         },
         {
-          "h": "Graph neural networks for agriculture",
+          "h": "GraphRAG for vascular streak dieback",
           "p": [
-            "For cocoa, I combined a CNN and a GNN to detect vascular streak dieback (VSD) in leaf images.",
-            "Agri-GNN is a graph-based model that forecasts annual rice yields in Indonesia and estimates the uncertainty of its predictions."
+            "A knowledge graph of vascular streak dieback (VSD) was built from 34 sources and holds 206 entities and 338 claims. It supplies the answers for a question answering system based on GraphRAG.",
+            "The study tests whether predicted links can fill the gaps in the graph."
           ],
           "icon": "graph"
         },
@@ -475,12 +463,12 @@
           "label": "RiceDKG diagnostic accuracy (21 of 25 cases)"
         },
         {
-          "n": "95.2%",
-          "label": "validation accuracy for cocoa VSD recognition"
+          "n": "206",
+          "label": "entities in the VSD knowledge graph"
         },
         {
-          "n": "0.314",
-          "label": "Agri-GNN RMSE for rice-yield forecasting"
+          "n": "867",
+          "label": "articles in the bibliometric analysis"
         },
         {
           "n": "194",
@@ -515,15 +503,6 @@
       },
       "charts": [
         {
-          "h": "RMSE for rice yield forecasting",
-          "note": "A lower RMSE indicates a better forecast.",
-          "labels": [
-            "Agri-GNN",
-            "Linear regression",
-            "ARIMA"
-          ]
-        },
-        {
           "h": "Number of model parameters",
           "note": "The two aggregators performed comparably.",
           "labels": [
@@ -543,7 +522,6 @@
       ],
       "notes": [
         "RiceDKG has only been tested on 25 cases and needs further evaluation on a larger dataset.",
-        "Precision and recall for VSD detection were balanced between the healthy and infected classes.",
         "The multimodal survey identifies five challenges: missing modalities, noise, modality imbalance, semantic inconsistency and scalability."
       ],
       "terms": [
@@ -576,7 +554,7 @@
     "ja": {
       "title": "知識グラフと知識表現",
       "meta_title": "農業と植物病害診断のための知識グラフ — Muhammad Ariful Furqon",
-      "description": "知識グラフ、グラフニューラルネットワーク、エキスパートシステムの研究。主な応用は、インドネシアにおける作物の病害診断と収穫量予測です。",
+      "description": "知識グラフ、GraphRAG、リンク予測、エキスパートシステムの研究。主な応用は、インドネシアにおける作物の病害診断です。",
       "lead": "私の研究の中心となるテーマです。知識グラフの構築、グラフ上での学習、エキスパートシステムを扱い、主に農業分野に応用しています。",
       "sections": [
         {
@@ -587,10 +565,10 @@
           "icon": "leaf"
         },
         {
-          "h": "農業のためのGNN",
+          "h": "VSDを対象としたGraphRAG",
           "p": [
-            "カカオについては、CNNとGNNを組み合わせ、葉の画像からVSD（vascular streak dieback）を検出する手法を提案しました。",
-            "Agri-GNNは、インドネシアの年間コメ収量を予測するグラフベースのモデルで、予測の不確実性も推定します。"
+            "34の情報源から、VSD（vascular streak dieback）に関する知識グラフ（206エンティティ、338の主張）を構築し、GraphRAGによる質問応答の情報源としました。",
+            "予測されたリンクで知識グラフの不足部分を補えるかを検証しました。"
           ],
           "icon": "graph"
         },
@@ -613,7 +591,7 @@
           "h": "医療分野への応用",
           "p": [
             "修士論文（2019年）では、Semantic Bayesian Networkによるうっ血性心不全の予測に取り組みました。これに先立ち、心不全の意思決定支援に用いられるセマンティックウェブの手法について系統的文献レビューを行いました。",
-            "また、867件の論文を対象とした計量書誌分析により、医療分野における知識グラフ研究の動向を整理しました。"
+            "また、867件の論文を対象とした計量書誌学的分析により、医療分野における知識グラフ研究の動向を整理しました。"
           ],
           "icon": "pulse"
         },
@@ -632,12 +610,12 @@
           "label": "RiceDKGの診断正解率（25件中21件）"
         },
         {
-          "n": "95.2%",
-          "label": "カカオVSD識別の検証精度"
+          "n": "206",
+          "label": "VSD知識グラフのエンティティ数"
         },
         {
-          "n": "0.314",
-          "label": "Agri-GNNによるコメ収量予測のRMSE"
+          "n": "867",
+          "label": "計量書誌学的分析の対象論文"
         },
         {
           "n": "194",
@@ -672,15 +650,6 @@
       },
       "charts": [
         {
-          "h": "コメ収量予測のRMSE",
-          "note": "値が小さいほど予測精度が高いことを示します。",
-          "labels": [
-            "Agri-GNN",
-            "線形回帰",
-            "ARIMA"
-          ]
-        },
-        {
           "h": "モデルのパラメータ数",
           "note": "2つの集約関数の性能は同等でした。",
           "labels": [
@@ -700,7 +669,6 @@
       ],
       "notes": [
         "RiceDKGの評価は25件にとどまっており、より多くのデータによる検証が必要です。",
-        "VSD検出の適合率と再現率は、健康な葉と感染した葉で同程度でした。",
         "マルチモーダルのサーベイでは、モダリティの欠損、ノイズ、モダリティの不均衡、意味の不整合、スケーラビリティの5つを課題として挙げました。"
       ],
       "terms": [
@@ -733,17 +701,6 @@
     "method_paper": "https://doi.org/10.14710/jmasif.17.2.87838",
     "charts": [
       {
-        "paper": "https://doi.org/10.1109/ICoMMS66553.2025.11200184",
-        "values": [
-          "0.314",
-          "0.498",
-          "0.579"
-        ],
-        "main": [
-          0
-        ]
-      },
-      {
         "paper": "https://doi.org/10.14710/jmasif.17.2.87838",
         "values": [
           "46,528",
@@ -767,7 +724,6 @@
     ],
     "records": {
       "grants": [
-        "grant_9",
         "grant_10",
         "grant_1",
         "grant_3",
@@ -777,7 +733,6 @@
       "ip": [
         "ip_24d66f79",
         "ip_e5335080",
-        "ip_e635f55c",
         "ip_d3c07af3",
         "ip_5c9dd9b9",
         "ip_f18e5d2c"
@@ -1271,11 +1226,16 @@
       {
         "name": "Data visualization",
         "wikidata": "Q6504956"
+      },
+      {
+        "name": "Plant disease",
+        "wikidata": "Q2662845"
       }
     ],
     "papers": [
       "https://doi.org/10.37595/mediainfo.v25i2.496",
       "https://doi.org/10.31284/j.integer.2026.v11i1.7984",
+      "https://doi.org/10.11591/ijeecs.v42.i1.pp194-204",
       "https://www.semanticscholar.org/paper/046281c7c1b69107fbdb523f202bbc2561b529ed",
       "https://doi.org/10.22219/kinetik.v9i4.2038",
       "https://doi.org/10.35143/jkt.v10i1.6307",
@@ -1286,7 +1246,7 @@
     "id": {
       "title": "Machine Learning dan Analisis Data",
       "meta_title": "Machine Learning: Klasifikasi Kanker Payudara dan Prediksi Cacat Perangkat Lunak — Muhammad Ariful Furqon",
-      "description": "Riset machine learning dan analisis data: klasifikasi kanker payudara, prediksi cacat perangkat lunak, faktor risiko stroke, hasil panen, dan data UMKM.",
+      "description": "Riset machine learning dan analisis data: klasifikasi kanker payudara, deteksi penyakit kakao, prediksi cacat perangkat lunak, faktor risiko stroke, dan data UMKM.",
       "lead": "Topik ini mencakup penerapan machine learning untuk klasifikasi dan prediksi, serta analisis data di bidang kesehatan, pertanian, perangkat lunak, dan usaha kecil.",
       "sections": [
         {
@@ -1295,6 +1255,13 @@
             "Penelitian ini membandingkan tiga metode seleksi fitur pada dataset Wisconsin Breast Cancer. Hasil terbaik diperoleh dari kombinasi sequential feature selection dan random forest."
           ],
           "icon": "shield"
+        },
+        {
+          "h": "Deteksi penyakit VSD pada kakao",
+          "p": [
+            "Pada tanaman kakao, saya menggabungkan CNN dan GNN untuk mendeteksi penyakit vascular streak dieback (VSD) dari citra daun."
+          ],
+          "icon": "leaf"
         },
         {
           "h": "Prediksi cacat perangkat lunak",
@@ -1306,7 +1273,7 @@
         {
           "h": "Analisis data stroke dan COVID-19",
           "p": [
-            "Analisis data eksploratori menunjukkan bahwa stroke berhubungan signifikan dengan usia, hipertensi, penyakit jantung, dan rata-rata kadar glukosa.",
+            "Analisis data eksploratif menunjukkan bahwa stroke berhubungan signifikan dengan usia, hipertensi, penyakit jantung, dan rata-rata kadar glukosa.",
             "Pada tahun 2020, saya menganalisis kesiapan Indonesia dalam menerapkan kebijakan new normal. Kenaikan kasus baru saat itu lebih cepat daripada hasil prediksi.",
             "Penelitian lain menganalisis 300 unggahan Instagram pemerintah provinsi untuk melihat keterbukaan informasi COVID-19."
           ],
@@ -1345,8 +1312,8 @@
           "label": "akurasi random forest pada dataset MC1"
         },
         {
-          "n": "4",
-          "label": "faktor yang berkaitan dengan stroke"
+          "n": "95,2%",
+          "label": "akurasi validasi deteksi VSD pada kakao"
         },
         {
           "n": "92%",
@@ -1405,6 +1372,7 @@
       ],
       "notes": [
         "Model klasifikasi kanker payudara diuji pada dataset publik dan tidak ditujukan untuk diagnosis klinis.",
+        "Nilai presisi dan recall deteksi VSD seimbang antara kelas daun sehat dan daun terinfeksi.",
         "Hubungan antarfaktor pada analisis stroke tidak menunjukkan sebab akibat.",
         "Akurasi 99% pada prediksi cacat perangkat lunak diperoleh pada dataset MC1, satu dari tiga dataset yang diuji."
       ],
@@ -1422,15 +1390,19 @@
           "d": "Metode optimasi yang meniru cara semut mencari jalur terpendek. Di sini digunakan untuk memilih fitur."
         },
         {
-          "t": "Analisis data eksploratori",
+          "t": "Analisis data eksploratif",
           "d": "Tahap awal analisis untuk memahami pola dan hubungan dalam data, biasanya dengan statistik dan grafik."
+        },
+        {
+          "t": "Vascular streak dieback (VSD)",
+          "d": "Penyakit pada tanaman kakao yang banyak ditemukan di Asia Tenggara. Gejala awalnya sering kali sulit dikenali."
         }
       ]
     },
     "en": {
       "title": "Machine Learning and Data Analysis",
       "meta_title": "Machine Learning: Breast Cancer Classification and Software Defect Prediction — Muhammad Ariful Furqon",
-      "description": "Research on machine learning and data analysis: breast cancer classification, software defect prediction, stroke risk factors, crop yields and small businesses.",
+      "description": "Research on machine learning and data analysis: breast cancer classification, cocoa disease detection, software defect prediction, stroke risk factors and small businesses.",
       "lead": "This topic covers machine learning for classification and prediction, and data analysis in healthcare, agriculture, software and small businesses.",
       "sections": [
         {
@@ -1439,6 +1411,13 @@
             "This study compared three feature selection methods on the Wisconsin Breast Cancer dataset. The best results came from combining sequential feature selection with a random forest."
           ],
           "icon": "shield"
+        },
+        {
+          "h": "Detecting VSD in cocoa",
+          "p": [
+            "For cocoa, I combined a CNN and a GNN to detect vascular streak dieback (VSD) in leaf images."
+          ],
+          "icon": "leaf"
         },
         {
           "h": "Software defect prediction",
@@ -1489,8 +1468,8 @@
           "label": "random forest accuracy on the MC1 dataset"
         },
         {
-          "n": "4",
-          "label": "factors linked to stroke"
+          "n": "95.2%",
+          "label": "validation accuracy for cocoa VSD recognition"
         },
         {
           "n": "92%",
@@ -1549,6 +1528,7 @@
       ],
       "notes": [
         "The breast cancer model was tested on a public dataset and is not intended for clinical diagnosis.",
+        "Precision and recall for VSD detection were balanced between the healthy and infected classes.",
         "The associations found in the stroke analysis do not imply causation.",
         "The 99% accuracy in software defect prediction was obtained on MC1, one of the three datasets tested."
       ],
@@ -1568,13 +1548,17 @@
         {
           "t": "Exploratory data analysis",
           "d": "The first stage of an analysis, which looks for patterns and relationships in the data, usually with statistics and plots."
+        },
+        {
+          "t": "Vascular streak dieback (VSD)",
+          "d": "A cocoa disease found widely in Southeast Asia. Its early symptoms are often hard to recognise."
         }
       ]
     },
     "ja": {
       "title": "機械学習とデータ分析",
       "meta_title": "機械学習：乳がんの分類とソフトウェア欠陥の予測 — Muhammad Ariful Furqon",
-      "description": "機械学習とデータ分析の研究：乳がんの分類、ソフトウェア欠陥の予測、脳卒中のリスク要因、収穫量予測、中小企業データの可視化。",
+      "description": "機械学習とデータ分析の研究：乳がんの分類、カカオの病害検出、ソフトウェア欠陥の予測、脳卒中のリスク要因、中小企業データの可視化。",
       "lead": "分類や予測のための機械学習と、医療、農業、中小企業、ソフトウェアに関するデータ分析を扱うテーマです。",
       "sections": [
         {
@@ -1583,6 +1567,13 @@
             "Wisconsin Breast Cancerデータセットを用いて、3つの特徴選択手法を比較しました。逐次特徴選択とランダムフォレストの組み合わせが最も良い結果となりました。"
           ],
           "icon": "shield"
+        },
+        {
+          "h": "カカオのVSD検出",
+          "p": [
+            "カカオについては、CNNとGNNを組み合わせ、葉の画像からVSD（vascular streak dieback）を検出する手法を提案しました。"
+          ],
+          "icon": "leaf"
         },
         {
           "h": "ソフトウェア欠陥の予測",
@@ -1633,8 +1624,8 @@
           "label": "MC1データセットでのランダムフォレストの正解率"
         },
         {
-          "n": "4",
-          "label": "脳卒中と関連のある要因"
+          "n": "95.2%",
+          "label": "カカオVSD識別の検証精度"
         },
         {
           "n": "92%",
@@ -1693,6 +1684,7 @@
       ],
       "notes": [
         "乳がんの分類モデルは公開データセットで評価したもので、臨床診断を目的としたものではありません。",
+        "VSD検出の適合率と再現率は、健康な葉と感染した葉で同程度でした。",
         "脳卒中の分析で見られた関連は、因果関係を示すものではありません。",
         "ソフトウェア欠陥予測の正解率99%は、評価に用いた3つのデータセットのうちMC1での結果です。"
       ],
@@ -1712,6 +1704,10 @@
         {
           "t": "探索的データ分析",
           "d": "統計量やグラフを用いて、データの傾向や関係を把握する分析の初期段階。"
+        },
+        {
+          "t": "VSD（vascular streak dieback）",
+          "d": "東南アジアで広く発生しているカカオの病気。初期症状は見分けにくいことがあります。"
         }
       ]
     },
@@ -1737,6 +1733,7 @@
     ],
     "records": {
       "grants": [
+        "grant_9",
         "grant_11",
         "grant_5"
       ],
@@ -1770,10 +1767,15 @@
       {
         "name": "Autoregressive integrated moving average",
         "wikidata": "Q2566298"
+      },
+      {
+        "name": "Graph neural network",
+        "wikidata": "Q107750691"
       }
     ],
     "papers": [
       "https://doi.org/10.36805/5a61hr55",
+      "https://doi.org/10.1109/ICoMMS66553.2025.11200184",
       "https://doi.org/10.31284/p.snestik.2025.7066",
       "https://doi.org/10.20944/PREPRINTS202501.1769.V1",
       "https://doi.org/10.34010/komputika.v13i2.12108",
@@ -1786,7 +1788,7 @@
     "id": {
       "title": "Peramalan Deret Waktu",
       "meta_title": "Peramalan Deret Waktu: Harga Pangan, Penjualan, dan Inflasi — Muhammad Ariful Furqon",
-      "description": "Riset peramalan deret waktu untuk penjualan kopi dan obat, harga cabai dan minyak goreng, inflasi, wisata Kawah Ijen, dan kasus tuberkulosis.",
+      "description": "Riset peramalan deret waktu untuk penjualan kopi dan obat, harga cabai dan minyak goreng, inflasi, hasil panen padi, wisata Kawah Ijen, dan kasus tuberkulosis.",
       "lead": "Topik ini menerapkan metode peramalan deret waktu pada berbagai kasus, mulai dari penjualan usaha kecil di Bondowoso hingga harga pangan dan inflasi di Indonesia.",
       "sections": [
         {
@@ -1803,6 +1805,13 @@
             "Metode fuzzy time series diterapkan pada tiga kasus, yaitu harga cabai rawit di Jawa Timur (model Lee), harga minyak goreng curah (model Chen), dan inflasi di Indonesia (model Cheng)."
           ],
           "icon": "chart"
+        },
+        {
+          "h": "Hasil panen padi",
+          "p": [
+            "Agri-GNN adalah model berbasis graf untuk meramalkan hasil panen padi tahunan di Indonesia, lengkap dengan estimasi ketidakpastiannya."
+          ],
+          "icon": "leaf"
         },
         {
           "h": "Kunjungan wisata Kawah Ijen",
@@ -1827,8 +1836,8 @@
           "label": "MAPE penjualan kopi dengan ARIMA-NN"
         },
         {
-          "n": "4,77%",
-          "label": "MAPE harga minyak goreng curah"
+          "n": "0,314",
+          "label": "RMSE peramalan hasil padi Agri-GNN"
         },
         {
           "n": "6,72%",
@@ -1930,6 +1939,15 @@
             "Tanpa data 2020",
             "Dengan data 2020"
           ]
+        },
+        {
+          "h": "RMSE peramalan hasil panen padi",
+          "note": "Nilai RMSE yang lebih kecil menunjukkan hasil peramalan yang lebih baik.",
+          "labels": [
+            "Agri-GNN",
+            "Regresi linear",
+            "ARIMA"
+          ]
         }
       ],
       "notes": [
@@ -1959,7 +1977,7 @@
     "en": {
       "title": "Time-Series Forecasting",
       "meta_title": "Time-Series Forecasting: Food Prices, Sales and Inflation — Muhammad Ariful Furqon",
-      "description": "Time-series forecasting research on coffee and drug sales, chili and cooking-oil prices, inflation, visitors to Kawah Ijen, and tuberculosis cases.",
+      "description": "Time-series forecasting research on coffee and drug sales, chili and cooking-oil prices, inflation, rice yields, visitors to Kawah Ijen, and tuberculosis cases.",
       "lead": "This topic applies time-series forecasting to a range of cases, from small-business sales in Bondowoso to food prices and inflation in Indonesia.",
       "sections": [
         {
@@ -1976,6 +1994,13 @@
             "Fuzzy time series methods were applied to three cases: bird's-eye chili prices in East Java (Lee model), bulk cooking oil prices (Chen model) and inflation in Indonesia (Cheng model)."
           ],
           "icon": "chart"
+        },
+        {
+          "h": "Rice yields",
+          "p": [
+            "Agri-GNN is a graph-based model that forecasts annual rice yields in Indonesia and estimates the uncertainty of its predictions."
+          ],
+          "icon": "leaf"
         },
         {
           "h": "Visitors to Kawah Ijen",
@@ -2000,8 +2025,8 @@
           "label": "MAPE for coffee sales with ARIMA-NN"
         },
         {
-          "n": "4.77%",
-          "label": "MAPE for bulk cooking-oil prices"
+          "n": "0.314",
+          "label": "Agri-GNN RMSE for rice-yield forecasting"
         },
         {
           "n": "6.72%",
@@ -2103,6 +2128,15 @@
             "Without 2020",
             "With 2020"
           ]
+        },
+        {
+          "h": "RMSE for rice yield forecasting",
+          "note": "A lower RMSE indicates a better forecast.",
+          "labels": [
+            "Agri-GNN",
+            "Linear regression",
+            "ARIMA"
+          ]
         }
       ],
       "notes": [
@@ -2132,7 +2166,7 @@
     "ja": {
       "title": "時系列予測",
       "meta_title": "時系列予測：食料価格・売上・インフレ率 — Muhammad Ariful Furqon",
-      "description": "コーヒーや医薬品の売上、唐辛子や食用油の価格、インフレ率、イジェン火口の観光客数、結核症例数を対象とした時系列予測の研究。",
+      "description": "コーヒーや医薬品の売上、唐辛子や食用油の価格、インフレ率、コメの収量、イジェン火口の観光客数、結核症例数を対象とした時系列予測の研究。",
       "lead": "ボンドウォソの小規模事業者の売上から、インドネシアの食品価格やインフレ率まで、さまざまな事例に時系列予測の手法を適用しています。",
       "sections": [
         {
@@ -2149,6 +2183,13 @@
             "ファジィ時系列を、東ジャワ州の唐辛子価格（Leeモデル）、量り売り食用油の価格（Chenモデル）、インドネシアのインフレ率（Chengモデル）の3つの事例に適用しました。"
           ],
           "icon": "chart"
+        },
+        {
+          "h": "コメの収量",
+          "p": [
+            "Agri-GNNは、インドネシアの年間コメ収量を予測するグラフベースのモデルで、予測の不確実性も推定します。"
+          ],
+          "icon": "leaf"
         },
         {
           "h": "イジェン火口の観光客数",
@@ -2173,8 +2214,8 @@
           "label": "ARIMA-NNによるコーヒー売上予測のMAPE"
         },
         {
-          "n": "4.77%",
-          "label": "量り売り食用油の価格予測のMAPE"
+          "n": "0.314",
+          "label": "Agri-GNNによるコメ収量予測のRMSE"
         },
         {
           "n": "6.72%",
@@ -2276,6 +2317,15 @@
             "2020年を除く",
             "2020年を含む"
           ]
+        },
+        {
+          "h": "コメ収量予測のRMSE",
+          "note": "値が小さいほど予測精度が高いことを示します。",
+          "labels": [
+            "Agri-GNN",
+            "線形回帰",
+            "ARIMA"
+          ]
         }
       ],
       "notes": [
@@ -2349,11 +2399,23 @@
         "main": [
           0
         ]
+      },
+      {
+        "paper": "https://doi.org/10.1109/ICoMMS66553.2025.11200184",
+        "values": [
+          "0.314",
+          "0.498",
+          "0.579"
+        ],
+        "main": [
+          0
+        ]
       }
     ],
     "records": {
       "grants": [],
       "ip": [
+        "ip_e635f55c",
         "ip_8e878915"
       ]
     }
@@ -2867,33 +2929,18 @@
     },
     "groups": [
       {
-        "id": "Knowledge Graph",
-        "en": "Knowledge Graphs",
-        "ja": "知識グラフ",
         "topic": "knowledge_graph"
       },
       {
-        "id": "NLP",
-        "en": "NLP",
-        "ja": "自然言語処理",
         "topic": "nlp"
       },
       {
-        "id": "Machine Learning",
-        "en": "Machine Learning",
-        "ja": "機械学習",
         "topic": "machine_learning"
       },
       {
-        "id": "Peramalan",
-        "en": "Forecasting",
-        "ja": "時系列予測",
         "topic": "forecasting"
       },
       {
-        "id": "Game",
-        "en": "Games",
-        "ja": "ゲーム",
         "topic": "games"
       },
       {
@@ -3312,11 +3359,12 @@
         ]
       },
       {
-        "id": "Crawling data",
-        "en": "Data crawling",
-        "ja": "データ収集（クローリング）",
+        "id": "Web crawling",
+        "en": "Web crawling",
+        "ja": "Webクローリング",
         "papers": [
           "https://doi.org/10.55981/jet.660",
+          "https://www.semanticscholar.org/paper/4506384c47a66af20caa88277b9b20ccb2e849c9",
           "https://doi.org/10.5614/sostek.itbj.2021.20.1.5",
           "https://doi.org/10.5614/SOSTEK.ITBJ.2018.17.2.1"
         ]
@@ -3335,7 +3383,6 @@
         "en": "SVM",
         "ja": "SVM",
         "papers": [
-          "https://digimas.journal.unej.ac.id/article/view/V2No3A2",
           "https://www.semanticscholar.org/paper/4506384c47a66af20caa88277b9b20ccb2e849c9",
           "https://doi.org/10.22219/kinetik.v9i4.2038"
         ]
@@ -3352,7 +3399,7 @@
       {
         "id": "Seleksi fitur",
         "en": "Feature selection",
-        "ja": "特徴量選択",
+        "ja": "特徴選択",
         "papers": [
           "https://doi.org/10.31284/j.integer.2026.v11i1.7984",
           "https://doi.org/10.22219/kinetik.v9i4.2038"
@@ -3377,10 +3424,11 @@
         ]
       },
       {
-        "id": "Semantic web",
+        "id": "Web semantik",
         "en": "Semantic web",
         "ja": "セマンティックウェブ",
         "papers": [
+          "https://ijair.id/index.php/ijair/article/view/1022",
           "https://doi.org/10.13140/RG.2.2.29186.71363",
           "https://doi.org/10.1109/ICITISEE.2018.8720984"
         ]
@@ -3438,7 +3486,7 @@
       {
         "id": "Extreme learning machine",
         "en": "Extreme learning machine",
-        "ja": "エクストリームラーニングマシン",
+        "ja": "Extreme Learning Machine（ELM）",
         "papers": [
           "https://doi.org/10.31284/p.snestik.2025.7066"
         ]
@@ -3446,23 +3494,23 @@
       {
         "id": "Monte Carlo dropout",
         "en": "Monte Carlo dropout",
-        "ja": "モンテカルロ・ドロップアウト",
+        "ja": "モンテカルロドロップアウト",
         "papers": [
           "https://doi.org/10.1109/ICoMMS66553.2025.11200184"
         ]
       },
       {
-        "id": "Rule-based",
-        "en": "Rule-based",
-        "ja": "ルールベース",
+        "id": "Metode berbasis aturan",
+        "en": "Rule-based method",
+        "ja": "ルールベース手法",
         "papers": [
           "https://www.semanticscholar.org/paper/4506384c47a66af20caa88277b9b20ccb2e849c9"
         ]
       },
       {
-        "id": "Lexicon-based",
-        "en": "Lexicon-based",
-        "ja": "辞書ベース",
+        "id": "Metode berbasis leksikon",
+        "en": "Lexicon-based method",
+        "ja": "辞書ベース手法",
         "papers": [
           "https://www.semanticscholar.org/paper/4506384c47a66af20caa88277b9b20ccb2e849c9"
         ]
@@ -3597,11 +3645,54 @@
         ]
       },
       {
-        "id": "Survei web",
-        "en": "Web survey",
-        "ja": "Webサイト調査",
+        "id": "Survei teknologi situs web",
+        "en": "Website technology survey",
+        "ja": "Webサイト技術調査",
         "papers": [
           "https://doi.org/10.24089/j.sisfo.2018.05.003"
+        ]
+      },
+      {
+        "id": "Tinjauan literatur sistematis",
+        "en": "Systematic literature review",
+        "ja": "システマティックレビュー",
+        "papers": [
+          "https://doi.org/10.2139/ssrn.7782600",
+          "https://doi.org/10.37595/mediainfo.v25i2.496",
+          "https://doi.org/10.30630/JOIV.5.3.479",
+          "https://doi.org/10.1109/ICITISEE.2018.8720984"
+        ]
+      },
+      {
+        "id": "GraphRAG",
+        "en": "GraphRAG",
+        "ja": "GraphRAG",
+        "papers": [
+          "https://informal.jurnal.unej.ac.id/index.php/INFORMAL/article/view/285"
+        ]
+      },
+      {
+        "id": "RotatE",
+        "en": "RotatE",
+        "ja": "RotatE",
+        "papers": [
+          "https://informal.jurnal.unej.ac.id/index.php/INFORMAL/article/view/285"
+        ]
+      },
+      {
+        "id": "PLS-SEM",
+        "en": "PLS-SEM",
+        "ja": "PLS-SEM",
+        "papers": [
+          "https://doi.org/10.1109/ITIS50118.2020.9321002"
+        ]
+      },
+      {
+        "id": "Support vector regression",
+        "en": "Support vector regression",
+        "ja": "サポートベクター回帰（SVR）",
+        "papers": [
+          "https://digimas.journal.unej.ac.id/article/view/V2No3A2"
         ]
       }
     ]

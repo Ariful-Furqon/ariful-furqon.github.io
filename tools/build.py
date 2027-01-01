@@ -973,6 +973,9 @@ def build_graph(graph, index, topics, lang, base, langs, home_html, pubs, orcid)
     publications follow as a plain list, for readers without the picture."""
     t = graph[lang]
     url = base + graph["paths"][lang]
+    # A research topic has the same name here as on its own page.
+    graph = {**graph, "groups": [{**g, **{x: topics[g["topic"]][x]["title"] for x in langs}} if "topic" in g else g
+                                 for g in graph["groups"]]}
     known = [p[0] for p in pubs]
     members = []
     for group in graph["groups"]:

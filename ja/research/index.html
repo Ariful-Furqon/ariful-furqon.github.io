@@ -70,7 +70,7 @@
                 "@id": "https://ariful-furqon.github.io/ja/research/knowledge-graph/#webpage",
                 "url": "https://ariful-furqon.github.io/ja/research/knowledge-graph/",
                 "name": "知識グラフと知識表現",
-                "description": "知識グラフの構築、グラフニューラルネットワーク、エキスパートシステム。主に作物の病害診断と収穫量予測に応用。",
+                "description": "知識グラフの構築、GraphRAG、リンク予測、エキスパートシステム。主に作物の病害診断に応用しています。",
                 "mentions": [
                   {
                     "@type": "ScholarlyArticle",
@@ -92,21 +92,9 @@
                   },
                   {
                     "@type": "ScholarlyArticle",
-                    "name": "A Graph Neural Network Framework for Vascular Streak Dieback Recognition",
-                    "url": "https://doi.org/10.11591/ijeecs.v42.i1.pp194-204",
-                    "datePublished": "2026"
-                  },
-                  {
-                    "@type": "ScholarlyArticle",
                     "name": "Rice Deep Knowledge Graph-Based Expert System: An Intelligent Solution for Identifying Rice Pests and Diseases",
                     "url": "https://doi.org/10.55043/jaast.v10i1.332",
                     "datePublished": "2026"
-                  },
-                  {
-                    "@type": "ScholarlyArticle",
-                    "name": "Indonesia Rice Yields Forecasting Using Agri-Graph Neural Network",
-                    "url": "https://doi.org/10.1109/ICoMMS66553.2025.11200184",
-                    "datePublished": "2025"
                   },
                   {
                     "@type": "ScholarlyArticle",
@@ -196,7 +184,7 @@
                 "@id": "https://ariful-furqon.github.io/ja/research/machine-learning/#webpage",
                 "url": "https://ariful-furqon.github.io/ja/research/machine-learning/",
                 "name": "機械学習とデータ分析",
-                "description": "乳がんの分類、ソフトウェア欠陥の予測、脳卒中、COVID-19、収穫量、中小企業に関するデータ分析。",
+                "description": "乳がんの分類、カカオの病害検出、ソフトウェア欠陥の予測、脳卒中・COVID-19・中小企業のデータ分析。",
                 "mentions": [
                   {
                     "@type": "ScholarlyArticle",
@@ -208,6 +196,12 @@
                     "@type": "ScholarlyArticle",
                     "name": "Perbandingan Seleksi Fitur Sequential, Chi-Square, dan Embedded Pada Klasifikasi Penyakit Kanker Payudara Menggunakan Algoritma Random Forest",
                     "url": "https://doi.org/10.31284/j.integer.2026.v11i1.7984",
+                    "datePublished": "2026"
+                  },
+                  {
+                    "@type": "ScholarlyArticle",
+                    "name": "A Graph Neural Network Framework for Vascular Streak Dieback Recognition",
+                    "url": "https://doi.org/10.11591/ijeecs.v42.i1.pp194-204",
                     "datePublished": "2026"
                   },
                   {
@@ -253,13 +247,19 @@
                 "@id": "https://ariful-furqon.github.io/ja/research/forecasting/#webpage",
                 "url": "https://ariful-furqon.github.io/ja/research/forecasting/",
                 "name": "時系列予測",
-                "description": "ファジィ時系列、ARIMA、Holt-Winters法、ニューラルネットワークなどを用いた、食品価格、インフレ率、売上、観光客数、結核症例数の予測。",
+                "description": "ファジィ時系列、ARIMA、Holt-Winters法、ニューラルネットワークなどを用いた、食品価格、インフレ率、売上、コメの収量、観光客数、結核症例数の予測。",
                 "mentions": [
                   {
                     "@type": "ScholarlyArticle",
                     "name": "Arabica Coffee Sales Forecasting Using ARIMA Neural Network (Case Study: KOTEM Bondowoso)",
                     "url": "https://doi.org/10.36805/5a61hr55",
                     "datePublished": "2026"
+                  },
+                  {
+                    "@type": "ScholarlyArticle",
+                    "name": "Indonesia Rice Yields Forecasting Using Agri-Graph Neural Network",
+                    "url": "https://doi.org/10.1109/ICoMMS66553.2025.11200184",
+                    "datePublished": "2025"
                   },
                   {
                     "@type": "ScholarlyArticle",
@@ -502,23 +502,21 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
         <section class="topic-card is-main" aria-labelledby="t1-heading">
           <p class="topic-focus">主な研究</p>
           <h2 id="t1-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><circle cx="19" cy="17" r="1.8"/><path d="M8.3 6.4l7.2.4M7.3 8.2l3.6 7.6M16.9 9.2l-3.8 6.6M14.5 18l2.7-.7"/></svg></span><a href="/ja/research/knowledge-graph/">知識グラフと知識表現</a></h2>
-          <p>知識グラフの構築、グラフニューラルネットワーク、エキスパートシステム。主に作物の病害診断と収穫量予測に応用。</p>
+          <p>知識グラフの構築、GraphRAG、リンク予測、エキスパートシステム。主に作物の病害診断に応用しています。</p>
           <ul class="topic-figures">
             <li><strong>84%</strong><span>RiceDKGの診断正解率（25件中21件）</span></li>
-            <li><strong>95.2%</strong><span>カカオVSD識別の検証精度</span></li>
-            <li><strong>0.314</strong><span>Agri-GNNによるコメ収量予測のRMSE</span></li>
+            <li><strong>206</strong><span>VSD知識グラフのエンティティ数</span></li>
+            <li><strong>867</strong><span>計量書誌学的分析の対象論文</span></li>
             <li><strong>194</strong><span>サーベイで整理したマルチモーダル手法</span></li>
           </ul>
           <p class="topic-more"><a href="/ja/research/knowledge-graph/" aria-label="詳しく見る: 知識グラフと知識表現">詳しく見る →</a></p>
           <details class="topic-details">
-            <summary>論文11件</summary>
+            <summary>論文9件</summary>
             <ol class="topic-papers">
               <li><a href="https://informal.jurnal.unej.ac.id/index.php/INFORMAL/article/view/285" target="_blank" rel="noreferrer">Predicted Links in Local GraphRAG: A Precision-Aware Evaluation on a Vascular Streak Dieback Knowledge Graph</a><span class="topic-paper-meta">INFORMAL: Informatics Journal, 2026</span></li>
               <li><a href="https://doi.org/10.2139/ssrn.7782600" target="_blank" rel="noreferrer">Multimodal Knowledge Representation in Knowledge Graphs: Methods, Challenges, and Future Directions</a><span class="topic-paper-meta">SSRN Preprint, 2026</span></li>
               <li><a href="https://doi.org/10.14710/jmasif.17.2.87838" target="_blank" rel="noreferrer">An Empirical Evaluation of MetaPath2Vec Initialization and GraphSAGE Aggregation for Link Prediction in Sparse Bipartite Knowledge Graphs</a><span class="topic-paper-meta">Jurnal Masyarakat Informatika, 2026</span></li>
-              <li><a href="https://doi.org/10.11591/ijeecs.v42.i1.pp194-204" target="_blank" rel="noreferrer">A Graph Neural Network Framework for Vascular Streak Dieback Recognition</a><span class="topic-paper-meta">Indonesian Journal of Electrical Engineering and Computer Science (IJEECS), 2026</span></li>
               <li><a href="https://doi.org/10.55043/jaast.v10i1.332" target="_blank" rel="noreferrer">Rice Deep Knowledge Graph-Based Expert System: An Intelligent Solution for Identifying Rice Pests and Diseases</a><span class="topic-paper-meta">Journal of Applied Agricultural Science and Technology, 2026</span></li>
-              <li><a href="https://doi.org/10.1109/ICoMMS66553.2025.11200184" target="_blank" rel="noreferrer">Indonesia Rice Yields Forecasting Using Agri-Graph Neural Network</a><span class="topic-paper-meta">9th International Conference on Man-Machine Systems, 2025</span></li>
               <li><a href="https://ijair.id/index.php/ijair/article/view/1022" target="_blank" rel="noreferrer">Knowledge Graph Construction for Rice Pests and Diseases</a><span class="topic-paper-meta">International Journal of Artificial Intelligence Research, 2023</span></li>
               <li><a href="https://doi.org/10.35143/jkt.v8i1.5373" target="_blank" rel="noreferrer">Knowledge Graph Modeling in Healthcare: A Bibliometric Analysis</a><span class="topic-paper-meta">Jurnal Komputer Terapan, 2022</span></li>
               <li><a href="https://doi.org/10.38027/iccaua2021139n7" target="_blank" rel="noreferrer">Graph Database Modelling on Malay Architecture IFC Data</a><span class="topic-paper-meta">4th International Conference of Contemporary Affairs in Architecture and Urbanism (ICCAUA-2021), 2021</span></li>
@@ -546,13 +544,14 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
         </section>
         <section class="topic-card" aria-labelledby="t3-heading">
           <h2 id="t3-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/><rect x="10" y="10" width="4" height="4" rx=".8"/><path d="M9.5 6V3M14.5 6V3M9.5 21v-3M14.5 21v-3M6 9.5H3M6 14.5H3M21 9.5h-3M21 14.5h-3"/></svg></span><a href="/ja/research/machine-learning/">機械学習とデータ分析</a></h2>
-          <p>乳がんの分類、ソフトウェア欠陥の予測、脳卒中、COVID-19、収穫量、中小企業に関するデータ分析。</p>
+          <p>乳がんの分類、カカオの病害検出、ソフトウェア欠陥の予測、脳卒中・COVID-19・中小企業のデータ分析。</p>
           <p class="topic-more"><a href="/ja/research/machine-learning/" aria-label="詳しく見る: 機械学習とデータ分析">詳しく見る →</a></p>
           <details class="topic-details">
-            <summary>論文8件</summary>
+            <summary>論文9件</summary>
             <ol class="topic-papers">
               <li><a href="https://doi.org/10.37595/mediainfo.v25i2.496" target="_blank" rel="noreferrer">Systematic Literature Review: Machine Learning and Deep Learning Approaches for Crop Yield Prediction Using Remote Sensing Data</a><span class="topic-paper-meta">Media Informatika, 2026</span></li>
               <li><a href="https://doi.org/10.31284/j.integer.2026.v11i1.7984" target="_blank" rel="noreferrer">Perbandingan Seleksi Fitur Sequential, Chi-Square, dan Embedded Pada Klasifikasi Penyakit Kanker Payudara Menggunakan Algoritma Random Forest</a><span class="topic-paper-meta">INTEGER: Journal of Information Technology, 2026</span></li>
+              <li><a href="https://doi.org/10.11591/ijeecs.v42.i1.pp194-204" target="_blank" rel="noreferrer">A Graph Neural Network Framework for Vascular Streak Dieback Recognition</a><span class="topic-paper-meta">Indonesian Journal of Electrical Engineering and Computer Science (IJEECS), 2026</span></li>
               <li><a href="https://www.semanticscholar.org/paper/046281c7c1b69107fbdb523f202bbc2561b529ed" target="_blank" rel="noreferrer">Segmentasi Citra Tanda Tangan Menggunakan Fitur Titik SURF dan Klasifikasi Jaringan Syaraf Tiruan</a><span class="topic-paper-meta">INFORMAL: Informatics Journal, 2024</span></li>
               <li><a href="https://doi.org/10.22219/kinetik.v9i4.2038" target="_blank" rel="noreferrer">Improving Software Defect Prediction Using a Combination of Ant Colony Optimization-based Feature Selection and Ensemble Technique</a><span class="topic-paper-meta">Kinetik: Game Technology, Information System, Computer Network, Computing, Electronics, and Control, 2024</span></li>
               <li><a href="https://doi.org/10.35143/jkt.v10i1.6307" target="_blank" rel="noreferrer">Critical Exploratory Data Analysis on Stroke Prediction Dataset</a><span class="topic-paper-meta">Jurnal Komputer Terapan, 2024</span></li>
@@ -564,12 +563,13 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
         </section>
         <section class="topic-card" aria-labelledby="t4-heading">
           <h2 id="t4-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-3M12 16V9M17 16V6"/><path d="M5 10l5-4 4 3 6-5"/></svg></span><a href="/ja/research/forecasting/">時系列予測</a></h2>
-          <p>ファジィ時系列、ARIMA、Holt-Winters法、ニューラルネットワークなどを用いた、食品価格、インフレ率、売上、観光客数、結核症例数の予測。</p>
+          <p>ファジィ時系列、ARIMA、Holt-Winters法、ニューラルネットワークなどを用いた、食品価格、インフレ率、売上、コメの収量、観光客数、結核症例数の予測。</p>
           <p class="topic-more"><a href="/ja/research/forecasting/" aria-label="詳しく見る: 時系列予測">詳しく見る →</a></p>
           <details class="topic-details">
-            <summary>論文9件</summary>
+            <summary>論文10件</summary>
             <ol class="topic-papers">
               <li><a href="https://doi.org/10.36805/5a61hr55" target="_blank" rel="noreferrer">Arabica Coffee Sales Forecasting Using ARIMA Neural Network (Case Study: KOTEM Bondowoso)</a><span class="topic-paper-meta">Buana Information Technology and Computer Sciences (BIT and CS), 2026</span></li>
+              <li><a href="https://doi.org/10.1109/ICoMMS66553.2025.11200184" target="_blank" rel="noreferrer">Indonesia Rice Yields Forecasting Using Agri-Graph Neural Network</a><span class="topic-paper-meta">9th International Conference on Man-Machine Systems, 2025</span></li>
               <li><a href="https://doi.org/10.31284/p.snestik.2025.7066" target="_blank" rel="noreferrer">Prediksi Penjualan Kopi Bubuk Menggunakan Extreme Learning Machine (Studi Kasus: Kafe Tjap Daoen Bondowoso)</a><span class="topic-paper-meta">Seminar Nasional Teknik Elektro, Sistem Informasi, dan Teknik Informatika, 2025</span></li>
               <li><a href="https://doi.org/10.20944/PREPRINTS202501.1769.V1" target="_blank" rel="noreferrer">Forecasting the Average Bulk Cooking Oil Prices in Indonesia Using the Chen Fuzzy Time Series Method</a><span class="topic-paper-meta">Preprints, 2025</span></li>
               <li><a href="https://doi.org/10.34010/komputika.v13i2.12108" target="_blank" rel="noreferrer">Penerapan Metode Fuzzy Time Series Cheng Pada Peramalan Inflasi di Indonesia</a><span class="topic-paper-meta">Komputika: Jurnal Sistem Komputer, 2024</span></li>

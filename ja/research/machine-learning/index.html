@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="機械学習とデータ分析の研究：乳がんの分類、ソフトウェア欠陥の予測、脳卒中のリスク要因、収穫量予測、中小企業データの可視化。" />
+    <meta name="description" content="機械学習とデータ分析の研究：乳がんの分類、カカオの病害検出、ソフトウェア欠陥の予測、脳卒中のリスク要因、中小企業データの可視化。" />
     <meta name="author" content="Muhammad Ariful Furqon" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="theme-color" content="#0f6e6e" />
@@ -21,7 +21,7 @@
     <meta property="og:site_name" content="Muhammad Ariful Furqon" />
     <meta property="og:locale" content="ja_JP" />
     <meta property="og:title" content="機械学習：乳がんの分類とソフトウェア欠陥の予測 — Muhammad Ariful Furqon" />
-    <meta property="og:description" content="機械学習とデータ分析の研究：乳がんの分類、ソフトウェア欠陥の予測、脳卒中のリスク要因、収穫量予測、中小企業データの可視化。" />
+    <meta property="og:description" content="機械学習とデータ分析の研究：乳がんの分類、カカオの病害検出、ソフトウェア欠陥の予測、脳卒中のリスク要因、中小企業データの可視化。" />
     <meta property="og:url" content="https://ariful-furqon.github.io/ja/research/machine-learning/" />
     <meta property="og:image" content="https://ariful-furqon.github.io/img/og/machine-learning-ja.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -29,7 +29,7 @@
     <meta property="og:image:alt" content="「機械学習とデータ分析」のページのプレビュー画像（Muhammad Ariful Furqon）" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="機械学習：乳がんの分類とソフトウェア欠陥の予測 — Muhammad Ariful Furqon" />
-    <meta name="twitter:description" content="機械学習とデータ分析の研究：乳がんの分類、ソフトウェア欠陥の予測、脳卒中のリスク要因、収穫量予測、中小企業データの可視化。" />
+    <meta name="twitter:description" content="機械学習とデータ分析の研究：乳がんの分類、カカオの病害検出、ソフトウェア欠陥の予測、脳卒中のリスク要因、中小企業データの可視化。" />
     <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og/machine-learning-ja.jpg" />
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/source-sans-3-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/source-serif-4-latin.woff2" crossorigin />
@@ -53,7 +53,7 @@
             "@id": "https://ariful-furqon.github.io/ja/research/machine-learning/#webpage",
             "url": "https://ariful-furqon.github.io/ja/research/machine-learning/",
             "name": "機械学習とデータ分析",
-            "description": "機械学習とデータ分析の研究：乳がんの分類、ソフトウェア欠陥の予測、脳卒中のリスク要因、収穫量予測、中小企業データの可視化。",
+            "description": "機械学習とデータ分析の研究：乳がんの分類、カカオの病害検出、ソフトウェア欠陥の予測、脳卒中のリスク要因、中小企業データの可視化。",
             "inLanguage": "ja",
             "isPartOf": {
               "@id": "https://ariful-furqon.github.io/#website"
@@ -89,6 +89,11 @@
                 "@type": "Thing",
                 "name": "Data visualization",
                 "sameAs": "https://www.wikidata.org/wiki/Q6504956"
+              },
+              {
+                "@type": "Thing",
+                "name": "Plant disease",
+                "sameAs": "https://www.wikidata.org/wiki/Q2662845"
               }
             ],
             "mentions": [
@@ -102,6 +107,12 @@
                 "@type": "ScholarlyArticle",
                 "name": "Perbandingan Seleksi Fitur Sequential, Chi-Square, dan Embedded Pada Klasifikasi Penyakit Kanker Payudara Menggunakan Algoritma Random Forest",
                 "url": "https://doi.org/10.31284/j.integer.2026.v11i1.7984",
+                "datePublished": "2026"
+              },
+              {
+                "@type": "ScholarlyArticle",
+                "name": "A Graph Neural Network Framework for Vascular Streak Dieback Recognition",
+                "url": "https://doi.org/10.11591/ijeecs.v42.i1.pp194-204",
                 "datePublished": "2026"
               },
               {
@@ -294,7 +305,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
         <ul class="topic-stats">
           <li><strong>97.37%</strong><span>乳がん分類の正解率</span></li>
           <li><strong>99%</strong><span>MC1データセットでのランダムフォレストの正解率</span></li>
-          <li><strong>4</strong><span>脳卒中と関連のある要因</span></li>
+          <li><strong>95.2%</strong><span>カカオVSD識別の検証精度</span></li>
           <li><strong>92%</strong><span>売上高が2,500万ルピア以下の中小零細企業</span></li>
         </ul>
       </section>
@@ -304,25 +315,29 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
           <p>Wisconsin Breast Cancerデータセットを用いて、3つの特徴選択手法を比較しました。逐次特徴選択とランダムフォレストの組み合わせが最も良い結果となりました。</p>
         </section>
         <section class="topic-card" aria-labelledby="s2-heading">
-          <h2 id="s2-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/><rect x="10" y="10" width="4" height="4" rx=".8"/><path d="M9.5 6V3M14.5 6V3M9.5 21v-3M14.5 21v-3M6 9.5H3M6 14.5H3M21 9.5h-3M21 14.5h-3"/></svg></span>ソフトウェア欠陥の予測</h2>
-          <p>蟻コロニー最適化（ACO）による特徴選択と勾配ブースティングを組み合わせ、NASAの3つのデータセットで評価しました。比較した4つのアルゴリズムすべてで正解率が向上し、ランダムフォレストが最も高い値を示しました。</p>
+          <h2 id="s2-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z"/><path d="M5 19l8-8"/></svg></span>カカオのVSD検出</h2>
+          <p>カカオについては、CNNとGNNを組み合わせ、葉の画像からVSD（vascular streak dieback）を検出する手法を提案しました。</p>
         </section>
         <section class="topic-card" aria-labelledby="s3-heading">
-          <h2 id="s3-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>脳卒中とCOVID-19のデータ分析</h2>
+          <h2 id="s3-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/><rect x="10" y="10" width="4" height="4" rx=".8"/><path d="M9.5 6V3M14.5 6V3M9.5 21v-3M14.5 21v-3M6 9.5H3M6 14.5H3M21 9.5h-3M21 14.5h-3"/></svg></span>ソフトウェア欠陥の予測</h2>
+          <p>蟻コロニー最適化（ACO）による特徴選択と勾配ブースティングを組み合わせ、NASAの3つのデータセットで評価しました。比較した4つのアルゴリズムすべてで正解率が向上し、ランダムフォレストが最も高い値を示しました。</p>
+        </section>
+        <section class="topic-card" aria-labelledby="s4-heading">
+          <h2 id="s4-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>脳卒中とCOVID-19のデータ分析</h2>
           <p>探索的データ分析により、脳卒中と年齢、高血圧、心疾患、平均血糖値との間に有意な関連が見られました。</p>
           <p>2020年には、インドネシアのニューノーマル政策への準備状況を分析しました。当時の新規感染者数は、予測を上回る速さで増加していました。</p>
           <p>別の研究では、州政府のInstagramの投稿300件を分析し、COVID-19に関する情報公開の状況を調べました。</p>
         </section>
-        <section class="topic-card" aria-labelledby="s4-heading">
-          <h2 id="s4-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z"/><path d="M5 19l8-8"/></svg></span>収穫量の予測</h2>
+        <section class="topic-card" aria-labelledby="s5-heading">
+          <h2 id="s5-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z"/><path d="M5 19l8-8"/></svg></span>収穫量の予測</h2>
           <p>リモートセンシングデータを用いた収量予測に関する20件の研究を系統的にレビューし、深層学習とハイブリッドモデルが主流になりつつあることを示しました。</p>
         </section>
-        <section class="topic-card" aria-labelledby="s5-heading">
-          <h2 id="s5-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M6 9.5V19h12V9.5M3 19h18M10 19v-5h4v5"/></svg></span>中小企業データの可視化</h2>
+        <section class="topic-card" aria-labelledby="s6-heading">
+          <h2 id="s6-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M6 9.5V19h12V9.5M3 19h18M10 19v-5h4v5"/></svg></span>中小企業データの可視化</h2>
           <p>ジェンベル県の中小零細企業のデータ（2020〜2021年）を散布図で可視化し、地区別・業種別に資産と売上高の関係を分析しました。</p>
         </section>
-        <section class="topic-card" aria-labelledby="s6-heading">
-          <h2 id="s6-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M8 9h8M8 12.5h5"/></svg></span>署名画像のセグメンテーション</h2>
+        <section class="topic-card" aria-labelledby="s7-heading">
+          <h2 id="s7-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M8 9h8M8 12.5h5"/></svg></span>署名画像のセグメンテーション</h2>
           <p>SURF特徴点と人工ニューラルネットワークを用いて、画像から署名の部分を分離する研究です。</p>
         </section>
       </div>
@@ -355,6 +370,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
             <h3 id="notes-heading">補足</h3>
             <ul>
               <li>乳がんの分類モデルは公開データセットで評価したもので、臨床診断を目的としたものではありません。</li>
+              <li>VSD検出の適合率と再現率は、健康な葉と感染した葉で同程度でした。</li>
               <li>脳卒中の分析で見られた関連は、因果関係を示すものではありません。</li>
               <li>ソフトウェア欠陥予測の正解率99%は、評価に用いた3つのデータセットのうちMC1での結果です。</li>
             </ul>
@@ -366,6 +382,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
               <div><dt>特徴選択</dt><dd>モデルに用いる有用な属性を選ぶ処理。</dd></div>
               <div><dt>蟻コロニー最適化（ACO）</dt><dd>アリが最短経路を見つける行動を模した最適化手法。ここでは特徴選択に用いています。</dd></div>
               <div><dt>探索的データ分析</dt><dd>統計量やグラフを用いて、データの傾向や関係を把握する分析の初期段階。</dd></div>
+              <div><dt>VSD（vascular streak dieback）</dt><dd>東南アジアで広く発生しているカカオの病気。初期症状は見分けにくいことがあります。</dd></div>
             </dl>
           </section>
         </div>
@@ -375,6 +392,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
         <ol class="topic-papers topic-papers-card">
           <li><a href="https://doi.org/10.37595/mediainfo.v25i2.496" target="_blank" rel="noreferrer">Systematic Literature Review: Machine Learning and Deep Learning Approaches for Crop Yield Prediction Using Remote Sensing Data</a><span class="topic-paper-meta">Media Informatika, 2026</span><span class="topic-paper-meta">応用分野：農業</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 4</span></span></li>
           <li><a href="https://doi.org/10.31284/j.integer.2026.v11i1.7984" target="_blank" rel="noreferrer">Perbandingan Seleksi Fitur Sequential, Chi-Square, dan Embedded Pada Klasifikasi Penyakit Kanker Payudara Menggunakan Algoritma Random Forest</a><span class="topic-paper-meta">INTEGER: Journal of Information Technology, 2026</span><span class="topic-paper-meta">応用分野：医療・健康</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 4</span></span></li>
+          <li><a href="https://doi.org/10.11591/ijeecs.v42.i1.pp194-204" target="_blank" rel="noreferrer">A Graph Neural Network Framework for Vascular Streak Dieback Recognition</a><span class="topic-paper-meta">Indonesian Journal of Electrical Engineering and Computer Science (IJEECS), 2026</span><span class="topic-paper-meta">応用分野：農業</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 1</span></span></li>
           <li><a href="https://www.semanticscholar.org/paper/046281c7c1b69107fbdb523f202bbc2561b529ed" target="_blank" rel="noreferrer">Segmentasi Citra Tanda Tangan Menggunakan Fitur Titik SURF dan Klasifikasi Jaringan Syaraf Tiruan</a><span class="topic-paper-meta">INFORMAL: Informatics Journal, 2024</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 3</span></span></li>
           <li><a href="https://doi.org/10.22219/kinetik.v9i4.2038" target="_blank" rel="noreferrer">Improving Software Defect Prediction Using a Combination of Ant Colony Optimization-based Feature Selection and Ensemble Technique</a><span class="topic-paper-meta">Kinetik: Game Technology, Information System, Computer Network, Computing, Electronics, and Control, 2024</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 2</span></span></li>
           <li><a href="https://doi.org/10.35143/jkt.v10i1.6307" target="_blank" rel="noreferrer">Critical Exploratory Data Analysis on Stroke Prediction Dataset</a><span class="topic-paper-meta">Jurnal Komputer Terapan, 2024</span><span class="topic-paper-meta">応用分野：医療・健康</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 4</span></span></li>
@@ -383,11 +401,18 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
           <li><a href="https://doi.org/10.48550/arxiv.2011.07679" target="_blank" rel="noreferrer">Critical Data Analysis of COVID-19 Spreading in Indonesia to Measure the Readiness of New-Normal Policy</a><span class="topic-paper-meta">arXiv preprint, 2020</span><span class="topic-paper-meta">応用分野：医療・健康</span><span class="paper-acts"></span></li>
         </ol>
       </section>
+      <section class="topic-code" aria-labelledby="code-heading">
+        <h2 id="code-heading">データとコード</h2>
+        <ul class="home-topics code-list is-one">
+          <li><span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z"/><path d="M5 19l8-8"/></svg></span><h3><a href="https://github.com/Ariful-Furqon/Cocoa-Vascular-Streak-Dieback-Classification" target="_blank" rel="noreferrer">Cocoa VSD</a></h3><p data-i18n="code_cocoa_vsd">カカオの葉の画像1,250枚からVSD（vascular streak dieback）を分類。GNN、CNN、ANN、SVM、ランダムフォレストを使用。</p><div class="code-foot"><span class="code-kind" data-i18n="code_kind_both">データとコード</span><span>CC BY 4.0, MIT</span><a href="https://doi.org/10.11591/ijeecs.v42.i1.pp194-204" target="_blank" rel="noreferrer" data-i18n="code_more_paper">論文</a></div></li>
+        </ul>
+      </section>
       <section aria-labelledby="records-heading">
         <h2 id="records-heading">研究助成</h2>
         <div class="topic-grid">
           <div class="topic-card topic-records">
             <ul class="grant-list">
+              <li><span class="item-title">カカオのVascular Streak Dieback（VSD）早期検出のための、ハイブリッドGNN-CNNアーキテクチャに基づくエキスパートシステムの開発</span><span class="year">2026</span></li>
               <li><span class="item-title">香り特性に基づく、ビンロウジを混合したコーヒー品種分類のための電子鼻信号解析</span><span class="year">2026</span></li>
               <li><span class="item-title">SURF特徴抽出とラッパー型特徴部分集合選択を用いたパーセプトロン分類による署名画像セグメンテーション</span><span class="year">2022</span></li>
             </ul>

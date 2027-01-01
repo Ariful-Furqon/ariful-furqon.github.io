@@ -122,9 +122,26 @@
       n.count.setAttribute('dy', '.36em');
     }
     n.label = make('text', 'gl gl-' + n.kind, gLabels);
-    n.label.textContent = n.name.length > 46 ? n.name.slice(0, 44).trim() + '…' : n.name;
+    // A long topic name takes two lines, split at the space nearest its middle.
+    const spaces = [...n.name.matchAll(/ /g)].map((m) => m.index);
+    const cut = n.kind === 'topic' && n.name.length > 20 && spaces.length
+      ? spaces.reduce((a, b) => (Math.abs(b - n.name.length / 2) < Math.abs(a - n.name.length / 2) ? b : a)) : 0;
+    n.drop = cut ? 15 : 0; // height of the second line
+    if (cut) {
+      n.rows = [n.name.slice(0, cut), n.name.slice(cut + 1)].map((text, i) => {
+        const row = make('tspan', '', n.label);
+        row.textContent = text;
+        if (i) row.setAttribute('dy', n.drop);
+        return row;
+      });
+    } else n.label.textContent = n.name.length > 46 ? n.name.slice(0, 44).trim() + '…' : n.name;
     n.el.__node = n;
   });
+  const moveLabel = (n, x, y) => {
+    n.label.setAttribute('x', x.toFixed(1)); n.label.setAttribute('y', y.toFixed(1));
+    (n.rows || []).forEach((row) => row.setAttribute('x', x.toFixed(1)));
+  };
+  const labelWidth = (n) => Math.max(...(n.rows || [n.label]).map((row) => row.getComputedTextLength()));
   let selected = null, hovered = null;
   let small = 1; // smaller marks on a narrow screen
   function size() {
@@ -178,15 +195,15 @@
     const meets = (r, q) => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1];
     const over = (r, list) => list.filter((q) => meets(r, q)).length;
     const options = named.map((n) => {
-      const half = (n.textWidth || (n.textWidth = n.label.getComputedTextLength())) / 2 + 3;
+      const half = (n.textWidth || (n.textWidth = labelWidth(n))) / 2 + 3;
       const side = n.r + 6 + half;
       // Near the edge of the frame the name moves inwards, unless its circle is out of view.
       const inside = (x) => (n.sx < 0 || n.sx > w ? x : Math.max(half + 2, Math.min(w - half - 2, x)));
-      const up = n.sy - n.r - 9, low = n.sy + n.r + 18, slant = Math.max(0, half - n.r);
-      return [[inside(n.sx), up], [inside(n.sx), low], [n.sx + side, n.sy + 5], [n.sx - side, n.sy + 5],
+      const up = n.sy - n.r - 9 - n.drop, low = n.sy + n.r + 18, slant = Math.max(0, half - n.r);
+      return [[inside(n.sx), up], [inside(n.sx), low], [n.sx + side, n.sy + 5 - n.drop / 2], [n.sx - side, n.sy + 5 - n.drop / 2],
         [inside(n.sx - slant), low], [inside(n.sx + slant), low], [inside(n.sx - slant), up], [inside(n.sx + slant), up]]
         .map(([x, y], i) => {
-          const box = [x - half, y - 13, x + half, y + 4];
+          const box = [x - half, y - 13, x + half, y + 4 + n.drop];
           const outside = box[0] < 2 || box[2] > w - 2 || box[1] < 2 || box[3] > h;
           return { x, y, box, cost: over(box, rings) * 25 + over(box, dots) * 2 + (outside ? 60 : 0) + i * 0.5 };
         });
@@ -205,8 +222,7 @@
       if (total < least) { least = total; best = chosen; }
     });
     named.forEach((n, i) => {
-      n.label.setAttribute('x', best[i].x.toFixed(1));
-      n.label.setAttribute('y', best[i].y.toFixed(1));
+      moveLabel(n, best[i].x, best[i].y);
       if (n.kind === 'method') {
         const box = best[i].box;
         n.label.classList.toggle('is-crowded', over(box, rings) > 0 || over(box, dots) > 2
@@ -220,7 +236,7 @@
     if (!n || n.kind !== 'pub') return;
     const w = stage.clientWidth, taken = topics.concat(methods).filter((q) => visible(q) && n.near.has(q)).map((q) => {
       const x = +q.label.getAttribute('x'), y = +q.label.getAttribute('y'), half = (q.textWidth || 0) / 2 + 3;
-      return [x - half, y - 13, x + half, y + 4];
+      return [x - half, y - 13, x + half, y + 4 + q.drop];
     });
     [n, ...n.near].filter((q) => q.kind !== 'person').forEach((q) => taken.push([q.sx - q.r, q.sy - q.r, q.sx + q.r, q.sy + q.r]));
     [...n.near].filter((q) => q.kind === 'person' && visible(q)).forEach((q) => {
@@ -239,8 +255,7 @@
     nodes.forEach((n) => {
       n.sx = n.x * view.k * view.t + view.x; n.sy = n.y * view.k * view.s + view.y;
       n.el.setAttribute('transform', `translate(${n.sx.toFixed(1)} ${n.sy.toFixed(1)})`);
-      n.label.setAttribute('x', n.sx.toFixed(1));
-      n.label.setAttribute('y', (n.sy - n.r - 6).toFixed(1));
+      moveLabel(n, n.sx, n.sy - n.r - 6);
     });
     placeLabels();
     placePeople();

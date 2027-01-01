@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Research on knowledge graphs, graph neural networks and expert systems, mainly for plant disease diagnosis and crop yield forecasting in Indonesia." />
+    <meta name="description" content="Research on knowledge graphs, GraphRAG, link prediction and expert systems, mainly for plant disease diagnosis in Indonesia." />
     <meta name="author" content="Muhammad Ariful Furqon" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="theme-color" content="#0f6e6e" />
@@ -21,7 +21,7 @@
     <meta property="og:site_name" content="Muhammad Ariful Furqon" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content="Knowledge Graphs for Agriculture and Plant Disease Diagnosis — Muhammad Ariful Furqon" />
-    <meta property="og:description" content="Research on knowledge graphs, graph neural networks and expert systems, mainly for plant disease diagnosis and crop yield forecasting in Indonesia." />
+    <meta property="og:description" content="Research on knowledge graphs, GraphRAG, link prediction and expert systems, mainly for plant disease diagnosis in Indonesia." />
     <meta property="og:url" content="https://ariful-furqon.github.io/en/research/knowledge-graph/" />
     <meta property="og:image" content="https://ariful-furqon.github.io/img/og/knowledge-graph-en.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -29,7 +29,7 @@
     <meta property="og:image:alt" content="Preview card for the page Knowledge Graphs and Knowledge Representation, Muhammad Ariful Furqon" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Knowledge Graphs for Agriculture and Plant Disease Diagnosis — Muhammad Ariful Furqon" />
-    <meta name="twitter:description" content="Research on knowledge graphs, graph neural networks and expert systems, mainly for plant disease diagnosis and crop yield forecasting in Indonesia." />
+    <meta name="twitter:description" content="Research on knowledge graphs, GraphRAG, link prediction and expert systems, mainly for plant disease diagnosis in Indonesia." />
     <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og/knowledge-graph-en.jpg" />
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/source-sans-3-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/source-serif-4-latin.woff2" crossorigin />
@@ -53,7 +53,7 @@
             "@id": "https://ariful-furqon.github.io/en/research/knowledge-graph/#webpage",
             "url": "https://ariful-furqon.github.io/en/research/knowledge-graph/",
             "name": "Knowledge Graphs and Knowledge Representation",
-            "description": "Research on knowledge graphs, graph neural networks and expert systems, mainly for plant disease diagnosis and crop yield forecasting in Indonesia.",
+            "description": "Research on knowledge graphs, GraphRAG, link prediction and expert systems, mainly for plant disease diagnosis in Indonesia.",
             "inLanguage": "en",
             "isPartOf": {
               "@id": "https://ariful-furqon.github.io/#website"
@@ -122,21 +122,9 @@
               },
               {
                 "@type": "ScholarlyArticle",
-                "name": "A Graph Neural Network Framework for Vascular Streak Dieback Recognition",
-                "url": "https://doi.org/10.11591/ijeecs.v42.i1.pp194-204",
-                "datePublished": "2026"
-              },
-              {
-                "@type": "ScholarlyArticle",
                 "name": "Rice Deep Knowledge Graph-Based Expert System: An Intelligent Solution for Identifying Rice Pests and Diseases",
                 "url": "https://doi.org/10.55043/jaast.v10i1.332",
                 "datePublished": "2026"
-              },
-              {
-                "@type": "ScholarlyArticle",
-                "name": "Indonesia Rice Yields Forecasting Using Agri-Graph Neural Network",
-                "url": "https://doi.org/10.1109/ICoMMS66553.2025.11200184",
-                "datePublished": "2025"
               },
               {
                 "@type": "ScholarlyArticle",
@@ -321,8 +309,8 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
         <h2 id="stats-heading" class="visually-hidden">Key results</h2>
         <ul class="topic-stats">
           <li><strong>84%</strong><span>RiceDKG diagnostic accuracy (21 of 25 cases)</span></li>
-          <li><strong>95.2%</strong><span>validation accuracy for cocoa VSD recognition</span></li>
-          <li><strong>0.314</strong><span>Agri-GNN RMSE for rice-yield forecasting</span></li>
+          <li><strong>206</strong><span>entities in the VSD knowledge graph</span></li>
+          <li><strong>867</strong><span>articles in the bibliometric analysis</span></li>
           <li><strong>194</strong><span>multimodal methods reviewed in the survey</span></li>
         </ul>
       </section>
@@ -332,9 +320,9 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
           <p>The work on rice began with a knowledge graph of pests and diseases, which was later extended into an expert system called RiceDKG. It uses an LSTM to diagnose diseases from observed symptoms.</p>
         </section>
         <section class="topic-card" aria-labelledby="s2-heading">
-          <h2 id="s2-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><circle cx="19" cy="17" r="1.8"/><path d="M8.3 6.4l7.2.4M7.3 8.2l3.6 7.6M16.9 9.2l-3.8 6.6M14.5 18l2.7-.7"/></svg></span>Graph neural networks for agriculture</h2>
-          <p>For cocoa, I combined a CNN and a GNN to detect vascular streak dieback (VSD) in leaf images.</p>
-          <p>Agri-GNN is a graph-based model that forecasts annual rice yields in Indonesia and estimates the uncertainty of its predictions.</p>
+          <h2 id="s2-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><circle cx="19" cy="17" r="1.8"/><path d="M8.3 6.4l7.2.4M7.3 8.2l3.6 7.6M16.9 9.2l-3.8 6.6M14.5 18l2.7-.7"/></svg></span>GraphRAG for vascular streak dieback</h2>
+          <p>A knowledge graph of vascular streak dieback (VSD) was built from 34 sources and holds 206 entities and 338 claims. It supplies the answers for a question answering system based on GraphRAG.</p>
+          <p>The study tests whether predicted links can fill the gaps in the graph.</p>
         </section>
         <section class="topic-card" aria-labelledby="s3-heading">
           <h2 id="s3-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-3M12 16V9M17 16V6"/><path d="M5 10l5-4 4 3 6-5"/></svg></span>Link prediction on sparse graphs</h2>
@@ -370,39 +358,28 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
         <h2 id="results-heading">Results</h2>
         <div class="topic-grid">
           <section class="topic-card topic-chart" aria-labelledby="c1-heading">
-            <h3 id="c1-heading">RMSE for rice yield forecasting</h3>
-            <p class="topic-paper-meta">A lower RMSE indicates a better forecast.</p>
-            <table role="table" aria-labelledby="c1-heading">
-              <tr role="row"><th scope="row" role="rowheader">Agri-GNN</th><td role="cell"><span class="bar-row"><span class="bar" style="width:54.2%"></span><span class="bar-value">0.314</span></span></td></tr>
-              <tr role="row"><th scope="row" role="rowheader">Linear regression</th><td role="cell"><span class="bar-row"><span class="bar bar-other" style="width:86.0%"></span><span class="bar-value">0.498</span></span></td></tr>
-              <tr role="row"><th scope="row" role="rowheader">ARIMA</th><td role="cell"><span class="bar-row"><span class="bar bar-other" style="width:100.0%"></span><span class="bar-value">0.579</span></span></td></tr>
-            </table>
-            <p class="topic-paper-meta topic-source">Source: <a href="https://doi.org/10.1109/ICoMMS66553.2025.11200184" target="_blank" rel="noreferrer">Indonesia Rice Yields Forecasting Using Agri-Graph Neural Network</a></p>
-          </section>
-          <section class="topic-card topic-chart" aria-labelledby="c2-heading">
-            <h3 id="c2-heading">Number of model parameters</h3>
+            <h3 id="c1-heading">Number of model parameters</h3>
             <p class="topic-paper-meta">The two aggregators performed comparably.</p>
-            <table role="table" aria-labelledby="c2-heading">
+            <table role="table" aria-labelledby="c1-heading">
               <tr role="row"><th scope="row" role="rowheader">Sum aggregator</th><td role="cell"><span class="bar-row"><span class="bar" style="width:25.9%"></span><span class="bar-value">46,528</span></span></td></tr>
               <tr role="row"><th scope="row" role="rowheader">LSTM aggregator</th><td role="cell"><span class="bar-row"><span class="bar bar-other" style="width:100.0%"></span><span class="bar-value">179,648</span></span></td></tr>
             </table>
             <p class="topic-paper-meta topic-source">Source: <a href="https://doi.org/10.14710/jmasif.17.2.87838" target="_blank" rel="noreferrer">An Empirical Evaluation of MetaPath2Vec Initialization and GraphSAGE Aggregation for Link Prediction in Sparse Bipartite Knowledge Graphs</a></p>
           </section>
-          <section class="topic-card topic-chart" aria-labelledby="c3-heading">
-            <h3 id="c3-heading">Evaluation coverage of multimodal methods</h3>
+          <section class="topic-card topic-chart" aria-labelledby="c2-heading">
+            <h3 id="c2-heading">Evaluation coverage of multimodal methods</h3>
             <p class="topic-paper-meta">Number of methods reviewed in the survey.</p>
-            <table role="table" aria-labelledby="c3-heading">
+            <table role="table" aria-labelledby="c2-heading">
               <tr role="row"><th scope="row" role="rowheader">All methods synthesised</th><td role="cell"><span class="bar-row"><span class="bar" style="width:100.0%"></span><span class="bar-value">194</span></span></td></tr>
               <tr role="row"><th scope="row" role="rowheader">Report computational cost</th><td role="cell"><span class="bar-row"><span class="bar bar-other" style="width:36.1%"></span><span class="bar-value">70</span></span></td></tr>
               <tr role="row"><th scope="row" role="rowheader">Test degraded modalities</th><td role="cell"><span class="bar-row"><span class="bar bar-other" style="width:20.6%"></span><span class="bar-value">40</span></span></td></tr>
             </table>
             <p class="topic-paper-meta topic-source">Source: <a href="https://doi.org/10.2139/ssrn.7782600" target="_blank" rel="noreferrer">Multimodal Knowledge Representation in Knowledge Graphs: Methods, Challenges, and Future Directions</a></p>
           </section>
-          <section class="topic-card topic-notes" aria-labelledby="notes-heading">
+          <section class="topic-card topic-notes is-wide" aria-labelledby="notes-heading">
             <h3 id="notes-heading">Notes</h3>
             <ul>
               <li>RiceDKG has only been tested on 25 cases and needs further evaluation on a larger dataset.</li>
-              <li>Precision and recall for VSD detection were balanced between the healthy and infected classes.</li>
               <li>The multimodal survey identifies five challenges: missing modalities, noise, modality imbalance, semantic inconsistency and scalability.</li>
             </ul>
           </section>
@@ -425,9 +402,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
           <li><a href="https://informal.jurnal.unej.ac.id/index.php/INFORMAL/article/view/285" target="_blank" rel="noreferrer">Predicted Links in Local GraphRAG: A Precision-Aware Evaluation on a Vascular Streak Dieback Knowledge Graph</a><span class="topic-paper-meta">INFORMAL: Informatics Journal, 2026</span><span class="topic-paper-meta">Application: agriculture</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 3</span></span></li>
           <li><a href="https://doi.org/10.2139/ssrn.7782600" target="_blank" rel="noreferrer">Multimodal Knowledge Representation in Knowledge Graphs: Methods, Challenges, and Future Directions</a><span class="topic-paper-meta">SSRN Preprint, 2026</span><span class="paper-acts"></span></li>
           <li><a href="https://doi.org/10.14710/jmasif.17.2.87838" target="_blank" rel="noreferrer">An Empirical Evaluation of MetaPath2Vec Initialization and GraphSAGE Aggregation for Link Prediction in Sparse Bipartite Knowledge Graphs</a><span class="topic-paper-meta">Jurnal Masyarakat Informatika, 2026</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 3</span></span></li>
-          <li><a href="https://doi.org/10.11591/ijeecs.v42.i1.pp194-204" target="_blank" rel="noreferrer">A Graph Neural Network Framework for Vascular Streak Dieback Recognition</a><span class="topic-paper-meta">Indonesian Journal of Electrical Engineering and Computer Science (IJEECS), 2026</span><span class="topic-paper-meta">Application: agriculture</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 1</span></span></li>
           <li><a href="https://doi.org/10.55043/jaast.v10i1.332" target="_blank" rel="noreferrer">Rice Deep Knowledge Graph-Based Expert System: An Intelligent Solution for Identifying Rice Pests and Diseases</a><span class="topic-paper-meta">Journal of Applied Agricultural Science and Technology, 2026</span><span class="topic-paper-meta">Application: agriculture</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 2</span></span></li>
-          <li><a href="https://doi.org/10.1109/ICoMMS66553.2025.11200184" target="_blank" rel="noreferrer">Indonesia Rice Yields Forecasting Using Agri-Graph Neural Network</a><span class="topic-paper-meta">9th International Conference on Man-Machine Systems, 2025</span><span class="topic-paper-meta">Application: agriculture</span><span class="paper-acts"><span class="idx-badge idx-scopus">Scopus</span></span></li>
           <li><a href="https://ijair.id/index.php/ijair/article/view/1022" target="_blank" rel="noreferrer">Knowledge Graph Construction for Rice Pests and Diseases</a><span class="topic-paper-meta">International Journal of Artificial Intelligence Research, 2023</span><span class="topic-paper-meta">Application: agriculture</span><span class="paper-acts"></span></li>
           <li><a href="https://doi.org/10.35143/jkt.v8i1.5373" target="_blank" rel="noreferrer">Knowledge Graph Modeling in Healthcare: A Bibliometric Analysis</a><span class="topic-paper-meta">Jurnal Komputer Terapan, 2022</span><span class="topic-paper-meta">Application: healthcare</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 4</span></span></li>
           <li><a href="https://doi.org/10.38027/iccaua2021139n7" target="_blank" rel="noreferrer">Graph Database Modelling on Malay Architecture IFC Data</a><span class="topic-paper-meta">4th International Conference of Contemporary Affairs in Architecture and Urbanism (ICCAUA-2021), 2021</span><span class="paper-acts"></span></li>
@@ -441,7 +416,6 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
           <li><span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.7"/><path d="M5 6v12c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7V6M5 12c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7"/></svg></span><h3><a href="https://github.com/Ariful-Furqon/Rice-Multimodal-Knowledge-Graph" target="_blank" rel="noreferrer">Rice MMKG</a></h3><p data-i18n="code_rice_mmkg">An OWL 2 ontology and knowledge graph of rice diseases, pests, symptoms and treatments, with image, sensor and text data.</p><div class="code-foot"><span class="code-kind" data-i18n="code_kind_data">Data</span><span>CC BY 4.0, MIT</span></div></li>
           <li><span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="3.5" width="7" height="4.5" rx="1"/><path d="M12 8v3M12 11l3.5 3L12 17l-3.5-3zM15.5 14H20v5.5M8.5 14H4v5.5"/></svg></span><h3><a href="https://github.com/Ariful-Furqon/RiceKG-Expert-System" target="_blank" rel="noreferrer">RiceKG</a></h3><p data-i18n="code_ricekg">An expert system for diagnosing rice diseases with an OWL 2 ontology and SWRL rules, including a web interface.</p><div class="code-foot"><span class="code-kind" data-i18n="code_kind_code">Code</span><span>MIT</span></div></li>
           <li><span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><circle cx="19" cy="17" r="1.8"/><path d="M8.3 6.4l7.2.4M7.3 8.2l3.6 7.6M16.9 9.2l-3.8 6.6M14.5 18l2.7-.7"/></svg></span><h3><a href="https://github.com/Ariful-Furqon/KG-GCN" target="_blank" rel="noreferrer">KG-GCN</a></h3><p data-i18n="code_kg_gcn">A graph convolutional network on a rice pest and disease knowledge graph that separates pests and diseases from their symptoms.</p><div class="code-foot"><span class="code-kind" data-i18n="code_kind_code">Code</span><span>MIT</span></div></li>
-          <li><span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z"/><path d="M5 19l8-8"/></svg></span><h3><a href="https://github.com/Ariful-Furqon/Cocoa-Vascular-Streak-Dieback-Classification" target="_blank" rel="noreferrer">Cocoa VSD</a></h3><p data-i18n="code_cocoa_vsd">Classification of vascular streak dieback (VSD) from 1,250 cocoa leaf images with GNN, CNN, ANN, SVM and random forest.</p><div class="code-foot"><span class="code-kind" data-i18n="code_kind_both">Data and code</span><span>CC BY 4.0, MIT</span><a href="https://doi.org/10.11591/ijeecs.v42.i1.pp194-204" target="_blank" rel="noreferrer" data-i18n="code_more_paper">Publication</a></div></li>
         </ul>
       </section>
       <section aria-labelledby="records-heading">
@@ -450,7 +424,6 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
           <div class="topic-card topic-records">
             <h3>Research Grants</h3>
             <ul class="grant-list">
-              <li><span class="item-title">Development of an Expert System Based on a Hybrid GNN-CNN Architecture for Early Detection of Vascular Streak Dieback (VSD) in Cocoa Plants</span><span class="year">2026</span></li>
               <li><span class="item-title">Graph Retrieval-Augmented Generation Question Answering System for Agricultural Big Data Management</span><span class="year">2026</span></li>
               <li><span class="item-title">The Application of Machine Learning with Graph-Based Models for Agricultural Data Classification</span><span class="year">2025</span></li>
               <li><span class="item-title">A Deep Knowledge Graph-Based Expert System for Diagnosing Rice Pests and Diseases</span><span class="year">2024</span></li>
@@ -463,7 +436,6 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
             <ul class="grant-list">
               <li><span class="item-title">VSD Knowledge Graph Prototype – GraphRAG on Neo4j Aura</span><span class="year">2026</span></li>
               <li><span class="item-title">Knowledge System Application for Sustainable Agriculture</span><span class="year">2026</span></li>
-              <li><span class="item-title">Rice Yield Prediction Model Using Agri-GNN in Indonesia</span><span class="year">2025</span></li>
               <li><span class="item-title">eXperTani 1.0</span><span class="year">2024</span></li>
               <li><span class="item-title">Deep Knowledge Graph of Rice Pests and Diseases</span><span class="year">2023</span></li>
               <li><span class="item-title">Knowledge Graph for Plant Pest and Disease Diagnosis</span><span class="year">2022</span></li>

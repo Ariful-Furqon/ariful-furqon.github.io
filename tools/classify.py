@@ -21,7 +21,7 @@ TOPICS_JSON = "data/topics.json"
 # The first rule that matches decides, so the narrow topics come before the broad ones.
 TOPIC_RULES = [
     ("games", r"\bgames?\b|permainan|gamification|gamifikasi"),
-    ("knowledge_graph", r"knowledge (graph|base|representation)|\bgraph|\bgraf\b|\bGNN|ontolog|semantic (web|bayesian)|web semantik"
+    ("knowledge_graph", r"knowledge (graph|base|representation)|\bgraph(?!s? (neural|convolution|attention))(?<!agri-graph)|\bgraf\b|ontolog|semantic (web|bayesian)|web semantik"
                         r"|link prediction"),
     ("nlp", r"sentimen|hoax|hoaks|fake news|\btexts?\b|\bteks\b|language (model|processing)|bahasa alami|\bNLP\b|\bLLMs?\b|\w*BERT\b"
             r"|bidirectional encoder|chatbot|virtual assistant|asisten virtual|question answering|named entity|summari[sz]ation|translation"),
@@ -41,6 +41,10 @@ METHOD_WORDS = {
     "ARIMA": r"\bS?ARIMA\b",
     "Sentiment analysis": r"sentiment analysis|analisis sentimen",
     "SVM": r"support vector machines?|\bSVM\b",
+    "Systematic literature review": r"systematic (literature )?review|(tinjauan|kajian|ulasan) literatur sistematis",
+    "Web crawling": r"(data|web) (crawling|scraping)|crawling data",
+    "GraphRAG": r"\bgraph ?rag\b|graph retrieval[- ]augmented",
+    "Support vector regression": r"support vector regression|\bSVR\b",
     "LSTM": r"long short[- ]term memory|\b(Bi-?)?LSTM\b",
 }
 

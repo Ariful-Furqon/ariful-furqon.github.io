@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Riset peramalan deret waktu untuk penjualan kopi dan obat, harga cabai dan minyak goreng, inflasi, wisata Kawah Ijen, dan kasus tuberkulosis." />
+    <meta name="description" content="Riset peramalan deret waktu untuk penjualan kopi dan obat, harga cabai dan minyak goreng, inflasi, hasil panen padi, wisata Kawah Ijen, dan kasus tuberkulosis." />
     <meta name="author" content="Muhammad Ariful Furqon" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="theme-color" content="#0f6e6e" />
@@ -21,7 +21,7 @@
     <meta property="og:site_name" content="Muhammad Ariful Furqon" />
     <meta property="og:locale" content="id_ID" />
     <meta property="og:title" content="Peramalan Deret Waktu: Harga Pangan, Penjualan, dan Inflasi — Muhammad Ariful Furqon" />
-    <meta property="og:description" content="Riset peramalan deret waktu untuk penjualan kopi dan obat, harga cabai dan minyak goreng, inflasi, wisata Kawah Ijen, dan kasus tuberkulosis." />
+    <meta property="og:description" content="Riset peramalan deret waktu untuk penjualan kopi dan obat, harga cabai dan minyak goreng, inflasi, hasil panen padi, wisata Kawah Ijen, dan kasus tuberkulosis." />
     <meta property="og:url" content="https://ariful-furqon.github.io/riset/peramalan/" />
     <meta property="og:image" content="https://ariful-furqon.github.io/img/og/forecasting-id.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -29,7 +29,7 @@
     <meta property="og:image:alt" content="Kartu pratinjau halaman Peramalan Deret Waktu, Muhammad Ariful Furqon" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Peramalan Deret Waktu: Harga Pangan, Penjualan, dan Inflasi — Muhammad Ariful Furqon" />
-    <meta name="twitter:description" content="Riset peramalan deret waktu untuk penjualan kopi dan obat, harga cabai dan minyak goreng, inflasi, wisata Kawah Ijen, dan kasus tuberkulosis." />
+    <meta name="twitter:description" content="Riset peramalan deret waktu untuk penjualan kopi dan obat, harga cabai dan minyak goreng, inflasi, hasil panen padi, wisata Kawah Ijen, dan kasus tuberkulosis." />
     <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og/forecasting-id.jpg" />
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/source-sans-3-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/source-serif-4-latin.woff2" crossorigin />
@@ -53,7 +53,7 @@
             "@id": "https://ariful-furqon.github.io/riset/peramalan/#webpage",
             "url": "https://ariful-furqon.github.io/riset/peramalan/",
             "name": "Peramalan Deret Waktu",
-            "description": "Riset peramalan deret waktu untuk penjualan kopi dan obat, harga cabai dan minyak goreng, inflasi, wisata Kawah Ijen, dan kasus tuberkulosis.",
+            "description": "Riset peramalan deret waktu untuk penjualan kopi dan obat, harga cabai dan minyak goreng, inflasi, hasil panen padi, wisata Kawah Ijen, dan kasus tuberkulosis.",
             "inLanguage": "id",
             "isPartOf": {
               "@id": "https://ariful-furqon.github.io/#website"
@@ -89,6 +89,11 @@
                 "@type": "Thing",
                 "name": "Autoregressive integrated moving average",
                 "sameAs": "https://www.wikidata.org/wiki/Q2566298"
+              },
+              {
+                "@type": "Thing",
+                "name": "Graph neural network",
+                "sameAs": "https://www.wikidata.org/wiki/Q107750691"
               }
             ],
             "mentions": [
@@ -97,6 +102,12 @@
                 "name": "Arabica Coffee Sales Forecasting Using ARIMA Neural Network (Case Study: KOTEM Bondowoso)",
                 "url": "https://doi.org/10.36805/5a61hr55",
                 "datePublished": "2026"
+              },
+              {
+                "@type": "ScholarlyArticle",
+                "name": "Indonesia Rice Yields Forecasting Using Agri-Graph Neural Network",
+                "url": "https://doi.org/10.1109/ICoMMS66553.2025.11200184",
+                "datePublished": "2025"
               },
               {
                 "@type": "ScholarlyArticle",
@@ -299,7 +310,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
         <h2 id="stats-heading" class="visually-hidden">Angka kunci</h2>
         <ul class="topic-stats">
           <li><strong>1,0%</strong><span>MAPE penjualan kopi dengan ARIMA-NN</span></li>
-          <li><strong>4,77%</strong><span>MAPE harga minyak goreng curah</span></li>
+          <li><strong>0,314</strong><span>RMSE peramalan hasil padi Agri-GNN</span></li>
           <li><strong>6,72%</strong><span>MAPE harga cabai rawit hijau</span></li>
           <li><strong>9%</strong><span>MAPE pengunjung Kawah Ijen (tanpa data 2020)</span></li>
         </ul>
@@ -315,11 +326,15 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
           <p>Metode fuzzy time series diterapkan pada tiga kasus, yaitu harga cabai rawit di Jawa Timur (model Lee), harga minyak goreng curah (model Chen), dan inflasi di Indonesia (model Cheng).</p>
         </section>
         <section class="topic-card" aria-labelledby="s3-heading">
-          <h2 id="s3-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.3"/><path d="M15.8 14.2c2.4-.3 4.3 1.2 4.7 4.3"/></svg></span>Kunjungan wisata Kawah Ijen</h2>
-          <p>Jumlah pengunjung Kawah Ijen diramalkan dengan metode Holt-Winters multiplicative. Data tahun 2020 sangat memengaruhi hasilnya, sehingga peramalan dilakukan dengan dan tanpa data tahun tersebut.</p>
+          <h2 id="s3-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z"/><path d="M5 19l8-8"/></svg></span>Hasil panen padi</h2>
+          <p>Agri-GNN adalah model berbasis graf untuk meramalkan hasil panen padi tahunan di Indonesia, lengkap dengan estimasi ketidakpastiannya.</p>
         </section>
         <section class="topic-card" aria-labelledby="s4-heading">
-          <h2 id="s4-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>Kasus tuberkulosis</h2>
+          <h2 id="s4-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.3"/><path d="M15.8 14.2c2.4-.3 4.3 1.2 4.7 4.3"/></svg></span>Kunjungan wisata Kawah Ijen</h2>
+          <p>Jumlah pengunjung Kawah Ijen diramalkan dengan metode Holt-Winters multiplicative. Data tahun 2020 sangat memengaruhi hasilnya, sehingga peramalan dilakukan dengan dan tanpa data tahun tersebut.</p>
+        </section>
+        <section class="topic-card" aria-labelledby="s5-heading">
+          <h2 id="s5-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>Kasus tuberkulosis</h2>
           <p>SARIMA, Holt-Winters aditif, dan Holt-Winters multiplicative dibandingkan untuk meramalkan jumlah kasus tuberkulosis. Holt-Winters multiplicative menghasilkan RMSE terkecil, yaitu 124,60.</p>
         </section>
       </div>
@@ -365,7 +380,17 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
             </table>
             <p class="topic-paper-meta topic-source">Sumber: <a href="https://doi.org/10.24176/simet.v14i2.9549" target="_blank" rel="noreferrer">Implementasi Metode Holt-Winters Multiplicative pada Sistem Peramalan Pengunjung Objek Wisata Kawah Ijen Kabupaten Bondowoso</a></p>
           </section>
-          <section class="topic-card topic-notes" aria-labelledby="notes-heading">
+          <section class="topic-card topic-chart" aria-labelledby="c3-heading">
+            <h3 id="c3-heading">RMSE peramalan hasil panen padi</h3>
+            <p class="topic-paper-meta">Nilai RMSE yang lebih kecil menunjukkan hasil peramalan yang lebih baik.</p>
+            <table role="table" aria-labelledby="c3-heading">
+              <tr role="row"><th scope="row" role="rowheader">Agri-GNN</th><td role="cell"><span class="bar-row"><span class="bar" style="width:54.2%"></span><span class="bar-value">0,314</span></span></td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Regresi linear</th><td role="cell"><span class="bar-row"><span class="bar bar-other" style="width:86.0%"></span><span class="bar-value">0,498</span></span></td></tr>
+              <tr role="row"><th scope="row" role="rowheader">ARIMA</th><td role="cell"><span class="bar-row"><span class="bar bar-other" style="width:100.0%"></span><span class="bar-value">0,579</span></span></td></tr>
+            </table>
+            <p class="topic-paper-meta topic-source">Sumber: <a href="https://doi.org/10.1109/ICoMMS66553.2025.11200184" target="_blank" rel="noreferrer">Indonesia Rice Yields Forecasting Using Agri-Graph Neural Network</a></p>
+          </section>
+          <section class="topic-card topic-notes is-wide" aria-labelledby="notes-heading">
             <h3 id="notes-heading">Catatan</h3>
             <ul>
               <li>Beberapa penelitian ini mengategorikan MAPE di bawah 10% sebagai sangat baik.</li>
@@ -388,6 +413,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
         <h2 id="papers-heading">Publikasi terkait</h2>
         <ol class="topic-papers topic-papers-card">
           <li><a href="https://doi.org/10.36805/5a61hr55" target="_blank" rel="noreferrer">Arabica Coffee Sales Forecasting Using ARIMA Neural Network (Case Study: KOTEM Bondowoso)</a><span class="topic-paper-meta">Buana Information Technology and Computer Sciences (BIT and CS), 2026</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 4</span></span></li>
+          <li><a href="https://doi.org/10.1109/ICoMMS66553.2025.11200184" target="_blank" rel="noreferrer">Indonesia Rice Yields Forecasting Using Agri-Graph Neural Network</a><span class="topic-paper-meta">9th International Conference on Man-Machine Systems, 2025</span><span class="topic-paper-meta">Penerapan: pertanian</span><span class="paper-acts"><span class="idx-badge idx-scopus">Scopus</span></span></li>
           <li><a href="https://doi.org/10.31284/p.snestik.2025.7066" target="_blank" rel="noreferrer">Prediksi Penjualan Kopi Bubuk Menggunakan Extreme Learning Machine (Studi Kasus: Kafe Tjap Daoen Bondowoso)</a><span class="topic-paper-meta">Seminar Nasional Teknik Elektro, Sistem Informasi, dan Teknik Informatika, 2025</span><span class="paper-acts"></span></li>
           <li><a href="https://doi.org/10.20944/PREPRINTS202501.1769.V1" target="_blank" rel="noreferrer">Forecasting the Average Bulk Cooking Oil Prices in Indonesia Using the Chen Fuzzy Time Series Method</a><span class="topic-paper-meta">Preprints, 2025</span><span class="paper-acts"></span></li>
           <li><a href="https://doi.org/10.34010/komputika.v13i2.12108" target="_blank" rel="noreferrer">Penerapan Metode Fuzzy Time Series Cheng Pada Peramalan Inflasi di Indonesia</a><span class="topic-paper-meta">Komputika: Jurnal Sistem Komputer, 2024</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 4</span></span></li>
@@ -403,6 +429,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
         <div class="topic-grid">
           <div class="topic-card topic-records">
             <ul class="grant-list">
+              <li><span class="item-title">Model Prediksi Hasil Panen Padi Menggunakan Agri-GNN di Indonesia</span><span class="year">2025</span></li>
               <li><span class="item-title">Sistem Prediksi Nilai Tukar Mata Uang Rupiah Berbasis Web Menggunakan Long Short Term Memory</span><span class="year">2025</span></li>
             </ul>
           </div>

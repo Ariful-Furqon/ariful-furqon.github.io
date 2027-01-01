@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Riset machine learning dan analisis data: klasifikasi kanker payudara, prediksi cacat perangkat lunak, faktor risiko stroke, hasil panen, dan data UMKM." />
+    <meta name="description" content="Riset machine learning dan analisis data: klasifikasi kanker payudara, deteksi penyakit kakao, prediksi cacat perangkat lunak, faktor risiko stroke, dan data UMKM." />
     <meta name="author" content="Muhammad Ariful Furqon" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="theme-color" content="#0f6e6e" />
@@ -21,7 +21,7 @@
     <meta property="og:site_name" content="Muhammad Ariful Furqon" />
     <meta property="og:locale" content="id_ID" />
     <meta property="og:title" content="Machine Learning: Klasifikasi Kanker Payudara dan Prediksi Cacat Perangkat Lunak — Muhammad Ariful Furqon" />
-    <meta property="og:description" content="Riset machine learning dan analisis data: klasifikasi kanker payudara, prediksi cacat perangkat lunak, faktor risiko stroke, hasil panen, dan data UMKM." />
+    <meta property="og:description" content="Riset machine learning dan analisis data: klasifikasi kanker payudara, deteksi penyakit kakao, prediksi cacat perangkat lunak, faktor risiko stroke, dan data UMKM." />
     <meta property="og:url" content="https://ariful-furqon.github.io/riset/machine-learning/" />
     <meta property="og:image" content="https://ariful-furqon.github.io/img/og/machine-learning-id.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -29,7 +29,7 @@
     <meta property="og:image:alt" content="Kartu pratinjau halaman Machine Learning dan Analisis Data, Muhammad Ariful Furqon" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Machine Learning: Klasifikasi Kanker Payudara dan Prediksi Cacat Perangkat Lunak — Muhammad Ariful Furqon" />
-    <meta name="twitter:description" content="Riset machine learning dan analisis data: klasifikasi kanker payudara, prediksi cacat perangkat lunak, faktor risiko stroke, hasil panen, dan data UMKM." />
+    <meta name="twitter:description" content="Riset machine learning dan analisis data: klasifikasi kanker payudara, deteksi penyakit kakao, prediksi cacat perangkat lunak, faktor risiko stroke, dan data UMKM." />
     <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og/machine-learning-id.jpg" />
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/source-sans-3-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/source-serif-4-latin.woff2" crossorigin />
@@ -53,7 +53,7 @@
             "@id": "https://ariful-furqon.github.io/riset/machine-learning/#webpage",
             "url": "https://ariful-furqon.github.io/riset/machine-learning/",
             "name": "Machine Learning dan Analisis Data",
-            "description": "Riset machine learning dan analisis data: klasifikasi kanker payudara, prediksi cacat perangkat lunak, faktor risiko stroke, hasil panen, dan data UMKM.",
+            "description": "Riset machine learning dan analisis data: klasifikasi kanker payudara, deteksi penyakit kakao, prediksi cacat perangkat lunak, faktor risiko stroke, dan data UMKM.",
             "inLanguage": "id",
             "isPartOf": {
               "@id": "https://ariful-furqon.github.io/#website"
@@ -89,6 +89,11 @@
                 "@type": "Thing",
                 "name": "Data visualization",
                 "sameAs": "https://www.wikidata.org/wiki/Q6504956"
+              },
+              {
+                "@type": "Thing",
+                "name": "Plant disease",
+                "sameAs": "https://www.wikidata.org/wiki/Q2662845"
               }
             ],
             "mentions": [
@@ -102,6 +107,12 @@
                 "@type": "ScholarlyArticle",
                 "name": "Perbandingan Seleksi Fitur Sequential, Chi-Square, dan Embedded Pada Klasifikasi Penyakit Kanker Payudara Menggunakan Algoritma Random Forest",
                 "url": "https://doi.org/10.31284/j.integer.2026.v11i1.7984",
+                "datePublished": "2026"
+              },
+              {
+                "@type": "ScholarlyArticle",
+                "name": "A Graph Neural Network Framework for Vascular Streak Dieback Recognition",
+                "url": "https://doi.org/10.11591/ijeecs.v42.i1.pp194-204",
                 "datePublished": "2026"
               },
               {
@@ -294,7 +305,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
         <ul class="topic-stats">
           <li><strong>97,37%</strong><span>akurasi klasifikasi kanker payudara</span></li>
           <li><strong>99%</strong><span>akurasi random forest pada dataset MC1</span></li>
-          <li><strong>4</strong><span>faktor yang berkaitan dengan stroke</span></li>
+          <li><strong>95,2%</strong><span>akurasi validasi deteksi VSD pada kakao</span></li>
           <li><strong>92%</strong><span>UMKM beromzet paling tinggi Rp25 juta</span></li>
         </ul>
       </section>
@@ -304,25 +315,29 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
           <p>Penelitian ini membandingkan tiga metode seleksi fitur pada dataset Wisconsin Breast Cancer. Hasil terbaik diperoleh dari kombinasi sequential feature selection dan random forest.</p>
         </section>
         <section class="topic-card" aria-labelledby="s2-heading">
-          <h2 id="s2-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/><rect x="10" y="10" width="4" height="4" rx=".8"/><path d="M9.5 6V3M14.5 6V3M9.5 21v-3M14.5 21v-3M6 9.5H3M6 14.5H3M21 9.5h-3M21 14.5h-3"/></svg></span>Prediksi cacat perangkat lunak</h2>
-          <p>Penelitian ini menggabungkan seleksi fitur Ant Colony Optimization (ACO) dengan Gradient Boosting pada tiga dataset NASA. Akurasi keempat algoritma yang diuji meningkat, dengan hasil tertinggi pada random forest.</p>
+          <h2 id="s2-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z"/><path d="M5 19l8-8"/></svg></span>Deteksi penyakit VSD pada kakao</h2>
+          <p>Pada tanaman kakao, saya menggabungkan CNN dan GNN untuk mendeteksi penyakit vascular streak dieback (VSD) dari citra daun.</p>
         </section>
         <section class="topic-card" aria-labelledby="s3-heading">
-          <h2 id="s3-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>Analisis data stroke dan COVID-19</h2>
-          <p>Analisis data eksploratori menunjukkan bahwa stroke berhubungan signifikan dengan usia, hipertensi, penyakit jantung, dan rata-rata kadar glukosa.</p>
+          <h2 id="s3-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/><rect x="10" y="10" width="4" height="4" rx=".8"/><path d="M9.5 6V3M14.5 6V3M9.5 21v-3M14.5 21v-3M6 9.5H3M6 14.5H3M21 9.5h-3M21 14.5h-3"/></svg></span>Prediksi cacat perangkat lunak</h2>
+          <p>Penelitian ini menggabungkan seleksi fitur Ant Colony Optimization (ACO) dengan Gradient Boosting pada tiga dataset NASA. Akurasi keempat algoritma yang diuji meningkat, dengan hasil tertinggi pada random forest.</p>
+        </section>
+        <section class="topic-card" aria-labelledby="s4-heading">
+          <h2 id="s4-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>Analisis data stroke dan COVID-19</h2>
+          <p>Analisis data eksploratif menunjukkan bahwa stroke berhubungan signifikan dengan usia, hipertensi, penyakit jantung, dan rata-rata kadar glukosa.</p>
           <p>Pada tahun 2020, saya menganalisis kesiapan Indonesia dalam menerapkan kebijakan new normal. Kenaikan kasus baru saat itu lebih cepat daripada hasil prediksi.</p>
           <p>Penelitian lain menganalisis 300 unggahan Instagram pemerintah provinsi untuk melihat keterbukaan informasi COVID-19.</p>
         </section>
-        <section class="topic-card" aria-labelledby="s4-heading">
-          <h2 id="s4-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z"/><path d="M5 19l8-8"/></svg></span>Prediksi hasil panen</h2>
+        <section class="topic-card" aria-labelledby="s5-heading">
+          <h2 id="s5-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z"/><path d="M5 19l8-8"/></svg></span>Prediksi hasil panen</h2>
           <p>Tinjauan literatur sistematis terhadap 20 studi ini membahas prediksi hasil panen dengan data penginderaan jauh. Metode yang paling banyak berkembang adalah deep learning dan model hibrida.</p>
         </section>
-        <section class="topic-card" aria-labelledby="s5-heading">
-          <h2 id="s5-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M6 9.5V19h12V9.5M3 19h18M10 19v-5h4v5"/></svg></span>Visualisasi data UMKM</h2>
+        <section class="topic-card" aria-labelledby="s6-heading">
+          <h2 id="s6-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M6 9.5V19h12V9.5M3 19h18M10 19v-5h4v5"/></svg></span>Visualisasi data UMKM</h2>
           <p>Data UMKM di Kabupaten Jember tahun 2020–2021 divisualisasikan dengan scatter plot untuk melihat hubungan aset dan omzet menurut kecamatan dan jenis usaha.</p>
         </section>
-        <section class="topic-card" aria-labelledby="s6-heading">
-          <h2 id="s6-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M8 9h8M8 12.5h5"/></svg></span>Segmentasi citra tanda tangan</h2>
+        <section class="topic-card" aria-labelledby="s7-heading">
+          <h2 id="s7-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M8 9h8M8 12.5h5"/></svg></span>Segmentasi citra tanda tangan</h2>
           <p>Penelitian ini menggunakan titik fitur SURF dan jaringan saraf tiruan untuk memisahkan tanda tangan dari bagian lain pada citra.</p>
         </section>
       </div>
@@ -355,6 +370,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
             <h3 id="notes-heading">Catatan</h3>
             <ul>
               <li>Model klasifikasi kanker payudara diuji pada dataset publik dan tidak ditujukan untuk diagnosis klinis.</li>
+              <li>Nilai presisi dan recall deteksi VSD seimbang antara kelas daun sehat dan daun terinfeksi.</li>
               <li>Hubungan antarfaktor pada analisis stroke tidak menunjukkan sebab akibat.</li>
               <li>Akurasi 99% pada prediksi cacat perangkat lunak diperoleh pada dataset MC1, satu dari tiga dataset yang diuji.</li>
             </ul>
@@ -365,7 +381,8 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
               <div><dt>Random forest</dt><dd>Metode yang menggabungkan banyak pohon keputusan dan menentukan hasil berdasarkan suara terbanyak.</dd></div>
               <div><dt>Seleksi fitur</dt><dd>Proses memilih atribut yang relevan untuk digunakan dalam model.</dd></div>
               <div><dt>Ant Colony Optimization (ACO)</dt><dd>Metode optimasi yang meniru cara semut mencari jalur terpendek. Di sini digunakan untuk memilih fitur.</dd></div>
-              <div><dt>Analisis data eksploratori</dt><dd>Tahap awal analisis untuk memahami pola dan hubungan dalam data, biasanya dengan statistik dan grafik.</dd></div>
+              <div><dt>Analisis data eksploratif</dt><dd>Tahap awal analisis untuk memahami pola dan hubungan dalam data, biasanya dengan statistik dan grafik.</dd></div>
+              <div><dt>Vascular streak dieback (VSD)</dt><dd>Penyakit pada tanaman kakao yang banyak ditemukan di Asia Tenggara. Gejala awalnya sering kali sulit dikenali.</dd></div>
             </dl>
           </section>
         </div>
@@ -375,6 +392,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
         <ol class="topic-papers topic-papers-card">
           <li><a href="https://doi.org/10.37595/mediainfo.v25i2.496" target="_blank" rel="noreferrer">Systematic Literature Review: Machine Learning and Deep Learning Approaches for Crop Yield Prediction Using Remote Sensing Data</a><span class="topic-paper-meta">Media Informatika, 2026</span><span class="topic-paper-meta">Penerapan: pertanian</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 4</span></span></li>
           <li><a href="https://doi.org/10.31284/j.integer.2026.v11i1.7984" target="_blank" rel="noreferrer">Perbandingan Seleksi Fitur Sequential, Chi-Square, dan Embedded Pada Klasifikasi Penyakit Kanker Payudara Menggunakan Algoritma Random Forest</a><span class="topic-paper-meta">INTEGER: Journal of Information Technology, 2026</span><span class="topic-paper-meta">Penerapan: kesehatan</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 4</span></span></li>
+          <li><a href="https://doi.org/10.11591/ijeecs.v42.i1.pp194-204" target="_blank" rel="noreferrer">A Graph Neural Network Framework for Vascular Streak Dieback Recognition</a><span class="topic-paper-meta">Indonesian Journal of Electrical Engineering and Computer Science (IJEECS), 2026</span><span class="topic-paper-meta">Penerapan: pertanian</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 1</span></span></li>
           <li><a href="https://www.semanticscholar.org/paper/046281c7c1b69107fbdb523f202bbc2561b529ed" target="_blank" rel="noreferrer">Segmentasi Citra Tanda Tangan Menggunakan Fitur Titik SURF dan Klasifikasi Jaringan Syaraf Tiruan</a><span class="topic-paper-meta">INFORMAL: Informatics Journal, 2024</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 3</span></span></li>
           <li><a href="https://doi.org/10.22219/kinetik.v9i4.2038" target="_blank" rel="noreferrer">Improving Software Defect Prediction Using a Combination of Ant Colony Optimization-based Feature Selection and Ensemble Technique</a><span class="topic-paper-meta">Kinetik: Game Technology, Information System, Computer Network, Computing, Electronics, and Control, 2024</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 2</span></span></li>
           <li><a href="https://doi.org/10.35143/jkt.v10i1.6307" target="_blank" rel="noreferrer">Critical Exploratory Data Analysis on Stroke Prediction Dataset</a><span class="topic-paper-meta">Jurnal Komputer Terapan, 2024</span><span class="topic-paper-meta">Penerapan: kesehatan</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 4</span></span></li>
@@ -383,11 +401,18 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
           <li><a href="https://doi.org/10.48550/arxiv.2011.07679" target="_blank" rel="noreferrer">Critical Data Analysis of COVID-19 Spreading in Indonesia to Measure the Readiness of New-Normal Policy</a><span class="topic-paper-meta">arXiv preprint, 2020</span><span class="topic-paper-meta">Penerapan: kesehatan</span><span class="paper-acts"></span></li>
         </ol>
       </section>
+      <section class="topic-code" aria-labelledby="code-heading">
+        <h2 id="code-heading">Data dan Kode</h2>
+        <ul class="home-topics code-list is-one">
+          <li><span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z"/><path d="M5 19l8-8"/></svg></span><h3><a href="https://github.com/Ariful-Furqon/Cocoa-Vascular-Streak-Dieback-Classification" target="_blank" rel="noreferrer">Cocoa VSD</a></h3><p data-i18n="code_cocoa_vsd">Klasifikasi penyakit vascular streak dieback (VSD) dari 1.250 gambar daun kakao dengan GNN, CNN, ANN, SVM, dan random forest.</p><div class="code-foot"><span class="code-kind" data-i18n="code_kind_both">Data dan kode</span><span>CC BY 4.0, MIT</span><a href="https://doi.org/10.11591/ijeecs.v42.i1.pp194-204" target="_blank" rel="noreferrer" data-i18n="code_more_paper">Publikasi</a></div></li>
+        </ul>
+      </section>
       <section aria-labelledby="records-heading">
         <h2 id="records-heading">Hibah Penelitian</h2>
         <div class="topic-grid">
           <div class="topic-card topic-records">
             <ul class="grant-list">
+              <li><span class="item-title">Pengembangan Sistem Pakar Berbasis Arsitektur Hybrid GNN-CNN untuk Deteksi Dini Penyakit Vascular Streak Dieback (VSD) pada Tanaman Kakao</span><span class="year">2026</span></li>
               <li><span class="item-title">Analisis Sinyal Electronic Nose untuk Klasifikasi Varietas Kopi dengan Campuran Pinang Berdasarkan Karakteristik Aroma</span><span class="year">2026</span></li>
               <li><span class="item-title">Segmentasi Citra Tanda Tangan Menggunakan Ekstraksi Fitur Algoritma SURF dan Klasifikasi Perceptron Dengan Feature Subset Selection Wrapper</span><span class="year">2022</span></li>
             </ul>

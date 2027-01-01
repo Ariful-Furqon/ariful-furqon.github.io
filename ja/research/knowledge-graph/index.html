@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="知識グラフ、グラフニューラルネットワーク、エキスパートシステムの研究。主な応用は、インドネシアにおける作物の病害診断と収穫量予測です。" />
+    <meta name="description" content="知識グラフ、GraphRAG、リンク予測、エキスパートシステムの研究。主な応用は、インドネシアにおける作物の病害診断です。" />
     <meta name="author" content="Muhammad Ariful Furqon" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="theme-color" content="#0f6e6e" />
@@ -21,7 +21,7 @@
     <meta property="og:site_name" content="Muhammad Ariful Furqon" />
     <meta property="og:locale" content="ja_JP" />
     <meta property="og:title" content="農業と植物病害診断のための知識グラフ — Muhammad Ariful Furqon" />
-    <meta property="og:description" content="知識グラフ、グラフニューラルネットワーク、エキスパートシステムの研究。主な応用は、インドネシアにおける作物の病害診断と収穫量予測です。" />
+    <meta property="og:description" content="知識グラフ、GraphRAG、リンク予測、エキスパートシステムの研究。主な応用は、インドネシアにおける作物の病害診断です。" />
     <meta property="og:url" content="https://ariful-furqon.github.io/ja/research/knowledge-graph/" />
     <meta property="og:image" content="https://ariful-furqon.github.io/img/og/knowledge-graph-ja.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -29,7 +29,7 @@
     <meta property="og:image:alt" content="「知識グラフと知識表現」のページのプレビュー画像（Muhammad Ariful Furqon）" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="農業と植物病害診断のための知識グラフ — Muhammad Ariful Furqon" />
-    <meta name="twitter:description" content="知識グラフ、グラフニューラルネットワーク、エキスパートシステムの研究。主な応用は、インドネシアにおける作物の病害診断と収穫量予測です。" />
+    <meta name="twitter:description" content="知識グラフ、GraphRAG、リンク予測、エキスパートシステムの研究。主な応用は、インドネシアにおける作物の病害診断です。" />
     <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og/knowledge-graph-ja.jpg" />
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/source-sans-3-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/source-serif-4-latin.woff2" crossorigin />
@@ -53,7 +53,7 @@
             "@id": "https://ariful-furqon.github.io/ja/research/knowledge-graph/#webpage",
             "url": "https://ariful-furqon.github.io/ja/research/knowledge-graph/",
             "name": "知識グラフと知識表現",
-            "description": "知識グラフ、グラフニューラルネットワーク、エキスパートシステムの研究。主な応用は、インドネシアにおける作物の病害診断と収穫量予測です。",
+            "description": "知識グラフ、GraphRAG、リンク予測、エキスパートシステムの研究。主な応用は、インドネシアにおける作物の病害診断です。",
             "inLanguage": "ja",
             "isPartOf": {
               "@id": "https://ariful-furqon.github.io/#website"
@@ -122,21 +122,9 @@
               },
               {
                 "@type": "ScholarlyArticle",
-                "name": "A Graph Neural Network Framework for Vascular Streak Dieback Recognition",
-                "url": "https://doi.org/10.11591/ijeecs.v42.i1.pp194-204",
-                "datePublished": "2026"
-              },
-              {
-                "@type": "ScholarlyArticle",
                 "name": "Rice Deep Knowledge Graph-Based Expert System: An Intelligent Solution for Identifying Rice Pests and Diseases",
                 "url": "https://doi.org/10.55043/jaast.v10i1.332",
                 "datePublished": "2026"
-              },
-              {
-                "@type": "ScholarlyArticle",
-                "name": "Indonesia Rice Yields Forecasting Using Agri-Graph Neural Network",
-                "url": "https://doi.org/10.1109/ICoMMS66553.2025.11200184",
-                "datePublished": "2025"
               },
               {
                 "@type": "ScholarlyArticle",
@@ -321,8 +309,8 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
         <h2 id="stats-heading" class="visually-hidden">主な成果</h2>
         <ul class="topic-stats">
           <li><strong>84%</strong><span>RiceDKGの診断正解率（25件中21件）</span></li>
-          <li><strong>95.2%</strong><span>カカオVSD識別の検証精度</span></li>
-          <li><strong>0.314</strong><span>Agri-GNNによるコメ収量予測のRMSE</span></li>
+          <li><strong>206</strong><span>VSD知識グラフのエンティティ数</span></li>
+          <li><strong>867</strong><span>計量書誌学的分析の対象論文</span></li>
           <li><strong>194</strong><span>サーベイで整理したマルチモーダル手法</span></li>
         </ul>
       </section>
@@ -332,9 +320,9 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
           <p>イネについては、まず病害虫の知識グラフを構築し、それをもとにエキスパートシステム「RiceDKG」を開発しました。LSTMを用いて、症状から病気を診断します。</p>
         </section>
         <section class="topic-card" aria-labelledby="s2-heading">
-          <h2 id="s2-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><circle cx="19" cy="17" r="1.8"/><path d="M8.3 6.4l7.2.4M7.3 8.2l3.6 7.6M16.9 9.2l-3.8 6.6M14.5 18l2.7-.7"/></svg></span>農業のためのGNN</h2>
-          <p>カカオについては、CNNとGNNを組み合わせ、葉の画像からVSD（vascular streak dieback）を検出する手法を提案しました。</p>
-          <p>Agri-GNNは、インドネシアの年間コメ収量を予測するグラフベースのモデルで、予測の不確実性も推定します。</p>
+          <h2 id="s2-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><circle cx="19" cy="17" r="1.8"/><path d="M8.3 6.4l7.2.4M7.3 8.2l3.6 7.6M16.9 9.2l-3.8 6.6M14.5 18l2.7-.7"/></svg></span>VSDを対象としたGraphRAG</h2>
+          <p>34の情報源から、VSD（vascular streak dieback）に関する知識グラフ（206エンティティ、338の主張）を構築し、GraphRAGによる質問応答の情報源としました。</p>
+          <p>予測されたリンクで知識グラフの不足部分を補えるかを検証しました。</p>
         </section>
         <section class="topic-card" aria-labelledby="s3-heading">
           <h2 id="s3-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-3M12 16V9M17 16V6"/><path d="M5 10l5-4 4 3 6-5"/></svg></span>疎なグラフにおけるリンク予測</h2>
@@ -348,7 +336,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
         <section class="topic-card" aria-labelledby="s5-heading">
           <h2 id="s5-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>医療分野への応用</h2>
           <p>修士論文（2019年）では、Semantic Bayesian Networkによるうっ血性心不全の予測に取り組みました。これに先立ち、心不全の意思決定支援に用いられるセマンティックウェブの手法について系統的文献レビューを行いました。</p>
-          <p>また、867件の論文を対象とした計量書誌分析により、医療分野における知識グラフ研究の動向を整理しました。</p>
+          <p>また、867件の論文を対象とした計量書誌学的分析により、医療分野における知識グラフ研究の動向を整理しました。</p>
         </section>
         <section class="topic-card" aria-labelledby="s6-heading">
           <h2 id="s6-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M6 9.5V19h12V9.5M3 19h18M10 19v-5h4v5"/></svg></span>マレー建築のグラフデータベース</h2>
@@ -370,39 +358,28 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
         <h2 id="results-heading">研究結果</h2>
         <div class="topic-grid">
           <section class="topic-card topic-chart" aria-labelledby="c1-heading">
-            <h3 id="c1-heading">コメ収量予測のRMSE</h3>
-            <p class="topic-paper-meta">値が小さいほど予測精度が高いことを示します。</p>
-            <table role="table" aria-labelledby="c1-heading">
-              <tr role="row"><th scope="row" role="rowheader">Agri-GNN</th><td role="cell"><span class="bar-row"><span class="bar" style="width:54.2%"></span><span class="bar-value">0.314</span></span></td></tr>
-              <tr role="row"><th scope="row" role="rowheader">線形回帰</th><td role="cell"><span class="bar-row"><span class="bar bar-other" style="width:86.0%"></span><span class="bar-value">0.498</span></span></td></tr>
-              <tr role="row"><th scope="row" role="rowheader">ARIMA</th><td role="cell"><span class="bar-row"><span class="bar bar-other" style="width:100.0%"></span><span class="bar-value">0.579</span></span></td></tr>
-            </table>
-            <p class="topic-paper-meta topic-source">出典： <a href="https://doi.org/10.1109/ICoMMS66553.2025.11200184" target="_blank" rel="noreferrer">Indonesia Rice Yields Forecasting Using Agri-Graph Neural Network</a></p>
-          </section>
-          <section class="topic-card topic-chart" aria-labelledby="c2-heading">
-            <h3 id="c2-heading">モデルのパラメータ数</h3>
+            <h3 id="c1-heading">モデルのパラメータ数</h3>
             <p class="topic-paper-meta">2つの集約関数の性能は同等でした。</p>
-            <table role="table" aria-labelledby="c2-heading">
+            <table role="table" aria-labelledby="c1-heading">
               <tr role="row"><th scope="row" role="rowheader">sum集約</th><td role="cell"><span class="bar-row"><span class="bar" style="width:25.9%"></span><span class="bar-value">46,528</span></span></td></tr>
               <tr role="row"><th scope="row" role="rowheader">LSTM集約</th><td role="cell"><span class="bar-row"><span class="bar bar-other" style="width:100.0%"></span><span class="bar-value">179,648</span></span></td></tr>
             </table>
             <p class="topic-paper-meta topic-source">出典： <a href="https://doi.org/10.14710/jmasif.17.2.87838" target="_blank" rel="noreferrer">An Empirical Evaluation of MetaPath2Vec Initialization and GraphSAGE Aggregation for Link Prediction in Sparse Bipartite Knowledge Graphs</a></p>
           </section>
-          <section class="topic-card topic-chart" aria-labelledby="c3-heading">
-            <h3 id="c3-heading">マルチモーダル手法の評価状況</h3>
+          <section class="topic-card topic-chart" aria-labelledby="c2-heading">
+            <h3 id="c2-heading">マルチモーダル手法の評価状況</h3>
             <p class="topic-paper-meta">サーベイの対象とした手法の数。</p>
-            <table role="table" aria-labelledby="c3-heading">
+            <table role="table" aria-labelledby="c2-heading">
               <tr role="row"><th scope="row" role="rowheader">対象とした全手法</th><td role="cell"><span class="bar-row"><span class="bar" style="width:100.0%"></span><span class="bar-value">194</span></span></td></tr>
               <tr role="row"><th scope="row" role="rowheader">計算コストを報告</th><td role="cell"><span class="bar-row"><span class="bar bar-other" style="width:36.1%"></span><span class="bar-value">70</span></span></td></tr>
               <tr role="row"><th scope="row" role="rowheader">劣化したモダリティで検証</th><td role="cell"><span class="bar-row"><span class="bar bar-other" style="width:20.6%"></span><span class="bar-value">40</span></span></td></tr>
             </table>
             <p class="topic-paper-meta topic-source">出典： <a href="https://doi.org/10.2139/ssrn.7782600" target="_blank" rel="noreferrer">Multimodal Knowledge Representation in Knowledge Graphs: Methods, Challenges, and Future Directions</a></p>
           </section>
-          <section class="topic-card topic-notes" aria-labelledby="notes-heading">
+          <section class="topic-card topic-notes is-wide" aria-labelledby="notes-heading">
             <h3 id="notes-heading">補足</h3>
             <ul>
               <li>RiceDKGの評価は25件にとどまっており、より多くのデータによる検証が必要です。</li>
-              <li>VSD検出の適合率と再現率は、健康な葉と感染した葉で同程度でした。</li>
               <li>マルチモーダルのサーベイでは、モダリティの欠損、ノイズ、モダリティの不均衡、意味の不整合、スケーラビリティの5つを課題として挙げました。</li>
             </ul>
           </section>
@@ -425,9 +402,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
           <li><a href="https://informal.jurnal.unej.ac.id/index.php/INFORMAL/article/view/285" target="_blank" rel="noreferrer">Predicted Links in Local GraphRAG: A Precision-Aware Evaluation on a Vascular Streak Dieback Knowledge Graph</a><span class="topic-paper-meta">INFORMAL: Informatics Journal, 2026</span><span class="topic-paper-meta">応用分野：農業</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 3</span></span></li>
           <li><a href="https://doi.org/10.2139/ssrn.7782600" target="_blank" rel="noreferrer">Multimodal Knowledge Representation in Knowledge Graphs: Methods, Challenges, and Future Directions</a><span class="topic-paper-meta">SSRN Preprint, 2026</span><span class="paper-acts"></span></li>
           <li><a href="https://doi.org/10.14710/jmasif.17.2.87838" target="_blank" rel="noreferrer">An Empirical Evaluation of MetaPath2Vec Initialization and GraphSAGE Aggregation for Link Prediction in Sparse Bipartite Knowledge Graphs</a><span class="topic-paper-meta">Jurnal Masyarakat Informatika, 2026</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 3</span></span></li>
-          <li><a href="https://doi.org/10.11591/ijeecs.v42.i1.pp194-204" target="_blank" rel="noreferrer">A Graph Neural Network Framework for Vascular Streak Dieback Recognition</a><span class="topic-paper-meta">Indonesian Journal of Electrical Engineering and Computer Science (IJEECS), 2026</span><span class="topic-paper-meta">応用分野：農業</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 1</span></span></li>
           <li><a href="https://doi.org/10.55043/jaast.v10i1.332" target="_blank" rel="noreferrer">Rice Deep Knowledge Graph-Based Expert System: An Intelligent Solution for Identifying Rice Pests and Diseases</a><span class="topic-paper-meta">Journal of Applied Agricultural Science and Technology, 2026</span><span class="topic-paper-meta">応用分野：農業</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 2</span></span></li>
-          <li><a href="https://doi.org/10.1109/ICoMMS66553.2025.11200184" target="_blank" rel="noreferrer">Indonesia Rice Yields Forecasting Using Agri-Graph Neural Network</a><span class="topic-paper-meta">9th International Conference on Man-Machine Systems, 2025</span><span class="topic-paper-meta">応用分野：農業</span><span class="paper-acts"><span class="idx-badge idx-scopus">Scopus</span></span></li>
           <li><a href="https://ijair.id/index.php/ijair/article/view/1022" target="_blank" rel="noreferrer">Knowledge Graph Construction for Rice Pests and Diseases</a><span class="topic-paper-meta">International Journal of Artificial Intelligence Research, 2023</span><span class="topic-paper-meta">応用分野：農業</span><span class="paper-acts"></span></li>
           <li><a href="https://doi.org/10.35143/jkt.v8i1.5373" target="_blank" rel="noreferrer">Knowledge Graph Modeling in Healthcare: A Bibliometric Analysis</a><span class="topic-paper-meta">Jurnal Komputer Terapan, 2022</span><span class="topic-paper-meta">応用分野：医療・健康</span><span class="paper-acts"><span class="idx-badge idx-sinta">SINTA 4</span></span></li>
           <li><a href="https://doi.org/10.38027/iccaua2021139n7" target="_blank" rel="noreferrer">Graph Database Modelling on Malay Architecture IFC Data</a><span class="topic-paper-meta">4th International Conference of Contemporary Affairs in Architecture and Urbanism (ICCAUA-2021), 2021</span><span class="paper-acts"></span></li>
@@ -441,7 +416,6 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
           <li><span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.7"/><path d="M5 6v12c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7V6M5 12c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7"/></svg></span><h3><a href="https://github.com/Ariful-Furqon/Rice-Multimodal-Knowledge-Graph" target="_blank" rel="noreferrer">Rice MMKG</a></h3><p data-i18n="code_rice_mmkg">イネの病気・害虫・症状・防除を扱うOWL 2オントロジーと知識グラフ。画像、センサー、テキストのデータを含みます。</p><div class="code-foot"><span class="code-kind" data-i18n="code_kind_data">データ</span><span>CC BY 4.0, MIT</span></div></li>
           <li><span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="3.5" width="7" height="4.5" rx="1"/><path d="M12 8v3M12 11l3.5 3L12 17l-3.5-3zM15.5 14H20v5.5M8.5 14H4v5.5"/></svg></span><h3><a href="https://github.com/Ariful-Furqon/RiceKG-Expert-System" target="_blank" rel="noreferrer">RiceKG</a></h3><p data-i18n="code_ricekg">OWL 2オントロジーとSWRLルールでイネの病気を診断するエキスパートシステム。Web画面も含みます。</p><div class="code-foot"><span class="code-kind" data-i18n="code_kind_code">コード</span><span>MIT</span></div></li>
           <li><span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><circle cx="19" cy="17" r="1.8"/><path d="M8.3 6.4l7.2.4M7.3 8.2l3.6 7.6M16.9 9.2l-3.8 6.6M14.5 18l2.7-.7"/></svg></span><h3><a href="https://github.com/Ariful-Furqon/KG-GCN" target="_blank" rel="noreferrer">KG-GCN</a></h3><p data-i18n="code_kg_gcn">イネの病害虫の知識グラフにグラフ畳み込みネットワークを適用し、病害虫と症状を分類します。</p><div class="code-foot"><span class="code-kind" data-i18n="code_kind_code">コード</span><span>MIT</span></div></li>
-          <li><span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z"/><path d="M5 19l8-8"/></svg></span><h3><a href="https://github.com/Ariful-Furqon/Cocoa-Vascular-Streak-Dieback-Classification" target="_blank" rel="noreferrer">Cocoa VSD</a></h3><p data-i18n="code_cocoa_vsd">カカオの葉の画像1,250枚からVSD（vascular streak dieback）を分類。GNN、CNN、ANN、SVM、ランダムフォレストを使用。</p><div class="code-foot"><span class="code-kind" data-i18n="code_kind_both">データとコード</span><span>CC BY 4.0, MIT</span><a href="https://doi.org/10.11591/ijeecs.v42.i1.pp194-204" target="_blank" rel="noreferrer" data-i18n="code_more_paper">論文</a></div></li>
         </ul>
       </section>
       <section aria-labelledby="records-heading">
@@ -450,7 +424,6 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
           <div class="topic-card topic-records">
             <h3>研究助成</h3>
             <ul class="grant-list">
-              <li><span class="item-title">カカオのVascular Streak Dieback（VSD）早期検出のための、ハイブリッドGNN-CNNアーキテクチャに基づくエキスパートシステムの開発</span><span class="year">2026</span></li>
               <li><span class="item-title">農業ビッグデータ管理のためのグラフ検索拡張生成（Graph RAG）質問応答システム</span><span class="year">2026</span></li>
               <li><span class="item-title">グラフベースモデルを用いた機械学習の農業データ分類への応用</span><span class="year">2025</span></li>
               <li><span class="item-title">ディープ知識グラフに基づくイネ病害虫診断エキスパートシステム</span><span class="year">2024</span></li>
@@ -463,7 +436,6 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
             <ul class="grant-list">
               <li><span class="item-title">VSD知識グラフのプロトタイプ – Neo4j Aura上のGraphRAG</span><span class="year">2026</span></li>
               <li><span class="item-title">持続可能な農業のための知識システムアプリケーション</span><span class="year">2026</span></li>
-              <li><span class="item-title">Agri-GNNを用いたインドネシアにおけるイネ収量予測モデル</span><span class="year">2025</span></li>
               <li><span class="item-title">eXperTani 1.0</span><span class="year">2024</span></li>
               <li><span class="item-title">イネ病害虫のディープ知識グラフ</span><span class="year">2023</span></li>
               <li><span class="item-title">植物病害虫診断のための知識グラフ</span><span class="year">2022</span></li>
