@@ -1,6 +1,6 @@
 """Write QuickStatements (v1) commands that add the owner's DOI papers to Wikidata.
 
-    python tools/wikidata_qs.py wikidata-papers.txt
+    python tools/wikidata_qs.py local/wikidata-papers.txt
 
 Paste the file into https://quickstatements.toolforge.org (New batch, Import V1).
 Each paper gets: title, type (article / conference paper / preprint), DOI,

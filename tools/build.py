@@ -307,8 +307,8 @@ TOPIC_PAGE = """<!doctype html>
     <meta name="theme-color" content="#0f6e6e" />
     <title>{meta_title}</title>
     <link rel="icon" type="image/svg+xml" href="{favicon}" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png" />
-    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/img/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/img/icons/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="canonical" href="{url}" />
 {hreflang}

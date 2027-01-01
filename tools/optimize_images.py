@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Shrink the profile-link logos in img/ to the size they are actually shown at.
+"""Shrink the profile-link logos in img/logos/ to the size they are actually shown at.
 
 The badges render at 36x36 CSS px (object-fit: contain), so 72px on the long
 edge is enough even on a 2x display. Source logos are often 10-50x larger than
@@ -7,14 +7,11 @@ that, which is most of the page's weight.
 
 Run after adding a new badge image:
 
-    python tools/optimize-images.py            # report only
-    python tools/optimize-images.py --write    # actually rewrite the files
+    python tools/optimize_images.py            # report only
+    python tools/optimize_images.py --write    # actually rewrite the files
 
 Files already at or below the target are left untouched, so re-running is safe
 and does not re-compress anything.
-
-The avatar (img/avatar.webp + img/avatar.jpg) and the full-size
-img/Photograph.jpeg used as the og:image are not handled here; see README.
 """
 
 import argparse
@@ -27,11 +24,8 @@ except ImportError:
     sys.exit("build: Pillow is required (pip install pillow)")
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-IMG = os.path.join(ROOT, "img")
+IMG = os.path.join(ROOT, "img", "logos")
 BADGE_MAX = 72
-# Not badges: the avatar sources, the social-preview image and the app icons.
-SKIP = {"Photograph.jpeg", "avatar.jpg", "avatar.webp",
-        "apple-touch-icon.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png"}
 
 
 def save_png(im, path):
@@ -58,7 +52,7 @@ def main():
     saved = 0
     for name in sorted(os.listdir(IMG)):
         path = os.path.join(IMG, name)
-        if name in SKIP or name.lower().endswith(".svg") or not os.path.isfile(path):
+        if name.lower().endswith(".svg") or not os.path.isfile(path):
             continue
         try:
             im = Image.open(path)

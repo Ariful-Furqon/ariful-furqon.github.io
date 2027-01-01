@@ -14,12 +14,19 @@ A static site on GitHub Pages: plain HTML, CSS and JavaScript, with a few Python
 | `data/i18n.json` | Text of the home page in three languages | Yes |
 | `data/topics.json` | Text of the research topic pages and the publication graph | Yes |
 | `data/code.json` | Repositories under "Data and Code" | Yes |
+| `data/portfolio.json` | Products on the portfolio page | Yes |
+| `data/pubs-ignore.txt` | Titles the weekly update must never add | Yes |
 | `data/` (other files) | BibTeX, citation counts and indexing labels | Updated by `tools/` |
 | `assets/` | Stylesheet, scripts and fonts | Yes |
-| `img/` | Portrait, icons and logos; `img/og/` holds the link previews | `img/og/` is generated |
-| `en/`, `ja/`, `riset/`, `sitemap.xml` | Translated pages and research pages | No, generated |
+| `img/` | Portrait and product pictures; `icons/` for the app icons, `logos/` for the profile links | Yes |
+| `img/og/` | Link previews | No, generated |
+| `riset/`, `graf-publikasi/`, `portofolio/` | Research topics, publication graph and portfolio in Indonesian | No, generated |
+| `en/`, `ja/`, `sitemap.xml` | All pages in English and Japanese | No, generated |
 | `cv/` | CV as PDF in three languages | No, generated |
 | `tools/` | Python scripts that build and update the site | Yes |
+| `local/` | Downloads and one-off output, not in the repository | |
+
+The folders with pages are the public addresses of the site, so they keep their names. Old addresses (such as `riset/kesehatan/`) lead to the new ones; they are listed under `moved` in `data/topics.json`.
 
 `404.html`, `robots.txt`, `favicon.ico`, `site.webmanifest` and the two verification files (`google….html` for Search Console, `<32 characters>.txt` for IndexNow) have to stay in the top folder.
 

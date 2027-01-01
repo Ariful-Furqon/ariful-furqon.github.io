@@ -11,7 +11,7 @@ New publications go to the top of their year group (a new group is made for a
 new year); the JSON-LD ItemList and the "show all N publications" counts
 follow. New IP records go to the top of their year in the Kekayaan Intelektual
 list. Titles that are near-duplicates of what is already
-on the page are skipped, and so is any title listed in tools/pubs-ignore.txt
+on the page are skipped, and so is any title listed in data/pubs-ignore.txt
 (one title per line, # for comments). Use that file for false positives you
 rejected in a PR, or they come back. Each new publication also gets its topic
 and methods in data/topics.json, guessed from the title (tools/classify.py).
@@ -169,7 +169,7 @@ def is_known(title, known):
 
 
 def ignored_titles():
-    path = os.path.join(ROOT, "tools", "pubs-ignore.txt")
+    path = os.path.join(ROOT, "data", "pubs-ignore.txt")
     if not os.path.exists(path):
         return set()
     with io.open(path, encoding="utf-8") as fh:
