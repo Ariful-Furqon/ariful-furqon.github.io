@@ -459,11 +459,11 @@ PRODUCT = """      <article class="topic-card work">
           <p class="work-kind"><span class="code-kind">{kind}</span></p>
           <h2><a href="{page}" target="_blank" rel="noreferrer">{title}</a></h2>
           <p>{text}</p>
-          <ul>
-{points}
-          </ul>
           <p class="work-acts"><a class="is-first" href="{page}" target="_blank" rel="noreferrer" aria-label="{open}: {title}">{open}</a>{source}</p>
         </div>
+        <ul class="work-points">
+{points}
+        </ul>
       </article>"""
 
 
@@ -473,12 +473,12 @@ GRAPH_MAIN = """      <div class="page-head">
       </div>
       <section aria-labelledby="stats-heading">
         <h2 id="stats-heading" class="visually-hidden">{stats_h}</h2>
-        <ul class="topic-stats">
+        <ul class="head-stats">
 {stats}
         </ul>
       </section>
       <section class="pub-graph" id="pub-graph" aria-labelledby="graph-heading">
-        <h2 id="graph-heading">{graph_h}</h2>
+        <h2 id="graph-heading" class="visually-hidden">{graph_h}</h2>
         <noscript><p>{noscript}</p></noscript>
         <div class="graph-body">
           <div class="graph-tools">
@@ -929,7 +929,7 @@ def build_portfolio(page, lang, base, langs, home_html, orcid, index):
         products.append(PRODUCT.format(
             page=esc(item["page"]), image=item["image"], width=item["width"], height=item["height"],
             kind=esc(words["kind"]), title=esc(words["title"]), text=esc(words["text"]), open=esc(words["open"]), source=source,
-            points="\n".join("            <li>%s</li>" % esc(x) for x in words["points"])))
+            points="\n".join("          <li>%s</li>" % esc(x) for x in words["points"])))
         works.append({"@type": item["type"], "name": words["title"], "url": item["page"], "description": words["text"],
                       "image": base + item["image"], "inLanguage": item["languages"], "isAccessibleForFree": True, "author": author})
     jsonld = {"@context": "https://schema.org", "@graph": [

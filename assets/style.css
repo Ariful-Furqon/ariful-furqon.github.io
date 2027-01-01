@@ -370,20 +370,30 @@ li:last-child { margin-bottom: 0; }
 .code-foot a { position: relative; z-index: 1; margin-left: auto; padding: 3px 0; font-weight: 600; }
 
 /* A product on the portfolio page: a picture beside its text. */
-.topic-card.work { display: grid; grid-template-columns: 1.15fr 1fr; gap: 0; margin: 0 0 28px; padding: 0; overflow: hidden; }
-.work-shot { display: block; border: none; background: #f5b82e; }
-.work-shot img { display: block; width: 100%; height: 100%; object-fit: contain; } /* on the picture's own yellow */
-.work-text { align-self: center; padding: 26px 30px; }
-.work-text h2 { margin: 0 0 8px; font-size: 1.4rem; }
+.topic-card.work { display: grid; grid-template-columns: 1.4fr 1fr; gap: 0; margin: 0 0 28px; padding: 0; overflow: hidden; }
+.work-shot { display: block; border: none; background: #f5b82e; } /* the picture's own yellow */
+.work-shot img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.work-text { align-self: center; padding: 24px 32px; }
+.topic-card .work-text h2 { margin: 0 0 10px; font-size: 1.7rem; }
 .work-text .work-kind { margin: 0 0 10px; font-size: .84rem; }
-.work-text p { margin: 0 0 14px; }
-.work-text li { position: relative; margin: 0 0 6px; padding-left: 20px; }
-.work-text li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
-.work-text .work-acts { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 0; }
+.work-text p { margin: 0; }
+.work-text .work-acts { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 0; }
 .work-acts a { padding: 8px 20px; border: 1px solid var(--accent); border-radius: 999px; font-weight: 600; color: var(--link); }
 .work-acts a.is-first { background: var(--accent); color: var(--on-accent); }
 .work-acts a:hover { border-color: var(--link-hover); }
-@media (max-width: 760px) { .topic-card.work { grid-template-columns: 1fr; } .work-text { padding: 20px; } }
+.work-points {
+  grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 24px;
+  padding: 22px 28px; border-top: 1px solid var(--line);
+}
+.work-points li { margin: 0; padding-left: 14px; border-left: 3px solid var(--accent-soft); font-size: .94rem; line-height: 1.5; }
+@media (max-width: 860px) {
+  .topic-card.work { grid-template-columns: minmax(0, 1fr); }
+  .work-points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .work-text { padding: 20px; }
+  .work-points { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 18px 20px; }
+}
 
 /* Topic cards: the title is the link, stretched over its whole card. */
 .home-topics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
@@ -967,17 +977,27 @@ footer a { color: var(--muted); }
    and the link to them under "Research Interests". */
 .topic-link { margin: 14px 0 0; font-weight: 600; }
 .topic-back { margin: 0 0 14px; font-size: .9rem; }
-/* Plain title of the research index, publication graph and portfolio pages, like a section title on the home page. */
-.page-head { margin: 0 0 26px; }
-.page-head h1 { position: relative; margin: 0; padding-left: 18px; font-size: clamp(1.6rem, 3vw, 2rem); line-height: 1.25; color: var(--ink); }
-@media screen {
-  .page-head h1::before {
-    content: ""; position: absolute; left: 0; top: .16em; bottom: .16em; width: 5px; border-radius: 5px;
-    background: linear-gradient(var(--accent), var(--hero-to));
-  }
-  :root[data-theme="dark"] .page-head h1::before { background: linear-gradient(var(--accent), #2a7f8f); }
+/* The top of the research index, publication graph and portfolio pages: title on the left,
+   introduction on the right, closed by a line. */
+.page-head {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 8px 40px; align-items: start;
+  margin: 8px 0 28px; padding: 0 0 24px; border-bottom: 1px solid var(--line);
 }
-.page-head p { margin: 10px 0 0; max-width: 76ch; color: var(--muted); line-height: 1.65; }
+.page-head h1 { margin: 0; font-size: clamp(1.9rem, 4vw, 2.7rem); line-height: 1.15; color: var(--ink); overflow-wrap: anywhere; }
+.page-head p { margin: 0; padding-top: 8px; max-width: none; color: var(--muted); line-height: 1.65; }
+/* The graph's figures: one quiet row under that line. */
+.page-head:has(+ section .head-stats) { margin-bottom: 0; }
+section:has(> .head-stats) { margin-bottom: 24px; }
+.head-stats { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 6px 24px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.head-stats li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; margin: 0; color: var(--muted); font-size: .92rem; }
+.head-stats strong { font-family: "Source Serif 4", "Serif Stand-in", Georgia, serif; font-size: 1.45rem; line-height: 1.3; color: var(--accent); font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) {
+  .page-head { grid-template-columns: minmax(0, 1fr); margin-bottom: 22px; padding-bottom: 20px; }
+  .page-head p { padding-top: 0; }
+  .head-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; }
+  .head-stats li { display: block; }
+  .head-stats strong { display: block; }
+}
 .topic-hero { justify-content: space-between; }
 .topic-hero-text { min-width: 0; overflow-wrap: anywhere; }
 /* Without JavaScript (then no theme is set either) these buttons would do nothing. */
@@ -1042,6 +1062,15 @@ html:not([data-theme]) :is(#theme-toggle, #pub-toggle) { display: none; }
 .topic-index .topic-card.is-main { grid-column: 1 / -1; border-color: var(--accent); }
 .topic-index .is-main h2 { font-size: 1.5rem; }
 .topic-index .is-main > p { max-width: 70ch; }
+/* On wide screens its key figures stand beside the text. */
+@media screen and (min-width: 861px) {
+  .topic-index .topic-card.is-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr auto; column-gap: 40px; }
+  .topic-index .is-main > * { grid-column: 1; }
+  .topic-index .is-main > .topic-focus { justify-self: start; }
+  .topic-index .is-main > .topic-figures { grid-column: 2; grid-row: 1 / 5; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: center; gap: 24px; margin: 0 0 20px; }
+  .topic-index .is-main > .topic-more { grid-row: 4; align-self: end; }
+  .topic-index .is-main > .topic-details { grid-column: 1 / -1; grid-row: 5; }
+}
 .topic-index .is-main > .topic-focus {
   align-self: flex-start; margin: 0 0 14px; padding: 3px 12px; border-radius: 999px; background: var(--accent); color: var(--on-accent);
   font-size: .82rem; font-weight: 700; line-height: 1.6;
