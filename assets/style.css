@@ -967,6 +967,17 @@ footer a { color: var(--muted); }
    and the link to them under "Research Interests". */
 .topic-link { margin: 14px 0 0; font-weight: 600; }
 .topic-back { margin: 0 0 14px; font-size: .9rem; }
+/* Plain title of the research index, publication graph and portfolio pages, like a section title on the home page. */
+.page-head { margin: 0 0 26px; }
+.page-head h1 { position: relative; margin: 0; padding-left: 18px; font-size: clamp(1.6rem, 3vw, 2rem); line-height: 1.25; color: var(--ink); }
+@media screen {
+  .page-head h1::before {
+    content: ""; position: absolute; left: 0; top: .16em; bottom: .16em; width: 5px; border-radius: 5px;
+    background: linear-gradient(var(--accent), var(--hero-to));
+  }
+  :root[data-theme="dark"] .page-head h1::before { background: linear-gradient(var(--accent), #2a7f8f); }
+}
+.page-head p { margin: 10px 0 0; max-width: 76ch; color: var(--muted); line-height: 1.65; }
 .topic-hero { justify-content: space-between; }
 .topic-hero-text { min-width: 0; overflow-wrap: anywhere; }
 /* Without JavaScript (then no theme is set either) these buttons would do nothing. */

@@ -429,13 +429,10 @@ TOPIC_MAIN = """      <p class="topic-back"><a href="{back_href}">{back}</a></p>
         </ul>
       </section>"""
 
-TOPIC_INDEX_MAIN = """      <header class="topic-hero">
-        <div class="topic-hero-text">
-          <h1>{title}</h1>
-          <p class="topic-lead">{lead}</p>
-        </div>
-{illustration}
-      </header>
+TOPIC_INDEX_MAIN = """      <div class="page-head">
+        <h1>{title}</h1>
+        <p>{lead}</p>
+      </div>
       <div class="topic-grid topic-index">
 {themes}
       </div>
@@ -449,13 +446,10 @@ TOPIC_INDEX_MAIN = """      <header class="topic-hero">
       </div>"""
 
 
-PORTFOLIO_MAIN = """      <header class="topic-hero">
-        <div class="topic-hero-text">
-          <h1>{title}</h1>
-          <p class="topic-lead">{lead}</p>
-        </div>
-{illustration}
-      </header>
+PORTFOLIO_MAIN = """      <div class="page-head">
+        <h1>{title}</h1>
+        <p>{lead}</p>
+      </div>
 {products}"""
 
 
@@ -473,13 +467,10 @@ PRODUCT = """      <article class="topic-card work">
       </article>"""
 
 
-GRAPH_MAIN = """      <header class="topic-hero">
-        <div class="topic-hero-text">
-          <h1>{title}</h1>
-          <p class="topic-lead">{lead}</p>
-        </div>
-{illustration}
-      </header>
+GRAPH_MAIN = """      <div class="page-head">
+        <h1>{title}</h1>
+        <p>{lead}</p>
+      </div>
       <section aria-labelledby="stats-heading">
         <h2 id="stats-heading" class="visually-hidden">{stats_h}</h2>
         <ul class="topic-stats">
@@ -919,7 +910,7 @@ def build_topic_index(index, topics, lang, base, langs, home_html, pubs, orcid, 
     ]}
     main = TOPIC_INDEX_MAIN.format(
         title=esc(t["title"]), lead=esc(t["lead"]),
-        illustration=topic_art("index"), themes="\n".join(themes),
+        themes="\n".join(themes),
         graph_href="/" + graph["paths"][lang], graph_link=esc(graph[lang]["home_link"]),
         graph_title=esc(graph[lang]["title"]), graph_text=esc(graph[lang]["banner"]), graph_art=GRAPH_BANNER_ART)
     return topic_page("index", t, index["paths"], lang, base, langs, home_html, main, jsonld, index)
@@ -950,7 +941,7 @@ def build_portfolio(page, lang, base, langs, home_html, orcid, index):
             {"@type": "ListItem", "position": 1, "name": "Muhammad Ariful Furqon", "item": base + langs[lang]["path"]},
             {"@type": "ListItem", "position": 2, "name": t["title"], "item": url}]},
     ]}
-    main = PORTFOLIO_MAIN.format(title=esc(t["title"]), lead=esc(t["lead"]), illustration=topic_art("portfolio"),
+    main = PORTFOLIO_MAIN.format(title=esc(t["title"]), lead=esc(t["lead"]),
                                  products="\n".join(products))
     return topic_page("portfolio", t, page["paths"], lang, base, langs, home_html, main, jsonld, index)
 
@@ -1108,7 +1099,7 @@ def build_graph(graph, index, topics, lang, base, langs, home_html, pubs, orcid)
         kind_options="".join('<option value="%s">%s</option>' % ("" if k == "all" else k, esc(name))
                              for k, name in t["kinds"].items() if k == "all" or k in kinds_used),
         from_options=options(span, min(years)), to_options=options(reversed(span), max(years)),
-        illustration=topic_art("graph"), stats=stats, legend=legend, groups="\n".join(groups),
+        stats=stats, legend=legend, groups="\n".join(groups),
         data=json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"),
         version=hashlib.md5(read("assets/graph.js").encode("utf-8")).hexdigest()[:8],
         **{k: esc(t[k]) for k in ("title", "lead", "stats_h", "graph_h", "noscript", "search", "show_people", "show_methods",
