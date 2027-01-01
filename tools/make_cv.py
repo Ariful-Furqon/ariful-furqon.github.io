@@ -2,7 +2,7 @@
 """Make the downloadable CVs, cv/Muhammad-Ariful-Furqon-CV-<lang>.pdf.
 
 Everything comes from the generated home pages (index.html, en/, ja/) plus
-data/bibtex.json (authors, volume, pages, DOI) and data/courses.json (teaching history), so
+data/bibtex.json (authors, volume, pages, DOI), so
 there is no separate CV text to maintain. Run it after tools/build.py:
 
     python tools/make_cv.py            # remake the PDFs whose content changed
@@ -87,8 +87,7 @@ ol li {{ position: relative; padding: 0 0 1.2mm 8.5mm; break-inside: avoid; orph
 ol li > .n {{ position: absolute; left: 0; width: 6.5mm; text-align: right; color: #5b6670; }}
 .doi {{ color: #1c5f8a; overflow-wrap: anywhere; }}
 .courses {{ list-style: none; columns: 2; column-gap: 8mm; margin-top: 1.5mm; }}
-.courses li {{ display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; padding: .9mm 0; border-bottom: .4pt solid #dfe6e8; break-inside: avoid; }}
-.courses li span:last-child {{ color: #5b6670; font-size: 8.6pt; white-space: nowrap; font-variant-numeric: tabular-nums; }}
+.courses li {{ padding: .45mm 0; break-inside: avoid; }}
 .muted {{ color: #5b6670; }}
 </style>
 </head>
@@ -189,12 +188,10 @@ def cv_html(lang, cfg, pubs, bibs):
     affil = "\n".join("<p>%s</p>" % esc(words[a] + words[b])
                       for a, b in (("role_unej", "org_unej"), ("role_jaist", "org_jaist")))
     interests = [text for key, text in words.items() if re.fullmatch(r"ri_\d+", key)]  # only the CV shows these
-    # "2021/22–2022/23" is printed as "2021–2023", like the other years in the CV, so each course keeps to one line.
-    def span(years):
-        return ", ".join("%s–20%s" % (x[:4], x[-2:]) for x in years.split(", "))
-    courses = [(words[c["name"]], span(c["years"])) for c in json.loads(read("data/courses.json"))["courses"]]
-    on_page = [text_of(x) for x in re.findall(r'<li data-i18n="course_\d+">(.*?)</li>', section("teaching"))]
     sep = "、" if lang == "ja" else ", "
+    # The latest academic year, as on the home page, with its link to the whole history.
+    courses = re.findall(r'<li data-i18n="course_\d+">(.*?)</li>', section("teaching"))
+    history = re.search(r'<a href="([^"]+)"[^>]*data-i18n="course_all"', section("teaching")).group(1)
     year, month = DATE_MODIFIED.search(read("index.html")).group(2)[:7].split("-")
     updated = cv["updated"].format(month=cv["months"].split()[int(month) - 1], year=year)
 
@@ -206,9 +203,10 @@ def cv_html(lang, cfg, pubs, bibs):
         block(words["h_publications"], "\n".join(lists)),
         block(words["h_grants"], awards("grants")),
         block(words["h_patents"], awards("patents")),
-        block(words["h_teaching"], 
-              '<p class="muted">%s</p>\n<ul class="courses">\n%s\n</ul>' % (esc(words["course_note"]), "\n".join(
-                  "<li><span>%s</span> <span>%s</span></li>" % (esc(a), esc(b)) for a, b in courses))),
+        block(words["h_teaching"],
+              '<p class="muted">%s <a class="doi" href="%s">%s</a></p>\n<ul class="courses">\n%s\n</ul>' % (
+                  esc(words["course_now"]), history, esc(words["course_all"]),
+                  "\n".join("<li>%s</li>" % x for x in courses))),
     ])
     # Nothing may go missing quietly when the markup of the home page changes.
     for key, tag in (("education", 'class="yr"'), ("positions", 'class="yr"'),
@@ -216,8 +214,8 @@ def cv_html(lang, cfg, pubs, bibs):
         made = (timeline if "yr" in tag else awards)(key).count("<dt>")
         if made != section(key).count(tag):
             sys.exit("make_cv: %s has %d entries on the page but %d in the CV" % (key, section(key).count(tag), made))
-    if not interests or not on_page or set(on_page) - {name for name, _ in courses}:
-        sys.exit("make_cv: no research interests, or a course on the page is missing from data/courses.json")
+    if not interests or not courses:
+        sys.exit("make_cv: no research interests or no courses found")
 
     return PAGE.format(
         lang=lang, root="{root}", title=esc(cv["title"]), sections=sections, affil=affil,
