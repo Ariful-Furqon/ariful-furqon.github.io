@@ -148,6 +148,14 @@
   const labelWidth = (n) => Math.max(...(n.rows || [n.label]).map((row) => row.getComputedTextLength()));
   let selected = null, hovered = null;
   let small = 1; // smaller marks on a narrow screen
+  // On a large full screen the whole picture is drawn larger, marks and names too. The code works
+  // in the units of the picture: wide() by high(), and at() for the place of the pointer.
+  let big = 1;
+  const wide = () => stage.clientWidth / big, high = () => stage.clientHeight / big;
+  function at(e) {
+    const box = svg.getBoundingClientRect();
+    return { x: (e.clientX - box.left) / big, y: (e.clientY - box.top) / big };
+  }
   function size() {
     nodes.forEach((n) => {
       n.r = radius(n) * small * Math.max(1, Math.min(1.5, zoom ** 0.35)); // a little larger when zoomed in
@@ -168,7 +176,9 @@
   const live = (n) => [...n.near].filter((q) => q.kind === 'pub' && q.show);
   function fit() {
     showTip(null);
-    const w = stage.clientWidth, h = stage.clientHeight;
+    big = isFull() ? Math.max(1, Math.min(2.2, stage.clientWidth / 900, stage.clientHeight / 680)) : 1;
+    const w = wide(), h = high();
+    if (big > 1) svg.setAttribute('viewBox', `0 0 ${w} ${h}`); else svg.removeAttribute('viewBox');
     const on = nodes.filter(visible);
     zoom = 1; cooling = 0;
     if (!on.length) { draw(); return; }
@@ -192,7 +202,10 @@
     const kx = (w - 2 * px) / Math.max(x1 - x0, 260), ky = (h - 2 * py - foot) / Math.max(y1 - y0, 200);
     view.k = Math.min(kx, ky);
     view.s = Math.max(1, Math.min(w >= 560 ? 1.5 : isFull() ? 2.6 : 2, ky / view.k));
-    view.t = Math.max(1, Math.min(2.4, kx / view.k));
+    // In full screen the picture keeps its shape: a tall window widens it only a little, a low one
+    // more, as the points would be crowded there.
+    const most = isFull() ? view.s * Math.max(1.35, Math.min(2, 1215 / stage.clientHeight)) : 2.4;
+    view.t = Math.max(1, Math.min(most, kx / view.k));
     small = h < 340 ? 0.6 : w < 560 ? 0.75 : 1;
     topics.concat(methods).forEach((n) => { n.textWidth = 0; });
     size();
@@ -205,7 +218,7 @@
   // name of a topic or a method would cover out from under it. Done once for each size of the frame.
   let settled = {};
   function tidy() {
-    const on = nodes.filter(visible), named = topics.concat(methods).filter(visible), w = stage.clientWidth, h = stage.clientHeight;
+    const on = nodes.filter(visible), named = topics.concat(methods).filter(visible), w = wide(), h = high();
     const reach = (n) => n.r + (n.kind === 'topic' ? 10 * small : n.kind === 'person' ? 0 : 2);
     const weight = { topic: 0.04, method: 0.6, pub: 0.8, person: 1 };
     on.forEach((n) => { n.sx = n.x * view.k * view.t + view.x; n.sy = n.y * view.k * view.s + view.y; });
@@ -247,7 +260,7 @@
     const named = topics.concat(methods).filter(visible);
     const circle = (n) => [n.sx - n.r, n.sy - n.r, n.sx + n.r, n.sy + n.r];
     const rings = named.map(circle), dots = pubs.filter(visible).map(circle);
-    const w = stage.clientWidth, h = stage.clientHeight;
+    const w = wide(), h = high();
     const meets = (r, q) => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1];
     const over = (r, list) => list.filter((q) => meets(r, q)).length;
     const options = named.map((n) => {
@@ -291,7 +304,7 @@
   function placePeople() {
     const n = hovered || selected;
     if (!n || n.kind !== 'pub') return;
-    const w = stage.clientWidth, taken = topics.concat(methods).filter((q) => visible(q) && n.near.has(q)).map((q) => {
+    const w = wide(), taken = topics.concat(methods).filter((q) => visible(q) && n.near.has(q)).map((q) => {
       const x = +q.label.getAttribute('x'), y = +q.label.getAttribute('y'), half = (q.textWidth || 0) / 2 + 3;
       return [x - half, y - 13, x + half, y + 4 + q.drop];
     });
@@ -330,7 +343,7 @@
     showTip(null);
     const next = Math.max(0.6, Math.min(8, zoom * f));
     f = next / zoom; zoom = next;
-    if (cx == null) { cx = stage.clientWidth / 2; cy = stage.clientHeight / 2; }
+    if (cx == null) { cx = wide() / 2; cy = high() / 2; }
     view.x = cx - (cx - view.x) * f; view.y = cy - (cy - view.y) * f; view.k *= f;
     size();
     if (soon) redraw(); else draw();
@@ -500,10 +513,10 @@
   // Bring a point that is out of view, or behind the full-screen details, into the free part.
   function reveal(n) {
     if (n.sx == null) return;
-    const w = stage.clientWidth, h = stage.clientHeight;
+    const w = wide(), h = high();
     // In full screen the details may cover the lower part (upright phone) or the right side.
-    const lies = isFull() && getComputedStyle(panel).position === 'absolute', aside = panel.offsetWidth < w;
-    const low = lies && !aside ? h - panel.offsetHeight : h, far = lies && aside ? w - panel.offsetWidth : w;
+    const lies = isFull() && getComputedStyle(panel).position === 'absolute', aside = panel.offsetWidth / big < w;
+    const low = lies && !aside ? h - panel.offsetHeight / big : h, far = lies && aside ? w - panel.offsetWidth / big : w;
     const x = n.sx < 20 || n.sx > far - 20 ? far / 2 - n.sx : 0;
     const y = n.sy < 20 || n.sy > low - 30 ? low / 2 - n.sy : 0;
     if (x || y) { view.x += x; view.y += y; draw(); }
@@ -571,9 +584,9 @@
     html('strong', n.name, tip);
     html('span', meta(n), tip);
     const w = stage.clientWidth;
-    tip.style.left = Math.max(8, Math.min(w - tip.offsetWidth - 8, n.sx - tip.offsetWidth / 2)) + 'px';
-    const above = n.sy - n.r - tip.offsetHeight - 12;
-    tip.style.top = (above > 4 ? above : n.sy + n.r + 12) + 'px';
+    tip.style.left = Math.max(8, Math.min(w - tip.offsetWidth - 8, n.sx * big - tip.offsetWidth / 2)) + 'px';
+    const above = (n.sy - n.r) * big - tip.offsetHeight - 12;
+    tip.style.top = (above > 4 ? above : (n.sy + n.r) * big + 12) + 'px';
   }
   // Each legend entry explains its kind of point: on hover, keyboard focus or a tap.
   const keys = [...root.querySelectorAll('.graph-legend button')];
@@ -604,8 +617,8 @@
   const nodeAt = (e) => { const g = e.target.closest && e.target.closest('.gn'); return g ? g.__node : null; };
   // A fingertip is wide: take the closest point within reach.
   function nodeNear(e) {
-    const box = svg.getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top;
-    let found = null, least = 22;
+    const { x, y } = at(e);
+    let found = null, least = 22 / big;
     nodes.forEach((n) => {
       if (!visible(n)) return;
       const d = Math.hypot(n.sx - x, n.sy - y) - n.r;
@@ -636,19 +649,19 @@
       if (down.node && down.type === 'mouse') { dragged = down.node; cooling = 40; requestAnimationFrame(settle); }
     }
     if (dragged) {
-      const box = svg.getBoundingClientRect();
-      dragged.x = (e.clientX - box.left - view.x) / (view.k * view.t);
-      dragged.y = (e.clientY - box.top - view.y) / (view.k * view.s);
-    } else { view.x = down.vx + dx; view.y = down.vy + dy; redraw(); }
+      const p = at(e);
+      dragged.x = (p.x - view.x) / (view.k * view.t);
+      dragged.y = (p.y - view.y) / (view.k * view.s);
+    } else { view.x = down.vx + dx / big; view.y = down.vy + dy / big; redraw(); }
   });
   const release = (e) => {
     if (down && !down.moved && e.type === 'pointerup') {
       hover(null);
-      const box = svg.getBoundingClientRect(), now = Date.now();
+      const now = Date.now();
       if (down.type !== 'mouse' && tapped && now - tapped.at < 320 && Math.hypot(tapped.x - down.x, tapped.y - down.y) < 40) {
         // A second tap in the same place zooms in there, or back out when already close.
         tapped = null;
-        if (zoom > 5) fit(); else zoomBy(2, down.x - box.left, down.y - box.top);
+        if (zoom > 5) fit(); else { const p = at({ clientX: down.x, clientY: down.y }); zoomBy(2, p.x, p.y); }
       } else {
         tapped = { at: now, x: down.x, y: down.y };
         select(down.node);
@@ -664,9 +677,9 @@
   svg.addEventListener('pointerleave', () => { if (!down) hover(null); });
   // Two fingers: spread to zoom, move to pan. One finger scrolls the page until zoomed in.
   const twoFingers = (e) => {
-    const [a, b] = e.touches, box = svg.getBoundingClientRect();
+    const [a, b] = e.touches;
     return { d: Math.max(20, Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY)),
-      x: (a.clientX + b.clientX) / 2 - box.left, y: (a.clientY + b.clientY) / 2 - box.top };
+      ...at({ clientX: (a.clientX + b.clientX) / 2, clientY: (a.clientY + b.clientY) / 2 }) };
   };
   svg.addEventListener('touchstart', (e) => {
     if (e.touches.length !== 2) return;
@@ -691,9 +704,9 @@
   svg.addEventListener('wheel', (e) => {
     if (!e.ctrlKey && !e.metaKey) return;
     e.preventDefault();
-    const box = svg.getBoundingClientRect();
+    const p = at(e);
     hover(null);
-    zoomBy(Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) * 0.008), e.clientX - box.left, e.clientY - box.top);
+    zoomBy(Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) * 0.008), p.x, p.y);
   }, { passive: false });
 
   // ---- controls
