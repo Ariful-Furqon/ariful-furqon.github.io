@@ -12,9 +12,7 @@ there is no separate CV text to maintain. Run it after tools/build.py:
 Printing needs Chrome or Edge; set CHROME to its path if it is not found. The
 Japanese CV also needs a Japanese font (on Ubuntu: fonts-noto-cjk).
 cv/source.json keeps a hash of what each PDF was made from; --check compares it,
-which needs no browser. The citation numbers are left out of the hash: they move
-almost every week, and a new PDF each time would only bloat the repository. The
-month in the footer is in it, so the numbers are refreshed at least monthly.
+which needs no browser.
 """
 
 import argparse
@@ -174,10 +172,6 @@ def cv_html(lang, cfg, pubs, bibs):
                 n += 1
                 items.append(paper(n, *pub, bibs=bibs, cv=cv))
             lists.append("<h3>%s (%d)</h3>\n<ol>\n%s\n</ol>" % (esc(cv[kind]), len(items), "\n".join(items)))
-    h, i10, cites = re.search(r"h-index (\d+) · i10-index (\d+) · (\d+) <span", page).groups()
-    summary = '<p class="muted">%s</p>' % esc(cv["summary"].format(total=len(pubs), h=h, i10=i10, cites=cites))
-    if cv.get("note"):
-        summary += '\n<p class="muted">%s</p>' % esc(cv["note"])
 
     cards = {}
     for href, name, value in re.findall(r'class="profile-link-card"[^>]*? href="([^"]+)".*?<strong>(.*?)</strong>'
@@ -206,7 +200,7 @@ def cv_html(lang, cfg, pubs, bibs):
         block(words["h_research"], "<p>%s</p>" % esc(sep.join(interests))),
         block(words["h_education"], timeline("education")),
         block(words["h_positions"], timeline("positions")),
-        block(words["h_publications"], summary + "\n" + "\n".join(lists)),
+        block(words["h_publications"], "\n".join(lists)),
         block(words["h_grants"], awards("grants")),
         block(words["h_patents"], awards("patents")),
         block(words["h_teaching"], 
@@ -280,8 +274,7 @@ def main():
     new, stale = {}, []
     for lang, cfg in read_config()["languages"].items():
         source = cv_html(lang, cfg, pubs, bibs)
-        content = re.sub(r'<p class="muted">[^<]*h-index.*?</p>', "", source)
-        new[lang] = hashlib.sha256(content.encode("utf-8")).hexdigest()
+        new[lang] = hashlib.sha256(source.encode("utf-8")).hexdigest()
         if args.force or old.get(lang) != new[lang] or not os.path.exists(os.path.join(ROOT, PDF % lang)):
             stale.append((lang, source))
     if args.check:
