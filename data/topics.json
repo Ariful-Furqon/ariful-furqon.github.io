@@ -83,15 +83,18 @@
         "topic": "knowledge_graph",
         "id": {
           "h": "Knowledge Graph dan Representasi Pengetahuan",
-          "p": "Pembangunan knowledge graph, GraphRAG, link prediction, dan sistem pakar, terutama untuk diagnosis penyakit tanaman."
+          "p": "Membangun knowledge graph serta memanfaatkannya untuk GraphRAG, link prediction, dan sistem pakar. Penerapan utamanya adalah diagnosis hama dan penyakit tanaman, seperti padi dan kakao. Topik lainnya mencakup knowledge graph multimodal, prediksi gagal jantung, dan basis data graf untuk arsitektur Melayu.",
+          "og_lead": "Pembangunan knowledge graph, GraphRAG, link prediction, dan sistem pakar, terutama untuk diagnosis penyakit tanaman."
         },
         "en": {
           "h": "Knowledge Graphs and Knowledge Representation",
-          "p": "Knowledge graph construction, GraphRAG, link prediction and expert systems, mainly for plant disease diagnosis."
+          "p": "Building knowledge graphs and using them for GraphRAG, link prediction and expert systems. The main application is diagnosing pests and diseases in crops such as rice and cocoa. Other work covers multimodal knowledge graphs, heart failure prediction, and a graph database for Malay architecture.",
+          "og_lead": "Knowledge graph construction, GraphRAG, link prediction and expert systems, mainly for plant disease diagnosis."
         },
         "ja": {
           "h": "知識グラフと知識表現",
-          "p": "知識グラフの構築、GraphRAG、リンク予測、エキスパートシステム。主に作物の病害診断に応用しています。"
+          "p": "知識グラフを構築し、GraphRAG、リンク予測、エキスパートシステムに活用しています。主な応用は、イネやカカオなどの作物の病害虫診断です。このほか、マルチモーダル知識グラフ、心不全の予測、マレー建築のグラフデータベースにも取り組んでいます。",
+          "og_lead": "知識グラフの構築、GraphRAG、リンク予測、エキスパートシステム。主に作物の病害診断に応用しています。"
         }
       },
       {

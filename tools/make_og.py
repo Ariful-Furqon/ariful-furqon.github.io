@@ -85,7 +85,7 @@ def cards():
             t = topics[theme["topic"]][lang]
             stats = "".join("<div><b>%s</b>%s</div>" % (
                 esc(x["n"]), esc(x["label"]).replace("-", "\u2011").replace("Vocab. Me", "Vocab.\u00a0Me")) for x in t["stats"][:2])
-            card(theme["topic"], lang, theme[lang]["h"], theme[lang]["p"], '<div class="stats">%s</div>' % stats,
+            card(theme["topic"], lang, theme[lang]["h"], theme[lang].get("og_lead", theme[lang]["p"]), '<div class="stats">%s</div>' % stats,
                  topic_art(theme["topic"]))
     return out
 
