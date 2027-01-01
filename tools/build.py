@@ -378,16 +378,13 @@ TOPIC_PAGE = """<!doctype html>
 
 # What goes inside <main>: one topic, and the list of all topics.
 TOPIC_MAIN = """      <p class="topic-back"><a href="{back_href}">{back}</a></p>
-      <header class="topic-hero">
-        <div class="topic-hero-text">
-          <h1>{title}</h1>
-          <p class="topic-lead">{lead}</p>
-        </div>
-{illustration}
-      </header>
+      <div class="page-head">
+        <h1>{title}</h1>
+        <p>{lead}</p>
+      </div>
       <section aria-labelledby="stats-heading">
         <h2 id="stats-heading" class="visually-hidden">{stats_h}</h2>
-        <ul class="topic-stats">
+        <ul class="head-stats is-four">
 {stats}
         </ul>
       </section>
@@ -874,7 +871,7 @@ def build_topic(key, topics, lang, base, langs, home_html, pubs, orcid, index, g
         title=esc(t["title"]), lead=esc(t["lead"]), papers_h=esc(t["papers_h"]),
         sections="\n".join(sections), papers="\n".join(papers),
         code=topic_code(key, lang, cfg["dict"]), records=topic_records(topic, lang, cfg["dict"], index, home_html), cite_dialog=cite_dialog(home_html, cfg["dict"]),
-        stats=stats, stats_h=esc(t["stats_h"]), illustration=topic_art(key))
+        stats=stats, stats_h=esc(t["stats_h"]))
     return topic_page(key, t, topic["paths"], lang, base, langs, home_html, main, jsonld, index)
 
 
