@@ -407,7 +407,7 @@ li:last-child { margin-bottom: 0; }
    The counter runs across all years so every paper keeps a single number. */
 .pub-groups { counter-reset: item; }
 .pub-group {
-  display: grid; grid-template-columns: 64px 1fr; gap: 0 12px;
+  display: grid; grid-template-columns: 88px 1fr; gap: 0 12px;
   padding-top: 14px; border-top: 1px solid var(--line);
 }
 .pub-group:first-child { border-top: none; padding-top: 0; }
@@ -416,6 +416,10 @@ li:last-child { margin-bottom: 0; }
   margin: 0; padding-top: 7px;
   font-size: 1.05rem; color: var(--accent);
   font-variant-numeric: tabular-nums;
+}
+.pub-year[data-count]::after {
+  content: attr(data-count); display: block; margin-top: 2px;
+  font: 400 .78rem/1.4 "Source Sans 3", "Sans Stand-in", "Sans Stand-in Android", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: var(--muted); white-space: nowrap;
 }
 .grant-list { counter-reset: item; }
 .pub-list li, .grant-list li {
@@ -814,6 +818,7 @@ footer a { color: var(--muted); }
   .plain-list .yr { min-width: auto; }
   .pub-group { grid-template-columns: 1fr; }
   .pub-year { padding: 0 0 4px; }
+  .pub-year[data-count]::after { display: inline; margin: 0 0 0 10px; }
   .pub-list li, .grant-list li { padding-left: 34px; }
   .pub-list li::before, .grant-list li::before { left: 2px; }
   .grant-list li { gap: 10px; }
@@ -923,6 +928,7 @@ footer a { color: var(--muted); }
   .pub-list li[data-n]::before { content: attr(data-n) "."; }
   .pub-group { display: block; border: none; padding-top: 0; margin-top: 6px; }
   .pub-group + .pub-group { margin-top: 6px; }
+  .pub-year[data-count]::after { content: none; }
   .pub-year { font-size: 10.5pt; color: #111; padding: 0 0 2px; break-after: avoid; page-break-after: avoid; }
 
 

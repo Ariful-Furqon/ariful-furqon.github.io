@@ -266,6 +266,15 @@ if (pubTools && pubItems.length) {
   const idxBox = document.getElementById('idx-filters');
   const idxChips = idxBox ? [...idxBox.querySelectorAll('.chip')] : [];
   const groups = [...pubList.querySelectorAll('.pub-group')];
+  const yearN = document.getElementById('pub-year-n').textContent;
+  const yearOne = document.getElementById('pub-year-one').textContent;
+  // The number of papers under each year; while filtering, the number that match. It is drawn by the
+  // style sheet from data-count, so the heading's own text stays just the year.
+  const countYears = () => groups.forEach((g) => {
+    const n = g.querySelectorAll('li:not(.is-out)').length;
+    g.querySelector('.pub-year').dataset.count = (n === 1 ? yearOne : yearN).replace('{n}', n);
+  });
+  countYears();
   let kind = 'all';
   let idx = 'all';
 
@@ -289,6 +298,7 @@ if (pubTools && pubItems.length) {
       if (match) shown += 1;
     });
     groups.forEach((g) => g.classList.toggle('is-out', !g.querySelector('li:not(.is-out)')));
+    countYears();
     // While filtering, every match is shown, so the collapse and its button step aside.
     pubList.classList.toggle('filtering', active);
     if (pubToggle) pubToggle.hidden = active;
