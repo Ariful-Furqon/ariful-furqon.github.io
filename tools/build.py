@@ -937,7 +937,7 @@ def coauthors(pubs, aliases):
 PUB_KINDS = [
     ("preprint", r"preprint|arxiv|ssrn|zenodo"),
     ("thesis", r"skripsi|tesis|thesis|disertasi|dissertation"),
-    ("service", r"pengabdian|abdi|papuma|community serv|untuk masyarakat|jiter-pm"),
+    ("service", r"pengabdian|abdi|papuma|community serv|untuk masyarakat|jiter-pm|digital masyarakat"),
     ("conf", r"conference|konferensi|proceeding|prosiding|seminar|symposium|tronshow|workshop"),
 ]
 

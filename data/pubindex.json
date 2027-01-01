@@ -64,7 +64,9 @@
   "sinta": null
  },
  "INFORMAL: Informatics Journal": {
-  "issn": [],
+  "issn": [
+   "2503-250X"
+  ],
   "scopus": null,
   "sinta": 3
  },
@@ -227,7 +229,10 @@
   "sinta": 3
  },
  "Jurnal Penelitian Pos dan Informatika": {
-  "issn": [],
+  "issn": [
+   "2088-9402",
+   "2476-9266"
+  ],
   "scopus": null,
   "sinta": 2
  },
@@ -246,6 +251,13 @@
   ],
   "scopus": null,
   "sinta": 3
+ },
+ "Jurnal Transformasi Digital Masyarakat (DIGIMAS)": {
+  "issn": [
+   "3090-6008"
+  ],
+  "scopus": null,
+  "sinta": null
  },
  "Kinetik: Game Technology, Information System, Computer Network, Computing, Electronics, and Control": {
   "issn": [

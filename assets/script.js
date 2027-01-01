@@ -66,7 +66,7 @@ const RECORDS_SHOWN = 5;
 const pubKinds = [
   ['preprint', /preprint|arxiv|ssrn|zenodo/i],
   ['thesis', /skripsi|tesis|thesis|disertasi|dissertation/i],
-  ['service', /pengabdian|abdi|papuma|community serv|untuk masyarakat|jiter-pm/i],
+  ['service', /pengabdian|abdi|papuma|community serv|untuk masyarakat|jiter-pm|digital masyarakat/i],
   ['conf', /conference|konferensi|proceeding|prosiding|seminar|symposium|tronshow|workshop/i],
 ];
 const pubKindOf = (venue) => (pubKinds.find(([, re]) => re.test(venue)) || ['journal'])[0];
