@@ -1253,7 +1253,7 @@ html:not([data-theme]) :is(#theme-toggle, #pub-toggle) { display: none; }
   display: grid; place-items: center; width: 32px; height: 32px; margin: 0;
   background: linear-gradient(135deg, #6a55c4, #46378f); color: #fff; font-size: .74rem; font-weight: 700; letter-spacing: .02em;
 }
-.graph-count { flex: 0 1 auto; padding: 1px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: .85rem; font-weight: 600; }
+.graph-count { flex: none; white-space: nowrap; padding: 1px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: .85rem; font-weight: 600; }
 .pub-graph > .topic-paper-meta { margin: 12px 0 0; }
 .graph-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .graph-panel .graph-acts .graph-open { margin: 0; }
@@ -1348,7 +1348,7 @@ html:not([data-theme]) :is(#theme-toggle, #pub-toggle) { display: none; }
   .graph-zoom [data-zoom="reset"] { padding: 0; font-size: 0; }
   .graph-zoom [data-zoom="reset"]::before { content: "↺"; font-size: 1.25rem; line-height: 1; }
   .topic-stats li { padding: 16px; }
-  .topic-stats strong { font-size: 1.5rem; }
+  .topic-stats strong { font-size: clamp(1.1rem, 5.8vw, 1.5rem); }
   .topic-card { padding: 20px; }
   .topic-steps { padding: 20px; }
   .topic-terms.is-wide dl { display: block; }

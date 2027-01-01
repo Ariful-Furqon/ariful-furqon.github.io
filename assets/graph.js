@@ -105,8 +105,9 @@
       n.x += Math.max(-20, Math.min(20, n.vx)); n.y += Math.max(-20, Math.min(20, n.vy));
     });
   }
-  let dragged = null;
+  let dragged = null, cooling = 0; // cooling: steps left of the movement after a drag
   for (let i = 0; i < 320; i++) tick(1 - i / 340);
+  nodes.forEach((n) => { n.home = [n.x, n.y]; });
 
   // ---- drawing
   const gLinks = make('g', 'graph-links', svg);
@@ -169,8 +170,21 @@
     showTip(null);
     const w = stage.clientWidth, h = stage.clientHeight;
     const on = nodes.filter(visible);
-    zoom = 1;
+    zoom = 1; cooling = 0;
     if (!on.length) { draw(); return; }
+    // With nothing filtered out the picture is always the same for the same size of the frame,
+    // also after points were dragged.
+    const whole = pubs.every((n) => n.show), key = [w, h, methodsOn.checked, people.checked].join();
+    if (whole && settled[key]) {
+      const { at, seen } = settled[key];
+      nodes.forEach((n, i) => { [n.x, n.y] = at[i]; });
+      Object.assign(view, seen);
+      small = seen.small;
+      topics.concat(methods).forEach((n) => { n.textWidth = 0; });
+      size(); draw();
+      return;
+    }
+    if (whole) nodes.forEach((n) => { [n.x, n.y] = n.home; });
     const xs = on.map((n) => n.x), ys = on.map((n) => n.y);
     const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
     const px = Math.min(60, w * 0.09), py = 30, foot = 52; // foot: room for the zoom buttons
@@ -184,12 +198,12 @@
     size();
     view.x = w / 2 - (x0 + x1) / 2 * view.k * view.t;
     view.y = (h - foot) / 2 - (y0 + y1) / 2 * view.k * view.s;
-    if (on.length > nodes.length * 0.6 && tidied !== w + 'x' + h + methodsOn.checked) { tidied = w + 'x' + h + methodsOn.checked; tidy(); }
+    if (whole) { tidy(); settled[key] = { at: nodes.map((n) => [n.x, n.y]), seen: { ...view, small } }; }
     draw();
   }
   // In the pixels of the screen: move apart the marks that touch, and move the marks that the
   // name of a topic or a method would cover out from under it. Done once for each size of the frame.
-  let tidied = '';
+  let settled = {};
   function tidy() {
     const on = nodes.filter(visible), named = topics.concat(methods).filter(visible), w = stage.clientWidth, h = stage.clientHeight;
     const reach = (n) => n.r + (n.kind === 'topic' ? 10 * small : n.kind === 'person' ? 0 : 2);
@@ -599,7 +613,7 @@
     });
     return found;
   }
-  let down = null, cooling = 0, pinch = null, tapped = null;
+  let down = null, pinch = null, tapped = null;
   function settle() {
     if (cooling <= 0 && !dragged) { cooling = 0; return; }
     if (!dragged) cooling -= 1;
@@ -691,14 +705,17 @@
     paint(); fit();
   }));
   const names = document.getElementById('graph-names');
-  nodes.forEach((n) => { html('option', null, names).value = n.name; });
+  const known = nodes.concat(lone);
+  known.forEach((n) => { html('option', null, names).value = n.name; });
   const find = (exact) => {
     const q = search.value.trim().toLowerCase();
     if (!q) { shown.textContent = shownText; return; }
-    const hit = nodes.find((n) => n.name.toLowerCase() === q)
-      || (!exact && nodes.find((n) => n.name.toLowerCase().includes(q)));
+    const found = known.find((n) => n.name.toLowerCase() === q)
+      || (!exact && known.find((n) => n.name.toLowerCase().includes(q)));
+    const hit = found && (found.only || found); // a method of one paper leads to that paper
     if (!exact) shown.textContent = hit ? shownText : S.missing.replace('{q}', search.value.trim());
     else if (shown.textContent !== shownText) shown.textContent = shownText;
+    if (!hit && !exact) select(null);
     if (hit) { const all = nodes.filter(visible).length; select(hit); if (nodes.filter(visible).length !== all) fit(); }
   };
   search.addEventListener('input', () => find(true));
@@ -724,7 +741,7 @@
   window.addEventListener('hashchange', fromHash);
   fetch('/data/pubmeta.json').then((r) => r.json()).then((m) => {
     pubs.forEach((n) => { n.cites = (m[n.url] && m[n.url].cites) || 0; n.pdf = m[n.url] && m[n.url].pdf; n.code = m[n.url] && m[n.url].code; });
-    size(); tidied = ''; // the citations changed the size of the marks
+    size(); settled = {}; // the citations changed the size of the marks
     if (zoom === 1 && !dragged) fit(); else draw();
     if (selected) select(selected);
   }).catch(() => {});

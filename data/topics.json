@@ -1246,7 +1246,7 @@
     "id": {
       "title": "Machine Learning dan Analisis Data",
       "meta_title": "Machine Learning: Klasifikasi Kanker Payudara dan Prediksi Cacat Perangkat Lunak — Muhammad Ariful Furqon",
-      "description": "Riset machine learning dan analisis data: klasifikasi kanker payudara, deteksi penyakit kakao, prediksi cacat perangkat lunak, faktor risiko stroke, dan data UMKM.",
+      "description": "Riset machine learning dan analisis data: klasifikasi kanker payudara, deteksi penyakit kakao, prediksi cacat perangkat lunak, stroke, dan data UMKM.",
       "lead": "Topik ini mencakup penerapan machine learning untuk klasifikasi dan prediksi, serta analisis data di bidang kesehatan, pertanian, perangkat lunak, dan usaha kecil.",
       "sections": [
         {
@@ -1402,7 +1402,7 @@
     "en": {
       "title": "Machine Learning and Data Analysis",
       "meta_title": "Machine Learning: Breast Cancer Classification and Software Defect Prediction — Muhammad Ariful Furqon",
-      "description": "Research on machine learning and data analysis: breast cancer classification, cocoa disease detection, software defect prediction, stroke risk factors and small businesses.",
+      "description": "Research on machine learning and data analysis: breast cancer, cocoa disease detection, software defect prediction, stroke risk factors and small businesses.",
       "lead": "This topic covers machine learning for classification and prediction, and data analysis in healthcare, agriculture, software and small businesses.",
       "sections": [
         {
