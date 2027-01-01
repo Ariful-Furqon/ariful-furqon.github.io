@@ -1102,7 +1102,7 @@ def build_graph(graph, index, topics, lang, base, langs, home_html, pubs, orcid)
             used = [m[lang] for m in graph["methods"] if link in m["papers"]]
             if used:
                 item = item.replace("</li>", '<span class="topic-paper-meta">%s</span></li>' % esc(
-                    t["uses"].format(names=", ".join(used))))
+                    t["uses"].format(names=("、" if lang == "ja" else ", ").join(used))))
             rows.append("    " + item)
         if rows:
             n = len(rows)

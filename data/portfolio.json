@@ -20,7 +20,7 @@
         "points": [
           "Melawan komputer dengan empat tingkat kesulitan",
           "Bermain berdua di satu layar",
-          "Panduan aturan dengan animasi, langkah demi langkah",
+          "Panduan cara bermain dengan animasi langkah demi langkah",
           "Tersedia dalam bahasa Indonesia dan Inggris, di HP maupun komputer"
         ],
         "open": "Mainkan"
@@ -30,7 +30,7 @@
         "title": "Congklak",
         "text": "The traditional Indonesian mancala game Congklak (dakon), playable right in the browser with nothing to install.",
         "points": [
-          "Play against the computer at four levels",
+          "Play against the computer at four difficulty levels",
           "Play with a friend on one screen",
           "An animated step-by-step guide to the rules",
           "In Indonesian and English, on phones and computers"
@@ -55,7 +55,7 @@
     "title": "Portofolio",
     "meta_title": "Portofolio — Muhammad Ariful Furqon",
     "description": "Produk buatan Muhammad Ariful Furqon yang bisa langsung dicoba, termasuk game tradisional Congklak di browser.",
-    "lead": "Produk digital yang saya rancang dan kembangkan di sela kegiatan riset dan mengajar, gratis dan bisa langsung dicoba siapa saja.",
+    "lead": "Produk digital yang saya rancang dan kembangkan di sela-sela kegiatan riset dan mengajar, gratis dan bisa langsung dicoba siapa saja.",
     "og_lead": "Produk yang bisa langsung dicoba.",
     "home_link": "Lihat portofolio →",
     "source": "Kode sumber"

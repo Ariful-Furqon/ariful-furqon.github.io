@@ -3021,7 +3021,7 @@
       ],
       "legend_about": [
         "Topik riset saya. Angkanya menunjukkan jumlah publikasi di topik itu.",
-        "Publikasi saya. Titik yang lebih besar lebih banyak disitasi.",
+        "Publikasi saya. Makin besar titiknya, makin banyak sitasinya.",
         "Metode yang saya pakai di minimal dua publikasi.",
         "Orang yang pernah menulis publikasi bersama saya."
       ],
@@ -3095,7 +3095,7 @@
     "en": {
       "title": "Publication Graph",
       "meta_title": "Publication Graph — Muhammad Ariful Furqon",
-      "description": "An interactive graph of Muhammad Ariful Furqon's publications: explore how papers, research topics, methods and co-authors connect since 2016.",
+      "description": "An interactive graph of Muhammad Ariful Furqon's publications: explore how publications, research topics, methods and co-authors connect since 2016.",
       "lead": "Explore how my publications, research topics, methods and co-authors connect in one interactive graph.",
       "home_link": "Explore the publications as a graph →",
       "stats_h": "Summary",
@@ -3121,9 +3121,9 @@
       ],
       "legend_about": [
         "My research topics. The number shows how many publications each one has.",
-        "My publications. Bigger points have more citations.",
+        "My publications. Larger points have more citations.",
         "Methods I have used in at least two publications.",
-        "People I have written publications with."
+        "People I have co-authored publications with."
       ],
       "tips": "Zoom with the + and − buttons or Ctrl + scroll. Drag a point to move it.",
       "tips_touch": "Pinch or double-tap to zoom in.",
@@ -3155,7 +3155,7 @@
         "m_no": "Issue",
         "m_pages": "Pages",
         "m_pub": "Publisher",
-        "m_index": "Index",
+        "m_index": "Indexing",
         "m_type": "Type",
         "pdf": "PDF",
         "code": "Code",
@@ -3176,10 +3176,10 @@
       "full": "Full screen",
       "exit_full": "Close",
       "kind_l": "Publication type",
-      "index_l": "Index",
+      "index_l": "Indexing",
       "from_l": "From year",
       "to_l": "To year",
-      "f_index": "Any index",
+      "f_index": "Any indexing",
       "f_clear": "Clear filters",
       "kinds": {
         "all": "All types",
