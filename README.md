@@ -2,7 +2,7 @@
 
 Personal academic website of Muhammad Ariful Furqon, lecturer in Informatics at Universitas Jember and PhD student at the Japan Advanced Institute of Science and Technology (JAIST).
 
-**Live site:** https://ariful-furqon.github.io/ (Indonesian) · [English](https://ariful-furqon.github.io/en/) · [日本語](https://ariful-furqon.github.io/ja/)
+**Live site:** https://ariful-furqon.github.io/ (English) · [Bahasa Indonesia](https://ariful-furqon.github.io/id/) · [日本語](https://ariful-furqon.github.io/ja/)
 
 A static site on GitHub Pages: plain HTML, CSS and JavaScript, with a few Python scripts that generate the translated and research pages.
 
@@ -10,7 +10,8 @@ A static site on GitHub Pages: plain HTML, CSS and JavaScript, with a few Python
 
 | Path | Contents | Edit by hand? |
 |---|---|---|
-| `index.html` | Home page in Indonesian, the source for the other languages | Yes |
+| `id/index.html` | Home page in Indonesian, the source for the other languages | Yes |
+| `index.html` | Home page in English | No, generated |
 | `data/i18n.json` | Text of the home page in three languages | Yes |
 | `data/topics.json` | Text of the research topic pages and the publication graph | Yes |
 | `data/code.json` | Repositories under "Data and Code" | Yes |
@@ -21,7 +22,7 @@ A static site on GitHub Pages: plain HTML, CSS and JavaScript, with a few Python
 | `img/` | Portrait and product pictures; `icons/` for the app icons, `logos/` for the profile links | Yes |
 | `img/og/` | Link previews | No, generated |
 | `riset/`, `graf-publikasi/`, `portofolio/` | Research topics, publication graph and portfolio in Indonesian | No, generated |
-| `en/`, `ja/`, `sitemap.xml` | All pages in English and Japanese | No, generated |
+| `en/`, `ja/`, `sitemap.xml` | Other pages in English, all pages in Japanese (`en/` itself leads to the English home page) | No, generated |
 | `cv/` | CV as PDF in three languages | No, generated |
 | `tools/` | Python scripts that build and update the site | Yes |
 | `local/` | Downloads and one-off output, not in the repository | |
@@ -32,7 +33,7 @@ The folders with pages are the public addresses of the site, so they keep their 
 
 ## Making a change
 
-1. Edit `index.html` or a file in `data/`.
+1. Edit `id/index.html` or a file in `data/`.
 2. Rebuild:
 
    ```
@@ -43,7 +44,7 @@ The folders with pages are the public addresses of the site, so they keep their 
 
 3. Commit everything, including the generated files. A check on GitHub fails if they are out of date.
 
-After a change to `assets/style.css` or `assets/script.js`, raise the `?v=` number in `index.html` so browsers fetch the new file.
+After a change to `assets/style.css` or `assets/script.js`, raise the `?v=` number in `id/index.html` so browsers fetch the new file.
 
 ## Automatic updates
 

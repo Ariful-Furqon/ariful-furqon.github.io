@@ -70,7 +70,7 @@ def people(field):
 
 def page_pubs():
     """[(link, title, venue, year)] in page order."""
-    page = U.read("index.html")
+    page = U.read("id/index.html")
     start, end = U.pub_region(page)
     region = page[start:end]
     groups = list(U.PUB_GROUP.finditer(region))

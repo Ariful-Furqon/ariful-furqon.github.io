@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Make the downloadable CVs, cv/Muhammad-Ariful-Furqon-CV-<lang>.pdf.
 
-Everything comes from the generated home pages (index.html, en/, ja/) plus
+Everything comes from the generated home pages (index.html, id/, ja/) plus
 data/bibtex.json (authors, volume, pages, DOI), so
 there is no separate CV text to maintain. Run it after tools/build.py:
 

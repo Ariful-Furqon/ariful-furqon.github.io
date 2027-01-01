@@ -3,7 +3,7 @@
   "base": "https://ariful-furqon.github.io/",
   "languages": {
     "id": {
-      "path": "",
+      "path": "id/",
       "cv": {
         "title": "CV – Muhammad Ariful Furqon",
         "updated": "Diperbarui {month} {year}",
@@ -176,7 +176,7 @@
       }
     },
     "en": {
-      "path": "en/",
+      "path": "",
       "cv": {
         "title": "CV – Muhammad Ariful Furqon",
         "updated": "Updated {month} {year}",

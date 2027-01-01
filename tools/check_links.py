@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check every external link on the page and report the broken ones.
 
-Each link in index.html (publications, grants, profile links, ...) and each PDF
+Each link in id/index.html (publications, grants, profile links, ...) and each PDF
 button in data/pubmeta.json is opened the way a browser would, following redirects. A link counts as
 
   * ok        - it answered 2xx/3xx;
@@ -46,7 +46,7 @@ RETRY_AFTER = 8
 
 def page_links():
     """[(url, label, section)] for every external link, first occurrence of each URL."""
-    page = U.read("index.html")
+    page = U.read("id/index.html")
     body = page[page.index("<body"):]
     seen, out = set(), []
     section = "Header"
@@ -168,7 +168,7 @@ def main():
         lines += ["%d more could not be checked because the site blocks automated visitors; "
                   "they are not counted." % len(group["unchecked"]), "",
                   "For a publication whose page is really gone, link it to another copy (Semantic Scholar, "
-                  "ResearchGate, the journal's new address) in `index.html`, then run `python tools/build.py`.", "",
+                  "ResearchGate, the journal's new address) in `id/index.html`, then run `python tools/build.py`.", "",
                   "This issue is updated by every weekly run and closed automatically once no link is broken."]
         with open(args.report, "w", encoding="utf-8") as fh:
             fh.write("\n".join(lines) + "\n")

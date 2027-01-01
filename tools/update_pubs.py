@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pull new publications, IP records and Google Scholar metrics into index.html.
+"""Pull new publications, IP records and Google Scholar metrics into id/index.html.
 
 Sources:
   * ORCID public API (primary) and Semantic Scholar (fallback) for publications.
@@ -333,7 +333,7 @@ def main():
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8")
 
-    page, i18n = read("index.html"), read("data/i18n.json")
+    page, i18n = read("id/index.html"), read("data/i18n.json")
     ignored = ignored_titles()
     report = []
     warnings = []  # shown in the run summary and the PR, not only in the log
@@ -405,7 +405,7 @@ def main():
 
     print("\n".join(report) if report else "No changes.")
     if report and not args.dry_run:
-        write("index.html", page)
+        write("id/index.html", page)
         write("data/i18n.json", i18n)
     out = os.environ.get("GITHUB_OUTPUT")
     if out:

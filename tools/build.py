@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""Generate the English and Japanese pages from index.html, and the research
+"""Generate the English and Japanese home pages from id/index.html, and the research
 topic pages and their list (all three languages) from data/topics.json.
 
-index.html is the Indonesian source of truth. Every translatable string is
+id/index.html is the Indonesian source of truth. Every translatable string is
 marked with data-i18n="<key>" in the markup, and the values live in data/i18n.json.
 This script rewrites those strings plus the per-language head metadata and the
-JSON-LD graph, then writes en/index.html and ja/index.html.
+JSON-LD graph, then writes index.html (English) and ja/index.html.
 
-It first rebuilds the publication list's JSON-LD in index.html itself from the
+It first rebuilds the publication list's JSON-LD in id/index.html itself from the
 visible list, data/bibtex.json and data/pubindex.json (see sync_publications_jsonld).
 
-Run after any edit to index.html or data/i18n.json:
+Run after any edit to id/index.html or data/i18n.json:
 
     python tools/build.py
 """
@@ -28,6 +28,7 @@ from html import unescape as html_unescape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SOURCE_LANG = "id"
+SOURCE = "id/index.html"
 DEFAULT_LANG = "en"  # hreflang x-default: what search engines offer readers of any other language
 
 
@@ -50,7 +51,7 @@ def esc(text):
 
 def replace_once(html, old, new, what):
     if html.count(old) != 1:
-        sys.exit("build: expected exactly one %s in index.html, found %d" % (what, html.count(old)))
+        sys.exit("build: expected exactly one %s in id/index.html, found %d" % (what, html.count(old)))
     return html.replace(old, new)
 
 
@@ -196,14 +197,7 @@ def build(lang, cfg, source, base, langs):
     html = replace_once(html, (link % (cfg["path"], lang, lang, lang)) + ">",
                         (link % (cfg["path"], lang, lang, lang)) + active, "%s language link" % lang)
 
-    # These pages live one directory down, so root-relative asset paths.
-    for old, new in [('href="assets/style.css', 'href="/assets/style.css'),
-                     ('src="assets/script.js', 'src="/assets/script.js'),
-                     ('href="img/', 'href="/img/'),
-                     ('src="img/', 'src="/img/'),
-                     ('srcset="img/', 'srcset="/img/')]:
-        html = html.replace(old, new)
-    html = replace_once(html, '<a class="nav-logo" href="/"', '<a class="nav-logo" href="/%s"' % cfg["path"],
+    html = replace_once(html, '<a class="nav-logo" href="/%s"' % src["path"], '<a class="nav-logo" href="/%s"' % cfg["path"],
                         "nav logo link")
 
     return html
@@ -216,16 +210,16 @@ DATE_MODIFIED = re.compile(r'("dateModified":\s*")([^"]+)(")')
 
 
 def stamp_date(today):
-    """Set index.html's JSON-LD dateModified to today. Everything else follows it."""
-    html = read("index.html")
+    """Set id/index.html's JSON-LD dateModified to today. Everything else follows it."""
+    html = read(SOURCE)
     match = DATE_MODIFIED.search(html)
     if not match:
-        sys.exit("build: no dateModified found in index.html")
+        sys.exit("build: no dateModified found in id/index.html")
     stamp = "%sT00:00:00%s" % (today, TIMEZONE)
     if match.group(2) == stamp:
         print("date already %s" % stamp)
         return
-    write("index.html", DATE_MODIFIED.sub(lambda m: m.group(1) + stamp + m.group(3), html, count=1))
+    write(SOURCE, DATE_MODIFIED.sub(lambda m: m.group(1) + stamp + m.group(3), html, count=1))
     print("stamped dateModified %s -> %s" % (match.group(2), stamp))
 
 
@@ -273,7 +267,7 @@ def build_sitemap(base, langs, lastmod, image, topics=None, topic_dates=None):
         out.append(home)
         out.append("    <lastmod>%s</lastmod>" % lastmod)
         out.append("    <changefreq>weekly</changefreq>")
-        out.append("    <priority>%s</priority>" % ("1.0" if code == SOURCE_LANG else "0.9"))
+        out.append("    <priority>%s</priority>" % ("1.0" if code == DEFAULT_LANG else "0.9"))
         out.append("    <image:image>")
         out.append("      <image:loc>%s</image:loc>" % image)
         out.append("      <image:title>Muhammad Ariful Furqon</image:title>")
@@ -1150,7 +1144,7 @@ MONTHS = {m: i for i, m in enumerate(
 
 
 def sync_publications_jsonld():
-    """Rebuild the JSON-LD ItemList in index.html from the visible publication list.
+    """Rebuild the JSON-LD ItemList in id/index.html from the visible publication list.
 
     The list on the page is the source of truth; data/bibtex.json (tools/update_bib.py)
     adds the full author list, DOI, month and publisher, and data/pubindex.json
@@ -1160,7 +1154,7 @@ def sync_publications_jsonld():
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import update_bib  # page parsing and the BibTeX parser
 
-    html = read("index.html")
+    html = read(SOURCE)
     try:
         bibs = json.loads(read("data/bibtex.json"))
     except (IOError, OSError, ValueError):
@@ -1226,12 +1220,12 @@ def sync_publications_jsonld():
     new = html[:at] + body + html[stop:]
     new = re.sub(r'"numberOfItems": \d+', '"numberOfItems": %d' % len(items), new, count=1)
     if new != html:
-        write("index.html", new)
+        write(SOURCE, new)
         print("synced publication JSON-LD (%d items)" % len(items))
 
 
 def sync_topic_cards(html, home_topics):
-    """Write the topic cards into index.html, between their two marker comments."""
+    """Write the topic cards into id/index.html, between their two marker comments."""
     cards = "\n".join(
         '          <li><span class="topic-icon" aria-hidden="true">%s</span>'
         '<h3><a href="/%s" data-i18n="topic_%s_h">%s</a></h3><p data-i18n="topic_%s_p">%s</p></li>' % (
@@ -1273,7 +1267,7 @@ def topic_code(key, lang, words):
 
 
 def sync_code_cards(html, langs):
-    """Write the repository cards into index.html, and their text into each language's dictionary."""
+    """Write the repository cards into id/index.html, and their text into each language's dictionary."""
     repos = [repo for repo in code_repos() if repo.get("home", True)]
     for repo in repos:
         key = "code_" + re.sub(r"\W+", "_", repo["name"].lower())
@@ -1284,7 +1278,7 @@ def sync_code_cards(html, langs):
 
 
 def sync_hero(html, words):
-    """Write the drawing and the numbers of the home page's hero into index.html. The numbers
+    """Write the drawing and the numbers of the home page's hero into id/index.html. The numbers
     are counted from the page itself; citations and h-index come from its Google Scholar line."""
     import update_bib
     h, cites = re.search(r"h-index (\d+) · i10-index \d+ · (\d+) <span", html).groups()
@@ -1304,19 +1298,19 @@ def lang_offer():
 
 
 def sync_block(html, name, body):
-    """Replace what stands between the comments "name: ..." and "/name" in index.html."""
+    """Replace what stands between the comments "name: ..." and "/name" in id/index.html."""
     block = re.compile(r"(<!-- %s: [^>]*-->\n).*?( *<!-- /%s -->)" % (name, name), re.S)
     if len(block.findall(html)) != 1:
-        sys.exit("build: index.html needs one pair of %s comments" % name)
+        sys.exit("build: id/index.html needs one pair of %s comments" % name)
     new = block.sub(lambda m: m.group(1) + body + "\n" + m.group(2), html)
     if new != html:
-        write("index.html", new)
+        write(SOURCE, new)
         print("synced %s" % name)
     return new
 
 
 def sync_authors(html):
-    """Write the authors from data/bibtex.json under each title of the publication list in index.html."""
+    """Write the authors from data/bibtex.json under each title of the publication list in id/index.html."""
     import update_bib
     bibs = json.loads(read("data/bibtex.json"))
     start, end = update_bib.U.pub_region(html)
@@ -1329,7 +1323,7 @@ def sync_authors(html):
                     line, html[start:end])
     new = html[:start] + region + html[end:]
     if new != html:
-        write("index.html", new)
+        write(SOURCE, new)
         print("synced authors")
     return new
 
@@ -1347,7 +1341,7 @@ def main():
 
     config = json.loads(read("data/i18n.json"))
     base, langs = config["base"], config["languages"]
-    source = read("index.html")
+    source = read(SOURCE)
     topics = {k: v for k, v in json.loads(read("data/topics.json")).items() if not k.startswith("_")}
     index = topics.pop("index")
     graph = topics.pop("graph")
@@ -1376,13 +1370,13 @@ def main():
         link = '<a href="/%s" data-i18n="%s">%s</a>' % (
             page["paths"][SOURCE_LANG], name, esc(page[SOURCE_LANG]["home_link"]))
         if link not in source:
-            sys.exit("build: index.html should contain\n  %s" % link)
+            sys.exit("build: id/index.html should contain\n  %s" % link)
 
     # The Indonesian text lives in both files; they must not drift apart.
     visible = re.sub(r"<!--.*?-->", "", source, flags=re.S)
     for key, text in re.findall(r'data-i18n="([^"]+)"[^>]*>([^<]*)<', visible):
         if html_unescape(text) != langs[SOURCE_LANG]["dict"].get(key):
-            sys.exit("build: %s differs between index.html and data/i18n.json:\n  %s\n  %s"
+            sys.exit("build: %s differs between id/index.html and data/i18n.json:\n  %s\n  %s"
                      % (key, text, langs[SOURCE_LANG]["dict"].get(key)))
 
     for lang, cfg in langs.items():
@@ -1393,7 +1387,7 @@ def main():
             html = replace_once(html, 'href="/%s"' % topic["paths"][SOURCE_LANG],
                                 'href="/%s"' % topic["paths"][lang], "link to topic %s" % key)
         for name, page in singles:
-            # More than one link may lead there; the check on index.html above makes sure there is one.
+            # More than one link may lead there; the check on id/index.html above makes sure there is one.
             html = html.replace('href="/%s"' % page["paths"][SOURCE_LANG], 'href="/%s"' % page["paths"][lang])
         out = os.path.join(cfg["path"], "index.html").replace("\\", "/")
         if lang == "ja":
@@ -1421,10 +1415,10 @@ def main():
             graph, index, topics, lang, base, langs, source, pubs, orcid)
         pages[portfolio["paths"][lang]] = build_portfolio(portfolio, lang, base, langs, source, orcid, index)
 
-    # The home pages carry index.html's dateModified; topic pages the day they last changed.
+    # The home pages carry id/index.html's dateModified; topic pages the day they last changed.
     lastmod = DATE_MODIFIED.search(source)
     if not lastmod:
-        sys.exit("build: no dateModified found in index.html")
+        sys.exit("build: no dateModified found in id/index.html")
     topic_dates = topic_lastmods(pages, base, lastmod.group(2)[:10])
     for path, html in pages.items():
         write(path + "index.html", html)
@@ -1435,8 +1429,11 @@ def main():
         for lang in langs:
             write(old["paths"][lang] + "index.html", moved_page(lang, base, to["paths"][lang], to[lang]["title"]))
 
+    # The English home page was at /en/ until January 2027.
+    write("en/index.html", moved_page("en", base, langs["en"]["path"], langs["en"]["meta"]["title"]))
+
     # The 404 page is written by hand; only its stylesheet version follows the site.
-    stylesheet = re.search(r'href="(assets/style\.css\?v=\d+)"', source).group(1)
+    stylesheet = re.search(r'href="/(assets/style\.css\?v=\d+)"', source).group(1)
     write("404.html", re.sub(r'href="/assets/style\.css\?v=\d+"', 'href="/%s"' % stylesheet, read("404.html")))
 
     # The sitemap points image search at the portrait, not the social share card.
