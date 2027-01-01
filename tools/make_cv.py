@@ -217,10 +217,11 @@ def cv_html(lang, cfg, pubs, bibs):
         block(words["h_grants"], awards("grants")),
         block(words["h_patents"], awards("patents")),
         block(words["h_teaching"],
-              '<p><a class="doi" href="%s">%s</a></p>\n<table>\n<tr>%s</tr>\n%s\n</table>' % (
+              '<p><a class="doi" href="%s">%s</a></p>\n<table>\n<tr>%s</tr>\n%s\n</table>\n<p>%s%s%s</p>' % (
                   history, esc(words["course_all"]), "".join("<th>%s</th>" % esc(x) for x in cv["course_cols"]),
                   "\n".join("<tr><td>%d</td><td>%s</td><td>%s</td><td>%s</td></tr>" % (n, x, course_year, esc(cv["course_univ"]))
-                            for n, x in enumerate(courses, 1)))),
+                            for n, x in enumerate(courses, 1)),
+                  esc(words["h_supervision"]), "：" if lang == "ja" else ": ", esc(words["sup_count"]))),
     ])
     # Nothing may go missing quietly when the markup of the home page changes.
     for key, tag in (("education", 'class="yr"'), ("positions", 'class="yr"'),
