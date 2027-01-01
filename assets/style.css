@@ -1261,6 +1261,7 @@ html:not([data-theme]) :is(#theme-toggle, #pub-toggle) { display: none; }
   display: inline-block; width: auto; margin: 0; padding: 5px 14px; border: 1px solid var(--line); border-radius: 999px;
   background: none; color: var(--link); font-weight: 600; line-height: 1.7;
 }
+.graph-panel .graph-more { margin: 8px 0 0; }
 .graph-panel .graph-act:hover, .graph-panel .graph-act[aria-expanded="true"] { background: var(--accent-soft); }
 .graph-cite { margin: 0 0 12px; }
 .graph-cite pre {

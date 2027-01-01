@@ -368,8 +368,31 @@
       const name = html('span', q.name, b, 'graph-name');
       if (q.kind === 'pub') html('span', ' ' + q.year, name, 'graph-year');
       if (count) { html('span', live(q).length, b, 'graph-count'); b.setAttribute('aria-label', q.name + ', ' + papers(live(q).length)); }
-      b.addEventListener('click', () => { select(q); panel.focus({ preventScroll: true }); });
+      b.addEventListener('click', () => { select(q.only || q); panel.focus({ preventScroll: true }); });
     });
+  }
+  // A method of one paper is no point in the graph; in the full list it leads to that paper.
+  const lone = pubs.flatMap((n) => n.p.x.map((x) => ({ kind: 'method', name: x, near: new Set([n]), only: n })));
+  // The most frequent ones, and a button for all of them. It stays open until it is closed again.
+  const opened = {};
+  function ranking(key, title, list) {
+    const all = list.filter((q) => live(q).length).sort((a, b) => live(b).length - live(a).length);
+    const box = html('div', null, panel);
+    (function fillBox() {
+      box.textContent = '';
+      group(title, opened[key] ? all : all.slice(0, 5), box, true);
+      if (all.length <= 5) return;
+      const more = html('button', opened[key] ? S.fewer : fill(S.all, all.length), box, 'graph-act graph-more');
+      more.type = 'button';
+      more.setAttribute('aria-expanded', String(!!opened[key]));
+      more.setAttribute('aria-label', title + ': ' + more.textContent);
+      more.addEventListener('click', () => {
+        opened[key] = !opened[key];
+        fillBox();
+        box.querySelector('.graph-more').focus({ preventScroll: true });
+        if (!opened[key]) panel.scrollTop += box.getBoundingClientRect().top - panel.getBoundingClientRect().top - 10;
+      });
+    })();
   }
   // A publication's details: where it appeared, and its BibTeX on request.
   function details(n, parent) {
@@ -417,11 +440,10 @@
     if (n && !n.show) clearFilters(); // chosen from the search box while filtered out
     panel.textContent = '';
     frame.classList.toggle('has-choice', !!n);
-    const best = (list, k) => list.filter((q) => live(q).length > 1).sort((a, b) => live(b).length - live(a).length).slice(0, k);
     if (!n) {
       html('p', S.hint, panel, 'graph-hint');
-      group(S.top_m, best(methods, 6), panel, true);
-      group(S.top_h, best(authors, 6), panel, true);
+      ranking('methods', S.top_m, methods.concat(lone));
+      ranking('people', S.top_h, authors);
     } else {
       const shut = html('button', '×', panel, 'graph-close');
       shut.type = 'button'; shut.title = S.close; shut.setAttribute('aria-label', S.close);

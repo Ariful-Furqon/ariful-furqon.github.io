@@ -3047,7 +3047,9 @@
         "cite_err": "BibTeX untuk publikasi ini belum tersedia.",
         "close": "Tutup",
         "cite_one": "1 sitasi",
-        "missing": "“{q}” tidak ditemukan."
+        "missing": "“{q}” tidak ditemukan.",
+        "all": "Lihat semua ({n}) ▾",
+        "fewer": "Lihat lebih sedikit ▴"
       },
       "see_topic": "Lihat topik ini di graf publikasi →",
       "banner": "Lihat hubungan antara publikasi, topik, dan rekan penulis saya.",
@@ -3144,7 +3146,9 @@
         "cite_err": "BibTeX for this publication is not available yet.",
         "close": "Close",
         "cite_one": "1 citation",
-        "missing": "No match for “{q}”."
+        "missing": "No match for “{q}”.",
+        "all": "Show all ({n}) ▾",
+        "fewer": "Show fewer ▴"
       },
       "see_topic": "See this topic in the publication graph →",
       "banner": "See how my publications, topics and co-authors are connected.",
@@ -3241,7 +3245,9 @@
         "cite_err": "この論文のBibTeXはまだありません。",
         "close": "閉じる",
         "cite_one": "被引用数1",
-        "missing": "「{q}」は見つかりませんでした。"
+        "missing": "「{q}」は見つかりませんでした。",
+        "all": "すべて表示（{n}）▾",
+        "fewer": "表示を減らす ▴"
       },
       "see_topic": "このテーマを論文グラフで見る →",
       "banner": "論文・研究テーマ・共著者のつながりをご覧いただけます。",
