@@ -81,6 +81,7 @@ h3 {{ font-size: 10pt; font-weight: 700; margin: 3.2mm 0 1.2mm; break-after: avo
 dt {{ color: #5b6670; }}
 .kind {{ color: #5b6670; }}
 .kind, .keep {{ white-space: nowrap; }}
+p, dd {{ text-wrap: pretty; }}
 :lang(ja) dd, :lang(ja) section:not(:first-of-type) > p {{ word-break: auto-phrase; text-wrap: pretty; }}
 ol {{ list-style: none; }}
 ol li {{ position: relative; padding: 0 0 1.2mm 8.5mm; break-inside: avoid; orphans: 3; widows: 3; }}
@@ -118,7 +119,13 @@ def text_of(fragment):
 def paper(n, link, title, venue, year, bibs, cv):
     fields = update_bib.parse_bibtex(bibs[link])[1] if link in bibs else {}
     shown_venue = re.sub(r"^(Tesis|Skripsi)\b", lambda m: cv.get(m.group(1).lower(), m.group(1)), venue)
-    where = "<i>%s</i>" % esc(shown_venue) if venue else ""
+    if shown_venue != venue:  # a thesis: name the university as under "Education"
+        for name, local in cv.get("campuses", {}).items():
+            shown_venue = shown_venue.replace(name, local)
+    if re.search("[\u3040-\u9fff]", shown_venue):  # Japanese is not set in italics
+        where = esc(shown_venue.replace(", ", "、"))
+    else:
+        where = "<i>%s</i>" % esc(shown_venue) if venue else ""
     if fields.get("volume"):
         where += ", <i>%s</i>" % esc(fields["volume"].lstrip("0"))
         if fields.get("number"):
@@ -203,7 +210,7 @@ def cv_html(lang, cfg, pubs, bibs):
 
     sections = "\n".join([
         block(words["h_about"], "<p>%s</p>" % esc(words["about_text"])),
-        block(words["h_research"], "<p>%s</p>" % esc(sep.join(interests))),
+        block(words["h_research"], "<p>%s</p>" % sep.join('<span class="keep">%s</span>' % esc(x) for x in interests)),
         block(words["h_education"], timeline("education")),
         block(words["h_positions"], timeline("positions")),
         block(words["h_publications"], "\n".join(lists)),
