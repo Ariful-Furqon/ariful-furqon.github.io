@@ -71,14 +71,14 @@ const pubKinds = [
 ];
 const pubKindOf = (venue) => (pubKinds.find(([, re]) => re.test(venue)) || ['journal'])[0];
 // Case and accents are ignored, so "aplikasi" also finds "Aplikasi".
-const pubNorm = (text) => text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const pubNorm = (text) => text.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[‘’]/g, "'").toLowerCase();
 
 const pubItems = pubList ? [...pubList.querySelectorAll('.pub-list li')] : [];
 pubItems.forEach((li, i) => {
   const venue = li.querySelector('.venue');
   li.dataset.n = String(i + 1); // keeps each paper's number while others are filtered out
   li.dataset.kind = pubKindOf(venue ? venue.textContent : '');
-  li.dataset.text = pubNorm(li.textContent);
+  li.dataset.text = pubNorm(li.textContent + ' ' + li.closest('.pub-group').querySelector('.pub-year').textContent);
 });
 
 // The paper's title (its link text), used to tell its buttons apart.
@@ -86,6 +86,13 @@ const pubTitleOf = (li) => li.querySelector('a').textContent.trim();
 // On a research topic page the papers have a row for these buttons under the venue.
 const topicItems = [...document.querySelectorAll('.topic-papers-card > li')];
 const actsOf = (li) => li.querySelector('.paper-acts') || li;
+
+// The BibTeX of every paper, keyed by its link; fetched once, when first needed.
+let bibs = null;
+const loadBibs = () => bibs || (bibs = fetch('/data/bibtex.json').then((r) => {
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}).catch(() => { bibs = null; return {}; }));
 
 // "Cite" button on every paper (the selected copies below inherit it). The
 // BibTeX lives in /data/bibtex.json, keyed by the paper's link, made by
@@ -105,12 +112,7 @@ if (citeDialog && (pubItems.length || topicItems.length) && typeof citeDialog.sh
   const copyBtn = document.getElementById('cite-copy');
   const copyLabel = copyBtn.textContent;
   const download = document.getElementById('cite-download');
-  let bibs = null;
   let downloadUrl = null;
-  const loadBibs = () => bibs || (bibs = fetch('/data/bibtex.json').then((r) => {
-    if (!r.ok) throw new Error(r.status);
-    return r.json();
-  }).catch(() => { bibs = null; return {}; }));
 
   document.addEventListener('click', async (e) => {
     const btn = e.target.closest('.cite-btn');
@@ -295,7 +297,19 @@ if (pubTools && pubItems.length) {
       : noneText;
   };
 
-  search.addEventListener('input', apply);
+  // The list does not show the authors; the search takes them from the BibTeX.
+  let named = false;
+  const addAuthors = () => loadBibs().then((all) => {
+    if (named || !Object.keys(all).length) return;
+    named = true;
+    pubItems.forEach((li) => {
+      const found = /^\s*author\s*=\s*\{(.*)\},?\s*$/m.exec(all[li.querySelector('a').getAttribute('href')] || '');
+      if (found) li.dataset.text += ' ' + pubNorm(found[1].replace(/ and /g, ' '));
+    });
+    if (search.value) apply();
+  });
+  search.addEventListener('focus', addAuthors);
+  search.addEventListener('input', () => { apply(); if (!named) addAuthors(); });
   search.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && search.value) { search.value = ''; apply(); }
   });
