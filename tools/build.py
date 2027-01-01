@@ -1277,6 +1277,20 @@ def sync_code_cards(html, langs):
     return sync_block(html, "code cards", '        <ul class="home-topics code-list">\n%s\n        </ul>' % cards)
 
 
+def sync_theses(html, langs):
+    """Write the supervised theses into id/index.html, and their text into each language's dictionary."""
+    rows = []
+    for n, item in enumerate(json.loads(read("data/theses.json"))["theses"], 1):
+        for lang, cfg in langs.items():
+            cfg["dict"]["thesis_%d" % n] = item[lang] + ("。" if lang == "ja" else ".")
+        words = langs[SOURCE_LANG]["dict"]
+        role = "sup_" + item["role"]
+        rows.append('          <li><span class="item-title"><span data-i18n="thesis_%d">%s</span> '
+                    '<span class="kind" data-i18n="%s">%s</span></span><span class="year">%d</span></li>' % (
+                        n, esc(words["thesis_%d" % n]), role, esc(words[role]), item["year"]))
+    return sync_block(html, "theses", '        <ol class="grant-list">\n%s\n        </ol>' % "\n".join(rows))
+
+
 def sync_hero(html, words):
     """Write the drawing and the numbers of the home page's hero into id/index.html. The numbers
     are counted from the page itself; citations and h-index come from its Google Scholar line."""
@@ -1357,6 +1371,7 @@ def main():
             cfg["dict"]["topic_%s_p" % key] = theme[lang]["p"]
     source = sync_topic_cards(source, home_topics)
     source = sync_code_cards(source, langs)
+    source = sync_theses(source, langs)
     source = sync_hero(source, langs[SOURCE_LANG]["dict"])
     source = sync_block(source, "language offer", lang_offer())
     source = sync_authors(source)

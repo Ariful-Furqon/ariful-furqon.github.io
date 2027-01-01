@@ -15,6 +15,7 @@ A static site on GitHub Pages: plain HTML, CSS and JavaScript, with a few Python
 | `data/i18n.json` | Text of the home page in three languages | Yes |
 | `data/topics.json` | Text of the research topic pages and the publication graph | Yes |
 | `data/code.json` | Repositories under "Data and Code" | Yes |
+| `data/theses.json` | Supervised theses on the home page, without student names | Yes |
 | `data/portfolio.json` | Products on the portfolio page | Yes |
 | `data/pubs-ignore.txt` | Titles the weekly update must never add | Yes |
 | `data/` (other files) | BibTeX, citation counts and indexing labels | Updated by `tools/` |

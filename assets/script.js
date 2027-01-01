@@ -35,16 +35,16 @@ if (pubList && pubToggle) {
   });
 }
 
-// Grants and intellectual property: the newest few, the rest behind a button.
+// Grants, intellectual property and supervised theses: the first few, the rest behind a button.
 // The button is hidden in the markup, so without JS the full lists stay visible.
-const RECORDS_SHOWN = 5;
-['grants', 'patents'].forEach((name) => {
+const RECORDS_SHOWN = { grants: 5, patents: 5, supervision: 6 };
+Object.keys(RECORDS_SHOWN).forEach((name) => {
   const section = document.getElementById(name);
   const button = document.getElementById(name + '-toggle');
   const list = section && section.querySelector('.grant-list');
-  if (!list || !button || !pubToggle || list.children.length <= RECORDS_SHOWN + 1) return;
+  if (!list || !button || !pubToggle || list.children.length <= RECORDS_SHOWN[name] + 1) return;
   const show = button.textContent.replace('{n}', list.children.length);
-  Array.from(list.children).slice(RECORDS_SHOWN).forEach((li) => li.classList.add('is-extra'));
+  Array.from(list.children).slice(RECORDS_SHOWN[name]).forEach((li) => li.classList.add('is-extra'));
   list.classList.add('collapsed');
   list.id = name + '-list';
   button.setAttribute('aria-controls', list.id);

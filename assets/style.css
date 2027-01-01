@@ -935,6 +935,7 @@ footer a { color: var(--muted); }
   /* The publication list is collapsed on screen; a CV needs all of it. */
   .pub-groups.collapsed:not(.filtering) .is-extra { display: revert; }
   .grant-list.collapsed .is-extra { display: flex; }
+  #supervision .grant-list.collapsed .is-extra { display: none; }
   .pub-groups .is-out { display: revert !important; }
   .pub-list li[data-n]::before { content: attr(data-n) "."; }
   .pub-group { display: block; border: none; padding-top: 0; margin-top: 6px; }
