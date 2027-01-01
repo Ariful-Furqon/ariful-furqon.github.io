@@ -86,8 +86,13 @@ ol {{ list-style: none; }}
 ol li {{ position: relative; padding: 0 0 1.2mm 8.5mm; break-inside: avoid; orphans: 3; widows: 3; }}
 ol li > .n {{ position: absolute; left: 0; width: 6.5mm; text-align: right; color: #5b6670; }}
 .doi {{ color: #1c5f8a; overflow-wrap: anywhere; }}
-.courses {{ list-style: none; columns: 2; column-gap: 8mm; margin-top: 1.5mm; }}
-.courses li {{ padding: .45mm 0; break-inside: avoid; }}
+table {{ width: 100%; margin-top: 2mm; border-collapse: collapse; }}
+th, td {{ padding: 1mm 2.5mm; border: .5pt solid #cdd8da; text-align: left; }}
+th {{ background: #e8f2f1; color: #0f5a57; font-weight: 700; }}
+tr {{ break-inside: avoid; }}
+:is(th, td):first-child {{ width: 11mm; text-align: center; }}
+:is(th, td):nth-child(3) {{ width: 30mm; text-align: center; }}
+:is(th, td):nth-child(4) {{ width: 46mm; }}
 .muted {{ color: #5b6670; }}
 </style>
 </head>
@@ -189,8 +194,9 @@ def cv_html(lang, cfg, pubs, bibs):
                       for a, b in (("role_unej", "org_unej"), ("role_jaist", "org_jaist")))
     interests = [text for key, text in words.items() if re.fullmatch(r"ri_\d+", key)]  # only the CV shows these
     sep = "、" if lang == "ja" else ", "
-    # The latest academic year, as on the home page, with its link to the whole history.
+    # The latest academic year, as on the home page, with its link to the whole history; a table like the one on PDDikti.
     courses = re.findall(r'<li data-i18n="course_\d+">(.*?)</li>', section("teaching"))
+    course_year = re.search(r"\d{4}/\d{4}", words["course_now"]).group()
     history = re.search(r'<a href="([^"]+)"[^>]*data-i18n="course_all"', section("teaching")).group(1)
     year, month = DATE_MODIFIED.search(read("index.html")).group(2)[:7].split("-")
     updated = cv["updated"].format(month=cv["months"].split()[int(month) - 1], year=year)
@@ -204,9 +210,10 @@ def cv_html(lang, cfg, pubs, bibs):
         block(words["h_grants"], awards("grants")),
         block(words["h_patents"], awards("patents")),
         block(words["h_teaching"],
-              '<p class="muted">%s <a class="doi" href="%s">%s</a></p>\n<ul class="courses">\n%s\n</ul>' % (
-                  esc(words["course_now"]), history, esc(words["course_all"]),
-                  "\n".join("<li>%s</li>" % x for x in courses))),
+              '<p><a class="doi" href="%s">%s</a></p>\n<table>\n<tr>%s</tr>\n%s\n</table>' % (
+                  history, esc(words["course_all"]), "".join("<th>%s</th>" % esc(x) for x in cv["course_cols"]),
+                  "\n".join("<tr><td>%d</td><td>%s</td><td>%s</td><td>%s</td></tr>" % (n, x, course_year, esc(cv["course_univ"]))
+                            for n, x in enumerate(courses, 1)))),
     ])
     # Nothing may go missing quietly when the markup of the home page changes.
     for key, tag in (("education", 'class="yr"'), ("positions", 'class="yr"'),
