@@ -101,11 +101,11 @@
         "topic": "nlp",
         "id": {
           "h": "Natural Language Processing",
-          "p": "Deteksi hoaks berbahasa Indonesia, analisis sentimen, rekomendasi musik berbasis BERT, dan asisten virtual untuk pedoman skripsi."
+          "p": "Deteksi berita hoaks berbahasa Indonesia, analisis sentimen, rekomendasi musik berbasis BERT, dan asisten virtual untuk pedoman skripsi."
         },
         "en": {
           "h": "Natural Language Processing",
-          "p": "Indonesian hoax detection, sentiment analysis, BERT-based music recommendation, and a virtual assistant for thesis guidelines."
+          "p": "Hoax detection in Indonesian-language news, sentiment analysis, BERT-based music recommendation, and a virtual assistant for thesis guidelines."
         },
         "ja": {
           "h": "自然言語処理",
@@ -120,7 +120,7 @@
         },
         "en": {
           "h": "Machine Learning and Data Analysis",
-          "p": "Breast cancer classification, cocoa disease detection, software defect prediction, and analysis of stroke, COVID-19 and small business data."
+          "p": "Breast cancer classification, cocoa disease detection, software defect prediction, and analysis of stroke, COVID-19 and small-business data."
         },
         "ja": {
           "h": "機械学習とデータ分析",
@@ -131,11 +131,12 @@
         "topic": "forecasting",
         "id": {
           "h": "Peramalan Deret Waktu",
-          "p": "Peramalan harga pangan, inflasi, penjualan, hasil panen padi, kunjungan wisata, dan kasus tuberkulosis dengan metode seperti fuzzy time series, ARIMA, Holt-Winters, dan jaringan saraf."
+          "p": "Peramalan harga pangan, inflasi, penjualan, hasil panen padi, kunjungan wisata, dan kasus tuberkulosis dengan metode seperti fuzzy time series, ARIMA, Holt-Winters, dan jaringan saraf tiruan.",
+          "og_lead": "Peramalan harga pangan, inflasi, penjualan, hasil panen padi, kunjungan wisata, dan kasus tuberkulosis."
         },
         "en": {
           "h": "Time-Series Forecasting",
-          "p": "Forecasting food prices, inflation, sales, rice yields, tourist visits and tuberculosis cases with methods such as fuzzy time series, ARIMA, Holt-Winters and neural networks."
+          "p": "Forecasting food prices, inflation, sales, rice yields, visitor numbers and tuberculosis cases with methods such as fuzzy time series, ARIMA, Holt-Winters and neural networks."
         },
         "ja": {
           "h": "時系列予測",
@@ -146,15 +147,15 @@
         "topic": "games",
         "id": {
           "h": "Pengembangan Game",
-          "p": "Game edukasi untuk siswa SD dan SMK, game pemrograman visual berbasis flowchart, dan perilaku karakter (NPC) dengan finite state machine."
+          "p": "Game edukasi untuk siswa SD dan SMK, game pemrograman visual berbasis flowchart, dan perilaku karakter non-pemain (NPC) dengan finite state machine."
         },
         "en": {
           "h": "Game Development",
-          "p": "Educational games for primary and vocational school students, a flowchart-based visual programming game, and character (NPC) behaviour with finite state machines."
+          "p": "Educational games for primary and vocational school students, a flowchart-based visual programming game, and non-player character (NPC) behaviour with finite state machines."
         },
         "ja": {
           "h": "ゲーム開発",
-          "p": "小学生や職業高校生向けの教育ゲーム、フローチャート型のビジュアルプログラミングゲーム、有限状態機械によるキャラクター（NPC）の行動制御。"
+          "p": "小学生や職業高校生向けの教育ゲーム、フローチャート型のビジュアルプログラミングゲーム、有限状態機械によるNPCの行動制御。"
         }
       }
     ],
@@ -1811,7 +1812,7 @@
         {
           "h": "Penjualan dan stok usaha",
           "p": [
-            "Model hibrida ARIMA dan jaringan saraf digunakan untuk meramalkan penjualan kopi KOTEM Bondowoso, dengan hasil yang lebih akurat dibandingkan ARIMA saja. Penjualan kopi bubuk di Kafe Tjap Daoen diramalkan dengan Extreme Learning Machine.",
+            "Model hibrida ARIMA dan jaringan saraf tiruan digunakan untuk meramalkan penjualan kopi KOTEM Bondowoso, dengan hasil yang lebih akurat dibandingkan ARIMA saja. Penjualan kopi bubuk di Kafe Tjap Daoen diramalkan dengan Extreme Learning Machine.",
             "Penelitian lainnya menggunakan single exponential smoothing untuk penjualan obat di apotek dan weighted moving average untuk stok kaos sablon."
           ],
           "icon": "cup"
