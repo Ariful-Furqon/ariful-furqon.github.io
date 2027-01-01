@@ -54,7 +54,7 @@
       "title": "研究テーマ",
       "meta_title": "研究テーマ — Muhammad Ariful Furqon",
       "description": "Muhammad Ariful Furqonの研究テーマ一覧：知識グラフ、インドネシア語の自然言語処理、機械学習、時系列予測、ゲーム開発。",
-      "lead": "農業分野の知識グラフを中心に、人工知能やデータ分析の研究にも取り組んでいます。",
+      "lead": "農業分野の知識グラフを中心に、人工知能やデータ分析に関するさまざまなテーマを研究しています。",
       "topic_back": "← 研究テーマ一覧",
       "home_link": "研究テーマ一覧を見る →",
       "more": "詳しく見る →",
@@ -68,7 +68,7 @@
       "terms_h": "用語集",
       "og_alt": "「{title}」のページのプレビュー画像（Muhammad Ariful Furqon）",
       "og_lead": "知識グラフ、自然言語処理、機械学習、時系列予測、ゲーム開発。",
-      "focus": "主な研究",
+      "focus": "主な研究テーマ",
       "records_h": "関連する研究助成と知的財産",
       "applied": "応用分野：{names}"
     },
@@ -100,7 +100,7 @@
         },
         "ja": {
           "h": "自然言語処理",
-          "p": "インドネシア語のフェイクニュース検出、感情分析、BERTを用いた音楽推薦、学位論文ガイドの仮想アシスタント。"
+          "p": "インドネシア語のフェイクニュース検出、感情分析、BERTを用いた音楽推薦、卒業論文の執筆要領を案内するバーチャルアシスタント。"
         }
       },
       {
@@ -1072,7 +1072,7 @@
           "icon": "music"
         },
         {
-          "h": "学位論文ガイドの仮想アシスタント",
+          "h": "卒業論文の執筆要領を案内するバーチャルアシスタント",
           "p": [
             "学位論文の執筆要領に関する学生の質問に答える、人工ニューラルネットワークを用いたチャットボットです。評価では正解率99.49%、F1スコア91%でした。"
           ],
@@ -2952,9 +2952,9 @@
         "topic": "games"
       },
       {
-        "id": "Pengabdian Masyarakat",
+        "id": "Pengabdian kepada Masyarakat",
         "en": "Community Service",
-        "ja": "地域貢献",
+        "ja": "社会貢献",
         "papers": [
           "https://digimas.journal.unej.ac.id/article/view/V2No3A2",
           "https://doi.org/10.35143/jiter-pm.v3i4.6839",
@@ -3061,7 +3061,7 @@
         "fewer": "Lihat lebih sedikit ▴"
       },
       "see_topic": "Lihat topik ini di graf publikasi →",
-      "banner": "Lihat hubungan antara publikasi, topik, dan rekan penulis saya.",
+      "banner": "Lihat hubungan antara publikasi, topik, metode, dan rekan penulis saya.",
       "show_methods": "Metode",
       "full": "Layar penuh",
       "exit_full": "Tutup",
@@ -3094,11 +3094,11 @@
         "co-authors",
         "topic groups",
         "methods",
-        "years of publication"
+        "publication years"
       ],
       "graph_h": "Interactive graph",
       "aria": "A graph linking publications to topics, methods and co-authors. The same content is available as a list below.",
-      "search": "Search titles, methods, names",
+      "search": "Search titles, methods or names",
       "show_people": "Co-authors",
       "zoom_in": "Zoom in",
       "zoom_out": "Zoom out",
@@ -3142,7 +3142,7 @@
         "top_m": "Most used methods",
         "m_venue": "Published in",
         "m_vol": "Volume",
-        "m_no": "Number",
+        "m_no": "Issue",
         "m_pages": "Pages",
         "m_pub": "Publisher",
         "m_index": "Index",
@@ -3161,7 +3161,7 @@
         "fewer": "Show fewer ▴"
       },
       "see_topic": "See this topic in the publication graph →",
-      "banner": "See how my publications, topics and co-authors are connected.",
+      "banner": "See how my publications, topics, methods and co-authors are connected.",
       "show_methods": "Methods",
       "full": "Full screen",
       "exit_full": "Close",
@@ -3240,12 +3240,12 @@
         "shown": "{all}件中{n}件",
         "none": "条件に合う論文はありません。",
         "top_m": "よく使う手法",
-        "m_venue": "掲載誌",
+        "m_venue": "掲載先",
         "m_vol": "巻",
         "m_no": "号",
         "m_pages": "ページ",
         "m_pub": "出版者",
-        "m_index": "索引",
+        "m_index": "収録データベース",
         "m_type": "種類",
         "pdf": "PDF",
         "code": "コード",
@@ -3261,15 +3261,15 @@
         "fewer": "表示を減らす ▴"
       },
       "see_topic": "このテーマを論文グラフで見る →",
-      "banner": "論文・研究テーマ・共著者のつながりをご覧いただけます。",
+      "banner": "論文・研究テーマ・手法・共著者のつながりをご覧いただけます。",
       "show_methods": "手法",
       "full": "全画面表示",
       "exit_full": "閉じる",
       "kind_l": "種類",
-      "index_l": "索引",
+      "index_l": "収録データベース",
       "from_l": "開始年",
       "to_l": "終了年",
-      "f_index": "すべての索引",
+      "f_index": "すべてのデータベース",
       "f_clear": "絞り込みを解除",
       "kinds": {
         "all": "すべての種類",
@@ -3442,7 +3442,7 @@
       },
       {
         "id": "Web semantik",
-        "en": "Semantic web",
+        "en": "Semantic Web",
         "ja": "セマンティックウェブ",
         "papers": [
           "https://ijair.id/index.php/ijair/article/view/1022",
