@@ -253,7 +253,6 @@
       "https://doi.org/10.11591/ijeecs.v42.i1.pp194-204",
       "https://doi.org/10.55043/jaast.v10i1.332",
       "https://doi.org/10.1109/ICoMMS66553.2025.11200184",
-      "https://www.semanticscholar.org/paper/302211a4ff65d28382dd99a4b9963a6ed5bf997c",
       "https://ijair.id/index.php/ijair/article/view/1022",
       "https://doi.org/10.35143/jkt.v8i1.5373",
       "https://doi.org/10.38027/iccaua2021139n7",
@@ -269,8 +268,7 @@
         {
           "h": "Diagnosis hama dan penyakit tanaman",
           "p": [
-            "Penelitian pada tanaman padi dimulai dengan membangun knowledge graph hama dan penyakit, yang kemudian dikembangkan menjadi sistem pakar RiceDKG. Sistem ini menggunakan LSTM untuk mendiagnosis penyakit berdasarkan gejala yang muncul.",
-            "Untuk tanaman pisang, dikembangkan sistem pakar dengan metode forward chaining dan certainty factor yang mencakup 10 hama dan penyakit serta 37 gejala."
+            "Penelitian pada tanaman padi dimulai dengan membangun knowledge graph hama dan penyakit, yang kemudian dikembangkan menjadi sistem pakar RiceDKG. Sistem ini menggunakan LSTM untuk mendiagnosis penyakit berdasarkan gejala yang muncul."
           ],
           "icon": "leaf"
         },
@@ -427,8 +425,7 @@
         {
           "h": "Crop pest and disease diagnosis",
           "p": [
-            "The work on rice began with a knowledge graph of pests and diseases, which was later extended into an expert system called RiceDKG. It uses an LSTM to diagnose diseases from observed symptoms.",
-            "For bananas, an expert system using forward chaining and certainty factors was developed to cover 10 pests and diseases and 37 symptoms."
+            "The work on rice began with a knowledge graph of pests and diseases, which was later extended into an expert system called RiceDKG. It uses an LSTM to diagnose diseases from observed symptoms."
           ],
           "icon": "leaf"
         },
@@ -585,8 +582,7 @@
         {
           "h": "作物の病害虫診断",
           "p": [
-            "イネについては、まず病害虫の知識グラフを構築し、それをもとにエキスパートシステム「RiceDKG」を開発しました。LSTMを用いて、症状から病気を診断します。",
-            "バナナについては、前向き推論と確信度を用いて、10種類の病害虫と37の症状を扱うエキスパートシステムを開発しました。"
+            "イネについては、まず病害虫の知識グラフを構築し、それをもとにエキスパートシステム「RiceDKG」を開発しました。LSTMを用いて、症状から病気を診断します。"
           ],
           "icon": "leaf"
         },

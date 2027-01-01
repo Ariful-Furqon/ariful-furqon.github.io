@@ -22,7 +22,7 @@ TOPICS_JSON = "data/topics.json"
 TOPIC_RULES = [
     ("games", r"\bgames?\b|permainan|gamification|gamifikasi"),
     ("knowledge_graph", r"knowledge (graph|base|representation)|\bgraph|\bgraf\b|\bGNN|ontolog|semantic (web|bayesian)|web semantik"
-                        r"|expert system|sistem pakar|link prediction"),
+                        r"|link prediction"),
     ("nlp", r"sentimen|hoax|hoaks|fake news|\btexts?\b|\bteks\b|language (model|processing)|bahasa alami|\bNLP\b|\bLLMs?\b|\w*BERT\b"
             r"|bidirectional encoder|chatbot|virtual assistant|asisten virtual|question answering|named entity|summari[sz]ation|translation"),
     ("forecasting", r"forecast|peramalan|meramal|time series|deret waktu|\bS?ARIMA|holt-winters"
