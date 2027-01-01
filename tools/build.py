@@ -449,6 +449,42 @@ TOPIC_INDEX_MAIN = """      <header class="topic-hero">
       </div>"""
 
 
+PORTFOLIO_MAIN = """      <header class="topic-hero">
+        <div class="topic-hero-text">
+          <h1>{title}</h1>
+          <p class="topic-lead">{lead}</p>
+        </div>
+{illustration}
+      </header>
+      <section aria-labelledby="featured-heading">
+        <h2 id="featured-heading">{featured_h}</h2>
+        <div class="topic-card work">
+          <a class="work-shot" href="{play_href}" target="_blank" rel="noreferrer" tabindex="-1" aria-hidden="true"><img src="/{image}" alt="" width="{width}" height="{height}" /></a>
+          <div class="work-text">
+            <h3>{featured_title}</h3>
+            <p>{featured_text}</p>
+            <ul>
+{points}
+            </ul>
+            <p class="work-acts"><a class="is-first" href="{play_href}" target="_blank" rel="noreferrer">{play}</a><a href="{source_href}" target="_blank" rel="noreferrer">{source}</a></p>
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="code-heading">
+        <h2 id="code-heading">{code_h}</h2>
+        <ul class="home-topics code-list">
+{cards}
+        </ul>
+        <p class="topic-link"><a href="https://github.com/Ariful-Furqon?tab=repositories" target="_blank" rel="noreferrer">{code_all}</a></p>
+      </section>
+      <section aria-labelledby="records-heading">
+        <h2 id="records-heading">{ip_h}</h2>
+        <ol class="grant-list">
+{records}
+        </ol>
+      </section>"""
+
+
 GRAPH_MAIN = """      <header class="topic-hero">
         <div class="topic-hero-text">
           <h1>{title}</h1>
@@ -607,6 +643,7 @@ ART_ICONS = {
 # What each hero drawing shows: the icon in the middle, then its six neighbours clockwise from
 # the top left (upper left, top, upper right, lower right, bottom, lower left).
 HERO_ART = {
+    "portfolio": ("code", "game", "database", "leaf", "news", "phone", "doc"),  # kinds of work
     "index": ("graph", "text", "chip", "leaf", "chart", "game", "pulse"),  # the topics and where they are applied
     "graph": ("doc", "tag", "flask", "people", "book", "calendar", "quote"),  # what a publication is linked to
     "knowledge_graph": ("graph", "bug", "leaf", "database", "link", "image", "pulse"),
@@ -898,6 +935,50 @@ def build_topic_index(index, topics, lang, base, langs, home_html, pubs, orcid, 
         graph_href="/" + graph["paths"][lang], graph_link=esc(graph[lang]["home_link"]),
         graph_title=esc(graph[lang]["title"]), graph_text=esc(graph[lang]["banner"]), graph_art=GRAPH_BANNER_ART)
     return topic_page("index", t, index["paths"], lang, base, langs, home_html, main, jsonld, index)
+
+
+def build_portfolio(page, lang, base, langs, home_html, orcid, index):
+    """The portfolio: the featured work, the repositories and the intellectual property."""
+    t, words = page[lang], langs[lang]["dict"]
+    url = base + page["paths"][lang]
+    repos = {repo["repo"]: repo for repo in code_repos()}
+    star = page["featured"]
+    game = repos.pop(star["repo"])
+    play, source = game["more"][1], "https://github.com/Ariful-Furqon/" + game["repo"]
+    records = []
+    patents = re.search(r'<section id="patents".*?</section>', home_html, re.S).group(0)
+    for key, kind, year in re.findall(r'<li><span class="item-title"><span data-i18n="([^"]+)">.*?</span> '
+                                      r'<span class="kind" data-i18n="([^"]+)">.*?</span></span><span class="year">(\d+)</span></li>', patents):
+        records.append('          <li><span class="item-title">%s <span class="kind">%s</span></span><span class="year">%s</span></li>'
+                       % (esc(words[key]), esc(words[kind]), year))
+    if len(records) != patents.count('class="item-title"'):
+        sys.exit("build: some intellectual property records of index.html are missing from the portfolio")
+    author = {"@id": orcid}
+    works = [{"@type": "VideoGame", "name": game["name"], "url": play, "description": t["featured_text"],
+              "image": base + star["image"], "gamePlatform": "Web browser", "inLanguage": ["id", "en"],
+              "playMode": ["SinglePlayer", "MultiPlayer"], "isAccessibleForFree": True, "author": author}]
+    for repo in repos.values():
+        link = "https://github.com/Ariful-Furqon/" + repo["repo"]
+        works.append({"@type": "SoftwareSourceCode", "name": repo["name"], "url": link,
+                      "codeRepository": link, "description": repo[lang], "author": author})
+    jsonld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "CollectionPage", "@id": url + "#webpage", "url": url, "name": t["title"],
+         "description": t["description"], "inLanguage": lang,
+         "isPartOf": {"@id": base + "#website"}, "author": author,
+         "breadcrumb": {"@id": url + "#breadcrumb"}, "hasPart": works},
+        {"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Muhammad Ariful Furqon", "item": base + langs[lang]["path"]},
+            {"@type": "ListItem", "position": 2, "name": t["title"], "item": url}]},
+    ]}
+    main = PORTFOLIO_MAIN.format(
+        title=esc(t["title"]), lead=esc(t["lead"]), illustration=topic_art("portfolio"),
+        featured_h=esc(t["featured_h"]), featured_title=esc(t["featured_title"]), featured_text=esc(t["featured_text"]),
+        points="\n".join("              <li>%s</li>" % esc(x) for x in t["featured_points"]),
+        image=star["image"], width=star["width"], height=star["height"],
+        play=esc(t["play"]), play_href=esc(play), source=esc(t["source"]), source_href=esc(source),
+        code_h=esc(words["h_code"]), cards="\n".join(code_card(repo, lang, words) for repo in repos.values()),
+        code_all=esc(words["code_all"]), ip_h=esc(words["h_patents"]), records="\n".join(records))
+    return topic_page("portfolio", t, page["paths"], lang, base, langs, home_html, main, jsonld, index)
 
 
 # --------------------------------------------------------------------------- publication graph
@@ -1271,6 +1352,7 @@ def main():
     index = topics.pop("index")
     graph = topics.pop("graph")
     moved = topics.pop("moved")
+    portfolio = json.loads(read("data/portfolio.json"))
 
     # The topic cards under "Research Interests" come from data/topics.json; each language gets its own
     # text and the address of the topic page in the same language.
@@ -1285,7 +1367,7 @@ def main():
     source = sync_block(source, "language offer", lang_offer())
     source = sync_authors(source)
 
-    singles = [("topic_index_link", index), ("graph_link", graph)]
+    singles = [("topic_index_link", index), ("graph_link", graph), ("portfolio_link", portfolio)]
     for name, page in singles:
         for lang, cfg in langs.items():
             cfg["dict"][name] = page[lang]["home_link"]
@@ -1320,7 +1402,7 @@ def main():
     pubs = update_bib.page_pubs()
     orcid = re.search(r'"@type": "Person",\s*"@id": "([^"]+)"', source).group(1)
     for lang, cfg in langs.items():
-        cfg["menu"] = [(page[lang]["title"], page["paths"][lang]) for page in (index, graph)]
+        cfg["menu"] = [(page[lang]["title"], page["paths"][lang]) for page in (index, graph, portfolio)]
     pages = {}
     for key, topic in topics.items():
         for lang in langs:
@@ -1332,6 +1414,7 @@ def main():
             index, topics, lang, base, langs, source, pubs, orcid, graph)
         pages[graph["paths"][lang]] = build_graph(
             graph, index, topics, lang, base, langs, source, pubs, orcid)
+        pages[portfolio["paths"][lang]] = build_portfolio(portfolio, lang, base, langs, source, orcid, index)
 
     # The home pages carry index.html's dateModified; topic pages the day they last changed.
     lastmod = DATE_MODIFIED.search(source)
@@ -1354,7 +1437,7 @@ def main():
     # The sitemap points image search at the portrait, not the social share card.
     image = re.search(r'"image": "([^"]+)"', source).group(1)
     write("sitemap.xml", build_sitemap(base, langs, lastmod.group(2)[:10], image,
-                                       {"index": index, "graph": graph, **topics}, topic_dates))
+                                       {"index": index, "graph": graph, "portfolio": portfolio, **topics}, topic_dates))
     print("built sitemap.xml")
 
 

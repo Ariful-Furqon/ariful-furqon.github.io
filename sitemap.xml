@@ -106,6 +106,36 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://ariful-furqon.github.io/portofolio/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ariful-furqon.github.io/portofolio/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ariful-furqon.github.io/en/portfolio/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ariful-furqon.github.io/ja/portfolio/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ariful-furqon.github.io/en/portfolio/" />
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ariful-furqon.github.io/en/portfolio/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ariful-furqon.github.io/portofolio/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ariful-furqon.github.io/en/portfolio/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ariful-furqon.github.io/ja/portfolio/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ariful-furqon.github.io/en/portfolio/" />
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ariful-furqon.github.io/ja/portfolio/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ariful-furqon.github.io/portofolio/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ariful-furqon.github.io/en/portfolio/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ariful-furqon.github.io/ja/portfolio/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ariful-furqon.github.io/en/portfolio/" />
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://ariful-furqon.github.io/riset/knowledge-graph/</loc>
     <xhtml:link rel="alternate" hreflang="id" href="https://ariful-furqon.github.io/riset/knowledge-graph/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://ariful-furqon.github.io/en/research/knowledge-graph/" />

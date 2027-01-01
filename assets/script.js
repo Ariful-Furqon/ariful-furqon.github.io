@@ -359,6 +359,14 @@ if (siteNav) {
   }
 }
 
+// On the other pages the menu scrolls sideways on a small phone: start with the open page in view.
+const openPage = document.querySelector('.nav-links a[aria-current="page"]');
+if (openPage) {
+  const row = openPage.closest('.nav-links');
+  const over = openPage.getBoundingClientRect().right - row.getBoundingClientRect().right + 16;
+  if (over > 0) row.scrollLeft += over;
+}
+
 // Highlight the nav link for the section currently on screen.
 const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
 if (navLinks.length) {

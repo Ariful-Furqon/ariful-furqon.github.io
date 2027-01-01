@@ -65,6 +65,7 @@ def cards():
     topics = {k: v for k, v in json.loads(read("data/topics.json")).items() if not k.startswith("_")}
     index, graph = topics.pop("index"), topics.pop("graph")
     topics.pop("moved")
+    portfolio = json.loads(read("data/portfolio.json"))
     out = {}
 
     def card(key, lang, title, lead, extra, art):
@@ -78,6 +79,7 @@ def cards():
         icons = "".join("<span>%s</span>" % TOPIC_ICONS[topics[th["topic"]]["icon"]] for th in index["themes"])
         card("index", lang, index[lang]["title"], index[lang]["og_lead"],
              '<div class="icons">%s</div>' % icons, topic_art("index"))
+        card("portfolio", lang, portfolio[lang]["title"], portfolio[lang]["og_lead"], "", topic_art("portfolio"))
         card("graph", lang, graph[lang]["title"], graph[lang]["banner"], "", topic_art("graph"))
         for theme in index["themes"]:
             t = topics[theme["topic"]][lang]
