@@ -33,7 +33,7 @@
     <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og/knowledge-graph-id.jpg" />
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/source-sans-3-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/source-serif-4-latin.woff2" crossorigin />
-    <link rel="stylesheet" href="/assets/style.css?v=98" />
+    <link rel="stylesheet" href="/assets/style.css?v=99" />
     <script>
       (function () {
         var t = null;
@@ -278,49 +278,78 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
           <li><strong>194</strong><span>metode multimodal ditinjau dalam survei</span></li>
         </ul>
       </section>
-      <div class="topic-grid">
-        <section class="topic-card" aria-labelledby="s1-heading">
-          <h2 id="s1-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z"/><path d="M5 19l8-8"/></svg></span>Diagnosis hama dan penyakit tanaman</h2>
-          <p>Penelitian pada tanaman padi dimulai dengan membangun knowledge graph hama dan penyakit, yang kemudian dikembangkan menjadi sistem pakar RiceDKG. Sistem ini menggunakan LSTM untuk mendiagnosis penyakit berdasarkan gejala yang muncul.</p>
-        </section>
-        <section class="topic-card" aria-labelledby="s2-heading">
-          <h2 id="s2-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><circle cx="19" cy="17" r="1.8"/><path d="M8.3 6.4l7.2.4M7.3 8.2l3.6 7.6M16.9 9.2l-3.8 6.6M14.5 18l2.7-.7"/></svg></span>GraphRAG untuk penyakit VSD</h2>
-          <p>Knowledge graph tentang penyakit vascular streak dieback (VSD) disusun dari 34 sumber dan memuat 206 entitas serta 338 klaim. Graf ini menjadi sumber jawaban bagi sistem tanya jawab berbasis GraphRAG.</p>
-          <p>Penelitian ini menguji apakah relasi hasil prediksi dapat melengkapi bagian graf yang masih kosong.</p>
-        </section>
-        <section class="topic-card" aria-labelledby="s3-heading">
-          <h2 id="s3-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-3M12 16V9M17 16V6"/><path d="M5 10l5-4 4 3 6-5"/></svg></span>Link prediction pada graf sparse</h2>
-          <p>Inisialisasi acak dan MetaPath2Vec dibandingkan pada graf tanaman obat tradisional dengan empat aggregator GraphSAGE. Inisialisasi acak menghasilkan nilai MRR yang lebih tinggi, sedangkan aggregator sum memberikan kinerja yang setara dengan LSTM dengan jumlah parameter jauh lebih sedikit.</p>
-        </section>
-        <section class="topic-card" aria-labelledby="s4-heading">
-          <h2 id="s4-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M8 9h8M8 12.5h5"/></svg></span>Representasi pengetahuan multimodal</h2>
-          <p>Knowledge graph multimodal menggabungkan struktur graf dengan teks, gambar, dan sumber data lain. Survei ini mengelompokkan metode yang ada ke dalam empat paradigma, yaitu embedding, fusi, attention, dan contrastive learning.</p>
-          <p>Dari metode yang ditinjau, sebagian besar belum diuji pada modalitas yang terdegradasi dan belum melaporkan biaya komputasi.</p>
-        </section>
-        <section class="topic-card" aria-labelledby="s5-heading">
-          <h2 id="s5-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>Penerapan di bidang kesehatan</h2>
-          <p>Tesis magister saya (2019) membahas prediksi gagal jantung kongestif dengan Semantic Bayesian Network. Penelitian tersebut didahului tinjauan literatur sistematis tentang metode web semantik untuk pendukung keputusan gagal jantung.</p>
-          <p>Saya juga melakukan analisis bibliometrik terhadap 867 artikel untuk memetakan tren penelitian knowledge graph di bidang kesehatan.</p>
-        </section>
-        <section class="topic-card" aria-labelledby="s6-heading">
-          <h2 id="s6-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M6 9.5V19h12V9.5M3 19h18M10 19v-5h4v5"/></svg></span>Basis data graf untuk arsitektur Melayu</h2>
-          <p>Data bangunan berformat Industry Foundation Classes (IFC) dari perangkat lunak BIM dimodelkan sebagai basis data graf untuk mendukung pelestarian digital arsitektur Melayu.</p>
-        </section>
-      </div>
-      <section class="topic-method" aria-labelledby="method-heading">
+      <div class="topic-layout">
+        <nav class="topic-toc" aria-labelledby="toc-heading">
+          <p id="toc-heading">Di halaman ini</p>
+          <ol>
+            <li><a href="#overview-heading">Ringkasan penelitian</a></li>
+            <li><a href="#method-heading">Tahapan penelitian</a></li>
+            <li><a href="#results-heading">Hasil penelitian</a></li>
+            <li><a href="#terms-heading">Daftar istilah</a></li>
+            <li><a href="#papers-heading">Publikasi terkait</a></li>
+            <li><a href="#code-heading">Data dan Kode</a></li>
+            <li><a href="#records-heading">Hibah dan kekayaan intelektual terkait</a></li>
+          </ol>
+        </nav>
+        <div class="topic-body">
+      <section aria-labelledby="overview-heading">
+        <h2 id="overview-heading">Ringkasan penelitian</h2>
+        <div class="topic-rows">
+          <section class="topic-row" aria-labelledby="s1-heading">
+            <h3 id="s1-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z"/><path d="M5 19l8-8"/></svg>Diagnosis hama dan penyakit tanaman</h3>
+            <div>
+              <p>Penelitian pada tanaman padi dimulai dengan membangun knowledge graph hama dan penyakit, yang kemudian dikembangkan menjadi sistem pakar RiceDKG. Sistem ini menggunakan LSTM untuk mendiagnosis penyakit berdasarkan gejala yang muncul.</p>
+            </div>
+          </section>
+          <section class="topic-row" aria-labelledby="s2-heading">
+            <h3 id="s2-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><circle cx="19" cy="17" r="1.8"/><path d="M8.3 6.4l7.2.4M7.3 8.2l3.6 7.6M16.9 9.2l-3.8 6.6M14.5 18l2.7-.7"/></svg>GraphRAG untuk penyakit VSD</h3>
+            <div>
+              <p>Knowledge graph tentang penyakit vascular streak dieback (VSD) disusun dari 34 sumber dan memuat 206 entitas serta 338 klaim. Graf ini menjadi sumber jawaban bagi sistem tanya jawab berbasis GraphRAG.</p>
+              <p>Penelitian ini menguji apakah relasi hasil prediksi dapat melengkapi bagian graf yang masih kosong.</p>
+            </div>
+          </section>
+          <section class="topic-row" aria-labelledby="s3-heading">
+            <h3 id="s3-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-3M12 16V9M17 16V6"/><path d="M5 10l5-4 4 3 6-5"/></svg>Link prediction pada graf sparse</h3>
+            <div>
+              <p>Inisialisasi acak dan MetaPath2Vec dibandingkan pada graf tanaman obat tradisional dengan empat aggregator GraphSAGE. Inisialisasi acak menghasilkan nilai MRR yang lebih tinggi, sedangkan aggregator sum memberikan kinerja yang setara dengan LSTM dengan jumlah parameter jauh lebih sedikit.</p>
+            </div>
+          </section>
+          <section class="topic-row" aria-labelledby="s4-heading">
+            <h3 id="s4-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M8 9h8M8 12.5h5"/></svg>Representasi pengetahuan multimodal</h3>
+            <div>
+              <p>Knowledge graph multimodal menggabungkan struktur graf dengan teks, gambar, dan sumber data lain. Survei ini mengelompokkan metode yang ada ke dalam empat paradigma, yaitu embedding, fusi, attention, dan contrastive learning.</p>
+              <p>Dari metode yang ditinjau, sebagian besar belum diuji pada modalitas yang terdegradasi dan belum melaporkan biaya komputasi.</p>
+            </div>
+          </section>
+          <section class="topic-row" aria-labelledby="s5-heading">
+            <h3 id="s5-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>Penerapan di bidang kesehatan</h3>
+            <div>
+              <p>Tesis magister saya (2019) membahas prediksi gagal jantung kongestif dengan Semantic Bayesian Network. Penelitian tersebut didahului tinjauan literatur sistematis tentang metode web semantik untuk pendukung keputusan gagal jantung.</p>
+              <p>Saya juga melakukan analisis bibliometrik terhadap 867 artikel untuk memetakan tren penelitian knowledge graph di bidang kesehatan.</p>
+            </div>
+          </section>
+          <section class="topic-row" aria-labelledby="s6-heading">
+            <h3 id="s6-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M6 9.5V19h12V9.5M3 19h18M10 19v-5h4v5"/></svg>Basis data graf untuk arsitektur Melayu</h3>
+            <div>
+              <p>Data bangunan berformat Industry Foundation Classes (IFC) dari perangkat lunak BIM dimodelkan sebagai basis data graf untuk mendukung pelestarian digital arsitektur Melayu.</p>
+            </div>
+          </section>
+        </div>
+      </section>
+      <section aria-labelledby="method-heading">
         <h2 id="method-heading">Tahapan penelitian: link prediction pada graf tanaman obat</h2>
-        <ol class="topic-steps">
-          <li><h3>Data</h3><p>Graf terdiri atas 99 herbal dan 111 indikasi terapi dengan 488 relasi.</p></li>
-          <li><h3>Pembagian data</h3><p>Relasi dibagi menjadi 70% data latih, 15% data validasi, dan 15% data uji.</p></li>
-          <li><h3>Inisialisasi</h3><p>Representasi awal simpul dibuat secara acak atau dengan MetaPath2Vec.</p></li>
-          <li><h3>Agregasi</h3><p>GraphSAGE diuji dengan empat aggregator, yaitu mean, sum, max-pooling, dan LSTM.</p></li>
-          <li><h3>Evaluasi</h3><p>Pasangan herbal dan indikasi dinilai dengan DistMult. Setiap konfigurasi dijalankan dengan lima seed.</p></li>
+        <ol class="topic-rows topic-steps">
+          <li class="topic-row"><h3>Data</h3><p>Graf terdiri atas 99 herbal dan 111 indikasi terapi dengan 488 relasi.</p></li>
+          <li class="topic-row"><h3>Pembagian data</h3><p>Relasi dibagi menjadi 70% data latih, 15% data validasi, dan 15% data uji.</p></li>
+          <li class="topic-row"><h3>Inisialisasi</h3><p>Representasi awal simpul dibuat secara acak atau dengan MetaPath2Vec.</p></li>
+          <li class="topic-row"><h3>Agregasi</h3><p>GraphSAGE diuji dengan empat aggregator, yaitu mean, sum, max-pooling, dan LSTM.</p></li>
+          <li class="topic-row"><h3>Evaluasi</h3><p>Pasangan herbal dan indikasi dinilai dengan DistMult. Setiap konfigurasi dijalankan dengan lima seed.</p></li>
         </ol>
-        <p class="topic-paper-meta">Sumber: <a href="https://doi.org/10.14710/jmasif.17.2.87838" target="_blank" rel="noreferrer">An Empirical Evaluation of MetaPath2Vec Initialization and GraphSAGE Aggregation for Link Prediction in Sparse Bipartite Knowledge Graphs</a></p>
+        <p class="topic-paper-meta topic-source">Sumber: <a href="https://doi.org/10.14710/jmasif.17.2.87838" target="_blank" rel="noreferrer">An Empirical Evaluation of MetaPath2Vec Initialization and GraphSAGE Aggregation for Link Prediction in Sparse Bipartite Knowledge Graphs</a></p>
       </section>
       <section aria-labelledby="results-heading">
         <h2 id="results-heading">Hasil penelitian</h2>
-        <div class="topic-grid">
+        <div class="topic-charts">
           <section class="topic-card topic-chart" aria-labelledby="c1-heading">
             <h3 id="c1-heading">Jumlah parameter model</h3>
             <p class="topic-paper-meta">Kedua aggregator memberikan kinerja yang setara.</p>
@@ -340,25 +369,27 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
             </table>
             <p class="topic-paper-meta topic-source">Sumber: <a href="https://doi.org/10.2139/ssrn.7782600" target="_blank" rel="noreferrer">Multimodal Knowledge Representation in Knowledge Graphs: Methods, Challenges, and Future Directions</a></p>
           </section>
-          <section class="topic-card topic-notes is-wide" aria-labelledby="notes-heading">
+        </div>
+        <div class="topic-rows">
+          <section class="topic-row topic-notes" aria-labelledby="notes-heading">
             <h3 id="notes-heading">Catatan</h3>
             <ul>
               <li>Pengujian RiceDKG masih terbatas pada 25 kasus sehingga perlu dilanjutkan dengan data yang lebih banyak.</li>
               <li>Survei multimodal mengidentifikasi lima tantangan, yaitu modalitas yang hilang, noise, ketidakseimbangan modalitas, inkonsistensi semantik, dan skalabilitas.</li>
             </ul>
           </section>
-          <section class="topic-card topic-terms is-wide" aria-labelledby="terms-heading">
-            <h3 id="terms-heading">Daftar istilah</h3>
-            <dl>
-              <div><dt>Knowledge graph</dt><dd>Representasi pengetahuan dalam bentuk graf. Simpul mewakili entitas, misalnya hama atau gejala, dan sisi mewakili hubungan antarentitas.</dd></div>
-              <div><dt>Graph neural network (GNN)</dt><dd>Jaringan saraf untuk data berbentuk graf yang memanfaatkan informasi dari simpul dan tetangganya.</dd></div>
-              <div><dt>Link prediction</dt><dd>Tugas memprediksi relasi yang belum ada di dalam graf, misalnya indikasi lain dari suatu tanaman obat.</dd></div>
-              <div><dt>Vascular streak dieback (VSD)</dt><dd>Penyakit pada tanaman kakao yang banyak ditemukan di Asia Tenggara. Gejala awalnya sering kali sulit dikenali.</dd></div>
-              <div><dt>Mean reciprocal rank (MRR)</dt><dd>Metrik evaluasi pemeringkatan dengan rentang 0 sampai 1. Nilai yang lebih tinggi berarti jawaban yang benar berada di peringkat lebih atas.</dd></div>
-              <div><dt>Modalitas</dt><dd>Jenis data, misalnya teks, gambar, atau struktur graf.</dd></div>
-            </dl>
-          </section>
         </div>
+      </section>
+      <section aria-labelledby="terms-heading">
+        <h2 id="terms-heading">Daftar istilah</h2>
+        <dl class="topic-rows">
+          <div class="topic-row"><dt>Knowledge graph</dt><dd>Representasi pengetahuan dalam bentuk graf. Simpul mewakili entitas, misalnya hama atau gejala, dan sisi mewakili hubungan antarentitas.</dd></div>
+          <div class="topic-row"><dt>Graph neural network (GNN)</dt><dd>Jaringan saraf untuk data berbentuk graf yang memanfaatkan informasi dari simpul dan tetangganya.</dd></div>
+          <div class="topic-row"><dt>Link prediction</dt><dd>Tugas memprediksi relasi yang belum ada di dalam graf, misalnya indikasi lain dari suatu tanaman obat.</dd></div>
+          <div class="topic-row"><dt>Vascular streak dieback (VSD)</dt><dd>Penyakit pada tanaman kakao yang banyak ditemukan di Asia Tenggara. Gejala awalnya sering kali sulit dikenali.</dd></div>
+          <div class="topic-row"><dt>Mean reciprocal rank (MRR)</dt><dd>Metrik evaluasi pemeringkatan dengan rentang 0 sampai 1. Nilai yang lebih tinggi berarti jawaban yang benar berada di peringkat lebih atas.</dd></div>
+          <div class="topic-row"><dt>Modalitas</dt><dd>Jenis data, misalnya teks, gambar, atau struktur graf.</dd></div>
+        </dl>
       </section>
       <section aria-labelledby="papers-heading">
         <h2 id="papers-heading">Publikasi terkait</h2>
@@ -384,8 +415,8 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       </section>
       <section aria-labelledby="records-heading">
         <h2 id="records-heading">Hibah dan kekayaan intelektual terkait</h2>
-        <div class="topic-grid">
-          <div class="topic-card topic-records">
+        <div class="topic-rows topic-records">
+          <div class="topic-row">
             <h3>Hibah Penelitian</h3>
             <ul class="grant-list">
               <li><span class="item-title">Graph Retrieval-Augmented Generation Question Answering System for Agricultural Big Data Management</span><span class="year">2026</span></li>
@@ -395,7 +426,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
               <li><span class="item-title">Desain dan Konstruksi Graf Pengetahuan untuk Mengidentifikasi Hama dan Penyakit Tanaman</span><span class="year">2022</span></li>
             </ul>
           </div>
-          <div class="topic-card topic-records">
+          <div class="topic-row">
             <h3>Kekayaan Intelektual</h3>
             <ul class="grant-list">
               <li><span class="item-title">Prototipe VSD Knowledge Graph – GraphRAG on Neo4j Aura</span><span class="year">2026</span></li>
@@ -407,6 +438,8 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
           </div>
         </div>
       </section>
+        </div>
+      </div>
         <dialog class="cite-dialog" id="cite-dialog" aria-labelledby="cite-title">
           <h3 id="cite-title" data-i18n="cite_title">Kutip publikasi ini (BibTeX)</h3>
           <pre class="cite-bib" id="cite-bib" tabindex="0"></pre>
@@ -454,6 +487,6 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
     <footer>
       <div>© <span id="year"></span> Muhammad&nbsp;Ariful&nbsp;Furqon&nbsp;— Universitas Jember · JAIST</div>
     </footer>
-    <script src="/assets/script.js?v=45"></script>
+    <script src="/assets/script.js?v=46"></script>
   </body>
 </html>

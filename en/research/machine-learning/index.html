@@ -33,7 +33,7 @@
     <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og/machine-learning-en.jpg" />
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/source-sans-3-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/source-serif-4-latin.woff2" crossorigin />
-    <link rel="stylesheet" href="/assets/style.css?v=98" />
+    <link rel="stylesheet" href="/assets/style.css?v=99" />
     <script>
       (function () {
         var t = null;
@@ -273,53 +273,84 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
           <li><strong>92%</strong><span>of small businesses with turnover of at most Rp25 million</span></li>
         </ul>
       </section>
-      <div class="topic-grid">
-        <section class="topic-card" aria-labelledby="s1-heading">
-          <h2 id="s1-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.5v5.5c0 4.3-2.9 7.5-7 9-4.1-1.5-7-4.7-7-9V6z"/><path d="M9 12l2.2 2.2L15.2 10"/></svg></span>Breast cancer classification</h2>
-          <p>This study compared three feature selection methods on the Wisconsin Breast Cancer dataset. The best results came from combining sequential feature selection with a random forest.</p>
-        </section>
-        <section class="topic-card" aria-labelledby="s2-heading">
-          <h2 id="s2-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z"/><path d="M5 19l8-8"/></svg></span>Detecting VSD in cocoa</h2>
-          <p>For cocoa, I combined a CNN and a GNN to detect vascular streak dieback (VSD) in leaf images.</p>
-        </section>
-        <section class="topic-card" aria-labelledby="s3-heading">
-          <h2 id="s3-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/><rect x="10" y="10" width="4" height="4" rx=".8"/><path d="M9.5 6V3M14.5 6V3M9.5 21v-3M14.5 21v-3M6 9.5H3M6 14.5H3M21 9.5h-3M21 14.5h-3"/></svg></span>Software defect prediction</h2>
-          <p>This study combined Ant Colony Optimization (ACO) feature selection with Gradient Boosting on three NASA datasets. Accuracy improved for all four algorithms tested, with random forest giving the highest result.</p>
-        </section>
-        <section class="topic-card" aria-labelledby="s4-heading">
-          <h2 id="s4-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>Stroke and COVID-19 data analysis</h2>
-          <p>Exploratory data analysis showed that stroke is significantly associated with age, hypertension, heart disease and average glucose level.</p>
-          <p>In 2020, I analysed Indonesia's readiness to adopt its new-normal policy. New cases were rising faster than predicted at the time.</p>
-          <p>Another study analysed 300 Instagram posts by provincial governments to examine how openly they shared COVID-19 information.</p>
-        </section>
-        <section class="topic-card" aria-labelledby="s5-heading">
-          <h2 id="s5-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z"/><path d="M5 19l8-8"/></svg></span>Crop yield prediction</h2>
-          <p>This systematic review of 20 studies examines crop yield prediction using remote sensing data, a field where deep learning and hybrid models are increasingly dominant.</p>
-        </section>
-        <section class="topic-card" aria-labelledby="s6-heading">
-          <h2 id="s6-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M6 9.5V19h12V9.5M3 19h18M10 19v-5h4v5"/></svg></span>Visualising small business data</h2>
-          <p>Data on small businesses in Jember Regency for 2020–2021 were visualised with scatter plots to examine assets and turnover by sub-district and type of business.</p>
-        </section>
-        <section class="topic-card" aria-labelledby="s7-heading">
-          <h2 id="s7-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M8 9h8M8 12.5h5"/></svg></span>Signature image segmentation</h2>
-          <p>This study uses SURF feature points and an artificial neural network to separate signatures from the rest of an image.</p>
-        </section>
-      </div>
-      <section class="topic-method" aria-labelledby="method-heading">
+      <div class="topic-layout">
+        <nav class="topic-toc" aria-labelledby="toc-heading">
+          <p id="toc-heading">On this page</p>
+          <ol>
+            <li><a href="#overview-heading">Research overview</a></li>
+            <li><a href="#method-heading">Method</a></li>
+            <li><a href="#results-heading">Results</a></li>
+            <li><a href="#terms-heading">Glossary</a></li>
+            <li><a href="#papers-heading">Related publications</a></li>
+            <li><a href="#code-heading">Data and Code</a></li>
+            <li><a href="#records-heading">Research Grants</a></li>
+          </ol>
+        </nav>
+        <div class="topic-body">
+      <section aria-labelledby="overview-heading">
+        <h2 id="overview-heading">Research overview</h2>
+        <div class="topic-rows">
+          <section class="topic-row" aria-labelledby="s1-heading">
+            <h3 id="s1-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.5v5.5c0 4.3-2.9 7.5-7 9-4.1-1.5-7-4.7-7-9V6z"/><path d="M9 12l2.2 2.2L15.2 10"/></svg>Breast cancer classification</h3>
+            <div>
+              <p>This study compared three feature selection methods on the Wisconsin Breast Cancer dataset. The best results came from combining sequential feature selection with a random forest.</p>
+            </div>
+          </section>
+          <section class="topic-row" aria-labelledby="s2-heading">
+            <h3 id="s2-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z"/><path d="M5 19l8-8"/></svg>Detecting VSD in cocoa</h3>
+            <div>
+              <p>For cocoa, I combined a CNN and a GNN to detect vascular streak dieback (VSD) in leaf images.</p>
+            </div>
+          </section>
+          <section class="topic-row" aria-labelledby="s3-heading">
+            <h3 id="s3-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/><rect x="10" y="10" width="4" height="4" rx=".8"/><path d="M9.5 6V3M14.5 6V3M9.5 21v-3M14.5 21v-3M6 9.5H3M6 14.5H3M21 9.5h-3M21 14.5h-3"/></svg>Software defect prediction</h3>
+            <div>
+              <p>This study combined Ant Colony Optimization (ACO) feature selection with Gradient Boosting on three NASA datasets. Accuracy improved for all four algorithms tested, with random forest giving the highest result.</p>
+            </div>
+          </section>
+          <section class="topic-row" aria-labelledby="s4-heading">
+            <h3 id="s4-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>Stroke and COVID-19 data analysis</h3>
+            <div>
+              <p>Exploratory data analysis showed that stroke is significantly associated with age, hypertension, heart disease and average glucose level.</p>
+              <p>In 2020, I analysed Indonesia's readiness to adopt its new-normal policy. New cases were rising faster than predicted at the time.</p>
+              <p>Another study analysed 300 Instagram posts by provincial governments to examine how openly they shared COVID-19 information.</p>
+            </div>
+          </section>
+          <section class="topic-row" aria-labelledby="s5-heading">
+            <h3 id="s5-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z"/><path d="M5 19l8-8"/></svg>Crop yield prediction</h3>
+            <div>
+              <p>This systematic review of 20 studies examines crop yield prediction using remote sensing data, a field where deep learning and hybrid models are increasingly dominant.</p>
+            </div>
+          </section>
+          <section class="topic-row" aria-labelledby="s6-heading">
+            <h3 id="s6-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M6 9.5V19h12V9.5M3 19h18M10 19v-5h4v5"/></svg>Visualising small business data</h3>
+            <div>
+              <p>Data on small businesses in Jember Regency for 2020–2021 were visualised with scatter plots to examine assets and turnover by sub-district and type of business.</p>
+            </div>
+          </section>
+          <section class="topic-row" aria-labelledby="s7-heading">
+            <h3 id="s7-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M8 9h8M8 12.5h5"/></svg>Signature image segmentation</h3>
+            <div>
+              <p>This study uses SURF feature points and an artificial neural network to separate signatures from the rest of an image.</p>
+            </div>
+          </section>
+        </div>
+      </section>
+      <section aria-labelledby="method-heading">
         <h2 id="method-heading">Method: breast cancer classification</h2>
-        <ol class="topic-steps">
-          <li><h3>Data</h3><p>The Wisconsin Breast Cancer dataset contains 569 records with 30 attributes.</p></li>
-          <li><h3>Feature selection</h3><p>Features are selected using sequential, chi-square and embedded methods.</p></li>
-          <li><h3>Model tuning</h3><p>The random forest parameters are set with grid search.</p></li>
-          <li><h3>Testing</h3><p>Twenty schemes combining data splits, cross-validation and grid search are tested.</p></li>
-          <li><h3>Result</h3><p>The best scheme uses 20 features from sequential feature selection.</p></li>
+        <ol class="topic-rows topic-steps">
+          <li class="topic-row"><h3>Data</h3><p>The Wisconsin Breast Cancer dataset contains 569 records with 30 attributes.</p></li>
+          <li class="topic-row"><h3>Feature selection</h3><p>Features are selected using sequential, chi-square and embedded methods.</p></li>
+          <li class="topic-row"><h3>Model tuning</h3><p>The random forest parameters are set with grid search.</p></li>
+          <li class="topic-row"><h3>Testing</h3><p>Twenty schemes combining data splits, cross-validation and grid search are tested.</p></li>
+          <li class="topic-row"><h3>Result</h3><p>The best scheme uses 20 features from sequential feature selection.</p></li>
         </ol>
-        <p class="topic-paper-meta">Source: <a href="https://doi.org/10.31284/j.integer.2026.v11i1.7984" target="_blank" rel="noreferrer">Perbandingan Seleksi Fitur Sequential, Chi-Square, dan Embedded Pada Klasifikasi Penyakit Kanker Payudara Menggunakan Algoritma Random Forest</a></p>
+        <p class="topic-paper-meta topic-source">Source: <a href="https://doi.org/10.31284/j.integer.2026.v11i1.7984" target="_blank" rel="noreferrer">Perbandingan Seleksi Fitur Sequential, Chi-Square, dan Embedded Pada Klasifikasi Penyakit Kanker Payudara Menggunakan Algoritma Random Forest</a></p>
       </section>
       <section aria-labelledby="results-heading">
         <h2 id="results-heading">Results</h2>
-        <div class="topic-grid">
-          <section class="topic-card topic-chart" aria-labelledby="c1-heading">
+        <div class="topic-charts">
+          <section class="topic-card topic-chart is-wide" aria-labelledby="c1-heading">
             <h3 id="c1-heading">Performance of the best model</h3>
             <p class="topic-paper-meta">Random forest with 20 features.</p>
             <table role="table" aria-labelledby="c1-heading">
@@ -330,7 +361,9 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
             </table>
             <p class="topic-paper-meta topic-source">Source: <a href="https://doi.org/10.31284/j.integer.2026.v11i1.7984" target="_blank" rel="noreferrer">Perbandingan Seleksi Fitur Sequential, Chi-Square, dan Embedded Pada Klasifikasi Penyakit Kanker Payudara Menggunakan Algoritma Random Forest</a></p>
           </section>
-          <section class="topic-card topic-notes" aria-labelledby="notes-heading">
+        </div>
+        <div class="topic-rows">
+          <section class="topic-row topic-notes" aria-labelledby="notes-heading">
             <h3 id="notes-heading">Notes</h3>
             <ul>
               <li>The breast cancer model was tested on a public dataset and is not intended for clinical diagnosis.</li>
@@ -339,17 +372,17 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
               <li>The 99% accuracy in software defect prediction was obtained on MC1, one of the three datasets tested.</li>
             </ul>
           </section>
-          <section class="topic-card topic-terms is-wide" aria-labelledby="terms-heading">
-            <h3 id="terms-heading">Glossary</h3>
-            <dl>
-              <div><dt>Random forest</dt><dd>A method that combines many decision trees and takes the majority vote.</dd></div>
-              <div><dt>Feature selection</dt><dd>The process of selecting relevant attributes for a model.</dd></div>
-              <div><dt>Ant Colony Optimization (ACO)</dt><dd>An optimisation method modelled on how ants find the shortest path. Here it is used to select features.</dd></div>
-              <div><dt>Exploratory data analysis</dt><dd>The first stage of an analysis, which looks for patterns and relationships in the data, usually with statistics and plots.</dd></div>
-              <div><dt>Vascular streak dieback (VSD)</dt><dd>A cocoa disease found widely in Southeast Asia. Its early symptoms are often hard to recognise.</dd></div>
-            </dl>
-          </section>
         </div>
+      </section>
+      <section aria-labelledby="terms-heading">
+        <h2 id="terms-heading">Glossary</h2>
+        <dl class="topic-rows">
+          <div class="topic-row"><dt>Random forest</dt><dd>A method that combines many decision trees and takes the majority vote.</dd></div>
+          <div class="topic-row"><dt>Feature selection</dt><dd>The process of selecting relevant attributes for a model.</dd></div>
+          <div class="topic-row"><dt>Ant Colony Optimization (ACO)</dt><dd>An optimisation method modelled on how ants find the shortest path. Here it is used to select features.</dd></div>
+          <div class="topic-row"><dt>Exploratory data analysis</dt><dd>The first stage of an analysis, which looks for patterns and relationships in the data, usually with statistics and plots.</dd></div>
+          <div class="topic-row"><dt>Vascular streak dieback (VSD)</dt><dd>A cocoa disease found widely in Southeast Asia. Its early symptoms are often hard to recognise.</dd></div>
+        </dl>
       </section>
       <section aria-labelledby="papers-heading">
         <h2 id="papers-heading">Related publications</h2>
@@ -373,8 +406,8 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       </section>
       <section aria-labelledby="records-heading">
         <h2 id="records-heading">Research Grants</h2>
-        <div class="topic-grid">
-          <div class="topic-card topic-records">
+        <div class="topic-rows topic-records">
+          <div>
             <ul class="grant-list">
               <li><span class="item-title">Development of an Expert System Based on a Hybrid GNN-CNN Architecture for Early Detection of Vascular Streak Dieback (VSD) in Cocoa Plants</span><span class="year">2026</span></li>
               <li><span class="item-title">Electronic Nose Signal Analysis for Classifying Coffee Varieties Blended with Areca Nut Based on Aroma Characteristics</span><span class="year">2026</span></li>
@@ -383,6 +416,8 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
           </div>
         </div>
       </section>
+        </div>
+      </div>
         <dialog class="cite-dialog" id="cite-dialog" aria-labelledby="cite-title">
           <h3 id="cite-title" data-i18n="cite_title">Cite this publication (BibTeX)</h3>
           <pre class="cite-bib" id="cite-bib" tabindex="0"></pre>
@@ -430,6 +465,6 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
     <footer>
       <div>© <span id="year"></span> Muhammad&nbsp;Ariful&nbsp;Furqon&nbsp;— University of Jember · JAIST</div>
     </footer>
-    <script src="/assets/script.js?v=45"></script>
+    <script src="/assets/script.js?v=46"></script>
   </body>
 </html>

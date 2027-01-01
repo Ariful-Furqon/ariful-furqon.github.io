@@ -388,21 +388,36 @@ TOPIC_MAIN = """      <p class="topic-back"><a href="{back_href}">{back}</a></p>
 {stats}
         </ul>
       </section>
-      <div class="topic-grid">
+      <div class="topic-layout">
+        <nav class="topic-toc" aria-labelledby="toc-heading">
+          <p id="toc-heading">{toc_h}</p>
+          <ol>
+{toc}
+          </ol>
+        </nav>
+        <div class="topic-body">
+      <section aria-labelledby="overview-heading">
+        <h2 id="overview-heading">{overview_h}</h2>
+        <div class="topic-rows">
 {sections}
-      </div>
-      <section class="topic-method" aria-labelledby="method-heading">
+        </div>
+      </section>
+      <section aria-labelledby="method-heading">
         <h2 id="method-heading">{method_h}</h2>
-        <ol class="topic-steps">
+        <ol class="topic-rows topic-steps">
 {steps}
         </ol>
-        <p class="topic-paper-meta">{method_source}</p>
+        <p class="topic-paper-meta topic-source">{method_source}</p>
       </section>
       <section aria-labelledby="results-heading">
         <h2 id="results-heading">{results_h}</h2>
-        <div class="topic-grid">
 {results}
-        </div>
+      </section>
+      <section aria-labelledby="terms-heading">
+        <h2 id="terms-heading">{terms_h}</h2>
+        <dl class="topic-rows">
+{terms}
+        </dl>
       </section>
       <section aria-labelledby="papers-heading">
         <h2 id="papers-heading">{papers_h}</h2>
@@ -410,7 +425,9 @@ TOPIC_MAIN = """      <p class="topic-back"><a href="{back_href}">{back}</a></p>
 {papers}
         </ol>
       </section>
-{code}{records}{cite_dialog}
+{code}{records}        </div>
+      </div>
+{cite_dialog}
       <div class="graph-banner">
         <div>
           <h2>{graph_title}</h2>
@@ -677,11 +694,12 @@ def topic_records(topic, lang, dictionary, index, home_html):
             lists.append((esc(dictionary[heading]), "\n".join(r[1] for r in rows)))
     if not lists:
         return ""
-    # One kind only: the section is named after it and needs no heading inside the card.
-    cards = "\n".join('          <div class="topic-card topic-records">\n%s            <ul class="grant-list">\n%s\n            </ul>\n          </div>'
-                      % ("            <h3>%s</h3>\n" % name if len(lists) > 1 else "", rows) for name, rows in lists)
+    # One kind only: the section is named after it and its list needs no heading.
+    cards = "\n".join('          <div%s>\n%s            <ul class="grant-list">\n%s\n            </ul>\n          </div>'
+                      % ((' class="topic-row"', "            <h3>%s</h3>\n" % name, rows) if len(lists) > 1 else ("", "", rows))
+                      for name, rows in lists)
     return ('      <section aria-labelledby="records-heading">\n        <h2 id="records-heading">%s</h2>\n'
-            '        <div class="topic-grid">\n%s\n        </div>\n      </section>\n'
+            '        <div class="topic-rows topic-records">\n%s\n        </div>\n      </section>\n'
             % (esc(index[lang]["records_h"]) if len(lists) > 1 else lists[0][0], cards))
 
 
@@ -707,7 +725,7 @@ def number(text, lang):
 
 
 def topic_results(topic, lang, index, pubs):
-    """The cards under "results": bar charts, notes with limits, and explained terms.
+    """What stands under "results": bar charts, then notes with limits. Also the source of the method.
 
     A chart is a table whose cells carry a bar, so it reads the same without the picture.
     """
@@ -720,7 +738,14 @@ def topic_results(topic, lang, index, pubs):
         return '%s <a href="%s" target="_blank" rel="noreferrer">%s</a>' % (
             esc(words["source"]), esc(link), esc(titles[link]))
 
-    cards, cells = [], 0
+    # Two charts a row; a wide one, or one that would stand alone, takes the whole row.
+    wides = [bool(c.get("wide")) for c in topic["charts"]]
+    start = None
+    for i, wide in enumerate(wides + [True]):
+        if wide and start is not None:
+            wides[start] = True
+        start = i if not wide and start is None else None
+    cards = []
     for i, (chart, text) in enumerate(zip(topic["charts"], t["charts"]), 1):
         sizes = [float(v.replace(",", "")) for v in chart["values"]]
         top = chart.get("max") or max(sizes)
@@ -732,24 +757,17 @@ def topic_results(topic, lang, index, pubs):
                             esc(name), " <span>%s</span>" % esc(sub) if sub else "",
                             "" if j in chart["main"] else " bar-other", size / top * 100,
                             number(value, lang), chart.get("unit", "")))
-        wide = chart.get("wide")
-        cells += 2 if wide else 1
         cards.append('          <section class="topic-card topic-chart%s" aria-labelledby="c%d-heading">\n'
                      '            <h3 id="c%d-heading">%s</h3>\n            <p class="topic-paper-meta">%s</p>\n'
                      '            <table role="table" aria-labelledby="c%d-heading">\n%s\n            </table>\n%s          </section>' % (
-                         " is-wide" if wide else "", i, i, esc(text["h"]), esc(text["note"]), i, "\n".join(rows),
+                         " is-wide" if wides[i - 1] else "", i, i, esc(text["h"]), esc(text["note"]), i, "\n".join(rows),
                          '            <p class="topic-paper-meta topic-source">%s</p>\n' % source(chart["paper"])
                          if chart["paper"] else ""))
-    cards.append('          <section class="topic-card topic-notes%s" aria-labelledby="notes-heading">\n'
-                 '            <h3 id="notes-heading">%s</h3>\n            <ul>\n%s\n            </ul>\n          </section>' % (
-                     " is-wide" if cells % 2 == 0 else "", esc(words["notes_h"]), "\n".join("              <li>%s</li>" % esc(n) for n in t["notes"])))
-    # The notes stand beside a chart, or take a row of their own after a full one; the terms always do.
-    cards.append('          <section class="topic-card topic-terms is-wide" aria-labelledby="terms-heading">\n'
-                 '            <h3 id="terms-heading">%s</h3>\n            <dl>\n%s\n            </dl>\n          </section>' % (
-                     esc(words["terms_h"]),
-                     "\n".join("              <div><dt>%s</dt><dd>%s</dd></div>" % (esc(x["t"]), esc(x["d"]))
-                               for x in t["terms"])))
-    return "\n".join(cards), source(topic["method_paper"])
+    html = ('        <div class="topic-charts">\n%s\n        </div>\n        <div class="topic-rows">\n'
+            '          <section class="topic-row topic-notes" aria-labelledby="notes-heading">\n'
+            '            <h3 id="notes-heading">%s</h3>\n            <ul>\n%s\n            </ul>\n          </section>\n        </div>' % (
+                "\n".join(cards), esc(words["notes_h"]), "\n".join("              <li>%s</li>" % esc(n) for n in t["notes"])))
+    return html, source(topic["method_paper"])
 
 
 def og_path(key, lang):
@@ -822,10 +840,10 @@ def build_topic(key, topics, lang, base, langs, home_html, pubs, orcid, index, g
     url = base + topic["paths"][lang]
     sections = []
     for i, sec in enumerate(t["sections"], 1):
-        paras = "\n".join("          <p>%s</p>" % esc(p) for p in sec["p"])
-        sections.append('        <section class="topic-card" aria-labelledby="s%d-heading">\n'
-                        '          <h2 id="s%d-heading"><span class="topic-icon">%s</span>%s</h2>\n%s\n'
-                        "        </section>" % (i, i, TOPIC_ICONS[sec["icon"]], esc(sec["h"]), paras))
+        paras = "\n".join("              <p>%s</p>" % esc(p) for p in sec["p"])
+        sections.append('          <section class="topic-row" aria-labelledby="s%d-heading">\n'
+                        '            <h3 id="s%d-heading">%s%s</h3>\n            <div>\n%s\n            </div>\n'
+                        "          </section>" % (i, i, TOPIC_ICONS[sec["icon"]], esc(sec["h"]), paras))
     stats = "\n".join('          <li><strong>%s</strong><span>%s</span></li>' % (esc(x["n"]), esc(x["label"]))
                        for x in t["stats"])
 
@@ -858,10 +876,19 @@ def build_topic(key, topics, lang, base, langs, home_html, pubs, orcid, index, g
                            other["paths"][lang], TOPIC_ICONS[other["icon"]], esc(other[lang]["title"]))
                        for k, other in ((theme["topic"], topics[theme["topic"]]) for theme in index["themes"])
                        if k != key)
-    steps = "\n".join("          <li><h3>%s</h3><p>%s</p></li>" % (esc(x["h"]), esc(x["p"])) for x in t["method"]["steps"])
+    steps = "\n".join("          <li class=\"topic-row\"><h3>%s</h3><p>%s</p></li>" % (esc(x["h"]), esc(x["p"])) for x in t["method"]["steps"])
     results, method_source = topic_results(topic, lang, index, pubs)
     words = index[lang]
+    terms = "\n".join('          <div class="topic-row"><dt>%s</dt><dd>%s</dd></div>' % (esc(x["t"]), esc(x["d"]))
+                      for x in t["terms"])
+    code, records = topic_code(key, lang, cfg["dict"]), topic_records(topic, lang, cfg["dict"], index, home_html)
+    # The contents beside the text; the last two parts are not on every page.
+    parts = [("overview", esc(words["overview_h"])), ("method", esc(words["method_h"])), ("results", esc(words["results_h"])),
+             ("terms", esc(words["terms_h"])), ("papers", esc(t["papers_h"]))]
+    parts += re.findall(r'<h2 id="(code|records)-heading">(.*?)</h2>', code + records)
+    toc = "\n".join('            <li><a href="#%s-heading">%s</a></li>' % part for part in parts)
     main = TOPIC_MAIN.format(
+        toc_h=esc(words["toc_h"]), toc=toc, overview_h=esc(words["overview_h"]), terms_h=esc(words["terms_h"]), terms=terms,
         method_h=esc("%s%s%s" % (words["method_h"], "：" if lang == "ja" else ": ", t["method"]["h"])), steps=steps,
         method_source=method_source, results_h=esc(words["results_h"]), results=results,
         graph_href="/%s#%s" % (graph["paths"][lang], key), see_topic=esc(graph[lang]["see_topic"]),
@@ -870,7 +897,7 @@ def build_topic(key, topics, lang, base, langs, home_html, pubs, orcid, index, g
         back_href="/" + index["paths"][lang], back=esc(index[lang]["topic_back"]),
         title=esc(t["title"]), lead=esc(t["lead"]), papers_h=esc(t["papers_h"]),
         sections="\n".join(sections), papers="\n".join(papers),
-        code=topic_code(key, lang, cfg["dict"]), records=topic_records(topic, lang, cfg["dict"], index, home_html), cite_dialog=cite_dialog(home_html, cfg["dict"]),
+        code=code, records=records, cite_dialog=cite_dialog(home_html, cfg["dict"]),
         stats=stats, stats_h=esc(t["stats_h"]))
     return topic_page(key, t, topic["paths"], lang, base, langs, home_html, main, jsonld, index)
 

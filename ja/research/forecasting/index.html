@@ -33,7 +33,7 @@
     <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og/forecasting-ja.jpg" />
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/source-sans-3-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/source-serif-4-latin.woff2" crossorigin />
-    <link rel="stylesheet" href="/assets/style.css?v=98" />
+    <link rel="stylesheet" href="/assets/style.css?v=99" />
     <script>
       (function () {
         var t = null;
@@ -279,43 +279,69 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
           <li><strong>9%</strong><span>イジェン火口の観光客数予測のMAPE（2020年を除く）</span></li>
         </ul>
       </section>
-      <div class="topic-grid">
-        <section class="topic-card" aria-labelledby="s1-heading">
-          <h2 id="s1-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M9 3.5v2.5M12.5 3.5v2.5"/></svg></span>事業者の売上と在庫</h2>
-          <p>KOTEM Bondowosoのコーヒー売上の予測には、ARIMAとニューラルネットワークのハイブリッドモデルを用い、ARIMA単独よりも高い精度を得ました。カフェTjap Daoenのコーヒー粉の売上は、Extreme Learning Machineで予測しました。</p>
-          <p>ほかに、薬局の医薬品売上には単純指数平滑法を、プリントTシャツの在庫には加重移動平均を用いました。</p>
-        </section>
-        <section class="topic-card" aria-labelledby="s2-heading">
-          <h2 id="s2-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-3M12 16V9M17 16V6"/><path d="M5 10l5-4 4 3 6-5"/></svg></span>食品価格とインフレ率</h2>
-          <p>ファジィ時系列を、東ジャワ州の唐辛子価格（Leeモデル）、量り売り食用油の価格（Chenモデル）、インドネシアのインフレ率（Chengモデル）の3つの事例に適用しました。</p>
-        </section>
-        <section class="topic-card" aria-labelledby="s3-heading">
-          <h2 id="s3-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z"/><path d="M5 19l8-8"/></svg></span>コメの収量</h2>
-          <p>Agri-GNNは、インドネシアの年間コメ収量を予測するグラフベースのモデルで、予測の不確実性も推定します。</p>
-        </section>
-        <section class="topic-card" aria-labelledby="s4-heading">
-          <h2 id="s4-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.3"/><path d="M15.8 14.2c2.4-.3 4.3 1.2 4.7 4.3"/></svg></span>イジェン火口の観光客数</h2>
-          <p>イジェン火口の観光客数を乗法型Holt-Winters法で予測しました。2020年のデータが結果に大きく影響したため、この年を含む場合と除いた場合の両方で予測を行いました。</p>
-        </section>
-        <section class="topic-card" aria-labelledby="s5-heading">
-          <h2 id="s5-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>結核の症例数</h2>
-          <p>結核の症例数の予測について、SARIMA、加法型Holt-Winters法、乗法型Holt-Winters法を比較しました。RMSEが最も小さかったのは乗法型で、124.60でした。</p>
-        </section>
-      </div>
-      <section class="topic-method" aria-labelledby="method-heading">
+      <div class="topic-layout">
+        <nav class="topic-toc" aria-labelledby="toc-heading">
+          <p id="toc-heading">このページの内容</p>
+          <ol>
+            <li><a href="#overview-heading">研究の概要</a></li>
+            <li><a href="#method-heading">研究の手順</a></li>
+            <li><a href="#results-heading">研究結果</a></li>
+            <li><a href="#terms-heading">用語集</a></li>
+            <li><a href="#papers-heading">関連論文</a></li>
+            <li><a href="#records-heading">知的財産</a></li>
+          </ol>
+        </nav>
+        <div class="topic-body">
+      <section aria-labelledby="overview-heading">
+        <h2 id="overview-heading">研究の概要</h2>
+        <div class="topic-rows">
+          <section class="topic-row" aria-labelledby="s1-heading">
+            <h3 id="s1-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M9 3.5v2.5M12.5 3.5v2.5"/></svg>事業者の売上と在庫</h3>
+            <div>
+              <p>KOTEM Bondowosoのコーヒー売上の予測には、ARIMAとニューラルネットワークのハイブリッドモデルを用い、ARIMA単独よりも高い精度を得ました。カフェTjap Daoenのコーヒー粉の売上は、Extreme Learning Machineで予測しました。</p>
+              <p>ほかに、薬局の医薬品売上には単純指数平滑法を、プリントTシャツの在庫には加重移動平均を用いました。</p>
+            </div>
+          </section>
+          <section class="topic-row" aria-labelledby="s2-heading">
+            <h3 id="s2-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-3M12 16V9M17 16V6"/><path d="M5 10l5-4 4 3 6-5"/></svg>食品価格とインフレ率</h3>
+            <div>
+              <p>ファジィ時系列を、東ジャワ州の唐辛子価格（Leeモデル）、量り売り食用油の価格（Chenモデル）、インドネシアのインフレ率（Chengモデル）の3つの事例に適用しました。</p>
+            </div>
+          </section>
+          <section class="topic-row" aria-labelledby="s3-heading">
+            <h3 id="s3-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z"/><path d="M5 19l8-8"/></svg>コメの収量</h3>
+            <div>
+              <p>Agri-GNNは、インドネシアの年間コメ収量を予測するグラフベースのモデルで、予測の不確実性も推定します。</p>
+            </div>
+          </section>
+          <section class="topic-row" aria-labelledby="s4-heading">
+            <h3 id="s4-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.3"/><path d="M15.8 14.2c2.4-.3 4.3 1.2 4.7 4.3"/></svg>イジェン火口の観光客数</h3>
+            <div>
+              <p>イジェン火口の観光客数を乗法型Holt-Winters法で予測しました。2020年のデータが結果に大きく影響したため、この年を含む場合と除いた場合の両方で予測を行いました。</p>
+            </div>
+          </section>
+          <section class="topic-row" aria-labelledby="s5-heading">
+            <h3 id="s5-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>結核の症例数</h3>
+            <div>
+              <p>結核の症例数の予測について、SARIMA、加法型Holt-Winters法、乗法型Holt-Winters法を比較しました。RMSEが最も小さかったのは乗法型で、124.60でした。</p>
+            </div>
+          </section>
+        </div>
+      </section>
+      <section aria-labelledby="method-heading">
         <h2 id="method-heading">研究の手順：結核の症例数の予測</h2>
-        <ol class="topic-steps">
-          <li><h3>データの準備</h3><p>症例数を時系列データとして整理します。</p></li>
-          <li><h3>モデルの構築</h3><p>データの70%を用いて、SARIMA、加法型および乗法型のHolt-Wintersモデルを構築します。</p></li>
-          <li><h3>テスト</h3><p>残りの30%のデータと予測結果を比較します。</p></li>
-          <li><h3>モデルの選択</h3><p>RMSEとMAPEが最も小さい乗法型Holt-Wintersを選択しました。</p></li>
-          <li><h3>予測</h3><p>選択したモデルで、次の期間の症例数を予測します。</p></li>
+        <ol class="topic-rows topic-steps">
+          <li class="topic-row"><h3>データの準備</h3><p>症例数を時系列データとして整理します。</p></li>
+          <li class="topic-row"><h3>モデルの構築</h3><p>データの70%を用いて、SARIMA、加法型および乗法型のHolt-Wintersモデルを構築します。</p></li>
+          <li class="topic-row"><h3>テスト</h3><p>残りの30%のデータと予測結果を比較します。</p></li>
+          <li class="topic-row"><h3>モデルの選択</h3><p>RMSEとMAPEが最も小さい乗法型Holt-Wintersを選択しました。</p></li>
+          <li class="topic-row"><h3>予測</h3><p>選択したモデルで、次の期間の症例数を予測します。</p></li>
         </ol>
-        <p class="topic-paper-meta">出典： <a href="https://doi.org/10.1109/ICOVET50258.2020.9229889" target="_blank" rel="noreferrer">SARIMA and Holt-Winters Seasonal Methods for Time Series Forecasting in Tuberculosis Case</a></p>
+        <p class="topic-paper-meta topic-source">出典： <a href="https://doi.org/10.1109/ICOVET50258.2020.9229889" target="_blank" rel="noreferrer">SARIMA and Holt-Winters Seasonal Methods for Time Series Forecasting in Tuberculosis Case</a></p>
       </section>
       <section aria-labelledby="results-heading">
         <h2 id="results-heading">研究結果</h2>
-        <div class="topic-grid">
+        <div class="topic-charts">
           <section class="topic-card topic-chart is-wide" aria-labelledby="c1-heading">
             <h3 id="c1-heading">各研究のMAPE</h3>
             <p class="topic-paper-meta">値が小さいほど良い結果です。使用したデータが異なるため、直接の比較はできません。</p>
@@ -354,7 +380,9 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
             </table>
             <p class="topic-paper-meta topic-source">出典： <a href="https://doi.org/10.1109/ICoMMS66553.2025.11200184" target="_blank" rel="noreferrer">Indonesia Rice Yields Forecasting Using Agri-Graph Neural Network</a></p>
           </section>
-          <section class="topic-card topic-notes is-wide" aria-labelledby="notes-heading">
+        </div>
+        <div class="topic-rows">
+          <section class="topic-row topic-notes" aria-labelledby="notes-heading">
             <h3 id="notes-heading">補足</h3>
             <ul>
               <li>これらの研究の一部では、MAPEが10%未満の場合を「非常に良好」と分類しています。</li>
@@ -362,16 +390,16 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
               <li>2020年の観光客数のような通常と異なるデータは、予測の前に確認する必要があります。</li>
             </ul>
           </section>
-          <section class="topic-card topic-terms is-wide" aria-labelledby="terms-heading">
-            <h3 id="terms-heading">用語集</h3>
-            <dl>
-              <div><dt>MAPE</dt><dd>平均絶対パーセント誤差。実際の値に対する予測誤差の割合の平均です。</dd></div>
-              <div><dt>ARIMA</dt><dd>過去の値と誤差に基づく予測手法。SARIMAは季節性のあるデータに対応した拡張です。</dd></div>
-              <div><dt>Holt-Winters法</dt><dd>トレンドと季節性を考慮した指数平滑法。</dd></div>
-              <div><dt>ファジィ時系列</dt><dd>データをファジィ集合に分け、集合間の推移パターンを用いて予測する手法。</dd></div>
-            </dl>
-          </section>
         </div>
+      </section>
+      <section aria-labelledby="terms-heading">
+        <h2 id="terms-heading">用語集</h2>
+        <dl class="topic-rows">
+          <div class="topic-row"><dt>MAPE</dt><dd>平均絶対パーセント誤差。実際の値に対する予測誤差の割合の平均です。</dd></div>
+          <div class="topic-row"><dt>ARIMA</dt><dd>過去の値と誤差に基づく予測手法。SARIMAは季節性のあるデータに対応した拡張です。</dd></div>
+          <div class="topic-row"><dt>Holt-Winters法</dt><dd>トレンドと季節性を考慮した指数平滑法。</dd></div>
+          <div class="topic-row"><dt>ファジィ時系列</dt><dd>データをファジィ集合に分け、集合間の推移パターンを用いて予測する手法。</dd></div>
+        </dl>
       </section>
       <section aria-labelledby="papers-heading">
         <h2 id="papers-heading">関連論文</h2>
@@ -390,8 +418,8 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       </section>
       <section aria-labelledby="records-heading">
         <h2 id="records-heading">知的財産</h2>
-        <div class="topic-grid">
-          <div class="topic-card topic-records">
+        <div class="topic-rows topic-records">
+          <div>
             <ul class="grant-list">
               <li><span class="item-title">Agri-GNNを用いたインドネシアにおけるイネ収量予測モデル</span><span class="year">2025</span></li>
               <li><span class="item-title">LSTM（Long Short-Term Memory）を用いたWebベースのルピア為替レート予測システム</span><span class="year">2025</span></li>
@@ -399,6 +427,8 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
           </div>
         </div>
       </section>
+        </div>
+      </div>
         <dialog class="cite-dialog" id="cite-dialog" aria-labelledby="cite-title">
           <h3 id="cite-title" data-i18n="cite_title">この論文を引用（BibTeX）</h3>
           <pre class="cite-bib" id="cite-bib" tabindex="0"></pre>
@@ -446,6 +476,6 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
     <footer>
       <div>© <span id="year"></span> Muhammad&nbsp;Ariful&nbsp;Furqon&nbsp;— ジェンベル大学 · JAIST</div>
     </footer>
-    <script src="/assets/script.js?v=45"></script>
+    <script src="/assets/script.js?v=46"></script>
   </body>
 </html>

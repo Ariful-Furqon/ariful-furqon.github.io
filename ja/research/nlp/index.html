@@ -33,7 +33,7 @@
     <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og/nlp-ja.jpg" />
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/source-sans-3-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/source-serif-4-latin.woff2" crossorigin />
-    <link rel="stylesheet" href="/assets/style.css?v=98" />
+    <link rel="stylesheet" href="/assets/style.css?v=99" />
     <script>
       (function () {
         var t = null;
@@ -256,41 +256,66 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
           <li><strong>8,944</strong><span>音楽推薦の対象楽曲数</span></li>
         </ul>
       </section>
-      <div class="topic-grid">
-        <section class="topic-card" aria-labelledby="s1-heading">
-          <h2 id="s1-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.5v5.5c0 4.3-2.9 7.5-7 9-4.1-1.5-7-4.7-7-9V6z"/><path d="M9 12l2.2 2.2L15.2 10"/></svg></span>インドネシア語のフェイクニュース検出</h2>
-          <p>1D-CNNを用いて、正しいニュースとフェイクニュースを分類しました。CNN-BiLSTM、GRU、ナイーブベイズ、SVMよりも高い正解率が得られました。</p>
-          <p>その後の研究であるME-Net（プレプリント）では、CNNに接辞などの言語的特徴を組み合わせました。予備的な結果では、学習データをより効率的に利用できる一方、正解率は単純な特徴の結合と同程度でした。</p>
-        </section>
-        <section class="topic-card" aria-labelledby="s2-heading">
-          <h2 id="s2-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M8 9h8M8 12.5h5"/></svg></span>感情分析</h2>
-          <p>ChatGPTに関するツイートの感情を、ルールベース、辞書ベース、SVMを組み合わせた手法で分析しました。大半は肯定的または中立的な内容でした。</p>
-          <p>別の研究では、ジェンベル大学のアプリ「Sister for Student」のレビューをガウシアンナイーブベイズで分析し、正解率は68%でした。</p>
-          <p>2018年には、地方自治体のFacebookページ39件に対する利用者の感情を分析しました。感情は全体として肯定的で、動画の投稿が最も好意的な反応を得ていました。</p>
-        </section>
-        <section class="topic-card" aria-labelledby="s3-heading">
-          <h2 id="s3-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="17.5" r="2.5"/><circle cx="17" cy="15.5" r="2.5"/><path d="M9.5 17.5V6.5l10-2v11"/></svg></span>歌詞に基づく音楽推薦</h2>
-          <p>TF-IDFとIndoBERTを用いて、歌詞のテーマが近い曲を推薦するシステムです。Precision@kは0.7965〜0.8371でした。</p>
-        </section>
-        <section class="topic-card" aria-labelledby="s4-heading">
-          <h2 id="s4-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.3"/><path d="M15.8 14.2c2.4-.3 4.3 1.2 4.7 4.3"/></svg></span>卒業論文の執筆要領を案内するバーチャルアシスタント</h2>
-          <p>卒業論文の執筆要領に関する学生の質問に答える、人工ニューラルネットワークを用いたチャットボットです。評価では正解率99.49%、F1スコア91%でした。</p>
-        </section>
-      </div>
-      <section class="topic-method" aria-labelledby="method-heading">
+      <div class="topic-layout">
+        <nav class="topic-toc" aria-labelledby="toc-heading">
+          <p id="toc-heading">このページの内容</p>
+          <ol>
+            <li><a href="#overview-heading">研究の概要</a></li>
+            <li><a href="#method-heading">研究の手順</a></li>
+            <li><a href="#results-heading">研究結果</a></li>
+            <li><a href="#terms-heading">用語集</a></li>
+            <li><a href="#papers-heading">関連論文</a></li>
+            <li><a href="#code-heading">データとコード</a></li>
+            <li><a href="#records-heading">知的財産</a></li>
+          </ol>
+        </nav>
+        <div class="topic-body">
+      <section aria-labelledby="overview-heading">
+        <h2 id="overview-heading">研究の概要</h2>
+        <div class="topic-rows">
+          <section class="topic-row" aria-labelledby="s1-heading">
+            <h3 id="s1-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.5v5.5c0 4.3-2.9 7.5-7 9-4.1-1.5-7-4.7-7-9V6z"/><path d="M9 12l2.2 2.2L15.2 10"/></svg>インドネシア語のフェイクニュース検出</h3>
+            <div>
+              <p>1D-CNNを用いて、正しいニュースとフェイクニュースを分類しました。CNN-BiLSTM、GRU、ナイーブベイズ、SVMよりも高い正解率が得られました。</p>
+              <p>その後の研究であるME-Net（プレプリント）では、CNNに接辞などの言語的特徴を組み合わせました。予備的な結果では、学習データをより効率的に利用できる一方、正解率は単純な特徴の結合と同程度でした。</p>
+            </div>
+          </section>
+          <section class="topic-row" aria-labelledby="s2-heading">
+            <h3 id="s2-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M8 9h8M8 12.5h5"/></svg>感情分析</h3>
+            <div>
+              <p>ChatGPTに関するツイートの感情を、ルールベース、辞書ベース、SVMを組み合わせた手法で分析しました。大半は肯定的または中立的な内容でした。</p>
+              <p>別の研究では、ジェンベル大学のアプリ「Sister for Student」のレビューをガウシアンナイーブベイズで分析し、正解率は68%でした。</p>
+              <p>2018年には、地方自治体のFacebookページ39件に対する利用者の感情を分析しました。感情は全体として肯定的で、動画の投稿が最も好意的な反応を得ていました。</p>
+            </div>
+          </section>
+          <section class="topic-row" aria-labelledby="s3-heading">
+            <h3 id="s3-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="17.5" r="2.5"/><circle cx="17" cy="15.5" r="2.5"/><path d="M9.5 17.5V6.5l10-2v11"/></svg>歌詞に基づく音楽推薦</h3>
+            <div>
+              <p>TF-IDFとIndoBERTを用いて、歌詞のテーマが近い曲を推薦するシステムです。Precision@kは0.7965〜0.8371でした。</p>
+            </div>
+          </section>
+          <section class="topic-row" aria-labelledby="s4-heading">
+            <h3 id="s4-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.3"/><path d="M15.8 14.2c2.4-.3 4.3 1.2 4.7 4.3"/></svg>卒業論文の執筆要領を案内するバーチャルアシスタント</h3>
+            <div>
+              <p>卒業論文の執筆要領に関する学生の質問に答える、人工ニューラルネットワークを用いたチャットボットです。評価では正解率99.49%、F1スコア91%でした。</p>
+            </div>
+          </section>
+        </div>
+      </section>
+      <section aria-labelledby="method-heading">
         <h2 id="method-heading">研究の手順：1D-CNNによるフェイクニュース検出</h2>
-        <ol class="topic-steps">
-          <li><h3>データ収集</h3><p>信頼できる情報源とフェイクニュース対策サイトから12,151件の記事を収集しました。</p></li>
-          <li><h3>前処理</h3><p>テキストを小文字に統一し、句読点、数字、ストップワードを除去します。</p></li>
-          <li><h3>トークン化</h3><p>テキストをトークンに分割し、長さをそろえます。</p></li>
-          <li><h3>モデルの学習</h3><p>過学習を抑えるため、ドロップアウトを用いて1D-CNNを学習させます。</p></li>
-          <li><h3>評価</h3><p>10分割交差検証でモデルを評価します。</p></li>
+        <ol class="topic-rows topic-steps">
+          <li class="topic-row"><h3>データ収集</h3><p>信頼できる情報源とフェイクニュース対策サイトから12,151件の記事を収集しました。</p></li>
+          <li class="topic-row"><h3>前処理</h3><p>テキストを小文字に統一し、句読点、数字、ストップワードを除去します。</p></li>
+          <li class="topic-row"><h3>トークン化</h3><p>テキストをトークンに分割し、長さをそろえます。</p></li>
+          <li class="topic-row"><h3>モデルの学習</h3><p>過学習を抑えるため、ドロップアウトを用いて1D-CNNを学習させます。</p></li>
+          <li class="topic-row"><h3>評価</h3><p>10分割交差検証でモデルを評価します。</p></li>
         </ol>
-        <p class="topic-paper-meta">出典： <a href="https://doi.org/10.22146/jnteti.v14i2.19050" target="_blank" rel="noreferrer">Deteksi Berita Hoaks Berbahasa Indonesia Menggunakan One-Dimensional Convolutional Neural Network</a></p>
+        <p class="topic-paper-meta topic-source">出典： <a href="https://doi.org/10.22146/jnteti.v14i2.19050" target="_blank" rel="noreferrer">Deteksi Berita Hoaks Berbahasa Indonesia Menggunakan One-Dimensional Convolutional Neural Network</a></p>
       </section>
       <section aria-labelledby="results-heading">
         <h2 id="results-heading">研究結果</h2>
-        <div class="topic-grid">
+        <div class="topic-charts">
           <section class="topic-card topic-chart" aria-labelledby="c1-heading">
             <h3 id="c1-heading">ChatGPTに関するツイートの感情</h3>
             <p class="topic-paper-meta">インドネシア語のツイート数（全1,728件）。</p>
@@ -311,7 +336,9 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
               <tr role="row"><th scope="row" role="rowheader">アプリのレビュー（Sister）</th><td role="cell"><span class="bar-row"><span class="bar" style="width:9.0%"></span><span class="bar-value">1,097</span></span></td></tr>
             </table>
           </section>
-          <section class="topic-card topic-notes is-wide" aria-labelledby="notes-heading">
+        </div>
+        <div class="topic-rows">
+          <section class="topic-row topic-notes" aria-labelledby="notes-heading">
             <h3 id="notes-heading">補足</h3>
             <ul>
               <li>ME-Netのパラメータ数は、通常のCNNより2.4%多いだけです。</li>
@@ -319,16 +346,16 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
               <li>データとタスクが異なるため、研究間で正解率を直接比較することはできません。</li>
             </ul>
           </section>
-          <section class="topic-card topic-terms is-wide" aria-labelledby="terms-heading">
-            <h3 id="terms-heading">用語集</h3>
-            <dl>
-              <div><dt>1D-CNN</dt><dd>単語の並びのパターンを捉える1次元の畳み込みニューラルネットワーク。</dd></div>
-              <div><dt>IndoBERT</dt><dd>インドネシア語のテキストで学習した、BERTベースの言語モデル。</dd></div>
-              <div><dt>TF-IDF</dt><dd>ある文書での出現頻度と、ほかの文書での希少さに基づいて単語に重みをつける手法。</dd></div>
-              <div><dt>Precision@k</dt><dd>上位k件の推薦のうち、関連のあるものの割合。</dd></div>
-            </dl>
-          </section>
         </div>
+      </section>
+      <section aria-labelledby="terms-heading">
+        <h2 id="terms-heading">用語集</h2>
+        <dl class="topic-rows">
+          <div class="topic-row"><dt>1D-CNN</dt><dd>単語の並びのパターンを捉える1次元の畳み込みニューラルネットワーク。</dd></div>
+          <div class="topic-row"><dt>IndoBERT</dt><dd>インドネシア語のテキストで学習した、BERTベースの言語モデル。</dd></div>
+          <div class="topic-row"><dt>TF-IDF</dt><dd>ある文書での出現頻度と、ほかの文書での希少さに基づいて単語に重みをつける手法。</dd></div>
+          <div class="topic-row"><dt>Precision@k</dt><dd>上位k件の推薦のうち、関連のあるものの割合。</dd></div>
+        </dl>
       </section>
       <section aria-labelledby="papers-heading">
         <h2 id="papers-heading">関連論文</h2>
@@ -350,14 +377,16 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       </section>
       <section aria-labelledby="records-heading">
         <h2 id="records-heading">知的財産</h2>
-        <div class="topic-grid">
-          <div class="topic-card topic-records">
+        <div class="topic-rows topic-records">
+          <div>
             <ul class="grant-list">
               <li><span class="item-title">1次元畳み込みニューラルネットワーク（1D-CNN）モデルを用いたAndroid向けフェイクニュース検出システム</span><span class="year">2025</span></li>
             </ul>
           </div>
         </div>
       </section>
+        </div>
+      </div>
         <dialog class="cite-dialog" id="cite-dialog" aria-labelledby="cite-title">
           <h3 id="cite-title" data-i18n="cite_title">この論文を引用（BibTeX）</h3>
           <pre class="cite-bib" id="cite-bib" tabindex="0"></pre>
@@ -405,6 +434,6 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
     <footer>
       <div>© <span id="year"></span> Muhammad&nbsp;Ariful&nbsp;Furqon&nbsp;— ジェンベル大学 · JAIST</div>
     </footer>
-    <script src="/assets/script.js?v=45"></script>
+    <script src="/assets/script.js?v=46"></script>
   </body>
 </html>

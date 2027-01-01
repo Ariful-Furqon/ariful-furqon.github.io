@@ -525,3 +525,29 @@ if (graphLink && promoHero && 'IntersectionObserver' in window && !graphPromoSet
     .forEach((el) => el && watcher.observe(el));
   shut.addEventListener('click', () => { settleGraphPromo(); watcher.disconnect(); card.remove(); });
 }
+
+// Research topic pages: mark the part being read in the contents beside the text.
+const tocLinks = [...document.querySelectorAll('.topic-toc a')];
+if (tocLinks.length) {
+  const heads = tocLinks.map((a) => document.getElementById(a.hash.slice(1)));
+  let chosen = null;
+  let queued = false;
+  const markToc = () => {
+    queued = false;
+    const root = document.documentElement;
+    const end = root.scrollHeight - innerHeight;
+    const line = (parseFloat(getComputedStyle(root).scrollPaddingTop) || 76) + 40;
+    // A short part near the end cannot reach the top, so it counts from the end of the page.
+    const starts = heads.map((h) => Math.min(h.getBoundingClientRect().top + scrollY - line, end - 1));
+    let now = 0;
+    starts.forEach((y, i) => { if (scrollY >= y) now = i; });
+    if (chosen !== null && scrollY >= end - 1 && starts[chosen] === end - 1) now = chosen;
+    tocLinks.forEach((a, i) => (i === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+  };
+  const queueToc = () => { if (!queued) { queued = true; requestAnimationFrame(markToc); } };
+  tocLinks.forEach((a, i) => a.addEventListener('click', () => { chosen = i; queueToc(); }));
+  addEventListener('scroll', queueToc, { passive: true });
+  addEventListener('resize', queueToc);
+  addEventListener('load', queueToc);
+  markToc();
+}

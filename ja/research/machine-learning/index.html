@@ -33,7 +33,7 @@
     <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og/machine-learning-ja.jpg" />
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/source-sans-3-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/source-serif-4-latin.woff2" crossorigin />
-    <link rel="stylesheet" href="/assets/style.css?v=98" />
+    <link rel="stylesheet" href="/assets/style.css?v=99" />
     <script>
       (function () {
         var t = null;
@@ -273,53 +273,84 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
           <li><strong>92%</strong><span>売上高が2,500万ルピア以下の中小零細企業</span></li>
         </ul>
       </section>
-      <div class="topic-grid">
-        <section class="topic-card" aria-labelledby="s1-heading">
-          <h2 id="s1-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.5v5.5c0 4.3-2.9 7.5-7 9-4.1-1.5-7-4.7-7-9V6z"/><path d="M9 12l2.2 2.2L15.2 10"/></svg></span>乳がんの分類</h2>
-          <p>Wisconsin Breast Cancerデータセットを用いて、3つの特徴選択手法を比較しました。逐次特徴選択とランダムフォレストの組み合わせが最も良い結果となりました。</p>
-        </section>
-        <section class="topic-card" aria-labelledby="s2-heading">
-          <h2 id="s2-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z"/><path d="M5 19l8-8"/></svg></span>カカオのVSD検出</h2>
-          <p>カカオについては、CNNとGNNを組み合わせ、葉の画像からVSD（vascular streak dieback）を検出する手法を提案しました。</p>
-        </section>
-        <section class="topic-card" aria-labelledby="s3-heading">
-          <h2 id="s3-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/><rect x="10" y="10" width="4" height="4" rx=".8"/><path d="M9.5 6V3M14.5 6V3M9.5 21v-3M14.5 21v-3M6 9.5H3M6 14.5H3M21 9.5h-3M21 14.5h-3"/></svg></span>ソフトウェア欠陥の予測</h2>
-          <p>蟻コロニー最適化（ACO）による特徴選択と勾配ブースティングを組み合わせ、NASAの3つのデータセットで評価しました。比較した4つのアルゴリズムすべてで正解率が向上し、ランダムフォレストが最も高い値を示しました。</p>
-        </section>
-        <section class="topic-card" aria-labelledby="s4-heading">
-          <h2 id="s4-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><span>脳卒中と<span class="keep">COVID-19</span>のデータ分析</span></h2>
-          <p>探索的データ分析により、脳卒中と年齢、高血圧、心疾患、平均血糖値との間に有意な関連が見られました。</p>
-          <p>2020年には、インドネシアのニューノーマル政策への準備状況を分析しました。当時の新規感染者数は、予測を上回る速さで増加していました。</p>
-          <p>別の研究では、州政府のInstagramの投稿300件を分析し、<span class="keep">COVID-19</span>に関する情報公開の状況を調べました。</p>
-        </section>
-        <section class="topic-card" aria-labelledby="s5-heading">
-          <h2 id="s5-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z"/><path d="M5 19l8-8"/></svg></span>収穫量の予測</h2>
-          <p>リモートセンシングデータを用いた収量予測に関する20件の研究を系統的にレビューし、深層学習とハイブリッドモデルが主流になりつつあることを示しました。</p>
-        </section>
-        <section class="topic-card" aria-labelledby="s6-heading">
-          <h2 id="s6-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M6 9.5V19h12V9.5M3 19h18M10 19v-5h4v5"/></svg></span>中小企業データの可視化</h2>
-          <p>ジェンベル県の中小零細企業のデータ（2020〜2021年）を散布図で可視化し、地区別・業種別に資産と売上高の関係を分析しました。</p>
-        </section>
-        <section class="topic-card" aria-labelledby="s7-heading">
-          <h2 id="s7-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M8 9h8M8 12.5h5"/></svg></span>署名画像のセグメンテーション</h2>
-          <p>SURF特徴点と人工ニューラルネットワークを用いて、画像から署名の部分を分離する研究です。</p>
-        </section>
-      </div>
-      <section class="topic-method" aria-labelledby="method-heading">
+      <div class="topic-layout">
+        <nav class="topic-toc" aria-labelledby="toc-heading">
+          <p id="toc-heading">このページの内容</p>
+          <ol>
+            <li><a href="#overview-heading">研究の概要</a></li>
+            <li><a href="#method-heading">研究の手順</a></li>
+            <li><a href="#results-heading">研究結果</a></li>
+            <li><a href="#terms-heading">用語集</a></li>
+            <li><a href="#papers-heading">関連論文</a></li>
+            <li><a href="#code-heading">データとコード</a></li>
+            <li><a href="#records-heading">研究助成</a></li>
+          </ol>
+        </nav>
+        <div class="topic-body">
+      <section aria-labelledby="overview-heading">
+        <h2 id="overview-heading">研究の概要</h2>
+        <div class="topic-rows">
+          <section class="topic-row" aria-labelledby="s1-heading">
+            <h3 id="s1-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.5v5.5c0 4.3-2.9 7.5-7 9-4.1-1.5-7-4.7-7-9V6z"/><path d="M9 12l2.2 2.2L15.2 10"/></svg>乳がんの分類</h3>
+            <div>
+              <p>Wisconsin Breast Cancerデータセットを用いて、3つの特徴選択手法を比較しました。逐次特徴選択とランダムフォレストの組み合わせが最も良い結果となりました。</p>
+            </div>
+          </section>
+          <section class="topic-row" aria-labelledby="s2-heading">
+            <h3 id="s2-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z"/><path d="M5 19l8-8"/></svg>カカオのVSD検出</h3>
+            <div>
+              <p>カカオについては、CNNとGNNを組み合わせ、葉の画像からVSD（vascular streak dieback）を検出する手法を提案しました。</p>
+            </div>
+          </section>
+          <section class="topic-row" aria-labelledby="s3-heading">
+            <h3 id="s3-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/><rect x="10" y="10" width="4" height="4" rx=".8"/><path d="M9.5 6V3M14.5 6V3M9.5 21v-3M14.5 21v-3M6 9.5H3M6 14.5H3M21 9.5h-3M21 14.5h-3"/></svg>ソフトウェア欠陥の予測</h3>
+            <div>
+              <p>蟻コロニー最適化（ACO）による特徴選択と勾配ブースティングを組み合わせ、NASAの3つのデータセットで評価しました。比較した4つのアルゴリズムすべてで正解率が向上し、ランダムフォレストが最も高い値を示しました。</p>
+            </div>
+          </section>
+          <section class="topic-row" aria-labelledby="s4-heading">
+            <h3 id="s4-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>脳卒中と<span class="keep">COVID-19</span>のデータ分析</h3>
+            <div>
+              <p>探索的データ分析により、脳卒中と年齢、高血圧、心疾患、平均血糖値との間に有意な関連が見られました。</p>
+              <p>2020年には、インドネシアのニューノーマル政策への準備状況を分析しました。当時の新規感染者数は、予測を上回る速さで増加していました。</p>
+              <p>別の研究では、州政府のInstagramの投稿300件を分析し、<span class="keep">COVID-19</span>に関する情報公開の状況を調べました。</p>
+            </div>
+          </section>
+          <section class="topic-row" aria-labelledby="s5-heading">
+            <h3 id="s5-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z"/><path d="M5 19l8-8"/></svg>収穫量の予測</h3>
+            <div>
+              <p>リモートセンシングデータを用いた収量予測に関する20件の研究を系統的にレビューし、深層学習とハイブリッドモデルが主流になりつつあることを示しました。</p>
+            </div>
+          </section>
+          <section class="topic-row" aria-labelledby="s6-heading">
+            <h3 id="s6-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M6 9.5V19h12V9.5M3 19h18M10 19v-5h4v5"/></svg>中小企業データの可視化</h3>
+            <div>
+              <p>ジェンベル県の中小零細企業のデータ（2020〜2021年）を散布図で可視化し、地区別・業種別に資産と売上高の関係を分析しました。</p>
+            </div>
+          </section>
+          <section class="topic-row" aria-labelledby="s7-heading">
+            <h3 id="s7-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M8 9h8M8 12.5h5"/></svg>署名画像のセグメンテーション</h3>
+            <div>
+              <p>SURF特徴点と人工ニューラルネットワークを用いて、画像から署名の部分を分離する研究です。</p>
+            </div>
+          </section>
+        </div>
+      </section>
+      <section aria-labelledby="method-heading">
         <h2 id="method-heading">研究の手順：乳がんの分類</h2>
-        <ol class="topic-steps">
-          <li><h3>データ</h3><p>Wisconsin Breast Cancerデータセット（569件、30属性）を使用しました。</p></li>
-          <li><h3>特徴選択</h3><p>逐次選択、カイ二乗、埋め込み型の3つの手法で特徴を選択します。</p></li>
-          <li><h3>モデルの調整</h3><p>グリッドサーチでランダムフォレストのパラメータを決定します。</p></li>
-          <li><h3>テスト</h3><p>データ分割、交差検証、グリッドサーチを組み合わせた20通りの条件で評価しました。</p></li>
-          <li><h3>結果</h3><p>逐次特徴選択による20の特徴を用いた条件が最も良い結果でした。</p></li>
+        <ol class="topic-rows topic-steps">
+          <li class="topic-row"><h3>データ</h3><p>Wisconsin Breast Cancerデータセット（569件、30属性）を使用しました。</p></li>
+          <li class="topic-row"><h3>特徴選択</h3><p>逐次選択、カイ二乗、埋め込み型の3つの手法で特徴を選択します。</p></li>
+          <li class="topic-row"><h3>モデルの調整</h3><p>グリッドサーチでランダムフォレストのパラメータを決定します。</p></li>
+          <li class="topic-row"><h3>テスト</h3><p>データ分割、交差検証、グリッドサーチを組み合わせた20通りの条件で評価しました。</p></li>
+          <li class="topic-row"><h3>結果</h3><p>逐次特徴選択による20の特徴を用いた条件が最も良い結果でした。</p></li>
         </ol>
-        <p class="topic-paper-meta">出典： <a href="https://doi.org/10.31284/j.integer.2026.v11i1.7984" target="_blank" rel="noreferrer">Perbandingan Seleksi Fitur Sequential, Chi-Square, dan Embedded Pada Klasifikasi Penyakit Kanker Payudara Menggunakan Algoritma Random Forest</a></p>
+        <p class="topic-paper-meta topic-source">出典： <a href="https://doi.org/10.31284/j.integer.2026.v11i1.7984" target="_blank" rel="noreferrer">Perbandingan Seleksi Fitur Sequential, Chi-Square, dan Embedded Pada Klasifikasi Penyakit Kanker Payudara Menggunakan Algoritma Random Forest</a></p>
       </section>
       <section aria-labelledby="results-heading">
         <h2 id="results-heading">研究結果</h2>
-        <div class="topic-grid">
-          <section class="topic-card topic-chart" aria-labelledby="c1-heading">
+        <div class="topic-charts">
+          <section class="topic-card topic-chart is-wide" aria-labelledby="c1-heading">
             <h3 id="c1-heading">最良モデルの性能</h3>
             <p class="topic-paper-meta">20の特徴を用いたランダムフォレスト。</p>
             <table role="table" aria-labelledby="c1-heading">
@@ -330,7 +361,9 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
             </table>
             <p class="topic-paper-meta topic-source">出典： <a href="https://doi.org/10.31284/j.integer.2026.v11i1.7984" target="_blank" rel="noreferrer">Perbandingan Seleksi Fitur Sequential, Chi-Square, dan Embedded Pada Klasifikasi Penyakit Kanker Payudara Menggunakan Algoritma Random Forest</a></p>
           </section>
-          <section class="topic-card topic-notes" aria-labelledby="notes-heading">
+        </div>
+        <div class="topic-rows">
+          <section class="topic-row topic-notes" aria-labelledby="notes-heading">
             <h3 id="notes-heading">補足</h3>
             <ul>
               <li>乳がんの分類モデルは公開データセットで評価したもので、臨床診断を目的としたものではありません。</li>
@@ -339,17 +372,17 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
               <li>ソフトウェア欠陥予測の正解率99%は、評価に用いた3つのデータセットのうちMC1での結果です。</li>
             </ul>
           </section>
-          <section class="topic-card topic-terms is-wide" aria-labelledby="terms-heading">
-            <h3 id="terms-heading">用語集</h3>
-            <dl>
-              <div><dt>ランダムフォレスト</dt><dd>多数の決定木を組み合わせ、多数決で結果を決める手法。</dd></div>
-              <div><dt>特徴選択</dt><dd>モデルに用いる有用な属性を選ぶ処理。</dd></div>
-              <div><dt>蟻コロニー最適化（ACO）</dt><dd>アリが最短経路を見つける行動を模した最適化手法。ここでは特徴選択に用いています。</dd></div>
-              <div><dt>探索的データ分析</dt><dd>統計量やグラフを用いて、データの傾向や関係を把握する分析の初期段階。</dd></div>
-              <div><dt>VSD（vascular streak dieback）</dt><dd>東南アジアで広く発生しているカカオの病気。初期症状は見分けにくいことがあります。</dd></div>
-            </dl>
-          </section>
         </div>
+      </section>
+      <section aria-labelledby="terms-heading">
+        <h2 id="terms-heading">用語集</h2>
+        <dl class="topic-rows">
+          <div class="topic-row"><dt>ランダムフォレスト</dt><dd>多数の決定木を組み合わせ、多数決で結果を決める手法。</dd></div>
+          <div class="topic-row"><dt>特徴選択</dt><dd>モデルに用いる有用な属性を選ぶ処理。</dd></div>
+          <div class="topic-row"><dt>蟻コロニー最適化（ACO）</dt><dd>アリが最短経路を見つける行動を模した最適化手法。ここでは特徴選択に用いています。</dd></div>
+          <div class="topic-row"><dt>探索的データ分析</dt><dd>統計量やグラフを用いて、データの傾向や関係を把握する分析の初期段階。</dd></div>
+          <div class="topic-row"><dt>VSD（vascular streak dieback）</dt><dd>東南アジアで広く発生しているカカオの病気。初期症状は見分けにくいことがあります。</dd></div>
+        </dl>
       </section>
       <section aria-labelledby="papers-heading">
         <h2 id="papers-heading">関連論文</h2>
@@ -373,8 +406,8 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       </section>
       <section aria-labelledby="records-heading">
         <h2 id="records-heading">研究助成</h2>
-        <div class="topic-grid">
-          <div class="topic-card topic-records">
+        <div class="topic-rows topic-records">
+          <div>
             <ul class="grant-list">
               <li><span class="item-title">カカオのVascular Streak Dieback（VSD）早期検出のための、ハイブリッドGNN-CNNアーキテクチャに基づくエキスパートシステムの開発</span><span class="year">2026</span></li>
               <li><span class="item-title">香り特性に基づく、ビンロウジを混合したコーヒー品種分類のための電子鼻信号解析</span><span class="year">2026</span></li>
@@ -383,6 +416,8 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
           </div>
         </div>
       </section>
+        </div>
+      </div>
         <dialog class="cite-dialog" id="cite-dialog" aria-labelledby="cite-title">
           <h3 id="cite-title" data-i18n="cite_title">この論文を引用（BibTeX）</h3>
           <pre class="cite-bib" id="cite-bib" tabindex="0"></pre>
@@ -430,6 +465,6 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
     <footer>
       <div>© <span id="year"></span> Muhammad&nbsp;Ariful&nbsp;Furqon&nbsp;— ジェンベル大学 · JAIST</div>
     </footer>
-    <script src="/assets/script.js?v=45"></script>
+    <script src="/assets/script.js?v=46"></script>
   </body>
 </html>

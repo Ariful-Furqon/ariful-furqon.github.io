@@ -33,7 +33,7 @@
     <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og/knowledge-graph-en.jpg" />
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/source-sans-3-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/source-serif-4-latin.woff2" crossorigin />
-    <link rel="stylesheet" href="/assets/style.css?v=98" />
+    <link rel="stylesheet" href="/assets/style.css?v=99" />
     <script>
       (function () {
         var t = null;
@@ -278,49 +278,78 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
           <li><strong>194</strong><span>multimodal methods reviewed in the survey</span></li>
         </ul>
       </section>
-      <div class="topic-grid">
-        <section class="topic-card" aria-labelledby="s1-heading">
-          <h2 id="s1-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z"/><path d="M5 19l8-8"/></svg></span>Crop pest and disease diagnosis</h2>
-          <p>The work on rice began with a knowledge graph of pests and diseases, which was later extended into an expert system called RiceDKG. It uses an LSTM to diagnose diseases from observed symptoms.</p>
-        </section>
-        <section class="topic-card" aria-labelledby="s2-heading">
-          <h2 id="s2-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><circle cx="19" cy="17" r="1.8"/><path d="M8.3 6.4l7.2.4M7.3 8.2l3.6 7.6M16.9 9.2l-3.8 6.6M14.5 18l2.7-.7"/></svg></span>GraphRAG for vascular streak dieback</h2>
-          <p>A knowledge graph of vascular streak dieback (VSD) was built from 34 sources and holds 206 entities and 338 claims. It supplies the answers for a question answering system based on GraphRAG.</p>
-          <p>The study tests whether predicted links can fill the gaps in the graph.</p>
-        </section>
-        <section class="topic-card" aria-labelledby="s3-heading">
-          <h2 id="s3-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-3M12 16V9M17 16V6"/><path d="M5 10l5-4 4 3 6-5"/></svg></span>Link prediction on sparse graphs</h2>
-          <p>Random initialisation and MetaPath2Vec were compared on a traditional medicinal plant graph using four GraphSAGE aggregators. Random initialisation gave a higher MRR, while the sum aggregator performed on par with LSTM using far fewer parameters.</p>
-        </section>
-        <section class="topic-card" aria-labelledby="s4-heading">
-          <h2 id="s4-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M8 9h8M8 12.5h5"/></svg></span>Multimodal knowledge representation</h2>
-          <p>Multimodal knowledge graphs combine graph structure with text, images and other data sources. This survey groups existing methods into four paradigms: embedding, fusion, attention and contrastive learning.</p>
-          <p>Most of the methods reviewed have not been tested under degraded modalities and do not report computational cost.</p>
-        </section>
-        <section class="topic-card" aria-labelledby="s5-heading">
-          <h2 id="s5-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>Applications in healthcare</h2>
-          <p>My master's thesis (2019) addressed the prediction of congestive heart failure using a Semantic Bayesian Network. It followed a systematic literature review of semantic web methods for heart failure decision support.</p>
-          <p>I also conducted a bibliometric analysis of 867 articles to map research trends in healthcare knowledge graphs.</p>
-        </section>
-        <section class="topic-card" aria-labelledby="s6-heading">
-          <h2 id="s6-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M6 9.5V19h12V9.5M3 19h18M10 19v-5h4v5"/></svg></span>A graph database for Malay architecture</h2>
-          <p>Building data in the Industry Foundation Classes (IFC) format, exported from BIM software, was modelled as a graph database to support the digital preservation of Malay architecture.</p>
-        </section>
-      </div>
-      <section class="topic-method" aria-labelledby="method-heading">
+      <div class="topic-layout">
+        <nav class="topic-toc" aria-labelledby="toc-heading">
+          <p id="toc-heading">On this page</p>
+          <ol>
+            <li><a href="#overview-heading">Research overview</a></li>
+            <li><a href="#method-heading">Method</a></li>
+            <li><a href="#results-heading">Results</a></li>
+            <li><a href="#terms-heading">Glossary</a></li>
+            <li><a href="#papers-heading">Related publications</a></li>
+            <li><a href="#code-heading">Data and Code</a></li>
+            <li><a href="#records-heading">Related grants and intellectual property</a></li>
+          </ol>
+        </nav>
+        <div class="topic-body">
+      <section aria-labelledby="overview-heading">
+        <h2 id="overview-heading">Research overview</h2>
+        <div class="topic-rows">
+          <section class="topic-row" aria-labelledby="s1-heading">
+            <h3 id="s1-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z"/><path d="M5 19l8-8"/></svg>Crop pest and disease diagnosis</h3>
+            <div>
+              <p>The work on rice began with a knowledge graph of pests and diseases, which was later extended into an expert system called RiceDKG. It uses an LSTM to diagnose diseases from observed symptoms.</p>
+            </div>
+          </section>
+          <section class="topic-row" aria-labelledby="s2-heading">
+            <h3 id="s2-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><circle cx="19" cy="17" r="1.8"/><path d="M8.3 6.4l7.2.4M7.3 8.2l3.6 7.6M16.9 9.2l-3.8 6.6M14.5 18l2.7-.7"/></svg>GraphRAG for vascular streak dieback</h3>
+            <div>
+              <p>A knowledge graph of vascular streak dieback (VSD) was built from 34 sources and holds 206 entities and 338 claims. It supplies the answers for a question answering system based on GraphRAG.</p>
+              <p>The study tests whether predicted links can fill the gaps in the graph.</p>
+            </div>
+          </section>
+          <section class="topic-row" aria-labelledby="s3-heading">
+            <h3 id="s3-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-3M12 16V9M17 16V6"/><path d="M5 10l5-4 4 3 6-5"/></svg>Link prediction on sparse graphs</h3>
+            <div>
+              <p>Random initialisation and MetaPath2Vec were compared on a traditional medicinal plant graph using four GraphSAGE aggregators. Random initialisation gave a higher MRR, while the sum aggregator performed on par with LSTM using far fewer parameters.</p>
+            </div>
+          </section>
+          <section class="topic-row" aria-labelledby="s4-heading">
+            <h3 id="s4-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M8 9h8M8 12.5h5"/></svg>Multimodal knowledge representation</h3>
+            <div>
+              <p>Multimodal knowledge graphs combine graph structure with text, images and other data sources. This survey groups existing methods into four paradigms: embedding, fusion, attention and contrastive learning.</p>
+              <p>Most of the methods reviewed have not been tested under degraded modalities and do not report computational cost.</p>
+            </div>
+          </section>
+          <section class="topic-row" aria-labelledby="s5-heading">
+            <h3 id="s5-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>Applications in healthcare</h3>
+            <div>
+              <p>My master's thesis (2019) addressed the prediction of congestive heart failure using a Semantic Bayesian Network. It followed a systematic literature review of semantic web methods for heart failure decision support.</p>
+              <p>I also conducted a bibliometric analysis of 867 articles to map research trends in healthcare knowledge graphs.</p>
+            </div>
+          </section>
+          <section class="topic-row" aria-labelledby="s6-heading">
+            <h3 id="s6-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M6 9.5V19h12V9.5M3 19h18M10 19v-5h4v5"/></svg>A graph database for Malay architecture</h3>
+            <div>
+              <p>Building data in the Industry Foundation Classes (IFC) format, exported from BIM software, was modelled as a graph database to support the digital preservation of Malay architecture.</p>
+            </div>
+          </section>
+        </div>
+      </section>
+      <section aria-labelledby="method-heading">
         <h2 id="method-heading">Method: link prediction on a medicinal plant graph</h2>
-        <ol class="topic-steps">
-          <li><h3>Data</h3><p>The graph contains 99 herbs and 111 therapeutic indications connected by 488 relations.</p></li>
-          <li><h3>Data split</h3><p>The relations are split into 70% training, 15% validation and 15% test data.</p></li>
-          <li><h3>Initialisation</h3><p>Node representations are initialised randomly or with MetaPath2Vec.</p></li>
-          <li><h3>Aggregation</h3><p>GraphSAGE is tested with four aggregators: mean, sum, max-pooling and LSTM.</p></li>
-          <li><h3>Evaluation</h3><p>Herb–indication pairs are scored with DistMult. Each configuration is run with five seeds.</p></li>
+        <ol class="topic-rows topic-steps">
+          <li class="topic-row"><h3>Data</h3><p>The graph contains 99 herbs and 111 therapeutic indications connected by 488 relations.</p></li>
+          <li class="topic-row"><h3>Data split</h3><p>The relations are split into 70% training, 15% validation and 15% test data.</p></li>
+          <li class="topic-row"><h3>Initialisation</h3><p>Node representations are initialised randomly or with MetaPath2Vec.</p></li>
+          <li class="topic-row"><h3>Aggregation</h3><p>GraphSAGE is tested with four aggregators: mean, sum, max-pooling and LSTM.</p></li>
+          <li class="topic-row"><h3>Evaluation</h3><p>Herb–indication pairs are scored with DistMult. Each configuration is run with five seeds.</p></li>
         </ol>
-        <p class="topic-paper-meta">Source: <a href="https://doi.org/10.14710/jmasif.17.2.87838" target="_blank" rel="noreferrer">An Empirical Evaluation of MetaPath2Vec Initialization and GraphSAGE Aggregation for Link Prediction in Sparse Bipartite Knowledge Graphs</a></p>
+        <p class="topic-paper-meta topic-source">Source: <a href="https://doi.org/10.14710/jmasif.17.2.87838" target="_blank" rel="noreferrer">An Empirical Evaluation of MetaPath2Vec Initialization and GraphSAGE Aggregation for Link Prediction in Sparse Bipartite Knowledge Graphs</a></p>
       </section>
       <section aria-labelledby="results-heading">
         <h2 id="results-heading">Results</h2>
-        <div class="topic-grid">
+        <div class="topic-charts">
           <section class="topic-card topic-chart" aria-labelledby="c1-heading">
             <h3 id="c1-heading">Number of model parameters</h3>
             <p class="topic-paper-meta">The two aggregators performed comparably.</p>
@@ -340,25 +369,27 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
             </table>
             <p class="topic-paper-meta topic-source">Source: <a href="https://doi.org/10.2139/ssrn.7782600" target="_blank" rel="noreferrer">Multimodal Knowledge Representation in Knowledge Graphs: Methods, Challenges, and Future Directions</a></p>
           </section>
-          <section class="topic-card topic-notes is-wide" aria-labelledby="notes-heading">
+        </div>
+        <div class="topic-rows">
+          <section class="topic-row topic-notes" aria-labelledby="notes-heading">
             <h3 id="notes-heading">Notes</h3>
             <ul>
               <li>RiceDKG has only been tested on 25 cases and needs further evaluation on a larger dataset.</li>
               <li>The multimodal survey identifies five challenges: missing modalities, noise, modality imbalance, semantic inconsistency and scalability.</li>
             </ul>
           </section>
-          <section class="topic-card topic-terms is-wide" aria-labelledby="terms-heading">
-            <h3 id="terms-heading">Glossary</h3>
-            <dl>
-              <div><dt>Knowledge graph</dt><dd>Knowledge represented as a graph. Nodes are entities, such as pests or symptoms, and edges are the relations between them.</dd></div>
-              <div><dt>Graph neural network (GNN)</dt><dd>A neural network for graph data that uses information from each node and its neighbours.</dd></div>
-              <div><dt>Link prediction</dt><dd>The task of predicting relations missing from a graph, such as another indication for a medicinal herb.</dd></div>
-              <div><dt>Vascular streak dieback (VSD)</dt><dd>A cocoa disease found widely in Southeast Asia. Its early symptoms are often hard to recognise.</dd></div>
-              <div><dt>Mean reciprocal rank (MRR)</dt><dd>A ranking metric between 0 and 1. A higher value means the correct answer is ranked closer to the top.</dd></div>
-              <div><dt>Modality</dt><dd>A type of data, such as text, images or graph structure.</dd></div>
-            </dl>
-          </section>
         </div>
+      </section>
+      <section aria-labelledby="terms-heading">
+        <h2 id="terms-heading">Glossary</h2>
+        <dl class="topic-rows">
+          <div class="topic-row"><dt>Knowledge graph</dt><dd>Knowledge represented as a graph. Nodes are entities, such as pests or symptoms, and edges are the relations between them.</dd></div>
+          <div class="topic-row"><dt>Graph neural network (GNN)</dt><dd>A neural network for graph data that uses information from each node and its neighbours.</dd></div>
+          <div class="topic-row"><dt>Link prediction</dt><dd>The task of predicting relations missing from a graph, such as another indication for a medicinal herb.</dd></div>
+          <div class="topic-row"><dt>Vascular streak dieback (VSD)</dt><dd>A cocoa disease found widely in Southeast Asia. Its early symptoms are often hard to recognise.</dd></div>
+          <div class="topic-row"><dt>Mean reciprocal rank (MRR)</dt><dd>A ranking metric between 0 and 1. A higher value means the correct answer is ranked closer to the top.</dd></div>
+          <div class="topic-row"><dt>Modality</dt><dd>A type of data, such as text, images or graph structure.</dd></div>
+        </dl>
       </section>
       <section aria-labelledby="papers-heading">
         <h2 id="papers-heading">Related publications</h2>
@@ -384,8 +415,8 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
       </section>
       <section aria-labelledby="records-heading">
         <h2 id="records-heading">Related grants and intellectual property</h2>
-        <div class="topic-grid">
-          <div class="topic-card topic-records">
+        <div class="topic-rows topic-records">
+          <div class="topic-row">
             <h3>Research Grants</h3>
             <ul class="grant-list">
               <li><span class="item-title">Graph Retrieval-Augmented Generation Question Answering System for Agricultural Big Data Management</span><span class="year">2026</span></li>
@@ -395,7 +426,7 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
               <li><span class="item-title">Design and Construction of a Knowledge Graph for Identifying Plant Pests and Diseases</span><span class="year">2022</span></li>
             </ul>
           </div>
-          <div class="topic-card topic-records">
+          <div class="topic-row">
             <h3>Intellectual Property</h3>
             <ul class="grant-list">
               <li><span class="item-title">VSD Knowledge Graph Prototype – GraphRAG on Neo4j Aura</span><span class="year">2026</span></li>
@@ -407,6 +438,8 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
           </div>
         </div>
       </section>
+        </div>
+      </div>
         <dialog class="cite-dialog" id="cite-dialog" aria-labelledby="cite-title">
           <h3 id="cite-title" data-i18n="cite_title">Cite this publication (BibTeX)</h3>
           <pre class="cite-bib" id="cite-bib" tabindex="0"></pre>
@@ -454,6 +487,6 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
     <footer>
       <div>© <span id="year"></span> Muhammad&nbsp;Ariful&nbsp;Furqon&nbsp;— University of Jember · JAIST</div>
     </footer>
-    <script src="/assets/script.js?v=45"></script>
+    <script src="/assets/script.js?v=46"></script>
   </body>
 </html>

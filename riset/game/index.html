@@ -33,7 +33,7 @@
     <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og/games-id.jpg" />
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/source-sans-3-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/source-serif-4-latin.woff2" crossorigin />
-    <link rel="stylesheet" href="/assets/style.css?v=98" />
+    <link rel="stylesheet" href="/assets/style.css?v=99" />
     <script>
       (function () {
         var t = null;
@@ -245,47 +245,75 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
           <li><strong>2016</strong><span>awal penelitian game edukasi</span></li>
         </ul>
       </section>
-      <div class="topic-grid">
-        <section class="topic-card" aria-labelledby="s1-heading">
-          <h2 id="s1-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 10.5v4M6 12.5h4M15 11.5h.01M17.5 13.5h.01"/></svg></span>Congklak, permainan tradisional di browser</h2>
-          <p>Versi digital congklak (dakon) yang dapat dimainkan langsung di browser, dalam bahasa Indonesia dan Inggris. Pemain dapat melawan komputer dengan empat tingkat kesulitan atau bermain berdua di satu layar. Langkah komputer ditentukan dengan pencarian alpha-beta.</p>
-        </section>
-        <section class="topic-card" aria-labelledby="s2-heading">
-          <h2 id="s2-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M8 9h8M8 12.5h5"/></svg></span>Vocab. Me, game kosakata bahasa Inggris</h2>
-          <p>Vocab. Me adalah game Android untuk siswa kelas 4 SD yang dikembangkan dengan metode Multimedia Development Life Cycle (MDLC). Game ini diuji di SD Negeri Tamanan 1, Bondowoso, dan hasil belajar siswa meningkat setelah menggunakannya.</p>
-        </section>
-        <section class="topic-card" aria-labelledby="s3-heading">
-          <h2 id="s3-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z"/><path d="M5 19l8-8"/></svg></span>Game web klasifikasi makhluk hidup</h2>
-          <p>Game edukasi berbasis web untuk materi klasifikasi makhluk hidup, dikembangkan dengan metode MDLC. Ciri tiap kingdom digambarkan melalui perilaku musuh di dalam game. Rata-rata nilai siswa naik dari 67 menjadi 85 setelah menggunakannya.</p>
-        </section>
-        <section class="topic-card" aria-labelledby="s4-heading">
-          <h2 id="s4-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><circle cx="19" cy="17" r="1.8"/><path d="M8.3 6.4l7.2.4M7.3 8.2l3.6 7.6M16.9 9.2l-3.8 6.6M14.5 18l2.7-.7"/></svg></span>Game pemrograman visual berbasis flowchart</h2>
-          <p>Dalam game ini, pemain menyusun flowchart untuk mengendalikan unit permainan. Flowchart tersebut diterjemahkan menjadi FSM. Pada pengujian alpha, unit bergerak sesuai dengan kondisi yang disusun pemain.</p>
-        </section>
-        <section class="topic-card" aria-labelledby="s5-heading">
-          <h2 id="s5-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.3"/><path d="M15.8 14.2c2.4-.3 4.3 1.2 4.7 4.3"/></svg></span>NPC pada game simulasi kepemimpinan</h2>
-          <p>Perilaku non-playable character (NPC) diatur dengan tiga state machine, yaitu untuk permainan inti, pergerakan, dan status. Status NPC mengacu pada konsep The 5 Levels of Leadership.</p>
-        </section>
-        <section class="topic-card" aria-labelledby="s6-heading">
-          <h2 id="s6-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 10.5v4M6 12.5h4M15 11.5h.01M17.5 13.5h.01"/></svg></span>Game edukasi untuk siswa SMK</h2>
-          <p>Penelitian saya tentang game edukasi dimulai dari skripsi pada tahun 2016, yaitu pengembangan game mobile tentang pengalamatan jaringan untuk siswa SMK.</p>
-        </section>
-      </div>
-      <section class="topic-method" aria-labelledby="method-heading">
+      <div class="topic-layout">
+        <nav class="topic-toc" aria-labelledby="toc-heading">
+          <p id="toc-heading">Di halaman ini</p>
+          <ol>
+            <li><a href="#overview-heading">Ringkasan penelitian</a></li>
+            <li><a href="#method-heading">Tahapan penelitian</a></li>
+            <li><a href="#results-heading">Hasil penelitian</a></li>
+            <li><a href="#terms-heading">Daftar istilah</a></li>
+            <li><a href="#papers-heading">Publikasi terkait</a></li>
+            <li><a href="#code-heading">Data dan Kode</a></li>
+          </ol>
+        </nav>
+        <div class="topic-body">
+      <section aria-labelledby="overview-heading">
+        <h2 id="overview-heading">Ringkasan penelitian</h2>
+        <div class="topic-rows">
+          <section class="topic-row" aria-labelledby="s1-heading">
+            <h3 id="s1-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 10.5v4M6 12.5h4M15 11.5h.01M17.5 13.5h.01"/></svg>Congklak, permainan tradisional di browser</h3>
+            <div>
+              <p>Versi digital congklak (dakon) yang dapat dimainkan langsung di browser, dalam bahasa Indonesia dan Inggris. Pemain dapat melawan komputer dengan empat tingkat kesulitan atau bermain berdua di satu layar. Langkah komputer ditentukan dengan pencarian alpha-beta.</p>
+            </div>
+          </section>
+          <section class="topic-row" aria-labelledby="s2-heading">
+            <h3 id="s2-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M8 9h8M8 12.5h5"/></svg>Vocab. Me, game kosakata bahasa Inggris</h3>
+            <div>
+              <p>Vocab. Me adalah game Android untuk siswa kelas 4 SD yang dikembangkan dengan metode Multimedia Development Life Cycle (MDLC). Game ini diuji di SD Negeri Tamanan 1, Bondowoso, dan hasil belajar siswa meningkat setelah menggunakannya.</p>
+            </div>
+          </section>
+          <section class="topic-row" aria-labelledby="s3-heading">
+            <h3 id="s3-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z"/><path d="M5 19l8-8"/></svg>Game web klasifikasi makhluk hidup</h3>
+            <div>
+              <p>Game edukasi berbasis web untuk materi klasifikasi makhluk hidup, dikembangkan dengan metode MDLC. Ciri tiap kingdom digambarkan melalui perilaku musuh di dalam game. Rata-rata nilai siswa naik dari 67 menjadi 85 setelah menggunakannya.</p>
+            </div>
+          </section>
+          <section class="topic-row" aria-labelledby="s4-heading">
+            <h3 id="s4-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><circle cx="19" cy="17" r="1.8"/><path d="M8.3 6.4l7.2.4M7.3 8.2l3.6 7.6M16.9 9.2l-3.8 6.6M14.5 18l2.7-.7"/></svg>Game pemrograman visual berbasis flowchart</h3>
+            <div>
+              <p>Dalam game ini, pemain menyusun flowchart untuk mengendalikan unit permainan. Flowchart tersebut diterjemahkan menjadi FSM. Pada pengujian alpha, unit bergerak sesuai dengan kondisi yang disusun pemain.</p>
+            </div>
+          </section>
+          <section class="topic-row" aria-labelledby="s5-heading">
+            <h3 id="s5-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.3"/><path d="M15.8 14.2c2.4-.3 4.3 1.2 4.7 4.3"/></svg>NPC pada game simulasi kepemimpinan</h3>
+            <div>
+              <p>Perilaku non-playable character (NPC) diatur dengan tiga state machine, yaitu untuk permainan inti, pergerakan, dan status. Status NPC mengacu pada konsep The 5 Levels of Leadership.</p>
+            </div>
+          </section>
+          <section class="topic-row" aria-labelledby="s6-heading">
+            <h3 id="s6-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 10.5v4M6 12.5h4M15 11.5h.01M17.5 13.5h.01"/></svg>Game edukasi untuk siswa SMK</h3>
+            <div>
+              <p>Penelitian saya tentang game edukasi dimulai dari skripsi pada tahun 2016, yaitu pengembangan game mobile tentang pengalamatan jaringan untuk siswa SMK.</p>
+            </div>
+          </section>
+        </div>
+      </section>
+      <section aria-labelledby="method-heading">
         <h2 id="method-heading">Tahapan penelitian: pengembangan Vocab. Me dengan MDLC</h2>
-        <ol class="topic-steps">
-          <li><h3>Konsep</h3><p>Menentukan tujuan dan sasaran pengguna, yaitu siswa kelas 4 SD.</p></li>
-          <li><h3>Desain</h3><p>Merancang alur dan antarmuka game.</p></li>
-          <li><h3>Pengumpulan materi</h3><p>Mengumpulkan bahan yang diperlukan untuk isi game.</p></li>
-          <li><h3>Perakitan</h3><p>Menggabungkan semua bahan menjadi game Android.</p></li>
-          <li><h3>Pengujian</h3><p>Game diuji dengan User Acceptance Test, pretest, dan posttest.</p></li>
-          <li><h3>Distribusi</h3><p>Game didistribusikan kepada pengguna.</p></li>
+        <ol class="topic-rows topic-steps">
+          <li class="topic-row"><h3>Konsep</h3><p>Menentukan tujuan dan sasaran pengguna, yaitu siswa kelas 4 SD.</p></li>
+          <li class="topic-row"><h3>Desain</h3><p>Merancang alur dan antarmuka game.</p></li>
+          <li class="topic-row"><h3>Pengumpulan materi</h3><p>Mengumpulkan bahan yang diperlukan untuk isi game.</p></li>
+          <li class="topic-row"><h3>Perakitan</h3><p>Menggabungkan semua bahan menjadi game Android.</p></li>
+          <li class="topic-row"><h3>Pengujian</h3><p>Game diuji dengan User Acceptance Test, pretest, dan posttest.</p></li>
+          <li class="topic-row"><h3>Distribusi</h3><p>Game didistribusikan kepada pengguna.</p></li>
         </ol>
-        <p class="topic-paper-meta">Sumber: <a href="https://doi.org/10.24821/jags.v12i1.13952" target="_blank" rel="noreferrer">Pengembangan Game Edukasi Vocabulary Untuk Siswa Sekolah Dasar Menggunakan Metode Multimedia Development Life Cycle</a></p>
+        <p class="topic-paper-meta topic-source">Sumber: <a href="https://doi.org/10.24821/jags.v12i1.13952" target="_blank" rel="noreferrer">Pengembangan Game Edukasi Vocabulary Untuk Siswa Sekolah Dasar Menggunakan Metode Multimedia Development Life Cycle</a></p>
       </section>
       <section aria-labelledby="results-heading">
         <h2 id="results-heading">Hasil penelitian</h2>
-        <div class="topic-grid">
+        <div class="topic-charts">
           <section class="topic-card topic-chart" aria-labelledby="c1-heading">
             <h3 id="c1-heading">Penilaian siswa terhadap Vocab. Me</h3>
             <p class="topic-paper-meta">Hasil User Acceptance Test.</p>
@@ -307,7 +335,9 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
             </table>
             <p class="topic-paper-meta topic-source">Sumber: <a href="https://doi.org/10.21512/jggag.v11i3.13847" target="_blank" rel="noreferrer">The Design of Web-Based Educational Games for The Classification Of Living Things</a></p>
           </section>
-          <section class="topic-card topic-notes is-wide" aria-labelledby="notes-heading">
+        </div>
+        <div class="topic-rows">
+          <section class="topic-row topic-notes" aria-labelledby="notes-heading">
             <h3 id="notes-heading">Catatan</h3>
             <ul>
               <li>Pengujian Vocab. Me baru dilakukan pada siswa kelas 4 di satu sekolah.</li>
@@ -316,16 +346,16 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
               <li>The 5 Levels of Leadership terdiri atas position, permission, production, people development, dan pinnacle.</li>
             </ul>
           </section>
-          <section class="topic-card topic-terms is-wide" aria-labelledby="terms-heading">
-            <h3 id="terms-heading">Daftar istilah</h3>
-            <dl>
-              <div><dt>Finite state machine (FSM)</dt><dd>Model yang mengatur perilaku karakter berdasarkan keadaan (state) dan perpindahan antarkeadaan.</dd></div>
-              <div><dt>NPC</dt><dd>Non-playable character, yaitu karakter di dalam game yang dikendalikan oleh komputer.</dd></div>
-              <div><dt>Pengujian alpha dan beta</dt><dd>Pengujian alpha dilakukan oleh pengembang, sedangkan pengujian beta dilakukan oleh calon pengguna.</dd></div>
-              <div><dt>Pretest dan posttest</dt><dd>Tes yang diberikan sebelum dan sesudah pembelajaran untuk mengukur peningkatan hasil belajar.</dd></div>
-            </dl>
-          </section>
         </div>
+      </section>
+      <section aria-labelledby="terms-heading">
+        <h2 id="terms-heading">Daftar istilah</h2>
+        <dl class="topic-rows">
+          <div class="topic-row"><dt>Finite state machine (FSM)</dt><dd>Model yang mengatur perilaku karakter berdasarkan keadaan (state) dan perpindahan antarkeadaan.</dd></div>
+          <div class="topic-row"><dt>NPC</dt><dd>Non-playable character, yaitu karakter di dalam game yang dikendalikan oleh komputer.</dd></div>
+          <div class="topic-row"><dt>Pengujian alpha dan beta</dt><dd>Pengujian alpha dilakukan oleh pengembang, sedangkan pengujian beta dilakukan oleh calon pengguna.</dd></div>
+          <div class="topic-row"><dt>Pretest dan posttest</dt><dd>Tes yang diberikan sebelum dan sesudah pembelajaran untuk mengukur peningkatan hasil belajar.</dd></div>
+        </dl>
       </section>
       <section aria-labelledby="papers-heading">
         <h2 id="papers-heading">Publikasi terkait</h2>
@@ -344,6 +374,8 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
           <li><span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 10.5v4M6 12.5h4M15 11.5h.01M17.5 13.5h.01"/></svg></span><h3><a href="https://github.com/Ariful-Furqon/congklak-game" target="_blank" rel="noreferrer">Congklak</a></h3><p data-i18n="code_congklak">Permainan tradisional congklak (dakon) di browser, untuk melawan komputer atau bermain berdua di satu layar.</p><div class="code-foot"><span class="code-kind" data-i18n="code_kind_code">Kode</span><span>PolyForm NC 1.0.0</span><a href="https://ariful-furqon.github.io/congklak-game/" target="_blank" rel="noreferrer" data-i18n="code_more_play">Mainkan</a></div></li>
         </ul>
       </section>
+        </div>
+      </div>
         <dialog class="cite-dialog" id="cite-dialog" aria-labelledby="cite-title">
           <h3 id="cite-title" data-i18n="cite_title">Kutip publikasi ini (BibTeX)</h3>
           <pre class="cite-bib" id="cite-bib" tabindex="0"></pre>
@@ -391,6 +423,6 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
     <footer>
       <div>© <span id="year"></span> Muhammad&nbsp;Ariful&nbsp;Furqon&nbsp;— Universitas Jember · JAIST</div>
     </footer>
-    <script src="/assets/script.js?v=45"></script>
+    <script src="/assets/script.js?v=46"></script>
   </body>
 </html>
