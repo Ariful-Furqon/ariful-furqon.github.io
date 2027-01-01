@@ -1086,7 +1086,7 @@ html:not([data-theme]) :is(#theme-toggle, #pub-toggle) { display: none; }
 .topic-card > .topic-details { margin: 0 -28px -26px; padding: 14px 28px; border-top: 1px solid var(--line); }
 .topic-details summary { cursor: pointer; font-size: .92rem; font-weight: 600; color: var(--muted); }
 .topic-details .topic-papers { margin: 12px 0 0; font-size: .95rem; }
-/* Publication graph (riset/graf-publikasi/, drawn by graph.js). The drawing stands on a dark
+/* Publication graph (graf-publikasi/, drawn by graph.js). The drawing stands on a dark
    canvas in both themes, like the hero. Node colours were checked for colour-blind readers
    on both ends of its gradient; shape and size differ too. */
 .pub-graph { --g-topic: #25b3a4; --g-pub: #d97b1e; --g-method: #f4dc7a; --g-person: #9a86ee; }

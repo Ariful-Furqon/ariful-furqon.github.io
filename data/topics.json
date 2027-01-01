@@ -184,6 +184,14 @@
     ]
   },
   "moved": {
+    "graph_old": {
+      "to": "graph",
+      "paths": {
+        "id": "riset/graf-publikasi/",
+        "en": "en/research/publication-graph/",
+        "ja": "ja/research/publication-graph/"
+      }
+    },
     "agriculture": {
       "to": "knowledge_graph",
       "paths": {
@@ -2923,9 +2931,9 @@
   },
   "graph": {
     "paths": {
-      "id": "riset/graf-publikasi/",
-      "en": "en/research/publication-graph/",
-      "ja": "ja/research/publication-graph/"
+      "id": "graf-publikasi/",
+      "en": "en/publication-graph/",
+      "ja": "ja/publication-graph/"
     },
     "groups": [
       {

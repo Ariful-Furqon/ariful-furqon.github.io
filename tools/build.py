@@ -1043,8 +1043,7 @@ def build_graph(graph, index, topics, lang, base, langs, home_html, pubs, orcid)
          "breadcrumb": {"@id": url + "#breadcrumb"}, "mentions": mentions},
         {"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Muhammad Ariful Furqon", "item": base + langs[lang]["path"]},
-            {"@type": "ListItem", "position": 2, "name": index[lang]["title"], "item": base + index["paths"][lang]},
-            {"@type": "ListItem", "position": 3, "name": t["title"], "item": url}]},
+            {"@type": "ListItem", "position": 2, "name": t["title"], "item": url}]},
     ]}
     span = range(min(years), max(years) + 1)
     options = lambda order, chosen: "".join('<option value="%d"%s>%d</option>' % (
@@ -1344,7 +1343,7 @@ def main():
         print("built %sindex.html" % path)
 
     for old in moved.values():
-        to = topics[old["to"]]
+        to = graph if old["to"] == "graph" else topics[old["to"]]
         for lang in langs:
             write(old["paths"][lang] + "index.html", moved_page(lang, base, to["paths"][lang], to[lang]["title"]))
 
