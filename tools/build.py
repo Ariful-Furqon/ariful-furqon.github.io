@@ -1235,6 +1235,25 @@ def sync_block(html, name, body):
     return new
 
 
+def sync_authors(html):
+    """Write the authors from data/bibtex.json under each title of the publication list in index.html."""
+    import update_bib
+    bibs = json.loads(read("data/bibtex.json"))
+    start, end = update_bib.U.pub_region(html)
+
+    def line(m):
+        bib = bibs.get(html_unescape(m.group(2)))
+        field = update_bib.parse_bibtex(bib)[1].get("author") if bib else None
+        return m.group(1) + (' <span class="authors">%s</span>' % update_bib.people(field) if field else "")
+    region = re.sub(r'(<li><a href="([^"]*)"[^>]*>.*?</a>\.)(?: <span class="authors">.*?</span>)?',
+                    line, html[start:end])
+    new = html[:start] + region + html[end:]
+    if new != html:
+        write("index.html", new)
+        print("synced authors")
+    return new
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--stamp-date", action="store_true",
@@ -1265,6 +1284,7 @@ def main():
     source = sync_code_cards(source, langs)
     source = sync_hero(source, langs[SOURCE_LANG]["dict"])
     source = sync_block(source, "language offer", lang_offer())
+    source = sync_authors(source)
 
     singles = [("topic_index_link", index), ("graph_link", graph)]
     for name, page in singles:

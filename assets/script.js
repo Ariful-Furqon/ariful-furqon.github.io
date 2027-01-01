@@ -297,7 +297,7 @@ if (pubTools && pubItems.length) {
       : noneText;
   };
 
-  // The list does not show the authors; the search takes them from the BibTeX.
+  // The list shows the authors' initials; the search takes the full names from the BibTeX.
   let named = false;
   const addAuthors = () => loadBibs().then((all) => {
     if (named || !Object.keys(all).length) return;

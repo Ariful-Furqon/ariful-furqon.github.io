@@ -47,6 +47,27 @@ STOP = {"a", "an", "the", "of", "on", "in", "for", "and", "to", "with", "using",
 
 # --------------------------------------------------------------------------- page
 
+def person(name):
+    """A BibTeX name as "Family, G. N."; the owner in bold. Names that came
+    without a comma are left whole: guessing the family name would be wrong."""
+    last, comma, first = [x.strip() for x in re.sub(r"\d", "", name).partition(",")]
+    if "furqon" in last.lower() and "ariful" in (first + last).lower():
+        return "<b>Furqon, M. A.</b>"
+    if not comma or not first or first == last:
+        return U.esc(last or first)
+    return U.esc("%s, %s" % (last, " ".join(w[0].upper() + "." for w in first.split())))
+
+
+def people(field):
+    out = []
+    for name in field.split(" and "):
+        shown = person(name) if name.strip(" ,") else ""
+        if shown and shown not in out:
+            out.append(shown)
+    out = out or ["<b>Furqon, M. A.</b>"]
+    return out[0] if len(out) == 1 else ", ".join(out[:-1]) + ", &amp; " + out[-1]
+
+
 def page_pubs():
     """[(link, title, venue, year)] in page order."""
     page = U.read("index.html")
@@ -56,7 +77,7 @@ def page_pubs():
     out = []
     for i, g in enumerate(groups):
         body = region[g.end():groups[i + 1].start() if i + 1 < len(groups) else len(region)]
-        for m in re.finditer(r'<li><a href="([^"]*)"[^>]*>(.*?)</a>\.(?: <span class="venue">(.*?)</span>\.)?</li>', body):
+        for m in re.finditer(r'<li><a href="([^"]*)"[^>]*>(.*?)</a>\.(?: <span class="authors">.*?</span>)?(?: <span class="venue">(.*?)</span>\.)?</li>', body):
             out.append((html.unescape(m.group(1)), html.unescape(m.group(2)),
                         html.unescape(m.group(3) or ""), int(g.group(1))))
     return out

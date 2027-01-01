@@ -424,6 +424,8 @@ li:last-child { margin-bottom: 0; }
   font-variant-numeric: tabular-nums;
 }
 .pub-list .venue { color: var(--muted); font-style: italic; }
+.authors { display: block; margin: 1px 0; font-size: .92em; color: var(--muted); }
+.authors b { white-space: nowrap; font-weight: 600; color: var(--ink); }
 .pub-list li > a:first-child {
   font-weight: 600; color: var(--ink); border-bottom: 1px solid transparent;
 }

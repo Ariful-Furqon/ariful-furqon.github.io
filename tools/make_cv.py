@@ -113,27 +113,6 @@ def text_of(fragment):
     return re.sub(r"\s+", " ", H.unescape(re.sub(r"<[^>]+>", "", fragment))).strip()
 
 
-def person(name):
-    """A BibTeX name as "Family, G. N."; the owner in bold. Names that came
-    without a comma are left whole: guessing the family name would be wrong."""
-    last, comma, first = [x.strip() for x in re.sub(r"\d", "", name).partition(",")]
-    if "furqon" in last.lower() and "ariful" in (first + last).lower():
-        return "<b>Furqon, M. A.</b>"
-    if not comma or not first or first == last:
-        return esc(last or first)
-    return esc("%s, %s" % (last, " ".join(w[0].upper() + "." for w in first.split())))
-
-
-def people(field):
-    out = []
-    for name in field.split(" and "):
-        shown = person(name) if name.strip(" ,") else ""
-        if shown and shown not in out:
-            out.append(shown)
-    out = out or ["<b>Furqon, M. A.</b>"]
-    return out[0] if len(out) == 1 else ", ".join(out[:-1]) + ", &amp; " + out[-1]
-
-
 def paper(n, link, title, venue, year, bibs, cv):
     fields = update_bib.parse_bibtex(bibs[link])[1] if link in bibs else {}
     shown_venue = re.sub(r"^(Tesis|Skripsi)\b", lambda m: cv.get(m.group(1).lower(), m.group(1)), venue)
@@ -150,7 +129,7 @@ def paper(n, link, title, venue, year, bibs, cv):
         shown = shown.split("/")[0]
     end = "" if title.endswith(("?", "!", ".")) else "."
     return ('<li><span class="n">%d.</span>%s (%d). %s%s %s <a class="doi" href="%s">%s</a></li>' % (
-        n, people(fields.get("author", "")), year, esc(title), end, where + "." if where else "",
+        n, update_bib.people(fields.get("author", "")), year, esc(title), end, where + "." if where else "",
         esc(link), esc(shown)))
 
 
