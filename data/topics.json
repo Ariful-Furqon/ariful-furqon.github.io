@@ -2993,6 +2993,7 @@
         "publikasi",
         "rekan penulis",
         "kelompok topik",
+        "metode",
         "tahun publikasi"
       ],
       "graph_h": "Graf interaktif",
@@ -3092,6 +3093,7 @@
         "publications",
         "co-authors",
         "topic groups",
+        "methods",
         "years of publication"
       ],
       "graph_h": "Interactive graph",
@@ -3191,6 +3193,7 @@
         "論文",
         "共著者",
         "テーマ",
+        "手法",
         "発表年"
       ],
       "graph_h": "インタラクティブグラフ",

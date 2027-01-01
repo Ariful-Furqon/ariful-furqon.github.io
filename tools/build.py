@@ -1056,7 +1056,7 @@ def build_graph(graph, index, topics, lang, base, langs, home_html, pubs, orcid)
                   **details[link]} for link, title, venue, year in pubs],
         "people": people, "methods": [m[lang] for m in methods], "kinds": t["kinds"], "strings": t["strings"]}
     years = [p[3] for p in pubs]
-    numbers = [len(pubs), len(people), len(graph["groups"]), "%s–%s" % (min(years), max(years))]
+    numbers = [len(pubs), len(people), len(graph["groups"]), len(graph["methods"]), "%s–%s" % (min(years), max(years))]
     stats = "\n".join("          <li><strong>%s</strong><span>%s</span></li>" % (n, esc(label))
                       for n, label in zip(numbers, t["stats"]))
     legend = "\n".join('              <li><button type="button" aria-describedby="about-%s"><span class="graph-key key-%s"></span>%s</button>'
