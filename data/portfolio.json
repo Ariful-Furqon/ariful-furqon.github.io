@@ -1,71 +1,82 @@
 {
-  "_comment": "The portfolio page, built by tools/build.py into one page per language. featured is the work shown large at the top: repo names its entry in data/code.json, which gives its links. The other repositories come from data/code.json too, and the intellectual property records from the list on the home page, so both stay up to date by themselves.",
+  "_comment": "The portfolio page, built by tools/build.py into one page per language: products that people can use, each leading to its own page. To add one, add an entry to products: page is the product's own page, source its code (optional), image a picture in img/ with its size, type a schema.org type, languages those of the product. Data, code and intellectual property are listed on the home page, not here.",
   "paths": {
     "id": "portofolio/",
     "en": "en/portfolio/",
     "ja": "ja/portfolio/"
   },
-  "featured": {
-    "repo": "congklak-game",
-    "image": "img/congklak.webp",
-    "width": 1000,
-    "height": 556
-  },
+  "products": [
+    {
+      "page": "https://ariful-furqon.github.io/congklak-game/",
+      "source": "https://github.com/Ariful-Furqon/congklak-game",
+      "image": "img/congklak.webp",
+      "width": 1000,
+      "height": 556,
+      "type": "VideoGame",
+      "languages": ["id", "en"],
+      "id": {
+        "kind": "Game",
+        "title": "Congklak",
+        "text": "Permainan tradisional congklak (dakon) yang bisa langsung dimainkan di browser, tanpa perlu memasang aplikasi.",
+        "points": [
+          "Melawan komputer dengan empat tingkat kesulitan",
+          "Bermain berdua di satu layar",
+          "Panduan aturan dengan animasi, langkah demi langkah",
+          "Tersedia dalam bahasa Indonesia dan Inggris, di HP maupun komputer"
+        ],
+        "open": "Mainkan"
+      },
+      "en": {
+        "kind": "Game",
+        "title": "Congklak",
+        "text": "The traditional Indonesian mancala game Congklak (dakon), playable right in the browser with nothing to install.",
+        "points": [
+          "Play against the computer at four levels",
+          "Play with a friend on one screen",
+          "An animated step-by-step guide to the rules",
+          "In Indonesian and English, on phones and computers"
+        ],
+        "open": "Play"
+      },
+      "ja": {
+        "kind": "ゲーム",
+        "title": "チョンクラック（Congklak）",
+        "text": "インドネシアの伝統的なマンカラ「チョンクラック」を、インストールせずにブラウザですぐに遊べます。",
+        "points": [
+          "4段階の強さのコンピュータと対戦",
+          "1つの画面で2人対戦",
+          "アニメーションで学べる遊び方ガイド",
+          "インドネシア語と英語に対応、スマートフォンでもパソコンでも利用可能"
+        ],
+        "open": "ゲームで遊ぶ"
+      }
+    }
+  ],
   "id": {
     "title": "Portofolio",
     "meta_title": "Portofolio — Muhammad Ariful Furqon",
-    "description": "Karya Muhammad Ariful Furqon: game Congklak di browser, dataset dan kode sumber terbuka, serta kekayaan intelektual terdaftar.",
-    "lead": "Kumpulan karya yang bisa dicoba, diunduh, dan digunakan kembali, mulai dari game dan aplikasi sampai data, kode, dan kekayaan intelektual.",
-    "og_lead": "Game, data, kode, dan kekayaan intelektual.",
-    "home_link": "Lihat portofolio lengkap →",
-    "featured_h": "Game",
-    "featured_title": "Congklak",
-    "featured_text": "Permainan tradisional congklak (dakon) yang bisa langsung dimainkan di browser, tanpa perlu memasang aplikasi.",
-    "featured_points": [
-      "Melawan komputer dengan empat tingkat kesulitan",
-      "Bermain berdua di satu layar",
-      "Panduan aturan dengan animasi, langkah demi langkah",
-      "Tersedia dalam bahasa Indonesia dan Inggris, di HP maupun komputer"
-    ],
-    "play": "Mainkan",
+    "description": "Produk buatan Muhammad Ariful Furqon yang bisa langsung dicoba, termasuk game tradisional Congklak di browser.",
+    "lead": "Produk yang saya buat dan bisa langsung Anda coba.",
+    "og_lead": "Produk yang bisa langsung dicoba.",
+    "home_link": "Lihat portofolio →",
     "source": "Kode sumber"
   },
   "en": {
     "title": "Portfolio",
     "meta_title": "Portfolio — Muhammad Ariful Furqon",
-    "description": "Work by Muhammad Ariful Furqon: the browser game Congklak, open datasets and source code, and registered intellectual property.",
-    "lead": "Work you can try, download and reuse, from games and applications to data, code and intellectual property.",
-    "og_lead": "Games, data, code and intellectual property.",
-    "home_link": "See the full portfolio →",
-    "featured_h": "Game",
-    "featured_title": "Congklak",
-    "featured_text": "The traditional Indonesian mancala game Congklak (dakon), playable right in the browser with nothing to install.",
-    "featured_points": [
-      "Play against the computer at four levels",
-      "Play with a friend on one screen",
-      "An animated step-by-step guide to the rules",
-      "In Indonesian and English, on phones and computers"
-    ],
-    "play": "Play",
+    "description": "Products made by Muhammad Ariful Furqon that you can try right away, including the traditional game Congklak in the browser.",
+    "lead": "Products I have made that you can try right away.",
+    "og_lead": "Products you can try right away.",
+    "home_link": "See the portfolio →",
     "source": "Source code"
   },
   "ja": {
     "title": "ポートフォリオ",
     "meta_title": "ポートフォリオ — Muhammad Ariful Furqon",
-    "description": "Muhammad Ariful Furqonの制作物：ブラウザで遊べるゲーム「チョンクラック」、公開データとソースコード、登録済みの知的財産。",
-    "lead": "ゲームやアプリケーション、データ、コード、知的財産をまとめました。実際に試したり、ダウンロードして利用したりできるものもあります。",
-    "og_lead": "ゲーム、データ、コード、知的財産。",
+    "description": "Muhammad Ariful Furqonが制作した、すぐに試せるプロダクトの一覧。ブラウザで遊べる伝統ゲーム「チョンクラック」など。",
+    "lead": "これまでに制作した、すぐに試せるプロダクトを紹介します。",
+    "og_lead": "すぐに試せるプロダクトの紹介。",
     "home_link": "ポートフォリオを見る →",
-    "featured_h": "ゲーム",
-    "featured_title": "チョンクラック（Congklak）",
-    "featured_text": "インドネシアの伝統的なマンカラ「チョンクラック」を、インストールせずにブラウザですぐに遊べます。",
-    "featured_points": [
-      "4段階の強さのコンピュータと対戦",
-      "1つの画面で2人対戦",
-      "アニメーションで学べる遊び方ガイド",
-      "インドネシア語と英語に対応、スマートフォンでもパソコンでも利用可能"
-    ],
-    "play": "ゲームで遊ぶ",
     "source": "ソースコード"
   }
 }
