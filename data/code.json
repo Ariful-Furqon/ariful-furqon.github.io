@@ -15,9 +15,9 @@
   },
   {
    "repo": "KG-GCN", "topic": "knowledge_graph", "name": "KG-GCN", "icon": "graph", "kind": "code", "license": "MIT",
-   "id": "Graph convolutional network pada knowledge graph hama dan penyakit padi untuk membedakan hama atau penyakit dari gejalanya.",
-   "en": "A graph convolutional network on a rice pest and disease knowledge graph that separates pests and diseases from their symptoms.",
-   "ja": "イネの病害虫の知識グラフにグラフ畳み込みネットワークを適用し、病害虫と症状を分類します。"
+   "id": "Graph convolutional network yang mengelompokkan simpul knowledge graph padi sebagai hama atau penyakit, atau sebagai gejala.",
+   "en": "A graph convolutional network that classifies the nodes of a rice knowledge graph as either pests and diseases or symptoms.",
+   "ja": "グラフ畳み込みネットワークで、イネの知識グラフのノードを病害虫と症状に分類します。"
   },
   {
    "repo": "ME-Net", "topic": "nlp", "name": "ME-Net", "icon": "news", "kind": "code", "license": "MIT",
@@ -29,8 +29,8 @@
   {
    "repo": "PHQ9-LLM", "name": "PHQ9-LLM", "icon": "pulse", "kind": "code", "license": "MIT",
    "id": "Perbandingan tiga sumber data kuesioner depresi PHQ-9: simulasi LLM, data dari populasi lain, dan sampel lokal kecil.",
-   "en": "A comparison of three data sources for the PHQ-9 depression questionnaire: LLM simulation, data from other populations and small local samples.",
-   "ja": "うつ病質問票PHQ-9のデータ源を比較：LLMによるシミュレーション、他集団のデータ、少数の現地サンプル。",
+   "en": "A comparison of three data sources for the PHQ-9 depression questionnaire: LLM simulation, data from other populations, and a small local sample.",
+   "ja": "うつ病質問票PHQ-9のデータ源を比較：LLMによるシミュレーション、他集団のデータ、小規模な現地サンプル。",
    "more": ["zenodo", "https://doi.org/10.5281/zenodo.25172939"]
   },
   {
