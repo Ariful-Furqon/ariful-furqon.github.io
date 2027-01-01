@@ -87,8 +87,8 @@ ol li {{ position: relative; padding: 0 0 1.2mm 8.5mm; break-inside: avoid; orph
 ol li > .n {{ position: absolute; left: 0; width: 6.5mm; text-align: right; color: #5b6670; }}
 .doi {{ color: #1c5f8a; overflow-wrap: anywhere; }}
 .courses {{ list-style: none; columns: 2; column-gap: 8mm; margin-top: 1.5mm; }}
-.courses li {{ display: flex; justify-content: space-between; gap: 3mm; padding: .5mm 0; break-inside: avoid; }}
-.courses li span:last-child {{ color: #5b6670; font-size: 8.4pt; text-align: right; flex-shrink: 0; max-width: 30mm; }}
+.courses li {{ display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; padding: .9mm 0; border-bottom: .4pt solid #dfe6e8; break-inside: avoid; }}
+.courses li span:last-child {{ color: #5b6670; font-size: 8.6pt; white-space: nowrap; font-variant-numeric: tabular-nums; }}
 .muted {{ color: #5b6670; }}
 </style>
 </head>
@@ -189,7 +189,10 @@ def cv_html(lang, cfg, pubs, bibs):
     affil = "\n".join("<p>%s</p>" % esc(words[a] + words[b])
                       for a, b in (("role_unej", "org_unej"), ("role_jaist", "org_jaist")))
     interests = [text for key, text in words.items() if re.fullmatch(r"ri_\d+", key)]  # only the CV shows these
-    courses = [(words[c["name"]], c["years"]) for c in json.loads(read("data/courses.json"))["courses"]]
+    # "2021/22–2022/23" is printed as "2021–2023", like the other years in the CV, so each course keeps to one line.
+    def span(years):
+        return ", ".join("%s–20%s" % (x[:4], x[-2:]) for x in years.split(", "))
+    courses = [(words[c["name"]], span(c["years"])) for c in json.loads(read("data/courses.json"))["courses"]]
     on_page = [text_of(x) for x in re.findall(r'<li data-i18n="course_\d+">(.*?)</li>', section("teaching"))]
     sep = "、" if lang == "ja" else ", "
     year, month = DATE_MODIFIED.search(read("index.html")).group(2)[:7].split("-")
