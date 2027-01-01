@@ -71,7 +71,10 @@
   authors.forEach((n, i) => around(n, [...n.near], i, 40));
   nodes.forEach((n) => { n.vx = 0; n.vy = 0; });
   const room = { topic: 25, pub: 11, method: 24, person: 6 };
-  const charge = { topic: 1500, pub: 420, method: 700, person: 200 };
+  // Topics keep well apart, and nothing comes so near to one that its circle would cover it.
+  const apart = { topic: 210, method: 72, pub: 56, person: 40 };
+  const gapOf = (a, b) => (a.kind === 'topic' ? apart[b.kind] : b.kind === 'topic' ? apart[a.kind] : room[a.kind] + room[b.kind]);
+  const charge = { topic: 7000, pub: 420, method: 700, person: 200 };
   function tick(heat) {
     for (let i = 0; i < nodes.length; i++) {
       const a = nodes[i];
@@ -79,7 +82,7 @@
         const b = nodes[j];
         const dx = b.x - a.x, dy = b.y - a.y;
         const raw = dx * dx + dy * dy, d2 = Math.max(raw, 60);
-        const gap = room[a.kind] + room[b.kind];
+        const gap = gapOf(a, b);
         if (raw < gap * gap) { // overlapping: push apart
           const d = Math.sqrt(raw) || 1, m = (gap - d) / d * 0.35;
           a.vx -= dx * m; a.vy -= dy * m; b.vx += dx * m; b.vy += dy * m;
@@ -88,12 +91,12 @@
         a.vx -= dx * f / 12; a.vy -= dy * f / 12;
         b.vx += dx * f / 12; b.vy += dy * f / 12;
       }
-      a.vx -= a.x * 0.006 * heat; a.vy -= a.y * 0.011 * heat;
+      a.vx -= a.x * 0.005 * heat; a.vy -= a.y * 0.008 * heat;
     }
     links.forEach(({ a, b }) => {
       const dx = b.x - a.x, dy = b.y - a.y;
       const d = Math.hypot(dx, dy) || 1;
-      const k = ((d - (a.kind === 'topic' ? 62 : b.kind === 'method' ? 70 : 34)) / d) * (b.kind === 'method' ? 0.035 : 0.09) * heat;
+      const k = ((d - (a.kind === 'topic' ? 72 : b.kind === 'method' ? 70 : 34)) / d) * (b.kind === 'method' ? 0.035 : 0.09) * heat;
       a.vx += dx * k; a.vy += dy * k; b.vx -= dx * k; b.vy -= dy * k;
     });
     nodes.forEach((n) => {
@@ -181,7 +184,46 @@
     size();
     view.x = w / 2 - (x0 + x1) / 2 * view.k * view.t;
     view.y = (h - foot) / 2 - (y0 + y1) / 2 * view.k * view.s;
+    if (on.length > nodes.length * 0.6 && tidied !== w + 'x' + h + methodsOn.checked) { tidied = w + 'x' + h + methodsOn.checked; tidy(); }
     draw();
+  }
+  // In the pixels of the screen: move apart the marks that touch, and move the marks that the
+  // name of a topic or a method would cover out from under it. Done once for each size of the frame.
+  let tidied = '';
+  function tidy() {
+    const on = nodes.filter(visible), named = topics.concat(methods).filter(visible), w = stage.clientWidth, h = stage.clientHeight;
+    const reach = (n) => n.r + (n.kind === 'topic' ? 10 * small : n.kind === 'person' ? 0 : 2);
+    const weight = { topic: 0.04, method: 0.6, pub: 0.8, person: 1 };
+    on.forEach((n) => { n.sx = n.x * view.k * view.t + view.x; n.sy = n.y * view.k * view.s + view.y; });
+    for (let round = 0; round < 6; round++) {
+      placeLabels();
+      for (let step = 0; step < 25; step++) {
+        on.forEach((a, i) => {
+          for (let k = i + 1; k < on.length; k++) {
+            const b = on[k], dx = b.sx - a.sx, dy = b.sy - a.sy, gap = reach(a) + reach(b) + 2;
+            if (Math.abs(dx) >= gap || Math.abs(dy) >= gap) continue;
+            const d = Math.hypot(dx, dy) || 1, short = gap - d;
+            if (short <= 0) continue;
+            const wa = weight[a.kind] / (weight[a.kind] + weight[b.kind]), m = short / d * 0.6;
+            a.sx -= dx * m * wa; a.sy -= dy * m * wa; b.sx += dx * m * (1 - wa); b.sy += dy * m * (1 - wa);
+          }
+        });
+        on.forEach((n) => {
+          if (n.kind === 'topic') return;
+          named.forEach((q) => {
+            if (q === n || (q.kind === 'method' && n.kind === 'person')) return;
+            const c = q.box, e = n.r + 2;
+            if (n.sx + e <= c[0] || n.sx - e >= c[2] || n.sy + e <= c[1] || n.sy - e >= c[3]) return;
+            // The shortest way out of the name.
+            const ways = [[c[0] - e - n.sx, 0], [c[2] + e - n.sx, 0], [0, c[1] - e - n.sy], [0, c[3] + e - n.sy]];
+            const [x, y] = ways.reduce((a, b) => (Math.abs(b[0] + b[1]) < Math.abs(a[0] + a[1]) ? b : a));
+            n.sx += x * 0.7; n.sy += y * 0.7;
+          });
+          n.sx = Math.max(n.r + 6, Math.min(w - n.r - 6, n.sx)); n.sy = Math.max(n.r + 42, Math.min(h - 62, n.sy));
+        });
+      }
+    }
+    on.forEach((n) => { n.x = (n.sx - view.x) / (view.k * view.t); n.y = (n.sy - view.y) / (view.k * view.s); });
   }
   // A topic's name goes above its circle, or below or beside it when it would cover less
   // there: the edge of the frame counts most, then other topics, then publications.
@@ -205,7 +247,7 @@
         .map(([x, y], i) => {
           const box = [x - half, y - 13, x + half, y + 4 + n.drop];
           const outside = box[0] < 2 || box[2] > w - 2 || box[1] < 2 || box[3] > h;
-          return { x, y, box, cost: over(box, rings) * 25 + over(box, dots) * 2 + (outside ? 60 : 0) + i * 0.5 };
+          return { x, y, box, cost: over(box, rings) * 25 + over(box, dots) * 6 + (outside ? 60 : 0) + i * 0.5 };
         });
     });
     // Names must not cover each other either. The outcome depends on who chooses first, so
@@ -223,6 +265,7 @@
     });
     named.forEach((n, i) => {
       moveLabel(n, best[i].x, best[i].y);
+      n.box = best[i].box;
       if (n.kind === 'method') {
         const box = best[i].box;
         n.label.classList.toggle('is-crowded', over(box, rings) > 0 || over(box, dots) > 2
@@ -659,6 +702,8 @@
   window.addEventListener('hashchange', fromHash);
   fetch('/data/pubmeta.json').then((r) => r.json()).then((m) => {
     pubs.forEach((n) => { n.cites = (m[n.url] && m[n.url].cites) || 0; n.pdf = m[n.url] && m[n.url].pdf; n.code = m[n.url] && m[n.url].code; });
-    size(); draw(); if (selected) select(selected);
+    size(); tidied = ''; // the citations changed the size of the marks
+    if (zoom === 1 && !dragged) fit(); else draw();
+    if (selected) select(selected);
   }).catch(() => {});
 })();
