@@ -33,7 +33,7 @@
     <meta name="twitter:image" content="https://ariful-furqon.github.io/img/og/forecasting-id.jpg" />
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/source-sans-3-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/source-serif-4-latin.woff2" crossorigin />
-    <link rel="stylesheet" href="/assets/style.css?v=96" />
+    <link rel="stylesheet" href="/assets/style.css?v=97" />
     <script>
       (function () {
         var t = null;
@@ -332,20 +332,20 @@ if (offerLink && offered !== document.documentElement.lang && !languageSettled()
         </section>
         <section class="topic-card" aria-labelledby="s4-heading">
           <h2 id="s4-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.3"/><path d="M15.8 14.2c2.4-.3 4.3 1.2 4.7 4.3"/></svg></span>Kunjungan wisata Kawah Ijen</h2>
-          <p>Jumlah pengunjung Kawah Ijen diramalkan dengan metode Holt-Winters multiplicative. Data tahun 2020 sangat memengaruhi hasilnya, sehingga peramalan dilakukan dengan dan tanpa data tahun tersebut.</p>
+          <p>Jumlah pengunjung Kawah Ijen diramalkan dengan metode Holt-Winters multiplikatif. Data tahun 2020 sangat memengaruhi hasilnya, sehingga peramalan dilakukan dengan dan tanpa data tahun tersebut.</p>
         </section>
         <section class="topic-card" aria-labelledby="s5-heading">
           <h2 id="s5-heading"><span class="topic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>Kasus tuberkulosis</h2>
-          <p>SARIMA, Holt-Winters aditif, dan Holt-Winters multiplicative dibandingkan untuk meramalkan jumlah kasus tuberkulosis. Holt-Winters multiplicative menghasilkan RMSE terkecil, yaitu 124,60.</p>
+          <p>SARIMA, Holt-Winters aditif, dan Holt-Winters multiplikatif dibandingkan untuk meramalkan jumlah kasus tuberkulosis. Holt-Winters multiplikatif menghasilkan RMSE terkecil, yaitu 124,60.</p>
         </section>
       </div>
       <section class="topic-method" aria-labelledby="method-heading">
         <h2 id="method-heading">Tahapan penelitian: peramalan kasus tuberkulosis</h2>
         <ol class="topic-steps">
           <li><h3>Persiapan data</h3><p>Data kasus disusun sebagai deret waktu.</p></li>
-          <li><h3>Pembentukan model</h3><p>Model SARIMA, Holt-Winters aditif, dan Holt-Winters multiplicative dibangun dengan 70% data.</p></li>
+          <li><h3>Pembentukan model</h3><p>Model SARIMA, Holt-Winters aditif, dan Holt-Winters multiplikatif dibangun dengan 70% data.</p></li>
           <li><h3>Pengujian</h3><p>Hasil peramalan dibandingkan dengan 30% data sisanya.</p></li>
-          <li><h3>Pemilihan model</h3><p>Model dengan RMSE dan MAPE terkecil dipilih, yaitu Holt-Winters multiplicative.</p></li>
+          <li><h3>Pemilihan model</h3><p>Model dengan RMSE dan MAPE terkecil dipilih, yaitu Holt-Winters multiplikatif.</p></li>
           <li><h3>Peramalan</h3><p>Model terpilih digunakan untuk meramalkan jumlah kasus pada periode berikutnya.</p></li>
         </ol>
         <p class="topic-paper-meta">Sumber: <a href="https://doi.org/10.1109/ICOVET50258.2020.9229889" target="_blank" rel="noreferrer">SARIMA and Holt-Winters Seasonal Methods for Time Series Forecasting in Tuberculosis Case</a></p>

@@ -771,6 +771,17 @@ def cv_button(home_html, lang, cfg):
     return translate_marked_text(button, cfg["dict"])
 
 
+def keep_together(html):
+    """Japanese lines may break inside "COVID-19": hold it together where it stands in Japanese text."""
+    jp = "[\u3040-\u30ff\u4e00-\u9fff、。・]"
+    parts = re.split(r"(<script.*?</script>|<[^>]*>)", html, flags=re.S)
+    html = "".join(x if x.startswith("<") or not re.search(jp, x)
+                   else x.replace("COVID-19", '<span class="keep">COVID-19</span>') for x in parts)
+    # A card's heading is a flex row (icon, text), so its text has to stay one piece.
+    return re.sub(r'(<h2[^>]*><span class="topic-icon">.*?</span>)((?:(?!</h2>).)*class="keep".*?)</h2>',
+                  r"\1<span>\2</span></h2>", html)
+
+
 def topic_page(key, t, paths, lang, base, langs, home_html, main, jsonld, index):
     """The shared page around a topic's <main>: head metadata, menu, footer."""
     cfg = langs[lang]
@@ -803,7 +814,7 @@ def topic_page(key, t, paths, lang, base, langs, home_html, main, jsonld, index)
         jsonld="      " + json.dumps(jsonld, ensure_ascii=False, indent=2).replace("\n", "\n      "),
         nav_label=esc(cfg["meta"]["nav_label"]), home_label=esc(cfg["meta"]["home_label"]),
         cv_button=cv_button(home_html, lang, cfg), language_label=esc(cfg["meta"]["language_label"]),
-        theme_label=esc(cfg["meta"]["theme_label"]), main=main)
+        theme_label=esc(cfg["meta"]["theme_label"]), main=keep_together(main) if lang == "ja" else main)
 
 
 def build_topic(key, topics, lang, base, langs, home_html, pubs, orcid, index, graph):
@@ -818,7 +829,7 @@ def build_topic(key, topics, lang, base, langs, home_html, pubs, orcid, index, g
         sections.append('        <section class="topic-card" aria-labelledby="s%d-heading">\n'
                         '          <h2 id="s%d-heading"><span class="topic-icon">%s</span>%s</h2>\n%s\n'
                         "        </section>" % (i, i, TOPIC_ICONS[sec["icon"]], esc(sec["h"]), paras))
-    stats = "\n".join('          <li><strong>%s</strong><span>%s</span></li>' % (esc(x["n"]), esc(x["label"]).replace("COVID-19", '<span class="keep">COVID-19</span>'))
+    stats = "\n".join('          <li><strong>%s</strong><span>%s</span></li>' % (esc(x["n"]), esc(x["label"]))
                        for x in t["stats"])
 
     papers, mentions = topic_papers(key, topic["papers"], pubs)
@@ -1361,6 +1372,9 @@ def main():
             # More than one link may lead there; the check on index.html above makes sure there is one.
             html = html.replace('href="/%s"' % page["paths"][SOURCE_LANG], 'href="/%s"' % page["paths"][lang])
         out = os.path.join(cfg["path"], "index.html").replace("\\", "/")
+        if lang == "ja":
+            head, body = html.split("<body", 1)
+            html = head + "<body" + keep_together(body)
         write(out, html)
         print("built %s" % out)
 

@@ -269,7 +269,7 @@
       "title": "Knowledge Graph dan Representasi Pengetahuan",
       "meta_title": "Knowledge Graph untuk Pertanian dan Penyakit Tanaman — Muhammad Ariful Furqon",
       "description": "Riset knowledge graph, GraphRAG, link prediction, dan sistem pakar, terutama untuk diagnosis penyakit tanaman di Indonesia.",
-      "lead": "Topik ini merupakan fokus utama penelitian saya. Pembahasannya meliputi pembangunan knowledge graph, pembelajaran model pada graf, dan sistem pakar. Sebagian besar penerapannya di bidang pertanian.",
+      "lead": "Topik ini merupakan fokus utama penelitian saya. Pembahasannya meliputi pembangunan knowledge graph, machine learning pada graf, dan sistem pakar. Sebagian besar penerapannya di bidang pertanian.",
       "sections": [
         {
           "h": "Diagnosis hama dan penyakit tanaman",
@@ -377,7 +377,7 @@
           "labels": [
             "Semua metode yang disintesis",
             "Melaporkan biaya komputasi",
-            "Menguji modalitas yang diturunkan kualitasnya"
+            "Menguji modalitas yang terdegradasi"
           ]
         }
       ],
@@ -598,7 +598,7 @@
         {
           "h": "医療分野への応用",
           "p": [
-            "修士論文（2019年）では、Semantic Bayesian Networkによるうっ血性心不全の予測に取り組みました。これに先立ち、心不全の意思決定支援に用いられるセマンティックウェブの手法について系統的文献レビューを行いました。",
+            "修士論文（2019年）では、Semantic Bayesian Networkによるうっ血性心不全の予測に取り組みました。これに先立ち、心不全の意思決定支援に用いられるセマンティックウェブの手法についてシステマティックレビューを行いました。",
             "また、867件の論文を対象とした計量書誌学的分析により、医療分野における知識グラフ研究の動向を整理しました。"
           ],
           "icon": "pulse"
@@ -788,13 +788,13 @@
     "id": {
       "title": "Natural Language Processing",
       "meta_title": "NLP Bahasa Indonesia: Deteksi Hoaks dan Analisis Sentimen — Muhammad Ariful Furqon",
-      "description": "Riset NLP bahasa Indonesia: deteksi berita hoaks dengan 1D-CNN dan ME-Net, analisis sentimen, rekomendasi musik dengan IndoBERT, dan chatbot panduan skripsi.",
+      "description": "Riset NLP bahasa Indonesia: deteksi berita hoaks dengan 1D-CNN dan ME-Net, analisis sentimen, rekomendasi musik dengan IndoBERT, dan chatbot pedoman skripsi.",
       "lead": "Penelitian NLP saya sebagian besar menggunakan data berbahasa Indonesia, seperti berita, cuitan, ulasan aplikasi, dan lirik lagu.",
       "sections": [
         {
           "h": "Deteksi hoaks berbahasa Indonesia",
           "p": [
-            "Model 1D-CNN digunakan untuk mengklasifikasikan berita valid dan berita hoaks. Akurasinya lebih tinggi dibandingkan CNN-BiLSTM, GRU, naïve Bayes, dan SVM.",
+            "Model 1D-CNN digunakan untuk mengklasifikasikan berita valid dan berita hoaks. Akurasinya lebih tinggi dibandingkan CNN-BiLSTM, GRU, naive Bayes, dan SVM.",
             "Penelitian ini dilanjutkan dengan ME-Net (preprint), yang menggabungkan CNN dengan fitur linguistik seperti imbuhan. Hasil awal menunjukkan bahwa ME-Net lebih efisien dalam penggunaan data latih, sedangkan akurasinya setara dengan penggabungan fitur biasa."
           ],
           "icon": "shield"
@@ -802,7 +802,7 @@
         {
           "h": "Analisis sentimen",
           "p": [
-            "Sentimen cuitan tentang ChatGPT dianalisis dengan kombinasi metode rule-based, lexicon-based, dan SVM. Sebagian besar cuitan bersentimen positif atau netral.",
+            "Sentimen cuitan tentang ChatGPT dianalisis dengan kombinasi metode berbasis aturan, metode berbasis leksikon, dan SVM. Sebagian besar cuitan bersentimen positif atau netral.",
             "Penelitian lain menganalisis ulasan aplikasi Sister for Student milik Universitas Jember menggunakan Gaussian Naive Bayes, dengan akurasi 68%.",
             "Pada tahun 2018, saya menganalisis sentimen warganet di 39 halaman Facebook pemerintah daerah. Sentimennya secara umum positif, dan unggahan video memperoleh respons positif terbanyak."
           ],
@@ -922,7 +922,7 @@
         {
           "h": "Indonesian hoax detection",
           "p": [
-            "A 1D-CNN was used to classify news as valid or hoax. It achieved higher accuracy than CNN-BiLSTM, GRU, naïve Bayes and SVM.",
+            "A 1D-CNN was used to classify news as valid or hoax. It achieved higher accuracy than CNN-BiLSTM, GRU, naive Bayes and SVM.",
             "This work continues with ME-Net (preprint), which combines a CNN with linguistic features such as affixes. Preliminary results show that ME-Net makes more efficient use of training data, while its accuracy is on par with plain feature concatenation."
           ],
           "icon": "shield"
@@ -931,7 +931,7 @@
           "h": "Sentiment analysis",
           "p": [
             "The sentiment of tweets about ChatGPT was analysed using a combination of rule-based, lexicon-based and SVM methods. Most of the tweets were positive or neutral.",
-            "Another study analysed reviews of Universitas Jember's Sister for Student app using Gaussian Naive Bayes, with an accuracy of 68%.",
+            "Another study analysed reviews of the University of Jember's Sister for Student app using Gaussian Naive Bayes, with an accuracy of 68%.",
             "In 2018, I analysed public sentiment on 39 local government Facebook pages. The sentiment was generally positive, and video posts received the most positive responses."
           ],
           "icon": "text"
@@ -1044,7 +1044,7 @@
     "ja": {
       "title": "自然言語処理",
       "meta_title": "インドネシア語NLP：フェイクニュース検出と感情分析 — Muhammad Ariful Furqon",
-      "description": "インドネシア語の自然言語処理の研究：1D-CNNとME-Netによるフェイクニュース検出、感情分析、IndoBERTによる音楽推薦、論文執筆ガイドのチャットボット。",
+      "description": "インドネシア語の自然言語処理の研究：1D-CNNとME-Netによるフェイクニュース検出、感情分析、IndoBERTによる音楽推薦、卒業論文の執筆要領を案内するチャットボット。",
       "lead": "自然言語処理の研究では、ニュース、ツイート、アプリのレビュー、歌詞など、主にインドネシア語のデータを扱っています。",
       "sections": [
         {
@@ -1074,7 +1074,7 @@
         {
           "h": "卒業論文の執筆要領を案内するバーチャルアシスタント",
           "p": [
-            "学位論文の執筆要領に関する学生の質問に答える、人工ニューラルネットワークを用いたチャットボットです。評価では正解率99.49%、F1スコア91%でした。"
+            "卒業論文の執筆要領に関する学生の質問に答える、人工ニューラルネットワークを用いたチャットボットです。評価では正解率99.49%、F1スコア91%でした。"
           ],
           "icon": "people"
         }
@@ -1361,19 +1361,19 @@
           "labels": [
             [
               "Akurasi",
-              "semua tebakan yang benar"
+              "prediksi yang benar dari seluruh data"
             ],
             [
               "Presisi",
-              "tebakan positif yang benar"
+              "prediksi positif yang benar"
             ],
             [
               "Recall",
-              "kasus positif yang ditemukan"
+              "kasus positif yang terdeteksi"
             ],
             [
               "F1-score",
-              "gabungan presisi dan recall"
+              "rata-rata harmonik presisi dan recall"
             ]
           ]
         }
@@ -1410,7 +1410,7 @@
     "en": {
       "title": "Machine Learning and Data Analysis",
       "meta_title": "Machine Learning: Breast Cancer Classification and Software Defect Prediction — Muhammad Ariful Furqon",
-      "description": "Research on machine learning and data analysis: breast cancer, cocoa disease detection, software defect prediction, stroke risk factors and small businesses.",
+      "description": "Machine learning and data analysis: breast cancer classification, cocoa disease detection, software defect prediction, stroke risk factors and small businesses.",
       "lead": "This topic covers machine learning for classification and prediction, and data analysis in healthcare, agriculture, software and small businesses.",
       "sections": [
         {
@@ -1517,19 +1517,19 @@
           "labels": [
             [
               "Accuracy",
-              "all predictions that are right"
+              "correct predictions out of all data"
             ],
             [
               "Precision",
-              "positive predictions that are right"
+              "positive predictions that are correct"
             ],
             [
               "Recall",
-              "positive cases that are found"
+              "positive cases that are detected"
             ],
             [
               "F1-score",
-              "precision and recall combined"
+              "harmonic mean of precision and recall"
             ]
           ]
         }
@@ -1824,14 +1824,14 @@
         {
           "h": "Kunjungan wisata Kawah Ijen",
           "p": [
-            "Jumlah pengunjung Kawah Ijen diramalkan dengan metode Holt-Winters multiplicative. Data tahun 2020 sangat memengaruhi hasilnya, sehingga peramalan dilakukan dengan dan tanpa data tahun tersebut."
+            "Jumlah pengunjung Kawah Ijen diramalkan dengan metode Holt-Winters multiplikatif. Data tahun 2020 sangat memengaruhi hasilnya, sehingga peramalan dilakukan dengan dan tanpa data tahun tersebut."
           ],
           "icon": "people"
         },
         {
           "h": "Kasus tuberkulosis",
           "p": [
-            "SARIMA, Holt-Winters aditif, dan Holt-Winters multiplicative dibandingkan untuk meramalkan jumlah kasus tuberkulosis. Holt-Winters multiplicative menghasilkan RMSE terkecil, yaitu 124,60."
+            "SARIMA, Holt-Winters aditif, dan Holt-Winters multiplikatif dibandingkan untuk meramalkan jumlah kasus tuberkulosis. Holt-Winters multiplikatif menghasilkan RMSE terkecil, yaitu 124,60."
           ],
           "icon": "pulse"
         }
@@ -1865,7 +1865,7 @@
           },
           {
             "h": "Pembentukan model",
-            "p": "Model SARIMA, Holt-Winters aditif, dan Holt-Winters multiplicative dibangun dengan 70% data."
+            "p": "Model SARIMA, Holt-Winters aditif, dan Holt-Winters multiplikatif dibangun dengan 70% data."
           },
           {
             "h": "Pengujian",
@@ -1873,7 +1873,7 @@
           },
           {
             "h": "Pemilihan model",
-            "p": "Model dengan RMSE dan MAPE terkecil dipilih, yaitu Holt-Winters multiplicative."
+            "p": "Model dengan RMSE dan MAPE terkecil dipilih, yaitu Holt-Winters multiplikatif."
           },
           {
             "h": "Peramalan",
@@ -2173,7 +2173,7 @@
     },
     "ja": {
       "title": "時系列予測",
-      "meta_title": "時系列予測：食料価格・売上・インフレ率 — Muhammad Ariful Furqon",
+      "meta_title": "時系列予測：食品価格・売上・インフレ率 — Muhammad Ariful Furqon",
       "description": "コーヒーや医薬品の売上、唐辛子や食用油の価格、インフレ率、コメの収量、イジェン火口の観光客数、結核症例数を対象とした時系列予測の研究。",
       "lead": "ボンドウォソの小規模事業者の売上から、インドネシアの食品価格やインフレ率まで、さまざまな事例に時系列予測の手法を適用しています。",
       "sections": [
@@ -2751,7 +2751,7 @@
     },
     "ja": {
       "title": "ゲーム開発",
-      "meta_title": "教育用ゲームの開発と有限状態機械によるNPC制御 — Muhammad Ariful Furqon",
+      "meta_title": "教育ゲームの開発と有限状態機械によるNPC制御 — Muhammad Ariful Furqon",
       "description": "ゲーム開発の研究：小学生向けの英単語学習ゲーム「Vocab. Me」、フローチャート型プログラミングゲーム、有限状態機械によるNPCの行動制御。",
       "lead": "教育ゲームの開発と、有限状態機械（FSM）によるキャラクターの行動制御に取り組んでいます。",
       "sections": [
@@ -3252,7 +3252,7 @@
         "cite": "引用",
         "copy": "コピー",
         "copied": "コピーしました ✓",
-        "save": ".bibを保存",
+        "save": ".bibをダウンロード",
         "cite_err": "この論文のBibTeXはまだありません。",
         "close": "閉じる",
         "cite_one": "被引用数1",
